@@ -1,16 +1,18 @@
 {
  "url": "https://claude.ai/artifact/9fxJvdH8dPEDrrLKNWerJT",
  "format": 2,
- "synced": "2026-11-29T17:40:23+00:00",
+ "synced": "2026-11-29T17:44:49+00:00",
  "files": {
   "project/Chat.dc.html": "6b8f44a789d03e50097a7bcf0a70b6d8956074009cf0d721112ba2a80ac53a9e",
   "project/Code.dc.html": "9f1091e023fa3fb8c422281ee39421bafb5547210bbb29c640514489cd1ec0a5",
   "project/Compose.dc.html": "57bacfbd3ecb4a073097f38ff7dbd83f8660b217fe3fb4bad87ef33f4b9fea58",
+  "project/Etat-P01-code-limite.dc.html": "c45a6d1417a6f3b86df776d2b067adc6b65e48e431390cfad47bfe0c4f69fdc7",
   "project/Etat-P01-email-envoi.dc.html": "d04998c8c011dc44f6cfebcec57662cf64795ad312c31af974e0eb0ab74a76b5",
   "project/Etat-P01-email-erreur.dc.html": "e6eade065adb0785a0f9e8f61a6bb4512cd1bdfbdc7f57e162d339e6579aec46",
   "project/Etat-P01-email-invalide.dc.html": "29fd108328b25904833377bb7296f5917fca10339169dae7a2d96cfb2027bf9c",
   "project/Etat-P01-tiers-chargement.dc.html": "1b157825319d640cf6f395c7fb9927982500ff2800d568054ebbd526c499b71d",
   "project/Etat-P01-tiers-erreur.dc.html": "bc64670d7743e46e098218b6f1574c7829bdec72d1de7c08ccc5313cfda0a849",
+  "project/Etat-P02-code-attente.dc.html": "95c1ca63f61c8facc9a61fae9ff501ae776ca8a56f3dc0d408cee6d05632eff6",
   "project/Etat-P02-code-expire.dc.html": "53dec74fcc7fdc517d2a370bd2368c327a5372c2bbda630b4a902855e59fd3d7",
   "project/Etat-P02-code-faux.dc.html": "5daa94796bfadf9222680bd7438d757ba5374135e77b073ce6fd6b9b708e96bc",
   "project/Etat-P03-enregistrement-echec.dc.html": "fc46da43c1b4a7f5e8b8836c2ec4f43d504551d236e21fc43269c06a2833da52",
@@ -62,7 +64,8 @@
   "project/Etat-P18-photo-erreur.dc.html": "afc9b89b829ddd054bfc0e977c3ea3feca7289a209d241572ff0b66b59934d6b",
   "project/Etat-P19-profil-envoi.dc.html": "3195fe39558b27daefba8d68950d6e35f0fccf65c0147b1740c83e19497f9e4d",
   "project/Etat-P19-profil-erreur.dc.html": "61332072c210c82f04885cb3e283c5f30a3fa064e6b8071af97b6098af34a5ce",
-  "project/Etat-P21-suppression-echec.dc.html": "02d2b468572e25a3edb1026b55a4990d4f2dd685d8d2b977e288ff89718d3210",
+  "project/Etat-P21-deconnexion-echec.dc.html": "813cb867650dfa7298dcc626b41fd283dd85315f683e296e3cd90bd28ab90ab7",
+  "project/Etat-P21-suppression-echec.dc.html": "a71a08c5f7028c55ddb4a3334989a6ab6ca89b1f5a278603069c0964f757af9e",
   "project/Etat-P22-paiement-annule.dc.html": "2cf50a8d0ebe37a222fbe9822079672b2bd02ae6232d6e1c0513351a74f14dc4",
   "project/Etat-P22-paiement-echec.dc.html": "45fd525c5f2521dca7282351c11d31830648cb7dd05f06da873e71c8d9623d91",
   "project/Etat-P27-inscription-envoi.dc.html": "77e048588900e4a938f207116b0dad212bb864eb9d7acfcc180409bbd7f4483f",
@@ -72,8 +75,16 @@
   "project/Login.dc.html": "bfa757905395a1ead79f89104cfad50a1a3f9bdcc96abc80d16dd4bd122292a3",
   "project/Main.dc.html": "a972436896660b313e567d48bc56f5a47b16d296ed415aef723f191ec96b1254",
   "project/MiseAJour.dc.html": "c055b80d8d195bf88a5158cce87ca973cb3a49c74e817748ac79c1f216c46724",
-  "project/Profile.dc.html": "a74d96b18e7913c65716c5110dcb5f49c3f3fbf59d52fb864e8023c523b53fe5",
+  "project/Profile.dc.html": "5d473984fcc0e22ab2963de17ad3296d2269c3ac4a70bd87c047a5072506ccd8",
   "project/Search.dc.html": "4b77121fb642214b90fb28db2acc4f0e3473aae7c8403c5d28093ab56da17bf7",
-  "project/canvas.json": "87356ff663267de11d22f29131a49a5f2f3ef6617f42c92fb8c9a60122a8fd24"
+  "project/canvas.json": "fa781ad4cea59d16df1dc101fe16770ee9c3e22cae6a68343c62ce5300c20c44"
+ },
+ "round": {
+  "project/Etat-P01-code-limite.dc.html": "added",
+  "project/Etat-P02-code-attente.dc.html": "added",
+  "project/Etat-P21-deconnexion-echec.dc.html": "added",
+  "project/Etat-P21-suppression-echec.dc.html": "changed",
+  "project/Profile.dc.html": "changed",
+  "project/canvas.json": "changed"
  }
 }

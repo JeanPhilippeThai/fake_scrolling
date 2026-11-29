@@ -32,7 +32,7 @@ composants:
     type: bouton
     feature: F-071
     lit: []
-    ecrit: [TB-05.jeton_hash, TB-32.jeton, TB-32.compte_id, TB-31.compte_id]
+    ecrit: [TB-05.jeton_hash, TB-32.jeton, TB-32.jeton_acces, TB-32.compte_id, TB-31.compte_id]
     flux: [DF-10, DF-12, DF-83, DF-75, DF-81, DF-71, DF-77]
     visible_si: []
     actif_si: []
@@ -54,11 +54,11 @@ composants:
     type: bouton
     feature: F-063
     lit: []
-    ecrit: [TB-01.id, TB-26.compte_id, TB-26.supprime_le, TB-32.jeton, TB-32.compte_id, TB-31.compte_id]
+    ecrit: [TB-01.id, TB-26.compte_id, TB-26.supprime_le, TB-32.jeton, TB-32.jeton_acces, TB-32.compte_id, TB-31.compte_id]
     flux: [DF-46, DF-48, DF-83, DF-75, DF-81, DF-71, DF-77]
     visible_si: ["C-21-04 touché : fenêtre « Supprimer ton compte ? » ouverte"]
     actif_si: []
-    etats: [normal, "compte supprimé : « Compte supprimé » et « Merci d'être passé·e. » 2 s, puis P-01 (D-069)", "échec (P-21.a) : « Réessayer »"]
+    etats: [normal, "déverrouillage du téléphone annulé ou raté : la fenêtre reste ouverte, rien n'est effacé (D-176)", "compte supprimé : « Compte supprimé » et « Merci d'être passé·e. » 2 s, puis P-01 (D-069)", "échec (P-21.a) : « Réessayer »"]
     questions_ouvertes: []
   - id: C-21-06
     nom_accessible: Annuler
@@ -94,4 +94,16 @@ composants:
     visible_si: []
     actif_si: []
     etats: []
+    questions_ouvertes: []
+  # C-21-09 : sous « Se déconnecter » (C-21-03), ajouté par D-174
+  - id: C-21-09
+    nom_accessible: Déconnecter tous les appareils
+    type: bouton
+    feature: F-076
+    lit: []
+    ecrit: [TB-05.jeton_hash, TB-32.jeton, TB-32.jeton_acces, TB-32.compte_id, TB-31.compte_id]
+    flux: [DF-10, DF-12, DF-83, DF-75, DF-81, DF-71, DF-77]
+    visible_si: []
+    actif_si: []
+    etats: ["sans confirmation : un tap ouvre P-01 (D-174)", "échec (P-21.b) : « La déconnexion n'a pas abouti. Vérifie ta connexion et réessaie. », le bouton reste actif"]
     questions_ouvertes: []

@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 581, exported 2026-11-29 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 587, exported 2026-11-29 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -470,7 +470,6 @@ features:
     questions_ouvertes:
       - Envoi réel du mail à confirmer
       - 'Moment où le message d''adresse invalide apparaît : en tapant, ou en quittant le champ ?'
-    design_a_mettre_a_jour: true
 
   - id: F-004
     nom: Lire la mention sans mot de passe
@@ -542,7 +541,6 @@ features:
       - 'attente imposée (P-02.c) : après 10 codes faux de suite pour une adresse, « Trop de demandes. Réessaie dans 15 min. », avec l''attente réelle ; ni « Se connecter » ni « Renvoyer un code » ne marchent (D-179)'
     questions_ouvertes:
       - Remplissage automatique depuis l'e-mail selon le téléphone
-    design_a_mettre_a_jour: true
 
   - id: F-008
     nom: Renvoyer le code
@@ -559,7 +557,6 @@ features:
       - 'code expiré : bouton « Renvoyer un code » à la place de « Se connecter », sans décompte'
       - 'trop de demandes (P-02.c) : « Trop de demandes. Réessaie dans 15 min. », avec l''attente réelle, à la place du décompte et du lien (D-179)'
     questions_ouvertes: []
-    design_a_mettre_a_jour: true
 
   - id: F-009
     nom: Faire défiler le fil
@@ -1588,10 +1585,8 @@ features:
     operations: [suppression]
     etats_ui:
       - 'sans confirmation : un tap ouvre P-01 (D-174)'
-      - 'envoi : anneau dans le bouton'
       - 'échec (P-21.b) : « La déconnexion n’a pas abouti. Vérifie ta connexion et réessaie. », le bouton reste actif'
     questions_ouvertes: []
-    design_a_mettre_a_jour: true
 ```
 
 ```yaml
@@ -2762,6 +2757,12 @@ decisions:
     choix: 'Complète D-144 pour D-172 à D-179. TB-05 gagne le jeton d''accès haché et son échéance, le jeton de renouvellement précédent, l''identifiant du téléphone et la dernière utilisation ; TB-32 gagne le jeton d''accès ; TB-02 gagne l''adresse de l''alerte. Trois tables de plus : TB-34 téléphones connus d''un compte (serveur), TB-35 limites de connexion (serveur), TB-36 identifiant du téléphone (stockage sécurisé). Le modèle compte 36 tables, TB-01 à TB-36.'
     raison: 'Découle de D-172 à D-179.'
     impacte: [TB-02, TB-05, TB-32, TB-34, TB-35, TB-36, E-02, D-144]
+
+  - id: D-181
+    sujet: 'Prompt 9 : états de connexion et « Déconnecter tous les appareils » dessinés'
+    choix: 'Le design montre D-174 et D-179 : P-01.f (artboard Etat-P01-code-limite.dc.html), P-02.c (Etat-P02-code-attente.dc.html : cases et message, « Se connecter » gris, ni décompte ni lien), le bouton « Déconnecter tous les appareils » sous « Se déconnecter » sur P-21 (Profile.dc.html) et P-21.b (Etat-P21-deconnexion-echec.dc.html : message sous le bouton). F-076 n''a pas d''état d''envoi : le bouton ouvre P-01 ou montre P-21.b. F-003, F-007, F-008 et F-076 ne portent plus design_a_mettre_a_jour.'
+    raison: 'Le design correspond au registre (prompt 9).'
+    impacte: [F-003, F-007, F-008, F-076, P-01.f, P-02.c, P-21, P-21.b]
 
 ids_retires:
   - {id: F-013, decision: D-002}
