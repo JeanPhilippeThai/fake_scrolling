@@ -1,7 +1,7 @@
 {
  "url": "https://claude.ai/artifact/9fxJvdH8dPEDrrLKNWerJT",
  "format": 2,
- "synced": "2026-11-29T17:44:49+00:00",
+ "synced": "2026-11-29T18:11:15+00:00",
  "files": {
   "project/Chat.dc.html": "6b8f44a789d03e50097a7bcf0a70b6d8956074009cf0d721112ba2a80ac53a9e",
   "project/Code.dc.html": "9f1091e023fa3fb8c422281ee39421bafb5547210bbb29c640514489cd1ec0a5",
@@ -78,13 +78,5 @@
   "project/Profile.dc.html": "5d473984fcc0e22ab2963de17ad3296d2269c3ac4a70bd87c047a5072506ccd8",
   "project/Search.dc.html": "4b77121fb642214b90fb28db2acc4f0e3473aae7c8403c5d28093ab56da17bf7",
   "project/canvas.json": "fa781ad4cea59d16df1dc101fe16770ee9c3e22cae6a68343c62ce5300c20c44"
- },
- "round": {
-  "project/Etat-P01-code-limite.dc.html": "added",
-  "project/Etat-P02-code-attente.dc.html": "added",
-  "project/Etat-P21-deconnexion-echec.dc.html": "added",
-  "project/Etat-P21-suppression-echec.dc.html": "changed",
-  "project/Profile.dc.html": "changed",
-  "project/canvas.json": "changed"
  }
 }
