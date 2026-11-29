@@ -12,7 +12,7 @@ composants:
     type: bouton
     feature: F-005.a
     lit: []
-    ecrit: [TB-07.id, TB-27.sorte, TB-27.contenu]   # efface les graines déjà envoyées du brouillon ; sans réseau, en attente (D-121, D-122)
+    ecrit: [TB-07.id, TB-27.sorte, TB-27.contenu, TB-27.compte_id, TB-27.fait_le]   # efface les graines déjà envoyées du brouillon ; sans réseau, en attente (D-121, D-122)
     flux: [DF-18, DF-20, DF-83, DF-73, DF-79]
     visible_si: []
     actif_si: []
@@ -67,7 +67,7 @@ composants:
     type: bouton
     feature: F-046
     lit: [TB-07.algorithme]
-    ecrit: [TB-07.id, TB-07.compte_id, TB-07.graine, TB-07.arrivee_le, TB-27.sorte, TB-27.contenu]   # la graine part dès la prise (D-120) ; sans réseau, en attente (D-122)
+    ecrit: [TB-07.id, TB-07.compte_id, TB-07.graine, TB-07.arrivee_le, TB-27.sorte, TB-27.contenu, TB-27.compte_id, TB-27.fait_le]   # la graine part dès la prise (D-120) ; sans réseau, en attente (D-122)
     flux: [DF-18, DF-20, DF-19, DF-21, DF-83, DF-84, DF-73, DF-79]
     visible_si: []
     actif_si: []
@@ -78,7 +78,7 @@ composants:
     type: liste
     feature: F-044
     lit: [TB-07.algorithme]   # l'algorithme choisi par le serveur (D-119) ; les photos viennent de la galerie du téléphone
-    ecrit: [TB-07.id, TB-07.compte_id, TB-07.graine, TB-07.rang, TB-07.arrivee_le, TB-27.sorte, TB-27.contenu]   # graine envoyée dès le choix, effacée si la photo est retirée (D-120, D-121, D-122)
+    ecrit: [TB-07.id, TB-07.compte_id, TB-07.graine, TB-07.rang, TB-07.arrivee_le, TB-27.sorte, TB-27.contenu, TB-27.compte_id, TB-27.fait_le, TB-07.duree_video_ms]   # graine envoyée dès le choix, effacée si la photo est retirée (D-120, D-121, D-122)
     flux: [DF-18, DF-20, DF-19, DF-21, DF-83, DF-84, DF-73, DF-79]
     visible_si: []
     actif_si: []
@@ -111,7 +111,7 @@ composants:
     type: bouton
     feature: F-046.a
     lit: [TB-07.algorithme]
-    ecrit: [TB-07.id, TB-07.compte_id, TB-07.graine, TB-07.arrivee_le, TB-27.sorte, TB-27.contenu]
+    ecrit: [TB-07.id, TB-07.compte_id, TB-07.graine, TB-07.arrivee_le, TB-27.sorte, TB-27.contenu, TB-27.compte_id, TB-27.fait_le]
     flux: [DF-18, DF-20, DF-19, DF-21, DF-83, DF-84, DF-73, DF-79]
     visible_si: ["F-044 : galerie du téléphone vide (P-12.a, D-033, D-047)"]
     actif_si: []
@@ -133,7 +133,7 @@ composants:
     type: minuteur
     feature: F-073
     lit: [TB-30.ecart_ms]
-    ecrit: [TB-23.compte_id, TB-23.debut, TB-23.fin, TB-27.sorte, TB-27.contenu]
+    ecrit: [TB-23.compte_id, TB-23.debut, TB-23.fin, TB-27.sorte, TB-27.contenu, TB-24.secondes, TB-27.compte_id, TB-27.fait_le]
     flux: [DF-72, DF-78, DF-26, DF-28, DF-83, DF-73, DF-79]
     visible_si: []
     actif_si: []

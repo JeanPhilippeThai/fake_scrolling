@@ -54,7 +54,7 @@ composants:
     type: bouton
     feature: F-070
     lit: [TB-04.jeton_hash, TB-04.fournisseur, TB-04.cle]
-    ecrit: [TB-01.id, TB-01.pseudo, TB-01.identifiant, TB-02.fournisseur, TB-02.cle, TB-02.compte_id, TB-05.jeton_hash, TB-22.compte_id, TB-24.compte_id, TB-25.compte_id, TB-11.id, TB-11.compte_id, TB-11.nom, TB-11.couleur, TB-32.jeton, TB-32.compte_id]
+    ecrit: [TB-01.id, TB-01.pseudo, TB-01.identifiant, TB-02.fournisseur, TB-02.cle, TB-02.compte_id, TB-05.jeton_hash, TB-22.compte_id, TB-24.compte_id, TB-25.compte_id, TB-11.id, TB-11.compte_id, TB-11.nom, TB-11.couleur, TB-32.jeton, TB-32.compte_id, TB-04.jeton_hash, TB-05.compte_id]
     flux: [DF-10, DF-11, DF-12, DF-13, DF-83, DF-84, DF-75, DF-81]
     visible_si: []
     actif_si: ["C-27-03 et C-27-04 remplis"]
