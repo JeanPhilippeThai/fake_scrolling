@@ -43,7 +43,7 @@ composants:
     type: bouton
     feature: F-007
     lit: [TB-03.code_hash, TB-03.envoye_le, TB-03.essais_faux, TB-02.compte_id]
-    ecrit: [TB-03.essais_faux, TB-04.jeton_hash, TB-05.jeton_hash, TB-32.jeton, TB-32.compte_id]
+    ecrit: [TB-03.essais_faux, TB-04.jeton_hash, TB-05.jeton_hash, TB-32.jeton, TB-32.compte_id, TB-04.fournisseur, TB-04.cle, TB-04.cree_le, TB-05.compte_id]
     flux: [DF-10, DF-11, DF-12, DF-13, DF-83, DF-84, DF-75, DF-81]
     visible_si: ["SM-E-02 Code envoyé", "SM-E-02 Code renvoyable"]
     actif_si: ["6 chiffres saisis dans C-02-03"]

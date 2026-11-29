@@ -2,7 +2,7 @@ page: P-06
 nom: Panneau Enregistrer dans une collection
 acces: [R-02]
 entree:
-  parametres: [TB-06.id]   # le post, donné par P-03 ou P-16 (D-050)
+  parametres: [TB-06.id]   # le post, donné par P-03, P-16 ou P-30 (D-050, D-163)
   conditions: ["SM-E-02 Session ouverte", "SM-E-03 Publié"]
 composants:
   - id: C-06-01
@@ -66,7 +66,7 @@ composants:
     type: minuteur
     feature: F-073
     lit: [TB-30.ecart_ms]
-    ecrit: [TB-23.compte_id, TB-23.debut, TB-23.fin, TB-27.sorte, TB-27.contenu]
+    ecrit: [TB-23.compte_id, TB-23.debut, TB-23.fin, TB-27.sorte, TB-27.contenu, TB-24.secondes, TB-27.compte_id, TB-27.fait_le]
     flux: [DF-72, DF-78, DF-26, DF-28, DF-83, DF-73, DF-79]
     visible_si: []
     actif_si: []

@@ -1,6 +1,6 @@
 # Next docs prompts
 
-2026-11-27 · commit 6d380a1 · fingerprint 78384ca40e3f
+2026-11-27 · commit 6d380a1 · fingerprint 22a277708ec2
 
 Doc tests: all passed. The docs are at step 8, System design: the data model and the data-flow graph are written; the page contracts and the threat model are next.
 
@@ -21,5 +21,5 @@ Doc tests: all passed. The docs are at step 8, System design: the data model and
 | 8 System design | Not done | Data model TB-01 to TB-33 (D-144) and data flows N-01 to N-14, DF-01 to DF-84 (D-151): L8, B8, B9 passed, L9 1 Minor; L9's threat-model half, L10 and B10 not reached |
 
 ## Next prompts
-1. **Prompt 14: check the contracts** (step 8). Give it: the contracts `docs/pages/P-01.yaml` to `P-30.yaml`, with the registry, the data model TB-01 to TB-33, the data flows DF-01 to DF-84 and the state diagrams SM-E-02 to SM-E-16. It produces: the list of gaps between the contracts, the registry, the data model and the data flows, each fixed or asked.
-2. **Threat model** (step 8, no prompt). Write it in « Conception système », from the 78 sensitive flows of « Flux sensibles » (D-151), the crash-report path to N-14 (NFR-X-5), the stores N-01 to N-03 and NFR-X-1 to NFR-X-9: for each sensitive flow and store, the threats, the protection and the NFR or decision that holds it. Open questions: L9-08 (check report question 1): keep the two dotted edges to N-14 outside the DF flows, as D-151 says, or add flows with no entity.
+1. **Redraw the flagged feature** (design cycle step 4, then prompt 9 and `publish-claude-design`). Redraw in `claude_design/`: F-044, the gallery of P-12 with videos among the photos, each video thumbnail showing its length (D-165). Then run prompt 9 on it, which clears the flag, and publish. Open questions: F-044: Vraie galerie et autorisation d'accès.
+2. **Threat model** (step 8, no prompt). Write it in « Conception système », from the 82 sensitive flows of « Flux sensibles » (D-151, D-166), the crash-report path to N-14 (NFR-X-5), the stores N-01 to N-03 and NFR-X-1 to NFR-X-9: for each sensitive flow and store, the threats, the protection and the NFR or decision that holds it. Open questions: L9-08 (check report question 1): keep the two dotted edges to N-14 outside the DF flows, as D-151 says, or add flows with no entity.

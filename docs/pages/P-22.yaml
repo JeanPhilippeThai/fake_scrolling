@@ -65,7 +65,7 @@ composants:
     type: bouton
     feature: F-015
     lit: [TB-24.secondes, TB-25.achat_store]
-    ecrit: [TB-25.store, TB-25.achat_store, TB-27.contenu]
+    ecrit: [TB-25.store, TB-25.achat_store, TB-27.contenu, TB-27.compte_id, TB-27.sorte, TB-27.fait_le]
     flux: [DF-58, DF-59, DF-64, DF-65, DF-42, DF-43, DF-44, DF-45, DF-83, DF-84, DF-73, DF-74, DF-79, DF-80]
     visible_si: ["TB-24.secondes >= 3600"]
     actif_si: ["SM-E-16 Non soutenu"]
@@ -88,7 +88,7 @@ composants:
     type: minuteur
     feature: F-073
     lit: [TB-30.ecart_ms]
-    ecrit: [TB-23.compte_id, TB-23.debut, TB-23.fin, TB-27.sorte, TB-27.contenu]
+    ecrit: [TB-23.compte_id, TB-23.debut, TB-23.fin, TB-27.sorte, TB-27.contenu, TB-24.secondes, TB-27.compte_id, TB-27.fait_le]
     flux: [DF-72, DF-78, DF-26, DF-28, DF-83, DF-73, DF-79]
     visible_si: []
     actif_si: []

@@ -45,7 +45,7 @@ composants:
     type: image
     feature: F-016.a
     lit: []
-    ecrit: [TB-09.post_id, TB-09.auteur_id, TB-09.like_le]
+    ecrit: [TB-09.post_id, TB-09.auteur_id, TB-09.like_le, TB-14.id, TB-14.destinataire_id, TB-14.auteur_id, TB-14.type, TB-14.post_id, TB-14.cree_le]
     flux: [DF-14, DF-16, DF-83]
     visible_si: []
     actif_si: []
@@ -56,7 +56,7 @@ composants:
     type: bouton
     feature: F-016
     lit: [TB-09.post_id, TB-09.auteur_id]
-    ecrit: [TB-09.post_id, TB-09.auteur_id, TB-09.like_le]
+    ecrit: [TB-09.post_id, TB-09.auteur_id, TB-09.like_le, TB-14.id, TB-14.destinataire_id, TB-14.auteur_id, TB-14.type, TB-14.post_id, TB-14.cree_le]
     flux: [DF-15, DF-17, DF-84, DF-14, DF-16, DF-83]
     visible_si: []
     actif_si: []
@@ -223,7 +223,7 @@ composants:
     type: minuteur
     feature: F-073
     lit: [TB-30.ecart_ms]
-    ecrit: [TB-23.compte_id, TB-23.debut, TB-23.fin, TB-27.sorte, TB-27.contenu]
+    ecrit: [TB-23.compte_id, TB-23.debut, TB-23.fin, TB-27.sorte, TB-27.contenu, TB-24.secondes, TB-27.compte_id, TB-27.fait_le]
     flux: [DF-72, DF-78, DF-26, DF-28, DF-83, DF-73, DF-79]
     visible_si: []
     actif_si: []

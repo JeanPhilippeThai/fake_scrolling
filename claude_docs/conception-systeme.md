@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 249, exported 2026-11-27 -->
+<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 256, exported 2026-11-29 -->
 # Conception système – Fake scrolling
 
 Nov 24, 2026 · @Jp
@@ -1932,10 +1932,10 @@ flux:
   - {id: DF-16, de: N-07, vers: N-08, donnees: [E-03, E-12, E-05, E-06, E-07], features: [F-009, F-016, F-018, F-019, F-030, F-031, F-051], flows: [], protocole: "HTTPS, API JSON (D-137)", sensible: true}
   - {id: DF-17, de: N-08, vers: N-07, donnees: [E-03, E-04, E-05, E-06, E-07, E-01], features: [F-009, F-010, F-011, F-012, F-016, F-017, F-018, F-020, F-030, F-031, F-051], flows: [], protocole: "HTTPS, API JSON (D-137)", sensible: true}
   # Médias
-  - {id: DF-18, de: N-06, vers: N-08, donnees: [E-04], features: [F-005, F-044, F-046], flows: [], protocole: "HTTPS, API JSON (D-137)", sensible: false}
-  - {id: DF-19, de: N-08, vers: N-06, donnees: [E-04], features: [F-044, F-046], flows: [], protocole: "HTTPS, API JSON (D-137)", sensible: false}
-  - {id: DF-20, de: N-07, vers: N-08, donnees: [E-04], features: [F-005, F-044, F-046], flows: [], protocole: "HTTPS, API JSON (D-137)", sensible: false}
-  - {id: DF-21, de: N-08, vers: N-07, donnees: [E-04], features: [F-044, F-046], flows: [], protocole: "HTTPS, API JSON (D-137)", sensible: false}
+  - {id: DF-18, de: N-06, vers: N-08, donnees: [E-04], features: [F-005, F-044, F-046], flows: [], protocole: "HTTPS, API JSON (D-137)", sensible: true}
+  - {id: DF-19, de: N-08, vers: N-06, donnees: [E-04], features: [F-044, F-046], flows: [], protocole: "HTTPS, API JSON (D-137)", sensible: true}
+  - {id: DF-20, de: N-07, vers: N-08, donnees: [E-04], features: [F-005, F-044, F-046], flows: [], protocole: "HTTPS, API JSON (D-137)", sensible: true}
+  - {id: DF-21, de: N-08, vers: N-07, donnees: [E-04], features: [F-044, F-046], flows: [], protocole: "HTTPS, API JSON (D-137)", sensible: true}
   # Amis et notifications
   - {id: DF-22, de: N-06, vers: N-08, donnees: [E-09, E-08, E-01], features: [F-022, F-028, F-034, F-043, F-072], flows: [], protocole: "HTTPS, API JSON (D-137)", sensible: true}
   - {id: DF-23, de: N-08, vers: N-06, donnees: [E-09, E-08, E-01, E-04, E-05], features: [F-022, F-028, F-034, F-043, F-048, F-072, F-019], flows: [], protocole: "HTTPS, API JSON (D-137)", sensible: true}
@@ -2024,7 +2024,7 @@ Aucune feature qui lit ou écrit des données ne manque, et chaque stockage est 
 
 ### Flux sensibles
 
-78 flux portent des données liées à un compte, des identifiants ou un paiement (D-151) : un lieu, une personne identifiée, un like ou une vue de story lient un compte à un endroit ou à un autre compte. Seuls DF-18 à DF-21 (graines des médias), DF-38 et DF-40 (graine d'une recherche) n'y comptent pas. Le chemin vers les rapports de plantage (N-14) est à examiner aussi, pour NFR-X-5. À reprendre dans le threat model.
+82 flux portent des données liées à un compte, des identifiants ou un paiement (D-151, D-166) : un lieu, une personne identifiée, un like ou une vue de story lient un compte à un endroit ou à un autre compte, et la graine d'un média, gardée avec son compte et son heure, à un moment. Seuls DF-38 et DF-40 (graine d'une recherche, que le serveur ne garde pas) n'y comptent pas. Le chemin vers les rapports de plantage (N-14) est à examiner aussi, pour NFR-X-5. À reprendre dans le threat model.
 
 | Ce qu'ils portent | Entre | Flux |
 | --- | --- | --- |
@@ -2033,6 +2033,7 @@ Aucune feature qui lit ou écrit des données ne manque, et chaque stockage est 
 | Messages et conversations (E-10, E-11) | Appli et serveur, par l'API et en direct | DF-34 à DF-37, DF-50 à DF-53 |
 | Amitiés et comptes (E-01, E-09) | Appli et serveur | DF-22 à DF-25, DF-46 à DF-49 |
 | Posts, commentaires, likes, collections et stories : lieu, personnes identifiées, qui a liké, qui a vu (E-03, E-05 à E-07, E-12) | Appli et serveur | DF-14 à DF-17, DF-30 à DF-33, DF-39, DF-41 |
+| Graines des médias, gardées avec leur compte et leur heure (E-04, D-166) | Appli et serveur | DF-18 à DF-21 |
 | Temps passé dans l'appli (E-14, E-15) | Appli et serveur | DF-26 à DF-29 |
 | Envois en attente et minuteur connu (E-01, E-14 à E-16) | Appli et SQLite | DF-71 à DF-74, DF-77 à DF-80 |
 | Tout ce que voit et fait l'utilisateur | Personne connectée et appli | DF-06 à DF-09 |

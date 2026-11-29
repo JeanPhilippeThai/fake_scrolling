@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 549, exported 2026-11-27 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 553, exported 2026-11-29 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -1080,7 +1080,7 @@ features:
 
   - id: F-044
     nom: Choisir les photos d'un post
-    description: Aperçu carré, grille de photos, sélection multiple jusqu'à 10, « Suivant », pour un post ou une story (D-068). Dès qu'une photo est choisie, sa graine part au serveur et l'art se prépare en arrière-plan (D-120).
+    description: Aperçu carré, grille de photos, sélection multiple jusqu'à 10, « Suivant », pour un post ou une story (D-068). Dès qu'une photo est choisie, sa graine part au serveur et l'art se prépare en arrière-plan (D-120). On peut aussi y choisir une vidéo, montrée avec sa durée (D-165).
     pages: [P-12, P-12.a, P-12.b]
     plateformes: [mobile]
     acces: [R-02]
@@ -1091,10 +1091,12 @@ features:
       - photo affichée voilée
       - numéros 1 à 10 en multiple
       - position « 2/4 »
+      - 'vidéo : sa durée sur la vignette (D-165)'
       - 'galerie vide : « Aucune photo » · « Ta galerie est vide. Prends une photo pour créer un post. » avec « Ouvrir l’appareil photo » (F-046.a, D-033, D-047)'
       - 'accès refusé : « Accès aux photos refusé » avec « Ouvrir les réglages » du téléphone (D-034)'
     questions_ouvertes:
       - Vraie galerie et autorisation d'accès
+    design_a_mettre_a_jour: true
 
   - id: F-045
     nom: Choisir un album
@@ -2620,6 +2622,18 @@ decisions:
     choix: 'Sur P-27.c, sous « Ton inscription a expiré. Reconnecte-toi pour la finir. » (D-154), un bouton vert « Me reconnecter » ouvre P-01 ; rien ne s''ouvre sans ce tap. Le design le montre sur l''état P-27.c.'
     raison: 'Choix du propriétaire : le temps de lire pourquoi.'
     impacte: [F-070, P-27, P-01]
+
+  - id: D-165
+    sujet: 'Poster une vidéo'
+    choix: 'On peut choisir une vidéo dans la galerie du téléphone (F-044), comme une photo, pour un post ou une story (D-068) ; sa graine part au serveur avec sa durée (TB-07.duree_video_ms), et le fil la joue en art généré (F-011, D-086). Le bouton appareil photo (F-046) ne prend que des photos. Sans ce choix, aucune vidéo ne pouvait être publiée. Ce que l''art généré fait d''une vidéo reste ouvert dans F-042. La galerie de P-12 est à redessiner avec des vidéos et leur durée : F-044 porte design_a_mettre_a_jour: true jusqu''à ce que le prompt 9 constate que le design correspond.'
+    raison: 'Choix du propriétaire : le fil joue des vidéos (F-011), il faut pouvoir en publier.'
+    impacte: [F-044, F-046, F-011, P-12, E-04, TB-07]
+
+  - id: D-166
+    sujet: 'Graines des médias : flux sensibles'
+    choix: 'Précise D-151 : les flux de la graine d''une photo ou d''une vidéo entre l''appli et le serveur (DF-18 à DF-21) sont sensibles, parce que le serveur la garde avec le compte et l''heure de son arrivée (TB-07.compte_id, TB-07.arrivee_le) : il sait quand chaque compte a choisi ou pris une photo. Seuls les flux de la graine d''une recherche (DF-38, DF-40) restent non sensibles : le serveur ne la garde pas (D-139). Le threat model examine donc 82 flux sensibles. Le design ne change pas.'
+    raison: 'Choix du propriétaire : le threat model examine tout ce qui lie un compte à un moment, comme à un lieu ou à un autre compte.'
+    impacte: [E-04, DF-18, DF-19, DF-20, DF-21, D-151]
 
 ids_retires:
   - {id: F-013, decision: D-002}

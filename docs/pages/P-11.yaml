@@ -44,7 +44,7 @@ composants:
     type: bouton
     feature: F-034
     lit: [TB-15.statut]
-    ecrit: [TB-15.demandeur_id, TB-15.destinataire_id, TB-15.statut]
+    ecrit: [TB-15.demandeur_id, TB-15.destinataire_id, TB-15.statut, TB-14.id, TB-14.destinataire_id, TB-14.auteur_id, TB-14.type, TB-14.cree_le, TB-17.id, TB-17.compte_a, TB-17.compte_b, TB-17.lu_par_a, TB-17.lu_par_b]
     flux: [DF-23, DF-25, DF-84, DF-22, DF-24, DF-83]
     visible_si: ["SM-E-09 Aucune", "SM-E-09 Demandée"]
     actif_si: ["SM-E-09 Aucune", "SM-E-09 Demandée par l'autre compte (D-073)"]
@@ -89,7 +89,7 @@ composants:
     type: minuteur
     feature: F-073
     lit: [TB-30.ecart_ms]
-    ecrit: [TB-23.compte_id, TB-23.debut, TB-23.fin, TB-27.sorte, TB-27.contenu]
+    ecrit: [TB-23.compte_id, TB-23.debut, TB-23.fin, TB-27.sorte, TB-27.contenu, TB-24.secondes, TB-27.compte_id, TB-27.fait_le]
     flux: [DF-72, DF-78, DF-26, DF-28, DF-83, DF-73, DF-79]
     visible_si: []
     actif_si: []

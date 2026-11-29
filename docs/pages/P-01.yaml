@@ -21,7 +21,7 @@ composants:
     type: bouton
     feature: F-001
     lit: [TB-02.fournisseur, TB-02.cle, TB-02.compte_id]
-    ecrit: [TB-04.jeton_hash, TB-05.jeton_hash, TB-32.jeton, TB-32.compte_id]
+    ecrit: [TB-04.jeton_hash, TB-05.jeton_hash, TB-32.jeton, TB-32.compte_id, TB-04.fournisseur, TB-04.cle, TB-04.cree_le, TB-05.compte_id]
     flux: [DF-54, DF-55, DF-60, DF-61, DF-10, DF-11, DF-12, DF-13, DF-83, DF-84, DF-75, DF-81]
     visible_si: []
     actif_si: []
@@ -32,7 +32,7 @@ composants:
     type: bouton
     feature: F-001.a
     lit: [TB-02.fournisseur, TB-02.cle, TB-02.compte_id]
-    ecrit: [TB-04.jeton_hash, TB-05.jeton_hash, TB-32.jeton, TB-32.compte_id]
+    ecrit: [TB-04.jeton_hash, TB-05.jeton_hash, TB-32.jeton, TB-32.compte_id, TB-04.fournisseur, TB-04.cle, TB-04.cree_le, TB-05.compte_id]
     flux: [DF-56, DF-57, DF-62, DF-63, DF-10, DF-11, DF-12, DF-13, DF-83, DF-84, DF-75, DF-81]
     visible_si: []
     actif_si: []

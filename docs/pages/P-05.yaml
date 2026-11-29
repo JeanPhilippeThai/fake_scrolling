@@ -2,7 +2,7 @@ page: P-05
 nom: Panneau Commentaires
 acces: [R-02]
 entree:
-  parametres: [TB-06.id]   # le post ouvert, donné par P-03 ou P-16 (D-050)
+  parametres: [TB-06.id]   # le post ouvert, donné par P-03, P-16 ou P-30 (D-050, D-163)
   conditions: ["SM-E-02 Session ouverte", "SM-E-03 Publié"]
 composants:
   - id: C-05-01
@@ -54,7 +54,7 @@ composants:
     type: bouton
     feature: F-030
     lit: []
-    ecrit: [TB-08.id, TB-08.post_id, TB-08.auteur_id, TB-08.texte, TB-08.publie_le]
+    ecrit: [TB-08.id, TB-08.post_id, TB-08.auteur_id, TB-08.texte, TB-08.publie_le, TB-14.id, TB-14.destinataire_id, TB-14.auteur_id, TB-14.type, TB-14.post_id, TB-14.cree_le]
     flux: [DF-14, DF-16, DF-83]
     visible_si: []
     actif_si: ["champ C-05-04 non vide"]
@@ -77,7 +77,7 @@ composants:
     type: minuteur
     feature: F-073
     lit: [TB-30.ecart_ms]
-    ecrit: [TB-23.compte_id, TB-23.debut, TB-23.fin, TB-27.sorte, TB-27.contenu]
+    ecrit: [TB-23.compte_id, TB-23.debut, TB-23.fin, TB-27.sorte, TB-27.contenu, TB-24.secondes, TB-27.compte_id, TB-27.fait_le]
     flux: [DF-72, DF-78, DF-26, DF-28, DF-83, DF-73, DF-79]
     visible_si: []
     actif_si: []
