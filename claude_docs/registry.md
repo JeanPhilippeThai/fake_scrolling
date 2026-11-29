@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 563, exported 2026-11-29 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 581, exported 2026-11-29 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -41,6 +41,10 @@ pages:
     nom: 'Envoi du code : erreur'
     plateforme: mobile
     features: [F-003]
+  - id: P-01.f
+    nom: Trop de demandes de code
+    plateforme: mobile
+    features: [F-003]
   - id: P-02
     nom: Code reçu par e-mail
     plateforme: mobile
@@ -51,6 +55,10 @@ pages:
     features: [F-007]
   - id: P-02.b
     nom: Code expiré
+    plateforme: mobile
+    features: [F-007, F-008]
+  - id: P-02.c
+    nom: 'Code : attente imposée'
     plateforme: mobile
     features: [F-007, F-008]
   - id: P-03
@@ -324,11 +332,15 @@ pages:
   - id: P-21
     nom: Mon compte
     plateforme: mobile
-    features: [F-005, F-024, F-057.a, F-063, F-071, F-073]
+    features: [F-005, F-024, F-057.a, F-063, F-071, F-073, F-076]
   - id: P-21.a
     nom: Suppression échouée
     plateforme: mobile
     features: [F-063]
+  - id: P-21.b
+    nom: 'Déconnexion partout : échec'
+    plateforme: mobile
+    features: [F-076]
   - id: P-22
     nom: Premium
     plateforme: mobile
@@ -440,7 +452,7 @@ features:
   - id: F-003
     nom: Demander un code par e-mail
     description: Saisie de l'adresse e-mail puis envoi d'un code à 6 chiffres.
-    pages: [P-01, P-01.c, P-01.d, P-01.e]
+    pages: [P-01, P-01.c, P-01.d, P-01.e, P-01.f]
     plateformes: [mobile]
     acces: [R-01]
     variantes: []
@@ -454,9 +466,11 @@ features:
       - 'adresse invalide : « Cette adresse e-mail n’est pas valide. » sous le champ, bouton désactivé'
       - 'envoi : anneau et « Envoi du code… » dans le bouton'
       - 'erreur : « Le code n’a pas pu être envoyé. Vérifie ta connexion et réessaie. » avec « Réessayer »'
+      - 'trop de demandes (P-01.f) : « Trop de demandes. Réessaie dans 15 min. », avec l''attente réelle, bouton désactivé (D-179)'
     questions_ouvertes:
       - Envoi réel du mail à confirmer
       - 'Moment où le message d''adresse invalide apparaît : en tapant, ou en quittant le champ ?'
+    design_a_mettre_a_jour: true
 
   - id: F-004
     nom: Lire la mention sans mot de passe
@@ -510,7 +524,7 @@ features:
   - id: F-007
     nom: Se connecter avec le code
     description: Saisie du code en 6 cases puis bouton « Se connecter ».
-    pages: [P-02, P-02.a, P-02.b]
+    pages: [P-02, P-02.a, P-02.b, P-02.c]
     plateformes: [mobile]
     acces: [R-01]
     variantes: []
@@ -525,13 +539,15 @@ features:
       - bouton actif
       - 'code faux : « Ce code n’est pas le bon. Vérifie-le et réessaie. », bouton « Se connecter » désactivé'
       - 'code expiré : « Ce code a expiré. Demande-en un nouveau. », « Se connecter » remplacé par « Renvoyer un code » (F-008)'
+      - 'attente imposée (P-02.c) : après 10 codes faux de suite pour une adresse, « Trop de demandes. Réessaie dans 15 min. », avec l''attente réelle ; ni « Se connecter » ni « Renvoyer un code » ne marchent (D-179)'
     questions_ouvertes:
       - Remplissage automatique depuis l'e-mail selon le téléphone
+    design_a_mettre_a_jour: true
 
   - id: F-008
     nom: Renvoyer le code
     description: Compte à rebours de 30 s puis lien pour renvoyer un code.
-    pages: [P-02, P-02.b]
+    pages: [P-02, P-02.b, P-02.c]
     plateformes: [mobile]
     acces: [R-01]
     variantes: []
@@ -541,7 +557,9 @@ features:
       - décompte 30 → 0
       - lien visible à 0 s
       - 'code expiré : bouton « Renvoyer un code » à la place de « Se connecter », sans décompte'
+      - 'trop de demandes (P-02.c) : « Trop de demandes. Réessaie dans 15 min. », avec l''attente réelle, à la place du décompte et du lien (D-179)'
     questions_ouvertes: []
+    design_a_mettre_a_jour: true
 
   - id: F-009
     nom: Faire défiler le fil
@@ -1399,7 +1417,7 @@ features:
 
   - id: F-063
     nom: Supprimer son compte
-    description: Bouton rouge puis confirmation « Supprimer définitivement » ou « Annuler » ; efface tout le compte, tout de suite et pour de bon (D-101), et libère son @ (D-102).
+    description: Bouton rouge puis confirmation « Supprimer définitivement » ou « Annuler » ; efface tout le compte, tout de suite et pour de bon (D-101), et libère son @ (D-102). « Supprimer définitivement » demande d'abord le déverrouillage du téléphone (D-176).
     pages: [P-21, P-21.a]
     plateformes: [mobile]
     acces: [R-02]
@@ -1408,6 +1426,7 @@ features:
     operations: [suppression]
     etats_ui:
       - confirmation
+      - 'déverrouillage du téléphone (Face ID, empreinte ou code du téléphone) annulé ou raté : la confirmation reste ouverte, rien n''est effacé, aucun message (D-176)'
       - 'compte supprimé : « Compte supprimé » et « Merci d’être passé·e. » 2 s, puis P-01 s''ouvre (D-069)'
       - 'échec : « Ton compte n’a pas pu être supprimé. Rien n’a été effacé. » avec « Réessayer »'
     questions_ouvertes: []
@@ -1557,6 +1576,22 @@ features:
       - 'post plus disponible : case grise, rien à ouvrir (D-153)'
     questions_ouvertes:
       - 'Sur P-30, Commentaires, Enregistrer et Partager ouvrent P-05, P-06 et P-07 comme sur P-16 (D-163) : l''artboard Messages ne les relie pas'
+
+  - id: F-076
+    nom: Déconnecter tous les appareils
+    description: 'Bouton « Déconnecter tous les appareils » sur Mon compte, sous « Se déconnecter » : ferme d''un tap, sans confirmation, toutes les sessions du compte, celle de ce téléphone comprise, et ramène à la Connexion (D-174).'
+    pages: [P-21, P-21.b]
+    plateformes: [mobile]
+    acces: [R-02]
+    variantes: []
+    entites: [E-02, E-14]
+    operations: [suppression]
+    etats_ui:
+      - 'sans confirmation : un tap ouvre P-01 (D-174)'
+      - 'envoi : anneau dans le bouton'
+      - 'échec (P-21.b) : « La déconnexion n’a pas abouti. Vérifie ta connexion et réessaie. », le bouton reste actif'
+    questions_ouvertes: []
+    design_a_mettre_a_jour: true
 ```
 
 ```yaml
@@ -1584,7 +1619,11 @@ entites:
       - heure d'envoi du code, valide 10 min (D-127) ; seul le dernier code envoyé marche (D-131)
       - essais faux, 5 au plus (D-127), remis à 0 par un nouveau code (D-131)
       - session ouverte sur l'appareil (D-053)
-    utilisee_par: [F-001, F-003, F-006, F-007, F-008, F-063, F-070, F-071]
+      - jeton d'accès (15 min) et jeton de renouvellement, changé à chaque usage (D-172)
+      - dernière utilisation de la session, fermée après 90 jours (D-173)
+      - téléphones déjà utilisés par le compte, et adresse où l'alerte est envoyée (D-175)
+      - envois de codes et codes faux comptés, attente imposée (D-179)
+    utilisee_par: [F-001, F-003, F-006, F-007, F-008, F-063, F-070, F-071, F-076]
 
   - id: E-03
     nom: Post
@@ -1701,7 +1740,7 @@ entites:
       - cycles écoulés
       - pourcentage de gris
       - temps restant
-    utilisee_par: [F-024, F-059, F-060, F-061, F-063, F-070, F-071]
+    utilisee_par: [F-024, F-059, F-060, F-061, F-063, F-070, F-071, F-076]
 
   - id: E-15
     nom: Temps d'utilisation
@@ -2663,6 +2702,66 @@ decisions:
     choix: 'Précise D-167 : dans un carrousel (F-012), une vidéo ne joue que quand elle est affichée. Quand on glisse vers une autre photo ou vidéo du post, elle s''arrête ; quand on revient sur elle, elle repart du début, sa ligne de progression vide (F-011). Le design le montre sur P-03.'
     raison: 'Choix du propriétaire : à chaque passage, on voit la vidéo en entier.'
     impacte: [F-012, F-011, P-03]
+
+  - id: D-171
+    sujet: 'Connexion : pas de passkeys'
+    choix: 'La connexion reste le code par e-mail (F-003, F-007), Google ou Apple (F-001) : pas de passkey, pas de mot de passe, pas de second facteur. Le design ne change pas.'
+    raison: 'Choix du propriétaire : gardée à côté du code, une passkey apporte du confort, pas de sécurité ; à sa place, elle demande des codes de secours et une récupération, trop pour cette appli, où la session reste ouverte (D-053) et où rien de lisible ne quitte le téléphone (NFR-X-1, NFR-X-2).'
+    impacte: [F-001, F-003, F-007]
+
+  - id: D-172
+    sujet: 'Jetons de session'
+    choix: 'Précise D-053 : la session d''un téléphone tient en deux jetons, gardés dans le stockage sécurisé (NFR-X-9). Le jeton d''accès vaut 15 min et accompagne chaque requête ; le jeton de renouvellement en donne un nouveau et change lui-même à chaque usage. Si un ancien jeton de renouvellement est présenté, le serveur ferme cette session et le téléphone ouvre P-01 à l''échange suivant ; sauf dans les 30 s qui suivent son remplacement, où il redonne les mêmes jetons (réponse perdue en route). Le serveur ne garde les jetons que hachés et vérifie la session à chaque requête : une déconnexion compte tout de suite (NFR-X-9). C''est NFR-X-19. Le design ne change pas.'
+    raison: 'Choix du propriétaire : un jeton volé sert peu de temps, et sa copie se trahit dès que le vrai téléphone revient.'
+    impacte: [E-02, F-071, TB-05, TB-32]
+
+  - id: D-173
+    sujet: 'Session fermée après 90 jours sans usage'
+    choix: 'Une session dont le téléphone n''a pas parlé au serveur depuis 90 jours est fermée. À l''ouverture suivante, l''appli montre P-01, sans message, comme après « Se déconnecter » ; ce qui attendait d''être envoyé reste sur le téléphone pour le même compte (D-104). FL-16 efface ces sessions. C''est NFR-X-19. Le design ne change pas.'
+    raison: 'Choix du propriétaire : un téléphone oublié ou revendu ne reste pas connecté pour toujours.'
+    impacte: [E-02, F-071, FL-01, FL-16, TB-05]
+
+  - id: D-174
+    sujet: '« Déconnecter tous les appareils »'
+    choix: 'Nouvelle feature F-076 sur P-21 Mon compte, sous « Se déconnecter » : un tap, sans confirmation (comme D-065), ferme toutes les sessions du compte sur tous les téléphones, celui-ci compris, et ouvre P-01. Les autres téléphones ouvrent P-01 à leur échange suivant (NFR-X-9) ; sur chacun, ce qui attendait d''être envoyé est gardé (D-104). Sans réseau ou en cas d''erreur, rien n''est fermé : nouvel état P-21.b, « La déconnexion n’a pas abouti. Vérifie ta connexion et réessaie. ». F-076 porte design_a_mettre_a_jour: true jusqu''à ce que le prompt 9 constate que le design correspond.'
+    raison: 'Choix du propriétaire : couper un téléphone perdu ou volé sans supprimer son compte.'
+    impacte: [F-076, F-071, P-21, P-21.b, E-02, E-14, FL-11]
+
+  - id: D-175
+    sujet: 'Alerte par e-mail : connexion sur un nouveau téléphone'
+    choix: 'Quand un compte existant ouvre une session sur un téléphone qu''il n''a jamais utilisé (F-001, F-007), le serveur envoie un e-mail à l''adresse du compte, relais Apple compris. Objet : « Nouvelle connexion à ton compte ». Texte : « Ton compte Fake scrolling vient d’être ouvert sur un nouveau téléphone, le … à … (date et heure de la connexion). Si c’est toi, tu n’as rien à faire. Sinon, ouvre l’appli, va dans Mon compte et touche « Déconnecter tous les appareils ». ». Pas d''alerte à la création du compte (F-070). Le téléphone se reconnaît à un identifiant tiré au hasard à la première ouverture de l''appli, gardé dans son stockage sécurisé et envoyé à la connexion ; il ne dit rien du téléphone ni de la personne. Le serveur garde, par compte, les identifiants déjà vus ; ils s''effacent avec le compte (D-101). Rien à dessiner dans l''appli.'
+    raison: 'Choix du propriétaire : savoir qu''un inconnu est entré, et quoi faire.'
+    impacte: [E-02, F-001, F-007, FL-01, TB-02, TB-34, TB-36]
+
+  - id: D-176
+    sujet: 'Supprimer son compte : déverrouillage du téléphone'
+    choix: 'Complète D-101 : « Supprimer définitivement » (F-063) demande d''abord le déverrouillage du téléphone (Face ID, empreinte ou code du téléphone), dans la fenêtre du système. Réussi : la suppression part. Annulé ou raté : la confirmation reste ouverte, rien n''est effacé, aucun message. Un téléphone sans verrouillage supprime sans cette étape. La vérification se fait sur le téléphone : elle arrête quelqu''un qui tient le téléphone déverrouillé, pas un jeton volé (D-172). La fenêtre est celle du système : rien à dessiner.'
+    raison: 'Choix du propriétaire : la suppression est immédiate et définitive (D-101).'
+    impacte: [F-063, P-21, FL-11]
+
+  - id: D-177
+    sujet: 'Un compte par adresse e-mail vérifiée'
+    choix: 'Une même adresse e-mail vérifiée ouvre un seul compte, quel que soit le moyen : le code par e-mail (F-007), Google quand il dit l''adresse vérifiée, ou Apple quand la personne partage sa vraie adresse (F-001). Une adresse de relais Apple (…@privaterelay.appleid.com) ne relie jamais : ce compte Apple garde son propre compte. Un compte Google ou Apple déjà connu du serveur ouvre toujours son compte, même si son adresse a changé depuis. Une adresse que le fournisseur ne dit pas vérifiée ne relie pas. Le design ne change pas.'
+    raison: 'Choix du propriétaire : une personne, un compte ; et personne ne prend un compte avec une adresse qu''il n''a pas prouvée.'
+    impacte: [E-02, F-001, F-007, F-070, FL-01, TB-02]
+
+  - id: D-178
+    sujet: 'Vérifications du serveur à la connexion'
+    choix: 'Le serveur vérifie la signature de chaque jeton d''identité Google ou Apple (F-001) et ses champs aud, iss, exp et nonce ; un jeton qui échoue à un seul contrôle est refusé, et l''appli montre P-01.b (NFR-X-20). Un code (F-007) ne sert qu''une fois et se compare en temps constant (NFR-X-8). La cible de sécurité de l''appli est OWASP MASVS niveau 1 (NFR-X-21) : pas le niveau 2, ni un test d''intrusion obligatoire. Le design ne change pas.'
+    raison: 'Choix du propriétaire : le niveau standard suffit, puisque rien de lisible ne quitte le téléphone (NFR-X-1, NFR-X-2).'
+    impacte: [F-001, F-007, E-02]
+
+  - id: D-179
+    sujet: 'Limites sur les codes de connexion'
+    choix: 'Complète D-127 et D-131. Envois (F-003, F-008) : au plus 5 codes par heure pour une adresse, 10 pour un téléphone, 30 pour une adresse IP. Codes faux (F-007) : après 10 codes faux de suite pour une adresse (2 codes épuisés), cette adresse attend 15 min, puis 1 h, puis 24 h aux fois suivantes ; un bon code, ou 24 h sans essai, remet tout à zéro. Tant qu''une limite tient, aucun code ne part et aucun essai n''est accepté ; l''appli montre « Trop de demandes. Réessaie dans 15 min. », avec l''attente réelle : nouveaux états P-01.f (sur P-01) et P-02.c (sur P-02, où ni « Se connecter » ni « Renvoyer un code » ne marchent). Pour compter, le serveur garde une empreinte de l''adresse, du téléphone (D-175) et de l''adresse IP, jamais leur valeur, au plus 24 h après le dernier envoi, le dernier essai ou la fin de l''attente : cela précise D-149. C''est NFR-X-18. F-003, F-007 et F-008 portent design_a_mettre_a_jour: true jusqu''à ce que le prompt 9 constate que le design correspond.'
+    raison: 'Choix du propriétaire : sans limite, chaque renvoi redonnait 5 essais, sans fin ; quelqu''un qui se trompe une ou deux fois ne voit jamais ces limites.'
+    impacte: [F-003, F-007, F-008, P-01.f, P-02.c, E-02, FL-01, FL-16, TB-35, D-149]
+
+  - id: D-180
+    sujet: 'Modèle de données : sessions, téléphones connus, limites'
+    choix: 'Complète D-144 pour D-172 à D-179. TB-05 gagne le jeton d''accès haché et son échéance, le jeton de renouvellement précédent, l''identifiant du téléphone et la dernière utilisation ; TB-32 gagne le jeton d''accès ; TB-02 gagne l''adresse de l''alerte. Trois tables de plus : TB-34 téléphones connus d''un compte (serveur), TB-35 limites de connexion (serveur), TB-36 identifiant du téléphone (stockage sécurisé). Le modèle compte 36 tables, TB-01 à TB-36.'
+    raison: 'Découle de D-172 à D-179.'
+    impacte: [TB-02, TB-05, TB-32, TB-34, TB-35, TB-36, E-02, D-144]
 
 ids_retires:
   - {id: F-013, decision: D-002}
