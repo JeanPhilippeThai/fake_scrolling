@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 300, exported 2026-11-29 -->
+<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 314, exported 2026-11-29 -->
 # Conception système – Fake scrolling
 
 Nov 24, 2026 · @Jp
@@ -280,7 +280,7 @@ Réglés le 24 novembre 2026 :
 
 Restent ouverts, dans les `questions_ouvertes` des features :
 
-- F-034 : annuler une demande envoyée ; retirer un ami ou bloquer un compte.
+- F-034 : annuler une demande envoyée ; retirer un ami et bloquer un compte sont décidés (D-186), où et comment restent ouverts.
 - F-043 : vrai annuaire ; comptes privés ou bloqués ; son propre compte dans les résultats.
 - F-022, F-028 : accès supposé aux seules invitations reçues et en attente.
 - F-037 : peut-on écrire à un non-ami ? Réglé depuis par FL-07 : amis seulement (D-082).
@@ -462,7 +462,7 @@ Restent ouverts, dans les `questions_ouvertes` des features :
 - F-039 : appel à concevoir ou à retirer.
 - F-042 : choix de la photo ; briques de l'art généré au départ, et vidéos (D-086, D-119).
 - F-019 : un post envoyé à un ami passe-t-il la conversation en non lu chez lui ? (Son aspect est réglé par D-162.)
-- F-034 : retirer un ami ou bloquer un compte, et donc le sort de la conversation.
+- F-034 : retirer un ami ou bloquer un compte efface la conversation (D-186) ; où se trouvent ces gestes reste ouvert.
 
 ## FL-08 Rechercher
 
@@ -1063,7 +1063,7 @@ stateDiagram-v2
 | Amis → Amis | F-072 | « Ami proche » oui ou non, chacun dans sa propre liste (D-060) |
 | Tout état → (effacée) | F-063 de A ou de B | Relation, invitation et conversation effacées (D-101) |
 
-Impossible aujourd'hui : annuler une demande, retirer un ami, bloquer un compte (question ouverte de F-034).
+Impossible aujourd'hui : annuler une demande (question ouverte de F-034). Retirer un ami et bloquer un compte sont décidés (D-186) : leurs passages viennent avec leur dessin.
 
 ### SM-E-10 Conversation
 
@@ -1211,8 +1211,8 @@ Les exigences de toute l'appli (étape 7 de la méthode), chacune avec un nombre
 | NFR-X-1 | Aucun texte écrit par un utilisateur ne quitte le téléphone : légende, commentaire, message, pseudo et description partent en charabia ; une recherche n'envoie que sa graine (D-139). Seuls l'identifiant (@), l'adresse e-mail de connexion et le lieu tapé (F-049, D-157) partent lisibles. | Test de bout en bout : un texte repère tapé dans chaque champ n'apparaît dans aucune requête captée, aucun journal ni aucun rapport de plantage. | D-083, D-087, D-098, D-118 |
 | NFR-X-2 | Aucune photo ni vidéo ne quitte le téléphone : seule sa graine part. | Même capture : aucune requête n'a un corps image ou vidéo, ni les octets de la photo choisie. | D-086, D-091, D-119 |
 | NFR-X-3 | Les préférences d'interface (E-17) et l'état de la recherche (E-13, sans historique, D-089) ne quittent jamais le téléphone. | Même capture, pendant un changement de thème sur P-23 et une recherche sur P-14 : aucune requête ne les porte. | D-087, D-089, D-103 |
-| NFR-X-4 | Un compte supprimé n'est plus dans aucun stockage du serveur dès la réponse de F-063, sauf son numéro interne, gardé seul 7 jours (D-128, FL-15), et plus nulle part, sauvegardes comprises, 7 jours après. | Test d'intégration : un compte avec une ligne dans chaque entité est supprimé, puis son numéro interne est cherché dans chaque table : 0 ligne, hors de la liste des comptes supprimés ; 7 jours après, 0 ligne là aussi. Configuration : sauvegardes gardées 7 jours au plus ; une sauvegarde restaurée efface les comptes supprimés depuis. | D-101, D-102, D-128 |
-| NFR-X-5 | L'appli ne parle qu'à son serveur, aux services qu'un flow exige (Google, Apple, store, envoi du code) et au service de rapports de plantage. Un rapport de plantage ne porte aucun contenu, texte tapé, graine, identifiant de compte ni adresse e-mail. | Capture : la liste des hôtes contactés pendant le test de bout en bout ne contient que ceux-là. Un plantage provoqué en test donne un rapport sans aucune de ces données. | D-129 |
+| NFR-X-4 | Un compte supprimé n'est plus dans aucun stockage du serveur dès la réponse de F-063, sauf son numéro interne, gardé seul 7 jours (D-128, FL-15), et plus nulle part, sauvegardes et journaux compris (D-184), 7 jours après. | Test d'intégration : un compte avec une ligne dans chaque entité est supprimé, puis son numéro interne est cherché dans chaque table : 0 ligne, hors de la liste des comptes supprimés ; 7 jours après, 0 ligne là aussi. Configuration : sauvegardes gardées 7 jours au plus ; une sauvegarde restaurée efface les comptes supprimés depuis. | D-101, D-102, D-128 |
+| NFR-X-5 | L'appli ne parle qu'à son serveur, aux services qu'un flow exige (Google, Apple, store, envoi du code) et au service de rapports de plantage. Un rapport de plantage ne porte aucun contenu, texte tapé, graine, identifiant de compte ni adresse e-mail. Le service de rapports ne garde pas l'adresse IP (D-189). | Capture : la liste des hôtes contactés pendant le test de bout en bout ne contient que ceux-là. Un plantage provoqué en test donne un rapport sans aucune de ces données. | D-129 |
 
 ### Sécurité
 
@@ -1221,11 +1221,17 @@ Les exigences de toute l'appli (étape 7 de la méthode), chacune avec un nombre
 | NFR-X-6 | Tous les échanges passent en HTTPS, TLS 1.2 ou plus ; aucune connexion en clair, sur iOS (App Transport Security sans exception) comme sur Android (trafic en clair interdit). | Lint de la configuration des deux applis ; la capture ne trouve aucune requête en clair. | Contrainte des plateformes |
 | NFR-X-7 | Le serveur vérifie les droits à chaque requête : un compte ne lit jamais un post, une story, une conversation ou un message hors de son audience ou de ses amitiés, ni rien après la fermeture de sa session ou la suppression de son compte. | Test d'autorisation de chaque point d'entrée avec un compte non ami, un ami hors « Amis proches », une session fermée et un compte supprimé : refus à chaque fois. | D-024, D-080, D-082, D-088, D-101 |
 | NFR-X-8 | Le code de connexion a 6 chiffres, vaut 10 min et ne marche plus après 5 essais faux ; un nouveau code se demande après 30 s et remplace le précédent. Un code ne sert qu'une fois et se compare en temps constant. | Tests du serveur : code accepté à 9 min 59 s, refusé à 10 min ; le bon code est refusé au 6e essai après 5 faux ; après un renvoi, l'ancien code est refusé. | FL-01, F-008, D-127, D-131, D-178 |
-| NFR-X-9 | La session est gardée dans le stockage sécurisé du téléphone (Trousseau sur iOS, Keystore sur Android), jamais en clair ; le serveur la refuse dès l'échange suivant une déconnexion ou une suppression du compte. | Revue du code de stockage ; test du serveur : une session fermée ou d'un compte supprimé reçoit un refus et l'appli ouvre P-01. | D-053, D-101, contrainte des plateformes |
+| NFR-X-9 | La session est gardée dans le stockage sécurisé du téléphone (Trousseau sur iOS, Keystore sur Android), jamais en clair ; le serveur la refuse dès l'échange suivant une déconnexion ou une suppression du compte, et ferme aussitôt sa connexion WebSocket (D-189). | Revue du code de stockage ; test du serveur : une session fermée ou d'un compte supprimé reçoit un refus et l'appli ouvre P-01. | D-053, D-101, contrainte des plateformes |
 | NFR-X-18 | Les codes de connexion sont limités : 5 envois par heure pour une adresse, 10 pour un téléphone, 30 pour une adresse IP ; après 10 codes faux de suite pour une adresse, elle attend 15 min, puis 1 h, puis 24 h. Le serveur ne garde pour cela que des empreintes, 24 h au plus. | Tests du serveur : le 6e envoi de l'heure à une adresse est refusé, comme le 11e d'un téléphone et le 31e d'une adresse IP ; après 10 codes faux, le bon code est refusé pendant 15 min, accepté après ; 24 h après, la table des compteurs n'a plus de ligne pour cette adresse. | D-179 |
 | NFR-X-19 | Le jeton d'accès vaut 15 min ; le jeton de renouvellement change à chaque usage, et un ancien jeton présenté plus de 30 s après son remplacement ferme la session ; une session sans usage depuis 90 jours est fermée. | Tests du serveur : jeton d'accès accepté à 14 min 59 s, refusé à 15 min ; l'ancien jeton de renouvellement redonne les mêmes jetons à 29 s, ferme la session à 31 s ; session acceptée à 89 jours, refusée à 90. | D-172, D-173 |
 | NFR-X-20 | Le serveur n'accepte un jeton d'identité Google ou Apple qu'après avoir vérifié sa signature et ses champs aud, iss, exp et nonce. | Tests du serveur : 5 jetons, chacun faux sur un seul de ces points, sont tous refusés ; aucune session n'est ouverte. | D-178 |
 | NFR-X-21 | L'appli iOS et l'appli Android passent les contrôles du niveau 1 d'OWASP MASVS. | Revue de la liste des contrôles MASVS niveau 1 avant chaque mise en ligne sur les stores : 0 contrôle en échec. | D-178 |
+| NFR-X-22 | Rien de l'appli ne va dans la sauvegarde du téléphone ni dans un transfert vers un autre téléphone : la base SQLite en est exclue, et le stockage sécurisé est gardé pour ce téléphone seulement. | Revue de la configuration : sur iOS, base exclue de la sauvegarde et entrées du Trousseau « ce téléphone seulement » ; sur Android, sauvegarde et transfert désactivés. Test : après une sauvegarde puis une restauration sur un autre téléphone, l'appli ouvre P-01 et sa base est vide. | D-183 |
+| NFR-X-23 | Les journaux du serveur ne portent que le numéro interne du compte, la sorte d'action, l'heure et le résultat, jamais l'adresse IP, l'adresse e-mail, l'identifiant (@), un lieu, un texte, une graine, un code ni un jeton ; ils sont gardés 7 jours au plus. | Même test de bout en bout que NFR-X-1, avec une valeur repère pour chacune de ces données : aucune n'apparaît dans les journaux. Configuration : journaux gardés 7 jours au plus, chez l'hébergeur compris. | D-184 |
+| NFR-X-24 | Un compte fait au plus 15 likes, commentaires, messages, enregistrements ou partages par minute, tous ensemble, 15 recherches par minute, 5 posts ou stories par heure et 25 demandes d'ami par jour ; une adresse IP fait au plus 150 échanges par minute. Au-delà, le serveur refuse l'action, qui peut repartir plus tard. | Tests du serveur : la 16e action de la minute est refusée, comme la 16e recherche, le 6e post de l'heure, la 26e demande d'ami du jour et le 151e échange d'une adresse IP dans la minute ; la même action passe quand la limite est retombée. | D-185 |
+| NFR-X-25 | La base du serveur n'est joignable que par le serveur, et elle est chiffrée sur disque, sauvegardes comprises. | Configuration de l'hébergeur : aucune adresse publique pour la base, chiffrement au repos activé pour la base et ses sauvegardes. Test : une connexion à la base depuis internet échoue. | D-189 |
+| NFR-X-26 | Aucun secret du serveur n'est dans le code ni dans le dépôt ; seul le propriétaire ouvre l'hébergeur, la base, le service d'e-mails, les consoles des stores et le dépôt, avec une validation en deux étapes. | Recherche de secrets dans le dépôt à chaque pull request : 0 trouvé. Revue des accès avant chaque mise en ligne sur les stores : un seul compte par service, validation en deux étapes activée. | D-189 |
+| NFR-X-27 | Le serveur valide chaque requête contre son type (D-133) avant tout traitement, et ne parle à la base que par des requêtes paramétrées. | Tests du serveur : une requête mal formée sur chaque point d'entrée reçoit un refus, sans rien écrire. Lint : aucune requête SQL faite en assemblant du texte. | Modèle de menaces, D-133 |
 
 ### Rapidité
 
@@ -1305,7 +1311,7 @@ Restent ouverts, dans les `questions_ouvertes` des features : F-009, quels posts
 
 ## Modèle de données
 
-36 tables, TB-01 à TB-36, dans trois stockages : la base PostgreSQL du serveur (N-01, D-134), la base SQLite du téléphone (N-02, D-135, D-150) et son stockage sécurisé (N-03). Les stockages sont des nœuds de la section « Flux de données ». Les règles du modèle sont dans D-144 : l'id de ce que crée un geste est fait par le téléphone, tout ce qui vient d'un compte s'efface avec lui, et les compteurs sont comptés à la demande. C'est la réponse au prompt 11 de la méthode. D-180 y ajoute les jetons de session, les téléphones connus et les limites de connexion.
+37 tables, TB-01 à TB-37, dans trois stockages : la base PostgreSQL du serveur (N-01, D-134), la base SQLite du téléphone (N-02, D-135, D-150) et son stockage sécurisé (N-03). Les stockages sont des nœuds de la section « Flux de données ». Les règles du modèle sont dans D-144 : l'id de ce que crée un geste est fait par le téléphone, tout ce qui vient d'un compte s'efface avec lui, et les compteurs sont comptés à la demande. C'est la réponse au prompt 11 de la méthode. D-180 y ajoute les jetons de session, les téléphones connus et les limites de connexion ; D-187, les achats déjà utilisés (TB-37).
 
 ### Tables
 
@@ -1782,6 +1788,16 @@ tables:
     colonnes:
       - {nom: telephone_id, type: string, cle: primaire, reference: '', obligatoire: true}
     index: []
+
+  - id: TB-37
+    nom: achats_utilises
+    type: table
+    stockage: N-01
+    entite: aucune
+    raison: L'empreinte de chaque achat du store déjà enregistré pour un compte, gardée après la suppression de ce compte, sans rien de lui (D-187) ; une preuve d'achat dont l'empreinte est ici est refusée pour tout autre compte.
+    colonnes:
+      - {nom: empreinte, type: bytea, cle: primaire, reference: '', obligatoire: true}
+    index: []
 ```
 
 ### Champs d'entité sans colonne
@@ -1838,7 +1854,7 @@ tables:
 | TB-22.duree\_changee\_le, reinitialise\_le | Le réglage fait le plus tard gagne (D-111, D-140) ; seules les secondes après la réinitialisation comptent (D-117) |
 | TB-23 | Les périodes au premier plan, gardées 7 jours (D-105, D-117, D-147) |
 | TB-25.store | Le store auprès duquel vérifier l'achat (D-092) |
-| TB-26, TB-27, TB-30 | Tables sans entité : comptes supprimés (FL-15), envois en attente (FL-12), écart d'heure (D-140) |
+| TB-26, TB-27, TB-30, TB-37 | Tables sans entité : comptes supprimés (FL-15), envois en attente (FL-12), écart d'heure (D-140), achats déjà utilisés (D-187) |
 | TB-28.id, TB-29.id, TB-30.id | Une seule ligne par téléphone |
 | TB-31.connu\_le | L'heure du dernier état reçu du serveur (D-150) |
 
@@ -2093,7 +2109,7 @@ Aucune feature qui lit ou écrit des données ne manque, et chaque stockage est 
 
 ### Flux sensibles
 
-82 flux portent des données liées à un compte, des identifiants ou un paiement (D-151, D-166) : un lieu, une personne identifiée, un like ou une vue de story lient un compte à un endroit ou à un autre compte, et la graine d'un média, gardée avec son compte et son heure, à un moment. Seuls DF-38 et DF-40 (graine d'une recherche, que le serveur ne garde pas) n'y comptent pas. Le chemin vers les rapports de plantage (N-14) est à examiner aussi, pour NFR-X-5. À reprendre dans le threat model.
+82 flux portent des données liées à un compte, des identifiants ou un paiement (D-151, D-166) : un lieu, une personne identifiée, un like ou une vue de story lient un compte à un endroit ou à un autre compte, et la graine d'un média, gardée avec son compte et son heure, à un moment. Seuls DF-38 et DF-40 (graine d'une recherche, que le serveur ne garde pas) n'y comptent pas. Le chemin vers les rapports de plantage (N-14) est à examiner aussi, pour NFR-X-5. Repris dans « Modèle de menaces ».
 
 | Ce qu'ils portent | Entre | Flux |
 | --- | --- | --- |
@@ -2107,6 +2123,87 @@ Aucune feature qui lit ou écrit des données ne manque, et chaque stockage est 
 | Envois en attente et minuteur connu (E-01, E-14 à E-16) | Appli et SQLite | DF-71 à DF-74, DF-77 à DF-80 |
 | Tout ce que voit et fait l'utilisateur | Personne connectée et appli | DF-06 à DF-09 |
 | Tout ce que garde le serveur | Serveur et PostgreSQL | DF-83, DF-84 |
+
+## Modèle de menaces
+
+Les attaques que le design invite (étape 8 de la méthode, D-182) : pour chaque groupe de flux sensibles, chaque stockage et le chemin des rapports de plantage, la menace, la protection, et l'exigence ou la décision qui la tient. Les 82 flux sensibles de « Flux sensibles » sont tous couverts. Les manques trouvés le 29 novembre 2026 sont réglés par D-183 à D-189. À revoir à chaque changement des flux, des nœuds ou des stockages.
+
+### Qui attaque
+
+| Attaquant | Ce qu'il peut faire |
+| --- | --- |
+| Quelqu'un sur le réseau (wifi public, opérateur) | Lire ou changer ce qui passe entre l'appli et le serveur |
+| Un inconnu avec un script | Appeler l'API sans l'appli : deviner un code, envoyer en masse, tout copier |
+| Un autre compte, ami ou non | Chercher à voir ou à changer ce qui n'est pas pour lui ; gêner quelqu'un |
+| Quelqu'un qui tient le téléphone, déverrouillé ou volé | Ouvrir l'appli, lire ses stockages, restaurer sa sauvegarde |
+| Quelqu'un qui lit la boîte e-mail de la personne | Recevoir le code de connexion |
+| Un service tiers ou l'hébergeur, compromis ou curieux | Lire ce qu'il reçoit ou ce qu'il garde |
+| Une appli refaite par quelqu'un | Envoyer ce que la vraie appli n'envoie jamais |
+
+### Menaces sur les flux
+
+| Flux | Menace | Protection | Tenu par |
+| --- | --- | --- | --- |
+| Tous les flux entre appli et serveur, DF-10 à DF-53 | Écoute ou changement sur le réseau | HTTPS, TLS 1.2 ou plus, aucun échange en clair. Pas d'épinglage du certificat : accepté avec le niveau 1 de MASVS | NFR-X-6, NFR-X-21, D-178 |
+| DF-10 à DF-53 | Un compte lit ou change ce qui n'est pas à lui : post hors de son audience, conversation d'un autre, numéro deviné | Droits vérifiés à chaque requête ; les numéros sont des uuid tirés au hasard | NFR-X-7, D-138, D-144 |
+| DF-10 à DF-53 | Un script envoie en masse ou copie tous les posts publics | Limites par compte et par adresse IP | NFR-X-24, D-185 |
+| DF-10 à DF-53 | Une requête est rejouée | Chaque écriture porte un numéro : jamais enregistrée deux fois | D-115, D-144 |
+| DF-10 à DF-53 | Des données mal formées ou une injection SQL atteignent la base | Chaque requête est validée contre son type ; requêtes paramétrées seulement | NFR-X-27 |
+| DF-10 à DF-53 | Le serveur garde la trace de chaque échange | Journaux de 7 jours, sans adresse IP, e-mail, @, lieu, texte, graine, code ni jeton | NFR-X-23, D-184 |
+| DF-14 à DF-17, DF-30 à DF-37, DF-46 à DF-53 | Une appli refaite envoie un texte lisible au lieu du charabia | Aucune : risque accepté, il ne touche que les amis de ce compte | D-188 |
+| Identifiants de connexion : DF-01 à DF-05, DF-10 à DF-13, DF-66 | Deviner le code | 6 chiffres, 10 min, 5 essais, un seul usage, comparaison en temps constant ; attente après 10 codes faux | NFR-X-8, NFR-X-18, D-179 |
+| DF-10 à DF-13, DF-66, DF-05 | Inonder une adresse de codes | 5 envois par heure pour une adresse, 10 pour un téléphone, 30 pour une adresse IP | NFR-X-18 |
+| DF-05, DF-66 | Quelqu'un lit la boîte e-mail, ou le service d'e-mails (N-11) est compromis : il reçoit le code | Accepté, sans second facteur ; alerte par e-mail à chaque nouveau téléphone, et « Déconnecter tous les appareils » | D-171, D-175, D-174 |
+| DF-10 à DF-13 | Savoir si une adresse a un compte | Le code part pour toute adresse et la réponse ne dit rien du compte ; une adresse sans compte est oubliée après 1 h | D-052, D-149 |
+| DF-54 à DF-57, DF-60 à DF-63 | Faux jeton d'identité Google ou Apple, ou jeton fait pour une autre appli | Signature, aud, iss, exp et nonce vérifiés | NFR-X-20, D-178 |
+| DF-10 à DF-13, DF-54 à DF-57, DF-60 à DF-63 | Prendre un compte avec une adresse qu'on n'a pas prouvée | Un compte par adresse vérifiée ; un relais Apple ne relie jamais | D-177 |
+| DF-54 à DF-65 | Un service tiers apprend ce que fait la personne | L'appli ne lui parle que pour ce qu'un flow exige ; aucune mesure d'audience ni traceur | NFR-X-5, D-129 |
+| Paiement du soutien : DF-42 à DF-45, DF-58, DF-59, DF-64, DF-65, DF-67 à DF-70 | Fausse preuve d'achat | Le serveur vérifie chaque achat auprès du store | D-092, D-136 |
+| DF-42 à DF-45 | La même preuve d'achat sert à plusieurs comptes, ou deux fois | Un achat ne soutient qu'un compte, même après sa suppression (TB-37) ; un seul soutien par compte | D-187, D-115 |
+| DF-58, DF-59, DF-64, DF-65 | Vol des données de carte | L'appli et le serveur ne les voient jamais : le store les garde | D-092 |
+| Messages et conversations : DF-34 à DF-37, DF-50 à DF-53 | Lire la conversation d'un autre | Une conversation n'existe qu'entre deux amis ; droits vérifiés à chaque requête | NFR-X-7, D-082 |
+| DF-50 à DF-53 | Recevoir encore le direct après la fermeture de la session | La connexion WebSocket est fermée avec la session | NFR-X-9, D-189 |
+| DF-34 à DF-37, DF-50 à DF-53 | Un ami gêne : messages, identifications | Retirer un ami, bloquer un compte | D-186 |
+| Amitiés et comptes : DF-22 à DF-25, DF-46 à DF-49 | Demandes d'ami en masse, ou encore et encore après un refus | 25 demandes par jour ; bloquer un compte | NFR-X-24, D-186 |
+| DF-22 à DF-25 | Lister tous les comptes par la recherche de comptes | 15 recherches par minute ; l'identifiant (@) est public par choix | NFR-X-24, D-118 |
+| DF-46 à DF-49 | Passer pour un autre avec un identifiant presque pareil | Identifiant unique, en minuscules seulement | D-145 |
+| DF-46 à DF-49 | Supprimer le compte de quelqu'un dont on tient le téléphone | Déverrouillage du téléphone avant la suppression | D-176 |
+| Posts, commentaires, likes, collections et stories : DF-14 à DF-17, DF-30 à DF-33, DF-39, DF-41 | Voir un post ou une story hors de son audience, ou qui l'a liké ou vu | L'audience décide de qui voit et de qui agit, avec la liste d'amis proches du moment | NFR-X-7, D-080, D-088, D-146 |
+| DF-14 à DF-17, DF-30 à DF-33 | Le lieu, lisible, dit où est la personne | Choisi : le lieu est tapé librement et ne se montre qu'à l'audience du post ou de la story | D-157, D-088 |
+| Graines des médias : DF-18 à DF-21 | Le serveur sait quand un compte a choisi une photo ; une graine reste sans post | Aucune photo ni vidéo ne quitte le téléphone ; les graines orphelines sont effacées (FL-14) | NFR-X-2, D-166, D-123 |
+| Temps passé dans l'appli : DF-26 à DF-29 | Le serveur garde l'histoire de l'usage de l'appli | Périodes gardées 7 jours au plus, puis seul le total | D-147 |
+| DF-26 à DF-29 | Tricher sur son temps avec une horloge fausse | L'heure du téléphone est corrigée par celle du serveur ; tricher ne touche que soi | D-140 |
+| Personne et appli : DF-01 à DF-04, DF-06 à DF-09 | Quelqu'un regarde l'écran ou tient le téléphone déverrouillé | Textes en charabia et art généré, même à l'écran ; code à usage unique ; suppression du compte derrière le déverrouillage ; « Déconnecter tous les appareils » depuis un autre téléphone | D-118, D-086, NFR-X-8, D-176, D-174 |
+
+### Menaces sur les stockages
+
+| Stockage | Menace | Protection | Tenu par |
+| --- | --- | --- | --- |
+| N-01 Base PostgreSQL du serveur : DF-83, DF-84 | La base ou une sauvegarde est volée, ou l'hébergeur la lit | Elle ne tient ni texte ni photo ; jetons et codes hachés, limites en empreintes ; base joignable par le serveur seul, chiffrée sur disque, sauvegardes comprises et gardées 7 jours. Restent lisibles pour qui passe le chiffrement : adresses e-mail, identifiants, lieux, et qui est ami avec qui | NFR-X-1, NFR-X-2, NFR-X-9, NFR-X-18, NFR-X-25, D-134 |
+| N-01 | Un secret du serveur fuit, ou quelqu'un d'autre que le propriétaire ouvre la production | Aucun secret dans le code ni le dépôt ; le propriétaire seul, avec validation en deux étapes | NFR-X-26, D-189 |
+| N-01 | Un compte supprimé reste quelque part | Tout effacé à la suppression ; numéro interne, sauvegardes et journaux 7 jours au plus | NFR-X-4, NFR-X-23, D-128 |
+| N-01 | Une preuve d'achat gardée après la suppression relie à un compte | TB-37 ne garde qu'une empreinte, sans rien du compte | D-187 |
+| N-02 Base SQLite du téléphone : DF-71 à DF-74, DF-77 à DF-80 | Téléphone volé ou sauvegarde lue : envois en attente, dernier minuteur, dernière recherche | Base dans le bac à sable de l'appli, hors de toute sauvegarde ; pas d'historique de recherche ; minuteur effacé à la déconnexion. Téléphone débridé : accepté avec le niveau 1 de MASVS | NFR-X-22, NFR-X-3, D-089, D-150, NFR-X-21 |
+| N-03 Stockage sécurisé du téléphone : DF-75, DF-76, DF-81, DF-82 | Les jetons de la session sont volés | Trousseau ou Keystore ; jeton d'accès de 15 min ; le jeton de renouvellement change à chaque usage, et sa copie ferme la session ; session fermée après 90 jours ; « Déconnecter tous les appareils » | NFR-X-9, NFR-X-19, D-174 |
+| N-03 | Une sauvegarde restaurée sur un autre téléphone y ouvre la session | Le stockage sécurisé est gardé pour ce téléphone seulement | NFR-X-22, D-183 |
+| N-14 Rapports de plantage : les deux pointillés depuis N-06 et N-07 | Un rapport emporte un texte tapé, une graine ou un identifiant ; le service voit l'adresse IP | Données techniques seulement ; adresse IP non gardée | NFR-X-5, D-129, D-189 |
+
+Les deux pointillés vers N-14 restent hors des flux DF (D-151, D-182) : ils ne portent aucune donnée d'entité.
+
+### Manques trouvés et réglés
+
+| Manque | Réglé par |
+| --- | --- |
+| La sauvegarde du téléphone emportait la session et la base de l'appli | D-183, NFR-X-22 |
+| Rien ne disait ce que le serveur note de chaque échange, ni combien de temps | D-184, NFR-X-23 |
+| Seuls les codes de connexion étaient limités | D-185, NFR-X-24 |
+| Aucun moyen de retirer un ami ni de bloquer un compte | D-186, à dessiner (F-034) |
+| Une preuve d'achat pouvait soutenir plusieurs comptes | D-187, TB-37 |
+| Une appli refaite peut envoyer un texte lisible | D-188, risque accepté |
+| Base, secrets, accès à la production, direct après fermeture de la session, adresse IP des rapports de plantage | D-189, NFR-X-25, NFR-X-26, NFR-X-9, NFR-X-5 |
+| Validation des requêtes et injection SQL | NFR-X-27 |
+
+Besoin d'audit : les journaux (NFR-X-23) notent chaque connexion, chaque « Déconnecter tous les appareils », chaque suppression de compte et chaque soutien enregistré ou refusé, par le numéro interne du compte.
 
 ## Contrats de pages
 

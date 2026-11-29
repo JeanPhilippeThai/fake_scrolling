@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 587, exported 2026-11-29 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 590, exported 2026-11-29 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -650,7 +650,7 @@ features:
 
   - id: F-015
     nom: Soutenir le projet
-    description: Offre à 1,99 € en un seul achat dans l'App Store ou Google Play (D-092), proposée à partir de 1 h d'utilisation du compte (E-15, D-093).
+    description: Offre à 1,99 € en un seul achat dans l'App Store ou Google Play (D-092), proposée à partir de 1 h d'utilisation du compte (E-15, D-093). Un achat du store ne soutient qu'un seul compte (D-187).
     pages: [P-03, P-22, P-22.a, P-22.b]
     plateformes: [mobile]
     acces: [R-02]
@@ -954,7 +954,11 @@ features:
       - 'invitation déjà reçue de ce compte : « Ajouter » l''accepte et devient « Ami » (D-073)'
     questions_ouvertes:
       - 'Annuler une demande envoyée : « Demandé » reste désactivé'
-      - 'Retirer un ami ou bloquer un compte : aucune feature'
+      - 'Retirer un ami et bloquer un compte (D-186) : où se trouvent ces deux gestes, et sur quelles pages ?'
+      - 'Débloquer un compte (D-186) : où, et y a-t-il une liste des comptes bloqués ?'
+      - 'Ce que voit le compte bloqué quand il cherche la personne ou ouvre un de ses posts (D-186)'
+      - 'Likes, commentaires et identifications déjà faits entre deux comptes dont l''un retire ou bloque l''autre (D-186) : gardés ou effacés ?'
+    design_a_mettre_a_jour: true
 
   - id: F-036
     nom: Voir une story
@@ -2763,6 +2767,54 @@ decisions:
     choix: 'Le design montre D-174 et D-179 : P-01.f (artboard Etat-P01-code-limite.dc.html), P-02.c (Etat-P02-code-attente.dc.html : cases et message, « Se connecter » gris, ni décompte ni lien), le bouton « Déconnecter tous les appareils » sous « Se déconnecter » sur P-21 (Profile.dc.html) et P-21.b (Etat-P21-deconnexion-echec.dc.html : message sous le bouton). F-076 n''a pas d''état d''envoi : le bouton ouvre P-01 ou montre P-21.b. F-003, F-007, F-008 et F-076 ne portent plus design_a_mettre_a_jour.'
     raison: 'Le design correspond au registre (prompt 9).'
     impacte: [F-003, F-007, F-008, F-076, P-01.f, P-02.c, P-21, P-21.b]
+
+  - id: D-182
+    sujet: 'Étape 8 : modèle de menaces'
+    choix: 'Le modèle de menaces est dans la Conception système, section « Modèle de menaces » : chaque groupe de flux sensibles (D-151, D-166), chaque stockage (N-01 à N-03) et le chemin des rapports de plantage (N-14) y a ses menaces, sa protection et l''exigence ou la décision qui la tient. Ce qu''il a trouvé sans protection est réglé par D-183 à D-189. Les deux pointillés du graphe vers N-14 restent hors des flux DF, comme le dit D-151. Il est à revoir à chaque changement des flux, des nœuds ou des stockages. Le design ne change pas.'
+    raison: 'Suit la méthode (étape 8) : chaque flux sensible est examiné, et chaque manque devient une exigence ou une décision.'
+    impacte: []
+
+  - id: D-183
+    sujet: 'Rien de l''appli dans la sauvegarde du téléphone'
+    choix: 'Rien de l''appli ne va dans la sauvegarde du téléphone (iCloud, Google) ni dans un transfert vers un autre téléphone : ni la base SQLite (envois en attente, recherche, préférences d''interface, minuteur connu), ni le stockage sécurisé (session, identifiant du téléphone), gardé pour ce téléphone seulement. Sur un téléphone neuf ou restauré, la personne se reconnecte par un code, Google ou Apple ; c''est un nouveau téléphone pour l''alerte de D-175 ; le thème de l''icône et l''interrupteur des carrousels repartent de leur valeur de départ ; ce qui attendait d''être envoyé sur l''ancien téléphone est perdu. Cela complète D-135. C''est NFR-X-22. Le design ne change pas.'
+    raison: 'Choix du propriétaire : une sauvegarde volée n''ouvre pas le compte, et rien ne quitte le téléphone par ce chemin (NFR-X-3).'
+    impacte: [E-02, E-13, E-17, D-135]
+
+  - id: D-184
+    sujet: 'Journaux du serveur gardés 7 jours'
+    choix: 'Le serveur note, pour chaque échange, le numéro interne du compte, la sorte d''action, l''heure et le résultat, et garde ces journaux 7 jours au plus, comme les sauvegardes (D-128) : un compte supprimé a donc disparu partout 7 jours après, journaux compris (NFR-X-4). Il n''y écrit jamais l''adresse IP, l''adresse e-mail, l''identifiant (@), un lieu, un texte, une graine, un code ni un jeton. L''adresse IP ne sert qu''aux limites (D-179, D-185), en empreinte. C''est NFR-X-23. Le design ne change pas.'
+    raison: 'Choix du propriétaire : assez pour comprendre une panne ou une attaque, sans garder la trace de la vie des gens ni l''endroit d''où ils se connectent.'
+    impacte: [D-128]
+
+  - id: D-185
+    sujet: 'Limites contre l''envoi en masse'
+    choix: 'Le serveur limite ce qu''un compte fait : 15 likes, commentaires, messages, enregistrements ou partages par minute, tous ensemble (F-016, F-017, F-018, F-019, F-020, F-030, F-040, F-042) ; 15 recherches par minute, de posts (F-052) ou de comptes (F-043) ; 5 posts ou stories par heure (F-051) ; 25 demandes d''ami par jour (F-034). Une même adresse IP fait au plus 150 échanges par minute, comptés par son empreinte gardée en mémoire, jamais écrite (D-184). Au-delà, le serveur refuse l''action, qui peut repartir plus tard (D-113) : l''appli montre l''état d''échec déjà dessiné de cette action, sans message à part. Les limites des codes de connexion restent celles de D-179. C''est NFR-X-24. Le design ne change pas.'
+    raison: 'Choix du propriétaire : des limites strictes, qu''une personne n''atteint pas à la main, contre un script qui inonde quelqu''un de demandes ou de messages ou qui copie tous les posts publics.'
+    impacte: [F-016, F-017, F-018, F-019, F-020, F-030, F-034, F-040, F-042, F-043, F-051, F-052]
+
+  - id: D-186
+    sujet: 'Retirer un ami, bloquer un compte'
+    choix: 'Une personne peut retirer un ami : l''amitié (E-09) et la conversation (E-10) avec ses messages (E-11) sont effacées chez les deux, et chacun ne voit plus de l''autre que ses posts « Tout le monde » (D-088). Elle peut aussi bloquer n''importe quel compte : le compte bloqué ne la trouve plus (F-043), ne peut plus lui demander d''être ami (F-034) et ne voit plus aucun de ses posts ni de ses stories ; s''ils étaient amis, l''amitié est d''abord retirée. Le serveur le vérifie à chaque requête (NFR-X-7). La question ouverte de F-034 « retirer un ami ou bloquer un compte » est close ; restent ouverts dans F-034 : où se trouvent ces deux gestes, comment débloquer, ce que voit le compte bloqué, et ce que deviennent les likes, commentaires et identifications déjà faits. Les deux gestes sont à dessiner ; leurs features, le blocage dans E-09 et SM-E-09, le modèle de données, les flux et les contrats de pages viennent avec ce dessin (prompt 9) : F-034 porte design_a_mettre_a_jour: true d''ici là.'
+    raison: 'Choix du propriétaire : face à un ami ou à un compte gênant, la seule issue était de supprimer son propre compte (modèle de menaces, D-182).'
+    impacte: [F-034, F-043, E-09, E-10, E-11, FL-04, FL-07]
+
+  - id: D-187
+    sujet: 'Un achat ne soutient qu''un compte'
+    choix: 'Complète D-115 : un achat du store ne soutient qu''un seul compte. Le serveur refuse pour de bon (D-113) une preuve d''achat déjà enregistrée pour un autre compte : ce compte reste non soutenu et l''appli montre l''échec du paiement déjà dessiné (P-22.a, P-03.c). Pour le savoir encore après la suppression du compte qui l''a utilisée (D-101), le serveur garde l''empreinte de chaque achat enregistré, sans rien du compte, dans la nouvelle table TB-37 : le modèle compte 37 tables, TB-01 à TB-37. Le design ne change pas.'
+    raison: 'Choix du propriétaire : on ne paie pas une fois pour soutenir plusieurs comptes.'
+    impacte: [F-015, E-16, TB-25, TB-37, D-115]
+
+  - id: D-188
+    sujet: 'Risque accepté : appli refaite qui envoie un texte lisible'
+    choix: 'Une appli refaite par quelqu''un peut envoyer à ses amis un texte lisible au lieu du charabia (D-118) : le serveur ne sait pas distinguer un charabia d''un texte, et ne le vérifie pas. Le risque est accepté : il ne touche que les amis de ce compte, qui peuvent le retirer ou le bloquer (D-186). NFR-X-1 reste une exigence de l''appli elle-même. Le design ne change pas.'
+    raison: 'Choix du propriétaire : un contrôle du serveur n''arrêterait pas un tricheur décidé, et pourrait refuser des messages honnêtes.'
+    impacte: [D-118]
+
+  - id: D-189
+    sujet: 'Protections du serveur et de ses accès'
+    choix: 'La base du serveur (N-01) n''est joignable que par le serveur, et elle est chiffrée sur disque, sauvegardes comprises (NFR-X-25). Les secrets du serveur (mot de passe de la base, clés de Google, d''Apple, des stores et du service d''e-mails) ne sont jamais dans le code ni dans le dépôt ; seul le propriétaire ouvre l''hébergeur, la base, le service d''e-mails, les consoles des stores et le dépôt, avec une validation en deux étapes (NFR-X-26). La connexion WebSocket est fermée dès que sa session l''est (précise NFR-X-9). Le service de rapports de plantage ne garde pas l''adresse IP (précise D-129 et NFR-X-5). Le design ne change pas.'
+    raison: 'Choix du propriétaire : les protections habituelles ; un hébergeur ou une sauvegarde volés ne livrent que des données chiffrées, et une session fermée ne reçoit plus rien.'
+    impacte: [D-129, D-134]
 
 ids_retires:
   - {id: F-013, decision: D-002}

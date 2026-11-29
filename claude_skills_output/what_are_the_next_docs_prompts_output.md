@@ -1,6 +1,6 @@
 # Next docs prompts
 
-2026-11-27 · commit 6d380a1 · fingerprint 5e4e3e21d5e7
+2026-11-27 · commit 6d380a1 · fingerprint e6d26b835cf6
 
 Doc tests: all passed. The docs are at step 8, System design: the data model and the data-flow graph are written; the page contracts and the threat model are next.
 
@@ -21,4 +21,4 @@ Doc tests: all passed. The docs are at step 8, System design: the data model and
 | 8 System design | Not done | Data model TB-01 to TB-36 (D-144, D-180) and data flows N-01 to N-14, DF-01 to DF-84 (D-151): L8, B8, B9 passed, L9 1 Minor; L9's threat-model half, L10 and B10 not reached |
 
 ## Next prompts
-1. **Threat model** (step 8, no prompt). Write it in « Conception système », from the 82 sensitive flows of « Flux sensibles » (D-151, D-166), the crash-report path to N-14 (NFR-X-5), the stores N-01 to N-03, NFR-X-1 to NFR-X-9 and NFR-X-18 to NFR-X-21, and the sign-in decisions D-171 to D-180: for each sensitive flow and store, the threats, the protection and the NFR or decision that holds it. Open questions: L9-08 (check report question 1): keep the two dotted edges to N-14 outside the DF flows, as D-151 says, or add flows with no entity.
+1. **Redraw, then prompt 9** (design cycle, step 4). Redraw in `claude_design/` F-034 « Ajouter un ami » with the two actions of D-186, « retirer un ami » and « bloquer un compte », then run prompt 9 on what was drawn (new feature IDs, the block in E-09 and SM-E-09, the data model, the data flows, the page contracts), then `publish-claude-design`. Prompt 9 clears the flag. Open questions: F-034: where the two actions live, and on which pages; F-034: unblocking an account, where, and is there a list of blocked accounts; F-034: what the blocked account sees when it searches for the person or opens one of their posts; F-034: likes, comments and tags already made between the two accounts, kept or erased; F-034: cancelling a sent request.
