@@ -20,9 +20,9 @@ composants:
     nom_accessible: Continuer avec Google
     type: bouton
     feature: F-001
-    lit: [TB-02.fournisseur, TB-02.cle, TB-02.compte_id]
-    ecrit: [TB-04.jeton_hash, TB-05.jeton_hash, TB-32.jeton, TB-32.compte_id, TB-04.fournisseur, TB-04.cle, TB-04.cree_le, TB-05.compte_id]
-    flux: [DF-54, DF-55, DF-60, DF-61, DF-10, DF-11, DF-12, DF-13, DF-83, DF-84, DF-75, DF-81]
+    lit: [TB-02.fournisseur, TB-02.cle, TB-02.compte_id, TB-34.telephone_id, TB-36.telephone_id]
+    ecrit: [TB-04.jeton_hash, TB-05.jeton_hash, TB-32.jeton, TB-32.compte_id, TB-04.fournisseur, TB-04.cle, TB-04.cree_le, TB-05.compte_id, TB-02.adresse_email, TB-05.acces_hash, TB-05.acces_expire_le, TB-05.telephone_id, TB-05.utilisee_le, TB-32.jeton_acces, TB-34.compte_id, TB-34.telephone_id, TB-34.vu_le, TB-36.telephone_id]
+    flux: [DF-54, DF-55, DF-60, DF-61, DF-10, DF-11, DF-12, DF-13, DF-83, DF-84, DF-75, DF-76, DF-81, DF-82, DF-66]
     visible_si: []
     actif_si: []
     etats: [normal, "chargement (P-01.a)", "erreur (P-01.b)"]
@@ -31,9 +31,9 @@ composants:
     nom_accessible: Continuer avec Apple
     type: bouton
     feature: F-001.a
-    lit: [TB-02.fournisseur, TB-02.cle, TB-02.compte_id]
-    ecrit: [TB-04.jeton_hash, TB-05.jeton_hash, TB-32.jeton, TB-32.compte_id, TB-04.fournisseur, TB-04.cle, TB-04.cree_le, TB-05.compte_id]
-    flux: [DF-56, DF-57, DF-62, DF-63, DF-10, DF-11, DF-12, DF-13, DF-83, DF-84, DF-75, DF-81]
+    lit: [TB-02.fournisseur, TB-02.cle, TB-02.compte_id, TB-34.telephone_id, TB-36.telephone_id]
+    ecrit: [TB-04.jeton_hash, TB-05.jeton_hash, TB-32.jeton, TB-32.compte_id, TB-04.fournisseur, TB-04.cle, TB-04.cree_le, TB-05.compte_id, TB-02.adresse_email, TB-05.acces_hash, TB-05.acces_expire_le, TB-05.telephone_id, TB-05.utilisee_le, TB-32.jeton_acces, TB-34.compte_id, TB-34.telephone_id, TB-34.vu_le, TB-36.telephone_id]
+    flux: [DF-56, DF-57, DF-62, DF-63, DF-10, DF-11, DF-12, DF-13, DF-83, DF-84, DF-75, DF-76, DF-81, DF-82, DF-66]
     visible_si: []
     actif_si: []
     etats: [normal, "chargement et erreur comme pour Google, non dessinés (D-036)"]
@@ -53,12 +53,12 @@ composants:
     nom_accessible: Recevoir un code
     type: bouton
     feature: F-003
-    lit: []
-    ecrit: [TB-03.adresse_email, TB-03.code_hash, TB-03.envoye_le, TB-03.essais_faux]
-    flux: [DF-10, DF-12, DF-83, DF-66]
+    lit: [TB-35.sorte, TB-35.empreinte, TB-35.envois, TB-35.heure_debut, TB-35.faux_de_suite, TB-35.palier, TB-35.attente_jusqu_a, TB-35.touche_le, TB-36.telephone_id]
+    ecrit: [TB-03.adresse_email, TB-03.code_hash, TB-03.envoye_le, TB-03.essais_faux, TB-35.sorte, TB-35.empreinte, TB-35.envois, TB-35.heure_debut, TB-35.faux_de_suite, TB-35.palier, TB-35.attente_jusqu_a, TB-35.touche_le, TB-36.telephone_id]
+    flux: [DF-10, DF-11, DF-12, DF-13, DF-83, DF-84, DF-66, DF-75, DF-76, DF-81, DF-82]
     visible_si: []
     actif_si: ["adresse de C-01-04 valide pour TB-03.adresse_email"]
-    etats: [désactivé, actif, "envoi (P-01.d)", "erreur d'envoi (P-01.e) : « Réessayer »"]
+    etats: [désactivé, actif, "envoi (P-01.d)", "erreur d'envoi (P-01.e) : « Réessayer »", "trop de demandes (P-01.f) : désactivé, « Trop de demandes. Réessaie dans 15 min. » (D-179)"]
     questions_ouvertes: []
   - id: C-01-06
     nom_accessible: Pas de mot de passe, un code par e-mail

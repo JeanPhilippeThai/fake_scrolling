@@ -1,9 +1,9 @@
-<!-- Source: https://claude.ai/artifact/JrVRgnJKXnwGC28FuPVUwz, tab "Tab 1", rev 170, exported 2026-11-29 -->
+<!-- Source: https://claude.ai/artifact/JrVRgnJKXnwGC28FuPVUwz, tab "Tab 1", rev 176, exported 2026-11-29 -->
 # Fake scrolling — inventaire des écrans
 
 Nov 15, 2026 · @Jp
 
-Le design compte 30 écrans, de P-01 à P-30, plus 61 états de page dessinés à part (D-040, D-041). Ils suivent l'ordre du parcours : connexion, Accueil, Messages, Nouveau post, Recherche, Profil. Les panneaux de la création d'un post, ajoutés ensuite, sont à la fin (P-24 à P-26), suivis de l'inscription (P-27), du panneau Amis proches (P-28), de la page « Mise à jour requise » (P-29) et du post ouvert depuis Messages (P-30).
+Le design compte 30 écrans, de P-01 à P-30, plus 64 états de page dessinés à part (D-040, D-041). Ils suivent l'ordre du parcours : connexion, Accueil, Messages, Nouveau post, Recherche, Profil. Les panneaux de la création d'un post, ajoutés ensuite, sont à la fin (P-24 à P-26), suivis de l'inscription (P-27), du panneau Amis proches (P-28), de la page « Mise à jour requise » (P-29) et du post ouvert depuis Messages (P-30).
 
 - **Écran** : toute vue distincte, y compris un panneau qui se superpose à une autre page (notifications, commentaires, options…).
 - **Pas de regroupement** : un même élément présent sur plusieurs pages (menu du bas, grisage) est relisté sur chacune.
@@ -24,7 +24,7 @@ Premier écran : on se connecte avec Google, Apple ou un code envoyé par e-mail
 | Continuer avec Google | Bouton blanc qui connecte et ouvre P-03 | Compte Google (écran d'autorisation Google : à confirmer) | Normal ; chargement (P-01.a) ; erreur (P-01.b) |
 | Continuer avec Apple | Bouton noir qui connecte et ouvre P-03 | Compte Apple (écran d'autorisation Apple : à confirmer) | Normal ; chargement et erreur comme pour Google, non dessinés (D-036) |
 | Saisir son adresse e-mail | Champ « Adresse e-mail », exemple toi@exemple.fr | Adresse e-mail (modifiée) | Vide ; rempli ; adresse invalide (P-01.c) |
-| Recevoir un code | Demande l'envoi d'un code et ouvre P-02 | Adresse e-mail saisie (envoi réel du mail : à confirmer) | Désactivé gris tant que l'adresse n'est pas valide ; actif vert ; envoi en cours (P-01.d) ; erreur d'envoi (P-01.e) |
+| Recevoir un code | Demande l'envoi d'un code et ouvre P-02 | Adresse e-mail saisie (envoi réel du mail : à confirmer) | Désactivé gris tant que l'adresse n'est pas valide ; actif vert ; envoi en cours (P-01.d) ; erreur d'envoi (P-01.e) ; trop de demandes (P-01.f) |
 | Lire la mention sans mot de passe | Phrase sous le bouton : pas de mot de passe, un code par e-mail | Texte fixe | Toujours affichée |
 
 **États dessinés à part**
@@ -36,6 +36,7 @@ Premier écran : on se connecte avec Google, Apple ou un code envoyé par e-mail
 | P-01.c | Adresse invalide | « Cette adresse e-mail n’est pas valide. » sous le champ | `Etat-P01-email-invalide.dc.html` |
 | P-01.d | Envoi du code | « Envoi du code… » à la place de « Recevoir un code » | `Etat-P01-email-envoi.dc.html` |
 | P-01.e | Envoi du code : erreur | « Le code n’a pas pu être envoyé. Vérifie ta connexion et réessaie. » avec « Réessayer » | `Etat-P01-email-erreur.dc.html` |
+| P-01.f | Trop de demandes de code | « Trop de demandes. Réessaie dans 15 min. » sous le champ, « Recevoir un code » gris (D-179) | `Etat-P01-code-limite.dc.html` |
 
 ## P-02 Code reçu par e-mail
 
@@ -46,9 +47,9 @@ On saisit le code à 6 chiffres reçu par e-mail pour se connecter.
 | Revenir à la connexion | Flèche en haut à gauche vers P-01 | Aucune | — |
 | Lire la consigne | Titre « Entre le code » et phrase sur le code à 6 chiffres envoyé par e-mail | Texte fixe ; l'adresse e-mail n'est pas rappelée | Toujours affichée |
 | Saisir le code à 6 chiffres | Six cases qui se remplissent au fil de la frappe, clavier numérique | Code (modifié), chiffres seulement ; remplissage auto depuis l'e-mail : à confirmer selon le téléphone | Vide ; case en cours encadrée en noir ; partiel ; complet |
-| Se connecter | Valide le code et ouvre P-03 | Code saisi (vérification réelle : à confirmer, la maquette accepte tout code) | Désactivé gris sous 6 chiffres ; actif vert ; code faux (P-02.a) ; code expiré (P-02.b) |
+| Se connecter | Valide le code et ouvre P-03 | Code saisi (vérification réelle : à confirmer, la maquette accepte tout code) | Désactivé gris sous 6 chiffres ; actif vert ; code faux (P-02.a) ; code expiré (P-02.b) ; attente imposée (P-02.c) : gris |
 | Attendre pour renvoyer le code | Texte « Renvoyer le code dans 30 s » | Secondes restantes | Décompte de 30 à 0 |
-| Renvoyer le code | Lien affiché à 0 s, vide les cases et relance le décompte | Nouvel envoi du code (à confirmer) | Visible seulement après le décompte ; code expiré (P-02.b) : bouton « Renvoyer un code » à la place de « Se connecter » |
+| Renvoyer le code | Lien affiché à 0 s, vide les cases et relance le décompte | Nouvel envoi du code (à confirmer) | Visible seulement après le décompte ; code expiré (P-02.b) : bouton « Renvoyer un code » à la place de « Se connecter » ; trop de demandes (P-02.c) : ni décompte ni lien |
 
 **États dessinés à part**
 
@@ -56,6 +57,7 @@ On saisit le code à 6 chiffres reçu par e-mail pour se connecter.
 | --- | --- | --- | --- |
 | P-02.a | Code faux | « Ce code n’est pas le bon. Vérifie-le et réessaie. » | `Etat-P02-code-faux.dc.html` |
 | P-02.b | Code expiré | « Ce code a expiré. Demande-en un nouveau. » avec « Renvoyer un code » | `Etat-P02-code-expire.dc.html` |
+| P-02.c | Code : attente imposée | « Trop de demandes. Réessaie dans 15 min. » sous les cases, « Se connecter » gris, ni décompte ni lien (D-179) | `Etat-P02-code-attente.dc.html` |
 
 ## P-03 Accueil — fil
 
@@ -498,15 +500,16 @@ Panneau qui glisse depuis la gauche et couvre la moitié de l'écran du Profil.
 
 ## P-21 Mon compte
 
-La page permet de se déconnecter ou de supprimer son compte.
+La page permet de se déconnecter, sur ce téléphone ou sur tous, ou de supprimer son compte.
 
 | Élément | Description | Données | États visibles |
 | --- | --- | --- | --- |
 | Revenir aux options | Flèche en haut à gauche, rouvre le panneau Options (P-20) | Aucune | — |
 | Voir son identifiant | « Compte » puis @moi.ici | @ en clair | — |
 | Se déconnecter | Bouton encadré gris « Se déconnecter », au-dessus de « Supprimer mon compte » ; ouvre P-01 sans confirmation (D-065) | Session de l'appareil fermée (D-053) | — |
+| Déconnecter tous les appareils | Bouton encadré gris « Déconnecter tous les appareils », sous « Se déconnecter » ; ouvre P-01 sans confirmation (D-174) | Toutes les sessions du compte fermées, sur tous les téléphones (D-174) | Échec (P-21.b) |
 | Supprimer son compte | Bouton rouge encadré « Supprimer mon compte » | Aucune | Ouvre une confirmation |
-| Confirmer la suppression | Fenêtre « Supprimer ton compte ? » : posts, messages et amis effacés, définitif ; bouton rouge « Supprimer définitivement » | Compte, posts, messages, amis ; session de l'appareil fermée (D-053) ; effacés tout de suite et pour de bon, partout (D-101) | Puis état « Compte supprimé » + « Merci d'être passé·e. », 2 s, puis P-01 s'ouvre (D-069) ; échec (P-21.a) |
+| Confirmer la suppression | Fenêtre « Supprimer ton compte ? » : posts, messages et amis effacés, définitif ; bouton rouge « Supprimer définitivement », qui demande d'abord le déverrouillage du téléphone (D-176) | Compte, posts, messages, amis ; session de l'appareil fermée (D-053) ; effacés tout de suite et pour de bon, partout (D-101) | Puis état « Compte supprimé » + « Merci d'être passé·e. », 2 s, puis P-01 s'ouvre (D-069) ; échec (P-21.a) |
 | Annuler la suppression | Bouton « Annuler » dans la fenêtre | Aucune | La fenêtre se ferme |
 | Recommencer la démo | Lien souligné après la suppression | Compte rétabli | Propre à la maquette, hors registre (décision D-020) ; touché dans les 2 s, il annule l'ouverture de P-01 |
 | Voir l'app se griser | Toute la page perd 10 % de couleur par cycle | Cycles écoulés | De couleur à noir et blanc |
@@ -516,6 +519,7 @@ La page permet de se déconnecter ou de supprimer son compte.
 | État | Nom | Ce qu'il montre | Artboard |
 | --- | --- | --- | --- |
 | P-21.a | Suppression échouée | Dans la fenêtre de confirmation : « Ton compte n’a pas pu être supprimé. Rien n’a été effacé. » avec « Réessayer » | `Etat-P21-suppression-echec.dc.html` |
+| P-21.b | Déconnexion partout : échec | Sous « Déconnecter tous les appareils » : « La déconnexion n’a pas abouti. Vérifie ta connexion et réessaie. » (D-174) | `Etat-P21-deconnexion-echec.dc.html` |
 
 ## P-22 Premium
 
