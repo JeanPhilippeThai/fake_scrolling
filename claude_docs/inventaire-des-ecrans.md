@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/JrVRgnJKXnwGC28FuPVUwz, tab "Tab 1", rev 168, exported 2026-11-29 -->
+<!-- Source: https://claude.ai/artifact/JrVRgnJKXnwGC28FuPVUwz, tab "Tab 1", rev 170, exported 2026-11-29 -->
 # Fake scrolling — inventaire des écrans
 
 Nov 15, 2026 · @Jp
@@ -67,7 +67,7 @@ Fil plein écran, un post à la fois, avec actions en colonne à droite et cloch
 | Voir un post photo | Image plein écran de formes colorées | Image du post (formes générées en démo ; vrais médias : à confirmer) | Couleur ou grisage selon les cycles |
 | Voir un post vidéo | Formes animées en boucle, environ 30 % des posts simples | Durée de 8 à 20 s | Lecture en boucle ; aucune pause dessinée |
 | Suivre la lecture d'une vidéo | Fine ligne blanche collée au menu, avec un point au bout | Progression de la vidéo | Se remplit puis repart ; on ne peut pas la faire glisser |
-| Faire défiler un carrousel | Glisser à gauche ou à droite entre 3 à 5 photos, environ 35 % des posts | Photo affichée | Une photo à la fois |
+| Faire défiler un carrousel | Glisser à gauche ou à droite entre 3 à 5 photos ou vidéos mêlées (D-167), environ 35 % des posts | Photo affichée | Une photo ou une vidéo à la fois ; une vidéo ne joue, en boucle avec sa ligne de progression, que quand elle est affichée, et repart du début quand on revient sur elle (D-170) |
 | Voir la position dans le carrousel | Points centrés juste au-dessus du pseudo, sans fond | Numéro de la photo, nombre total | Point blanc plein = photo affichée ; autres semi-transparents |
 | Lire un carrousel de pause | Post de @fakescrolling tous les 5 à 8 posts : 4 phrases courtes, une par photo | Une des 5 séries de phrases | Fond pastel différent par phrase ; masqué si l'interrupteur de P-23 est désactivé |
 | Suivre un post Inspire / Expire | Cercle qui grandit et rétrécit avec « Inspire » puis « Expire », environ 1 post sur 8 | Cycle de 8 s | Animation continue ; figée si l'appareil réduit les animations |

@@ -1,24 +1,16 @@
 # Design and docs: newest vs current
 
-Compared on 2026-11-29. Videos in the "Nouveau post" gallery: photos and videos mix in one post (D-167), the preview plays a video with its length (D-168), and a video over 1 minute can't be picked (D-169). The feed's carousel is now flagged for a redraw with a video.
-
-## Design
-
-No change: claude.ai holds the repo's design, published from this branch (the P-12 gallery redraw).
+Compared on 2026-11-29. In a carousel of the feed, a video now plays only while it is the slide on screen, and starts over each time it comes back (new decision D-170). F-012 no longer waits for a redraw.
 
 ## Docs
 
-### Registre canonique – Fake scrolling (`registry.md`, rev 553 -> 560)
-- **D-167** added: in multiple selection, photos and videos mix, numbered 1 to 10; in the feed, the carousel (F-012) swipes through photos and videos, and a video plays in a loop when shown.
-- **D-168** added: in the big square of P-12, a video plays in a loop, silent, with its length (« 0:12 ») bottom left and a thin progress line; it stays still when the phone asks for less motion.
-- **D-169** added: a video longer than 60 s can't be picked; its thumbnail keeps its length but is veiled white, and a tap shows « Vidéo trop longue (1 min max). » for 2.5 s. The server refuses a seed whose length is over 60,000 ms (TB-07.duree_video_ms).
-- **F-044**: description and states say the above; `design_a_mettre_a_jour` removed (the P-12 drawing now matches).
-- **F-012**: « 3 à 5 photos ou vidéos », new state « vidéo affichée : elle joue en boucle (D-167) », and `design_a_mettre_a_jour: true`.
-- **F-047**: new state « une seule vidéo : sa durée sur la miniature (D-165) », as P-13 now draws it.
+### Registre canonique – Fake scrolling (`registry.md`, rev 560 -> 563)
+- **D-170** added, « Vidéo d'un carrousel : elle repart du début »: in a carousel (F-012), a video plays only while it is shown; swiping to another photo or video stops it, and coming back starts it over, with its progress line empty (F-011). The design shows it on P-03.
+- **F-012**: new UI state « vidéo de nouveau affichée : elle repart du début (D-170) »; `design_a_mettre_a_jour` removed, since the P-03 carousel now draws videos (D-167).
 
-### Fake scrolling — inventaire des écrans (`inventaire-des-ecrans.md`, rev 162 -> 168)
-- P-12: the preview row and the gallery row name videos, their length, mixing and the 1-minute limit (D-165, D-167 to D-169).
+### Fake scrolling — inventaire des écrans (`inventaire-des-ecrans.md`, rev 168 -> 170)
+- **P-03, « Faire défiler un carrousel »**: now "3 à 5 photos ou vidéos mêlées (D-167)"; visible state now « Une photo ou une vidéo à la fois ; une vidéo ne joue, en boucle avec sa ligne de progression, que quand elle est affichée, et repart du début quand on revient sur elle (D-170) ».
 
 ## Unchanged
 
-Conception système – Fake scrolling (`conception-systeme.md`, rev 256).
+Canvas `fake-scrolling-app` (claude.ai holds the repo's redraw of `Main.dc.html`, published in this round); `conception-systeme.md`.

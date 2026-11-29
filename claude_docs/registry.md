@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 560, exported 2026-11-29 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 563, exported 2026-11-29 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -616,8 +616,8 @@ features:
       - point plein = photo affichée
       - autres points semi-transparents
       - 'vidéo affichée : elle joue en boucle (D-167)'
+      - 'vidéo de nouveau affichée : elle repart du début (D-170)'
     questions_ouvertes: []
-    design_a_mettre_a_jour: true
 
   - id: F-014
     nom: Suivre un post Inspire / Expire
@@ -2657,6 +2657,12 @@ decisions:
     choix: 'Une vidéo de plus de 60 s ne peut pas être choisie (F-044) : dans la galerie de P-12, sa vignette garde sa durée mais est voilée de blanc, et un tap montre en bas « Vidéo trop longue (1 min max). » pendant 2,5 s, sans rien choisir. Le serveur refuse une graine dont la durée dépasse 60 000 ms (TB-07.duree_video_ms). Le design le montre.'
     raison: 'Choix du propriétaire.'
     impacte: [F-044, P-12, TB-07]
+
+  - id: D-170
+    sujet: 'Vidéo d''un carrousel : elle repart du début'
+    choix: 'Précise D-167 : dans un carrousel (F-012), une vidéo ne joue que quand elle est affichée. Quand on glisse vers une autre photo ou vidéo du post, elle s''arrête ; quand on revient sur elle, elle repart du début, sa ligne de progression vide (F-011). Le design le montre sur P-03.'
+    raison: 'Choix du propriétaire : à chaque passage, on voit la vidéo en entier.'
+    impacte: [F-012, F-011, P-03]
 
 ids_retires:
   - {id: F-013, decision: D-002}

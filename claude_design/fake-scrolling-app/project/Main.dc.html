@@ -33,7 +33,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #2F4F9E;outline-offset:2p
 .fs-breath{animation:fs-breathe 8s ease-in-out infinite}
 .fs-in{animation:fs-in 8s linear infinite}
 .fs-out{animation:fs-out 8s linear infinite}
-@media (prefers-reduced-motion: reduce){.fs-prog{animation:none;width:40%}.fs-burst,.fs-breath,.fs-in{animation:none}.fs-out{animation:none;opacity:0}}
+@media (prefers-reduced-motion: reduce){.fs-prog{animation:none;width:40%}.fs-vid{animation:none !important}.fs-burst,.fs-breath,.fs-in{animation:none}.fs-out{animation:none;opacity:0}}
 </style>
 </helmet>
 <div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; background: #1C1C1C; color: #1C1C1C; font-family: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif; position: relative; overflow: hidden; filter: grayscale({{grey}}%); transition: filter 1.2s ease">
@@ -51,7 +51,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #2F4F9E;outline-offset:2p
                   <sc-if value="{{sl.isShapes}}" hint-placeholder-val="{{ true }}">
                     <div style="position: absolute; inset: 0; filter: blur({{sl.blur}}px)">
                       <sc-for list="{{sl.shapes}}" as="s" hint-placeholder-count="4">
-                        <div style="position: absolute; left: {{s.x}}px; top: {{s.y}}px; width: {{s.w}}px; height: {{s.h}}px; background: {{s.c}}; border-radius: {{s.r}}; transform: rotate({{s.rot}}deg); animation: {{s.anim}} {{s.dur}}s ease-in-out {{s.delay}}s infinite alternate"></div>
+                        <div class="fs-vid" style="position: absolute; left: {{s.x}}px; top: {{s.y}}px; width: {{s.w}}px; height: {{s.h}}px; background: {{s.c}}; border-radius: {{s.r}}; transform: rotate({{s.rot}}deg); animation: {{s.anim}} {{s.dur}}s ease-in-out {{s.delay}}s infinite alternate"></div>
                       </sc-for>
                     </div>
                   </sc-if>
