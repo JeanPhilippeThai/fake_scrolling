@@ -1,7 +1,7 @@
 {
  "url": "https://claude.ai/artifact/9fxJvdH8dPEDrrLKNWerJT",
  "format": 2,
- "synced": "2026-11-29T12:50:22+00:00",
+ "synced": "2026-11-29T15:21:45+00:00",
  "files": {
   "project/Chat.dc.html": "6b8f44a789d03e50097a7bcf0a70b6d8956074009cf0d721112ba2a80ac53a9e",
   "project/Code.dc.html": "9f1091e023fa3fb8c422281ee39421bafb5547210bbb29c640514489cd1ec0a5",
@@ -70,13 +70,14 @@
   "project/Etat-P27-inscription-expiree.dc.html": "0a69419933efb631619bc7b6c8945e7e2bf2893af9c64c17128189b80d6cd452",
   "project/Inscription.dc.html": "6ff7f0fcb4d00a784398ed9cc136c986b05fdee63b0e45538fa066a02a6830d6",
   "project/Login.dc.html": "bfa757905395a1ead79f89104cfad50a1a3f9bdcc96abc80d16dd4bd122292a3",
-  "project/Main.dc.html": "823aaef4008568525f8c6d65610ce1790aef93a87ec17373a7c30d2d20b701e1",
+  "project/Main.dc.html": "7e6e6cbcd9c83b5bc780f4b941a94717b8124d210da77270d9b620531030d338",
   "project/MiseAJour.dc.html": "c055b80d8d195bf88a5158cce87ca973cb3a49c74e817748ac79c1f216c46724",
   "project/Profile.dc.html": "a74d96b18e7913c65716c5110dcb5f49c3f3fbf59d52fb864e8023c523b53fe5",
   "project/Search.dc.html": "4b77121fb642214b90fb28db2acc4f0e3473aae7c8403c5d28093ab56da17bf7",
   "project/canvas.json": "87356ff663267de11d22f29131a49a5f2f3ef6617f42c92fb8c9a60122a8fd24"
  },
  "round": {
-  "project/Compose.dc.html": "changed"
+  "project/Compose.dc.html": "changed",
+  "project/Main.dc.html": "changed"
  }
 }
