@@ -13,6 +13,13 @@
 body{margin:0}
 a{color:#1F6B4A}a:hover{color:#174F37}
 button:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid #2F4F9E;outline-offset:2px}
+@keyframes fs-d0{from{transform:translate(0,0) scale(1)}to{transform:translate(60px,-80px) scale(1.2)}}
+@keyframes fs-d1{from{transform:translate(0,0) scale(1)}to{transform:translate(-70px,50px) scale(0.85)}}
+@keyframes fs-d2{from{transform:translate(0,0) rotate(0deg)}to{transform:translate(40px,90px) rotate(30deg)}}
+@keyframes fs-d3{from{transform:translate(0,0) rotate(0deg)}to{transform:translate(-50px,-60px) rotate(-25deg) scale(1.1)}}
+@keyframes fs-progress{from{width:0}to{width:100%}}
+.fs-prog{animation-name:fs-progress;animation-timing-function:linear;animation-iteration-count:infinite;width:0}
+@media (prefers-reduced-motion: reduce){.fs-prog{animation:none;width:40%}.fs-move{animation:none !important}}
 </style>
 </helmet>
 <div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; background: #FFFFFF; color: #1C1C1C; font-family: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif; overflow: hidden; position: relative; filter: grayscale({{grey}}%); transition: filter 1.2s ease">
@@ -28,10 +35,16 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid #2
 
     <div role="img" aria-label="Aperçu : {{current.label}}" style="position: relative; width: 390px; height: 390px; flex-shrink: 0; overflow: hidden; background: {{current.bg}}">
       <sc-for list="{{current.shapes}}" as="s" hint-placeholder-count="3">
-        <div style="position: absolute; left: {{s.x}}%; top: {{s.y}}%; width: {{s.w}}%; height: {{s.h}}%; background: {{s.c}}; border-radius: {{s.r}}"></div>
+        <div class="fs-move" style="position: absolute; left: {{s.x}}%; top: {{s.y}}%; width: {{s.w}}%; height: {{s.h}}%; background: {{s.c}}; border-radius: {{s.r}}; animation: {{s.anim}} {{s.dur}}s ease-in-out {{s.delay}}s infinite alternate"></div>
       </sc-for>
       <sc-if value="{{multi}}" hint-placeholder-val="{{ false }}">
         <span style="position: absolute; top: 12px; right: 12px; padding: 3px 10px; border-radius: 999px; background: rgba(28, 28, 28, 0.7); color: #FFFFFF; font: 500 12px 'IBM Plex Mono', monospace">{{currentPos}}/{{selCount}}</span>
+      </sc-if>
+      <sc-if value="{{current.isVideo}}" hint-placeholder-val="{{ false }}">
+        <span style="position: absolute; left: 12px; bottom: 14px; padding: 3px 10px; border-radius: 999px; background: rgba(28, 28, 28, 0.7); color: #FFFFFF; font: 500 12px 'IBM Plex Mono', monospace">{{current.durLabel}}</span>
+        <div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255, 255, 255, 0.35)">
+          <div class="fs-prog" style="height: 100%; background: #FFFFFF; animation-duration: {{current.secs}}s"></div>
+        </div>
       </sc-if>
     </div>
 
@@ -52,12 +65,18 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid #2
     <div style="flex: 1; min-height: 0; overflow-y: auto">
       <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px">
         <sc-for list="{{gallery}}" as="g" hint-placeholder-count="12">
-          <button type="button" onClick="{{g.pick}}" aria-pressed="{{g.selected}}" aria-label="{{g.label}}" style="position: relative; aspect-ratio: 1; padding: 0; border: 0; overflow: hidden; background: {{g.bg}}; cursor: pointer">
+          <button type="button" onClick="{{g.pick}}" aria-pressed="{{g.selected}}" aria-disabled="{{g.tooLong}}" aria-label="{{g.label}}" style="position: relative; aspect-ratio: 1; padding: 0; border: 0; overflow: hidden; background: {{g.bg}}; cursor: pointer">
             <sc-for list="{{g.shapes}}" as="s" hint-placeholder-count="3">
               <span style="position: absolute; left: {{s.x}}%; top: {{s.y}}%; width: {{s.w}}%; height: {{s.h}}%; background: {{s.c}}; border-radius: {{s.r}}"></span>
             </sc-for>
             <sc-if value="{{g.isCurrent}}" hint-placeholder-val="{{ false }}">
               <span style="position: absolute; inset: 0; background: rgba(255, 255, 255, 0.45)"></span>
+            </sc-if>
+            <sc-if value="{{g.isVideo}}" hint-placeholder-val="{{ false }}">
+              <span style="position: absolute; right: 6px; bottom: 5px; color: #FFFFFF; font: 500 12px 'IBM Plex Mono', monospace; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75)">{{g.durLabel}}</span>
+            </sc-if>
+            <sc-if value="{{g.tooLong}}" hint-placeholder-val="{{ false }}">
+              <span style="position: absolute; inset: 0; background: rgba(255, 255, 255, 0.6)"></span>
             </sc-if>
             <sc-if value="{{g.showBadge}}" hint-placeholder-val="{{ false }}">
               <span style="position: absolute; top: 6px; right: 6px; width: 22px; height: 22px; box-sizing: border-box; border-radius: 50%; border: 1.5px solid #FFFFFF; background: {{g.badgeBg}}; color: #FFFFFF; font: 600 12px 'IBM Plex Sans', sans-serif; display: flex; align-items: center; justify-content: center">{{g.num}}</span>
@@ -66,6 +85,10 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid #2
         </sc-for>
       </div>
     </div>
+
+    <sc-if value="{{tooLongMsg}}" hint-placeholder-val="{{ false }}">
+      <p role="status" style="position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%); margin: 0; padding: 10px 16px; border-radius: 999px; background: #1C1C1C; color: #FFFFFF; font: 500 14px 'IBM Plex Sans', sans-serif; white-space: nowrap; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2)">Vidéo trop longue (1 min max).</p>
+    </sc-if>
   </sc-if>
 
   <sc-if value="{{stepCaption}}" hint-placeholder-val="{{ false }}">
@@ -84,6 +107,9 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid #2
           </sc-for>
           <sc-if value="{{isCarousel}}" hint-placeholder-val="{{ false }}">
             <span style="position: absolute; right: 4px; bottom: 4px; padding: 1px 6px; border-radius: 999px; background: rgba(28, 28, 28, 0.75); color: #FFFFFF; font: 500 11px 'IBM Plex Mono', monospace">{{selCount}}</span>
+          </sc-if>
+          <sc-if value="{{firstVideoAlone}}" hint-placeholder-val="{{ false }}">
+            <span style="position: absolute; right: 4px; bottom: 4px; padding: 1px 6px; border-radius: 999px; background: rgba(28, 28, 28, 0.75); color: #FFFFFF; font: 500 11px 'IBM Plex Mono', monospace">{{first.durLabel}}</span>
           </sc-if>
         </div>
         <label for="caption" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">Légende</label>
@@ -253,7 +279,7 @@ class Component extends DCLogic {
     this.gallery = this.makeGallery();
   }
   componentDidMount() { this.startClock(); }
-  componentWillUnmount() { clearInterval(this.clockTimer); }
+  componentWillUnmount() { clearInterval(this.clockTimer); clearTimeout(this.msgTimer); }
   readClock() {
     var d = { start: Date.now(), cycleMin: 2, speed: 1 };
     try {
@@ -315,6 +341,7 @@ class Component extends DCLogic {
     var BG = ['#FFE5D9','#E3ECFF','#DDF3E9','#FFF3C4','#F3E3FF','#FFE0EC','#E6F7F5','#F1EDE6','#FFD6A5'];
     var RAD = ['50%', '12%', '4%', '50% 50% 10% 10%'];
     var r = this.rng(20261114);
+    var VIDEOS = { 1: 12, 6: 45, 9: 80, 14: 8, 19: 185, 22: 30 };
     var out = [];
     for (var i = 0; i < 24; i++) {
       var shapes = []; var k = 2 + Math.floor(r() * 3);
@@ -324,7 +351,11 @@ class Component extends DCLogic {
         var h = round ? w : Math.round(20 + r() * 60);
         shapes.push({ x: Math.round(r() * (100 - w * 0.6) - w * 0.2), y: Math.round(r() * (100 - h * 0.6) - h * 0.2), w: w, h: h, c: PAL[Math.floor(r() * PAL.length)], r: round ? '50%' : RAD[1 + Math.floor(r() * 3)] });
       }
-      out.push({ bg: BG[Math.floor(r() * BG.length)], shapes: shapes, label: 'Photo ' + (i + 1) });
+      var secs = VIDEOS[i] || 0;
+      var dur = secs ? Math.floor(secs / 60) + ':' + ('0' + (secs % 60)).slice(-2) : '';
+      shapes.forEach(function (sh, j) { sh.anim = secs ? 'fs-d' + (j % 4) : 'none'; sh.dur = 3 + j; sh.delay = -j; });
+      out.push({ bg: BG[Math.floor(r() * BG.length)], shapes: shapes, isVideo: !!secs, secs: secs, durLabel: dur, tooLong: secs > 60,
+        label: secs ? 'Vidéo ' + (i + 1) + ', ' + dur + (secs > 60 ? ', trop longue' : '') : 'Photo ' + (i + 1) });
     }
     return out;
   }
@@ -337,6 +368,12 @@ class Component extends DCLogic {
   }
   pick(i) {
     var s = this.state;
+    if (this.gallery[i].tooLong) {
+      clearTimeout(this.msgTimer);
+      this.setState({ tooLongMsg: true });
+      this.msgTimer = setTimeout(() => this.setState({ tooLongMsg: false }), 2500);
+      return;
+    }
     if (!s.multi) { this.setState({ selected: [i], current: i }); return; }
     var idx = s.selected.indexOf(i);
     if (idx === -1) {
@@ -397,6 +434,8 @@ class Component extends DCLogic {
       currentPos: s.selected.indexOf(s.current) + 1,
       selCount: s.selected.length,
       isCarousel: s.selected.length > 1,
+      firstVideoAlone: s.selected.length === 1 && this.gallery[s.selected[0]].isVideo,
+      tooLongMsg: !!s.tooLongMsg,
       multi: s.multi,
       multiBg: s.multi ? '#1C1C1C' : '#F1F1EF',
       multiFg: s.multi ? '#FFFFFF' : '#1C1C1C',

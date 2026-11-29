@@ -1,18 +1,24 @@
 # Design and docs: newest vs current
 
-Compared on 2026-11-29. Two owner choices from the check of the page contracts (prompt 14): videos can be posted from the gallery (D-165, F-044 to redraw), and the four media-seed flows DF-18 to DF-21 are now sensitive (D-166).
+Compared on 2026-11-29. Videos in the "Nouveau post" gallery: photos and videos mix in one post (D-167), the preview plays a video with its length (D-168), and a video over 1 minute can't be picked (D-169). The feed's carousel is now flagged for a redraw with a video.
+
+## Design
+
+No change: claude.ai holds the repo's design, published from this branch (the P-12 gallery redraw).
 
 ## Docs
 
-### Registre canonique – Fake scrolling (`registry.md`, rev 549 -> 553)
-- **D-165 « Poster une vidéo »** (new): a video can be picked from the phone's gallery (F-044) like a photo, for a post or a story; its seed goes to the server with its length (TB-07.duree_video_ms). The camera button (F-046) still takes photos only. The P-12 gallery is to redraw with videos and their length.
-- **D-166 « Graines des médias : flux sensibles »** (new): DF-18 to DF-21 are sensitive, because the server keeps each seed with its account and arrival time (TB-07.compte_id, TB-07.arrivee_le). Only DF-38 and DF-40 (search seed, not kept) stay non-sensitive: 82 sensitive flows.
-- **F-044**: description adds « On peut aussi y choisir une vidéo, montrée avec sa durée (D-165). », new UI state « vidéo : sa durée sur la vignette (D-165) », and `design_a_mettre_a_jour: true`.
+### Registre canonique – Fake scrolling (`registry.md`, rev 553 -> 560)
+- **D-167** added: in multiple selection, photos and videos mix, numbered 1 to 10; in the feed, the carousel (F-012) swipes through photos and videos, and a video plays in a loop when shown.
+- **D-168** added: in the big square of P-12, a video plays in a loop, silent, with its length (« 0:12 ») bottom left and a thin progress line; it stays still when the phone asks for less motion.
+- **D-169** added: a video longer than 60 s can't be picked; its thumbnail keeps its length but is veiled white, and a tap shows « Vidéo trop longue (1 min max). » for 2.5 s. The server refuses a seed whose length is over 60,000 ms (TB-07.duree_video_ms).
+- **F-044**: description and states say the above; `design_a_mettre_a_jour` removed (the P-12 drawing now matches).
+- **F-012**: « 3 à 5 photos ou vidéos », new state « vidéo affichée : elle joue en boucle (D-167) », and `design_a_mettre_a_jour: true`.
+- **F-047**: new state « une seule vidéo : sa durée sur la miniature (D-165) », as P-13 now draws it.
 
-### Conception système – Fake scrolling (`conception-systeme.md`, rev 249 -> 256)
-- **DF-18 to DF-21**: `sensible: false` -> `true` (D-166).
-- **« Flux sensibles »**: 78 -> 82 flows; only DF-38 and DF-40 are left out; new table row « Graines des médias, gardées avec leur compte et leur heure (E-04, D-166) | Appli et serveur | DF-18 à DF-21 ».
+### Fake scrolling — inventaire des écrans (`inventaire-des-ecrans.md`, rev 162 -> 168)
+- P-12: the preview row and the gallery row name videos, their length, mixing and the 1-minute limit (D-165, D-167 to D-169).
 
 ## Unchanged
 
-Design canvas « Fake scrolling — app » (72 files); « Fake scrolling — inventaire des écrans ».
+Conception système – Fake scrolling (`conception-systeme.md`, rev 256).

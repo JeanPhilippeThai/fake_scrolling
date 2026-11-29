@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/JrVRgnJKXnwGC28FuPVUwz, tab "Tab 1", rev 162, exported 2026-11-27 -->
+<!-- Source: https://claude.ai/artifact/JrVRgnJKXnwGC28FuPVUwz, tab "Tab 1", rev 168, exported 2026-11-29 -->
 # Fake scrolling — inventaire des écrans
 
 Nov 15, 2026 · @Jp
@@ -299,12 +299,12 @@ Première étape de publication : aperçu carré en haut, galerie en dessous ; l
 | Élément | Description | Données | États visibles |
 | --- | --- | --- | --- |
 | Fermer la création | Croix en haut à gauche, revient à la page d'où la création a été ouverte (D-062) ; depuis la Recherche, la maquette rouvre P-14 | Brouillon abandonné, sans confirmation ni sauvegarde (D-045) | — |
-| Voir l'aperçu de la photo | Grand carré sous le titre | Photo affichée | — |
+| Voir l'aperçu de la photo ou de la vidéo | Grand carré sous le titre | Photo ou vidéo affichée | Une vidéo joue en boucle, sans son, avec sa durée en bas à gauche et une fine ligne de progression (D-168) |
 | Voir sa position dans la sélection | Pastille « 2/4 » sur l'aperçu | Rang de la photo, nombre choisi | Visible seulement en sélection multiple |
 | Choisir un album | Bouton « Récents » avec chevron | Album (liste des albums : à confirmer) | Sans effet dans la maquette |
 | Activer la sélection multiple | Rond à deux carrés à droite de « Récents » | Mode simple ou multiple | Fond noir quand actif ; repasse à une seule photo quand on désactive |
 | Ouvrir l'appareil photo | Rond avec appareil photo | Aucune (prise de photo : à confirmer) | Sans effet dans la maquette |
-| Choisir une photo | Tap dans la grille de 4 colonnes | 24 photos de démo (vraie galerie et autorisation : à confirmer) ; la graine de la photo part au serveur dès le choix (D-120) | Photo affichée voilée de blanc ; en multiple : numéro de 1 à 10, second tap retire, et le serveur efface sa graine (D-121) ; galerie vide (P-12.a) ; accès refusé (P-12.b) |
+| Choisir une photo ou une vidéo | Tap dans la grille de 4 colonnes | 24 photos et vidéos de démo (vraie galerie et autorisation : à confirmer) ; la graine de la photo part au serveur dès le choix (D-120) | Photo affichée voilée de blanc ; en multiple : numéro de 1 à 10, second tap retire, et le serveur efface sa graine (D-121) ; vidéo : sa durée en bas à droite de la vignette (D-165) ; en multiple, photos et vidéos mêlées (D-167) ; vidéo de plus d'1 min voilée de blanc, un tap montre « Vidéo trop longue (1 min max). » sans la choisir (D-169) ; galerie vide (P-12.a) ; accès refusé (P-12.b) |
 | Passer à la légende | Lien « Suivant » en haut à droite, ouvre P-13 | Photos choisies | Toujours actif (au moins une photo choisie) |
 | Voir l'app se griser | Toute la page perd 10 % de couleur par cycle | Cycles écoulés | De couleur à noir et blanc |
 
