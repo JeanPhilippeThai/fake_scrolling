@@ -47,7 +47,7 @@ composants:
     flux: [DF-15, DF-17, DF-84]
     visible_si: ["TB-07.duree_video_ms renseignée (vidéo)"]
     actif_si: []
-    etats: [se remplit puis repart]
+    etats: [se remplit puis repart, "dans un carrousel : seulement sous la vidéo affichée, vide quand elle est de nouveau affichée (D-170)"]
     questions_ouvertes: []
   - id: C-03-05
     nom_accessible: Photos du carrousel
@@ -58,7 +58,7 @@ composants:
     flux: [DF-15, DF-17, DF-84]
     visible_si: ["plusieurs TB-07.rang pour un même TB-07.post_id (carrousel)"]
     actif_si: []
-    etats: [une photo à la fois]
+    etats: [une photo ou une vidéo à la fois (D-167), "vidéo affichée : joue en boucle (D-167)", "vidéo de nouveau affichée : repart du début (D-170)"]
     questions_ouvertes: []
   - id: C-03-06
     nom_accessible: Position dans le carrousel

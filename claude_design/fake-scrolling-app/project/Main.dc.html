@@ -33,7 +33,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #2F4F9E;outline-offset:2p
 .fs-breath{animation:fs-breathe 8s ease-in-out infinite}
 .fs-in{animation:fs-in 8s linear infinite}
 .fs-out{animation:fs-out 8s linear infinite}
-@media (prefers-reduced-motion: reduce){.fs-prog{animation:none;width:40%}.fs-burst,.fs-breath,.fs-in{animation:none}.fs-out{animation:none;opacity:0}}
+@media (prefers-reduced-motion: reduce){.fs-prog{animation:none;width:40%}.fs-vid{animation:none !important}.fs-burst,.fs-breath,.fs-in{animation:none}.fs-out{animation:none;opacity:0}}
 </style>
 </helmet>
 <div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; background: #1C1C1C; color: #1C1C1C; font-family: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif; position: relative; overflow: hidden; filter: grayscale({{grey}}%); transition: filter 1.2s ease">
@@ -51,8 +51,15 @@ button:focus-visible,a:focus-visible{outline:2px solid #2F4F9E;outline-offset:2p
                   <sc-if value="{{sl.isShapes}}" hint-placeholder-val="{{ true }}">
                     <div style="position: absolute; inset: 0; filter: blur({{sl.blur}}px)">
                       <sc-for list="{{sl.shapes}}" as="s" hint-placeholder-count="4">
-                        <div style="position: absolute; left: {{s.x}}px; top: {{s.y}}px; width: {{s.w}}px; height: {{s.h}}px; background: {{s.c}}; border-radius: {{s.r}}; transform: rotate({{s.rot}}deg); animation: {{s.anim}} {{s.dur}}s ease-in-out {{s.delay}}s infinite alternate"></div>
+                        <div class="fs-vid" style="position: absolute; left: {{s.x}}px; top: {{s.y}}px; width: {{s.w}}px; height: {{s.h}}px; background: {{s.c}}; border-radius: {{s.r}}; transform: rotate({{s.rot}}deg); animation: {{s.anim}} {{s.dur}}s ease-in-out {{s.delay}}s infinite alternate"></div>
                       </sc-for>
+                    </div>
+                  </sc-if>
+                  <sc-if value="{{sl.playing}}" hint-placeholder-val="{{ false }}">
+                    <div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255, 255, 255, 0.35)">
+                      <div class="fs-prog" style="height: 100%; background: #FFFFFF; display: flex; justify-content: flex-end; align-items: center; animation-duration: {{sl.dur}}s">
+                        <span style="width: 9px; height: 9px; flex-shrink: 0; margin-right: -4px; border-radius: 50%; background: #FFFFFF"></span>
+                      </div>
                     </div>
                   </sc-if>
                   <sc-if value="{{sl.isText}}" hint-placeholder-val="{{ false }}">
@@ -134,7 +141,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #2F4F9E;outline-offset:2p
             </div>
 
             <sc-if value="{{it.isCarousel}}" hint-placeholder-val="{{ false }}">
-              <div role="img" aria-label="Photo {{it.slideNum}} sur {{it.slideCount}}" style="align-self: center; display: flex; align-items: center; gap: 5px; margin-bottom: -6px; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.55))">
+              <div role="img" aria-label="{{it.slideWord}} {{it.slideNum}} sur {{it.slideCount}}" style="align-self: center; display: flex; align-items: center; gap: 5px; margin-bottom: -6px; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.55))">
                 <sc-for list="{{it.dots}}" as="d" hint-placeholder-count="3">
                   <span style="width: 6px; height: 6px; border-radius: 50%; background: {{d.c}}"></span>
                 </sc-for>
@@ -144,13 +151,6 @@ button:focus-visible,a:focus-visible{outline:2px solid #2F4F9E;outline-offset:2p
               <span style="font-weight: 600; font-size: 16px; line-height: 1.3">{{it.author}}</span>
               <p style="margin: 0; font-size: 15px; line-height: 1.45">{{it.captionShown}}<sc-if value="{{it.canExpand}}" hint-placeholder-val="{{ false }}"> <button type="button" onClick="{{it.toggleMore}}" aria-expanded="{{it.expanded}}" style="pointer-events: auto; min-height: 24px; padding: 0; border: 0; background: transparent; color: #FFFFFF; font: 600 15px 'IBM Plex Sans', sans-serif; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75); cursor: pointer">{{it.moreLabel}}</button></sc-if></p>
             </div>
-            <sc-if value="{{it.isVideo}}" hint-placeholder-val="{{ false }}">
-              <div aria-hidden="true" style="height: 3px; background: rgba(255, 255, 255, 0.35)">
-                <div class="fs-prog" style="height: 100%; background: #FFFFFF; display: flex; justify-content: flex-end; align-items: center; animation-duration: {{it.dur}}s">
-                  <span style="width: 9px; height: 9px; flex-shrink: 0; margin-right: -4px; border-radius: 50%; background: #FFFFFF"></span>
-                </div>
-              </div>
-            </sc-if>
             </div>
           </article>
         </sc-if>
@@ -476,8 +476,15 @@ class Component extends DCLogic {
     var isVideo = !isCarousel && r() < 0.3;
     var dur = 8 + Math.floor(r() * 13);
     var n = isCarousel ? 3 + Math.floor(r() * 3) : 1;
+    var s = this.state;
+    var idx = Math.min(n - 1, s.slides[id] || 0);
+    // D-167: a carousel mixes photos and videos; a video plays, from the start, only while it is the slide shown
+    var rv = this.rng(seed + 17);
     var slides = [];
     for (var k = 0; k < n; k++) {
+      var vid = isVideo || (isCarousel && rv() < 0.3);
+      var vdur = isVideo ? dur : 8 + Math.floor(rv() * 13);
+      var playing = vid && k === idx;
       var shapes = []; var m = 4 + Math.floor(r() * 4);
       for (var j = 0; j < m; j++) {
         var round = r() < 0.45;
@@ -489,8 +496,8 @@ class Component extends DCLogic {
           w: w, h: h,
           c: PAL[Math.floor(r() * PAL.length)],
           r: round ? '50%' : RAD[Math.floor(r() * RAD.length)],
-          rot: isVideo ? 0 : Math.round(r() * 90 - 45),
-          anim: isVideo ? 'fs-d' + (j % 4) : 'none',
+          rot: (isVideo ? 0 : Math.round(r() * 90 - 45)) * (vid ? 0 : 1),
+          anim: playing ? 'fs-d' + (j % 4) : 'none',
           dur: (3 + r() * 4).toFixed(1),
           delay: (-r() * 4).toFixed(1)
         });
@@ -500,16 +507,17 @@ class Component extends DCLogic {
         bg: BG[Math.floor(r() * BG.length)],
         shapes: shapes,
         blur: friends ? 22 : 0,
-        alt: (isVideo ? 'Vidéo' : friends ? 'Photo d’un ami, floutée' : 'Formes colorées générées') + (isCarousel ? ', image ' + (k + 1) + ' sur ' + n : ''),
+        playing: playing,
+        isVid: vid,
+        dur: vdur,
+        alt: (vid ? 'Vidéo' : friends ? 'Photo d’un ami, floutée' : 'Formes colorées générées') + (isCarousel ? ', image ' + (k + 1) + ' sur ' + n : ''),
         onTap: () => this.tap(id)
       });
     }
     var emo = ''; var ne = Math.floor(r() * 3);
     for (var e = 0; e < ne; e++) emo += EMO[Math.floor(r() * EMO.length)];
-    var s = this.state;
     var liked = !!s.liked[id];
     var isSaved = !!s.saved[id];
-    var idx = Math.min(n - 1, s.slides[id] || 0);
     var dots = [];
     for (var d = 0; d < n; d++) dots.push({ w: d === idx ? 16 : 6, c: d === idx ? '#FFFFFF' : 'rgba(255, 255, 255, 0.5)' });
     var fullCaption = this.gib(seed + 3, 3 + Math.floor(r() * 26)) + (emo ? ' ' + emo : '');
@@ -519,9 +527,8 @@ class Component extends DCLogic {
       handle: '@' + this.gib(seed + 2, 1).toLowerCase(),
       ago: 1 + Math.floor(r() * 59),
       avatar: PAL[Math.floor(r() * PAL.length)],
-      isVideo: isVideo,
-      dur: dur,
-      capPad: isVideo ? 10 : 16,
+      capPad: slides[idx].isVid ? 10 : 16,
+      slideWord: slides[idx].isVid ? 'Vidéo' : 'Photo',
       slides: slides,
       isCarousel: isCarousel,
       slideCount: n,
@@ -681,7 +688,7 @@ class Component extends DCLogic {
       slideNum: idx + 1,
       dots: dots,
       ox: n > 1 ? 'auto' : 'hidden',
-      isVideo: false,
+      slideWord: 'Photo',
       capPad: 16
     }, this.capFields(p.id, caption));
   }
