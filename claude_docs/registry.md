@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 553, exported 2026-11-29 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 560, exported 2026-11-29 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -601,7 +601,7 @@ features:
 
   - id: F-012
     nom: Faire défiler un carrousel
-    description: Glisser entre 3 à 5 photos, points de position au-dessus du pseudo.
+    description: Glisser entre 3 à 5 photos ou vidéos, points de position au-dessus du pseudo ; une vidéo joue en boucle quand elle est affichée (D-167).
     pages: [P-03]
     plateformes: [mobile]
     acces: [R-02]
@@ -615,7 +615,9 @@ features:
     etats_ui:
       - point plein = photo affichée
       - autres points semi-transparents
+      - 'vidéo affichée : elle joue en boucle (D-167)'
     questions_ouvertes: []
+    design_a_mettre_a_jour: true
 
   - id: F-014
     nom: Suivre un post Inspire / Expire
@@ -1080,7 +1082,7 @@ features:
 
   - id: F-044
     nom: Choisir les photos d'un post
-    description: Aperçu carré, grille de photos, sélection multiple jusqu'à 10, « Suivant », pour un post ou une story (D-068). Dès qu'une photo est choisie, sa graine part au serveur et l'art se prépare en arrière-plan (D-120). On peut aussi y choisir une vidéo, montrée avec sa durée (D-165).
+    description: Aperçu carré, grille de photos, sélection multiple jusqu'à 10, « Suivant », pour un post ou une story (D-068). Dès qu'une photo est choisie, sa graine part au serveur et l'art se prépare en arrière-plan (D-120). On peut aussi y choisir une vidéo, montrée avec sa durée (D-165), et mêler photos et vidéos dans un même post (D-167) ; une vidéo de plus d'1 min ne peut pas être choisie (D-169).
     pages: [P-12, P-12.a, P-12.b]
     plateformes: [mobile]
     acces: [R-02]
@@ -1092,11 +1094,13 @@ features:
       - numéros 1 à 10 en multiple
       - position « 2/4 »
       - 'vidéo : sa durée sur la vignette (D-165)'
+      - 'aperçu d''une vidéo : elle joue en boucle, avec sa durée et une fine ligne de progression (D-168)'
+      - 'en multiple : photos et vidéos mêlées, numérotées de 1 à 10 (D-167)'
+      - 'vidéo de plus d''1 min : vignette voilée de blanc ; un tap montre « Vidéo trop longue (1 min max). » (D-169)'
       - 'galerie vide : « Aucune photo » · « Ta galerie est vide. Prends une photo pour créer un post. » avec « Ouvrir l’appareil photo » (F-046.a, D-033, D-047)'
       - 'accès refusé : « Accès aux photos refusé » avec « Ouvrir les réglages » du téléphone (D-034)'
     questions_ouvertes:
       - Vraie galerie et autorisation d'accès
-    design_a_mettre_a_jour: true
 
   - id: F-045
     nom: Choisir un album
@@ -1144,6 +1148,7 @@ features:
       - vide
       - rempli
       - pastille du nombre de photos si carrousel
+      - 'une seule vidéo : sa durée sur la miniature (D-165)'
     questions_ouvertes:
       - Limite de longueur
 
@@ -2634,6 +2639,24 @@ decisions:
     choix: 'Précise D-151 : les flux de la graine d''une photo ou d''une vidéo entre l''appli et le serveur (DF-18 à DF-21) sont sensibles, parce que le serveur la garde avec le compte et l''heure de son arrivée (TB-07.compte_id, TB-07.arrivee_le) : il sait quand chaque compte a choisi ou pris une photo. Seuls les flux de la graine d''une recherche (DF-38, DF-40) restent non sensibles : le serveur ne la garde pas (D-139). Le threat model examine donc 82 flux sensibles. Le design ne change pas.'
     raison: 'Choix du propriétaire : le threat model examine tout ce qui lie un compte à un moment, comme à un lieu ou à un autre compte.'
     impacte: [E-04, DF-18, DF-19, DF-20, DF-21, D-151]
+
+  - id: D-167
+    sujet: 'Photos et vidéos dans un même post'
+    choix: 'Précise D-165 : en sélection multiple (F-044), photos et vidéos se mêlent, numérotées de 1 à 10 dans l''ordre du choix, pour un post ou une story. Dans le fil, le carrousel (F-012) fait défiler photos et vidéos, et une vidéo y joue en boucle quand elle est affichée, comme F-011. La galerie de P-12 le montre ; le carrousel de P-03 est à redessiner avec une vidéo : F-012 porte design_a_mettre_a_jour: true.'
+    raison: 'Choix du propriétaire : une vidéo se choisit comme une photo.'
+    impacte: [F-044, F-012, F-011, P-12, P-03, E-04]
+
+  - id: D-168
+    sujet: 'Aperçu d''une vidéo'
+    choix: 'Quand le grand carré de P-12 (F-044) montre une vidéo, elle y joue en boucle, sans son, avec sa durée (« 0:12 ») en bas à gauche et une fine ligne de progression en bas, comme dans le fil (F-011). C''est la vraie vidéo, sur ce téléphone seulement (D-120). Si le téléphone demande moins d''animations, elle reste immobile. Le design le montre.'
+    raison: 'Choix du propriétaire : voir la vidéo avant de la publier.'
+    impacte: [F-044, P-12]
+
+  - id: D-169
+    sujet: 'Vidéo d''1 min au plus'
+    choix: 'Une vidéo de plus de 60 s ne peut pas être choisie (F-044) : dans la galerie de P-12, sa vignette garde sa durée mais est voilée de blanc, et un tap montre en bas « Vidéo trop longue (1 min max). » pendant 2,5 s, sans rien choisir. Le serveur refuse une graine dont la durée dépasse 60 000 ms (TB-07.duree_video_ms). Le design le montre.'
+    raison: 'Choix du propriétaire.'
+    impacte: [F-044, P-12, TB-07]
 
 ids_retires:
   - {id: F-013, decision: D-002}
