@@ -107,3 +107,15 @@ composants:
     actif_si: []
     etats: ["sans confirmation : un tap ouvre P-01 (D-174)", "échec (P-21.b) : « La déconnexion n'a pas abouti. Vérifie ta connexion et réessaie. », le bouton reste actif"]
     questions_ouvertes: []
+  # C-21-10 : sous l'identifiant (C-21-02), ajouté par D-190
+  - id: C-21-10
+    nom_accessible: Comptes bloqués
+    type: bouton
+    feature: F-079
+    lit: [TB-15.demandeur_id, TB-15.statut]
+    ecrit: []
+    flux: [DF-23, DF-25, DF-84]
+    visible_si: []
+    actif_si: []
+    etats: ["avec le nombre de comptes bloqués ; ouvre P-32"]
+    questions_ouvertes: []
