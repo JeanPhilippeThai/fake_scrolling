@@ -1,7 +1,7 @@
 {
  "url": "https://claude.ai/artifact/9fxJvdH8dPEDrrLKNWerJT",
  "format": 2,
- "synced": "2026-11-30T07:14:13+00:00",
+ "synced": "2026-11-30T07:15:31+00:00",
  "files": {
   "project/Chat.dc.html": "341721b9a1630870ecc5d861e506845004198aaf5b61b156190577ec275cc455",
   "project/Code.dc.html": "9f1091e023fa3fb8c422281ee39421bafb5547210bbb29c640514489cd1ec0a5",
@@ -84,16 +84,5 @@
   "project/Profile.dc.html": "f34477b65ae124df22206b0f3b4a5012a27954ef28e1c548c512e790c7bd5cfa",
   "project/Search.dc.html": "4b77121fb642214b90fb28db2acc4f0e3473aae7c8403c5d28093ab56da17bf7",
   "project/canvas.json": "e2497858b2c3d22d295b5a61bd5038822e3da62e550be11c8ccc74f802537ac8"
- },
- "round": {
-  "project/Chat.dc.html": "changed",
-  "project/Etat-P11-annulation-erreur.dc.html": "added",
-  "project/Etat-P31-action-erreur.dc.html": "added",
-  "project/Etat-P32-chargement.dc.html": "added",
-  "project/Etat-P32-deblocage-erreur.dc.html": "added",
-  "project/Etat-P32-erreur.dc.html": "added",
-  "project/Etat-P32-vide.dc.html": "added",
-  "project/Profile.dc.html": "changed",
-  "project/canvas.json": "changed"
  }
 }

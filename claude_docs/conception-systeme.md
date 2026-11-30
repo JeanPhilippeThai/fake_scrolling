@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 314, exported 2026-11-29 -->
+<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 348, exported 2026-11-30 -->
 # Conception système – Fake scrolling
 
 Nov 24, 2026 · @Jp
@@ -225,13 +225,14 @@ Restent ouverts, dans les `questions_ouvertes` des features :
 
 ## FL-04 Ajouter un ami
 
-Un utilisateur connecté (R-02) cherche un compte par son @ sur P-11 et lui envoie une demande ; l'autre utilisateur (R-02) l'accepte ou la refuse sur P-04. Une fois acceptée, les deux ont une conversation vide dans P-08. Mobile seulement. Décisions : D-006, D-035, D-042, D-044, D-048, D-070, D-071, D-072, D-073, D-106.
+Un utilisateur connecté (R-02) cherche un compte par son @ sur P-11 et lui envoie une demande ; l'autre utilisateur (R-02) l'accepte ou la refuse sur P-04. Une fois acceptée, les deux ont une conversation vide dans P-08. Une demande envoyée s'annule ; depuis P-11, un compte se bloque et un ami se retire ; un compte bloqué se débloque depuis Mon compte (D-186, D-190, D-191). Mobile seulement. Décisions : D-006, D-035, D-042, D-044, D-048, D-070, D-071, D-072, D-073, D-106, D-186, D-190, D-191.
 
 ### Entrées
 
 - Bouton + de P-08 (F-034) → P-11.
 - « Ajouter un ami » de l'état vide P-08.a (F-034, D-035) → P-11.
 - Pour le destinataire : la cloche de P-03 (F-022) → P-04, section « Invitations » (D-044).
+- Pour débloquer : « Comptes bloqués » de Mon compte (P-21) → P-32 (F-079, D-190).
 
 Hors de ce flow : écrire au nouvel ami (F-041, flow des messages) ; les listes d'amis de F-019.a, F-048 et F-072 ; le grisage F-024, qui s'applique à P-04, P-08 et P-11.
 
@@ -243,10 +244,14 @@ Hors de ce flow : écrire au nouvel ami (F-041, flow des messages) ; les listes 
 | 2. Chercher un compte | P-11 → P-11.a → P-11 | F-043 | E-01 (pseudo, identifiant, photo), E-09 (statut de chaque compte) | — |
 | 3. Envoyer la demande | P-11 → P-11.c → P-11 | F-034 | E-09 | E-09 (« demandé » chez l'expéditeur, « en attente » chez le destinataire), E-08 (notification « invitation » au destinataire, D-070) |
 | 3'. Ajouter un compte qui nous a déjà invité | P-11 → P-11.c → P-11 | F-034 | E-09 (« en attente ») | E-09 (« ami »), E-10 (conversation vide), E-08 (invitation supprimée) (D-073) |
+| 3''. Annuler sa demande | P-11 | F-034.a (tap sur « Demandé ») | E-09 (« demandé ») | E-09 (demande supprimée), E-08 (invitation supprimée), sans prévenir le destinataire (D-191) |
 | 4. Voir l'invitation (destinataire) | P-03 → P-04.b → P-04 | F-022 | E-08 (pastille), E-09 (invitations en attente) | E-08 (toutes vues, la pastille disparaît, D-106) |
 | 5a. Accepter | P-04 → P-04.d → P-04 | F-028 | — | E-09 (« ami » des deux côtés), E-10 (conversation vide, D-071), E-08 (invitation supprimée, D-070) |
 | 5b. Refuser | P-04 | F-028.a | — | E-09 (demande supprimée, D-048), E-08 (invitation supprimée, D-070) |
 | 6. Fermer le panneau | P-04 → P-03 | F-027.a | — | — |
+| 7. Bloquer un compte trouvé | P-11 → P-31 → P-11 | F-078 | E-09, E-01 (pseudo, identifiant, photo) | E-09 (« bloqué ») ; s'ils étaient amis, E-10 et E-11 effacés ; E-08 (invitations effacées) ; E-06 et E-05 (likes et commentaires du compte bloqué sur les posts de la personne effacés) ; E-03 (identifications entre eux effacées) (D-186, D-190) |
+| 7'. Retirer un ami trouvé | P-11 → P-31 → P-11 | F-077 | E-09, E-01 | E-09 (amitié et amis proches supprimés), E-10 et E-11 effacés chez les deux (D-186) |
+| 8. Débloquer un compte | P-21 → P-32.a → P-32 | F-079 | E-09 (comptes bloqués par soi), E-01, E-04 | E-09 (blocage supprimé ; l'amitié ne revient pas) (D-190) |
 
 Suite simple : P-08 → F-034 → P-11 → F-043 → F-034, puis chez le destinataire P-03 → F-022 → P-04 → F-028 (ou F-028.a) → F-027.a → P-03. Les entités suivent les `operations` des features : F-043 lit ; F-022 lit et marque les notifications vues (D-106) ; F-028 écrit et supprime ; F-034 lit, écrit et supprime.
 
@@ -258,7 +263,9 @@ Suite simple : P-08 → F-034 → P-11 → F-043 → F-034, puis chez le destina
 | P-11.a | La recherche échoue | P-11.b : « Réessayer » (F-043) |
 | P-11 | Aucun compte | « Aucun compte trouvé. » |
 | P-11 | Compte déjà ami | « Ami » gris et désactivé |
-| P-11 | Demande déjà envoyée | « Demandé » gris et désactivé ; pas d'annulation (question ouverte de F-034) |
+| P-11 | Demande déjà envoyée | « Demandé » gris ; un tap l'annule et le bouton redevient « Ajouter » (F-034.a, D-191) ; échec : P-11.e, « La demande n’a pas été annulée. » avec « Réessayer » |
+| P-11 | Compte bloqué par soi | « Bloqué » gris et désactivé, sans « ⋯ » ; il se débloque dans P-32 (D-190) |
+| P-11 | Compte qui nous a bloqués | Absent des résultats, sans message (D-190) |
 | P-11 | Le compte nous a déjà invité | « Ajouter » accepte son invitation et devient « Ami » (D-073) |
 | P-11.c | L'envoi échoue | P-11.d : « La demande n’a pas été envoyée. » avec « Réessayer » ; le bouton redevient « Ajouter » (D-042) |
 | P-04.b | Les notifications ne chargent pas | P-04.c : « Réessayer » (F-022) |
@@ -266,6 +273,11 @@ Suite simple : P-08 → F-034 → P-11 → F-043 → F-034, puis chez le destina
 | P-04.d | La réponse échoue | P-04.e : « Ta réponse n’a pas été envoyée. » avec « Réessayer » (D-042) |
 | P-04 | Refus | La ligne disparaît ; l'expéditeur revoit « Ajouter » et peut redemander (D-048) |
 | F-028 | Acceptation | Pas de notification à l'expéditeur (D-072) : il voit la conversation dans P-08 et « Ami » dans P-11 |
+| P-31 | Le retrait ou le blocage échoue | P-31.a : message sous le bouton rouge, la confirmation reste ouverte |
+| P-31 | Retrait ou blocage | L'autre compte n'est pas prévenu ; le compte bloqué voit la personne comme si elle n'existait plus (D-190) |
+| P-32.a | La liste ne charge pas | P-32.c : « La liste n’a pas pu être chargée. » avec « Réessayer » |
+| P-32 | Aucun compte bloqué | P-32.b |
+| P-32 | Le déblocage échoue | P-32.d : « Le déblocage n’a pas abouti. » avec « Réessayer », la ligne reste |
 
 Fin du flow : les deux comptes sont amis (E-09 « ami »), avec une conversation vide dans P-08 qui s'ouvre sur P-09.b.
 
@@ -280,8 +292,8 @@ Réglés le 24 novembre 2026 :
 
 Restent ouverts, dans les `questions_ouvertes` des features :
 
-- F-034 : annuler une demande envoyée ; retirer un ami et bloquer un compte sont décidés (D-186), où et comment restent ouverts.
-- F-043 : vrai annuaire ; comptes privés ou bloqués ; son propre compte dans les résultats.
+- F-077 : ce que voit l'autre ami s'il a la conversation ouverte au moment du retrait ; F-078 : si celle qui bloque voit encore les posts « Tout le monde » du compte bloqué. F-034 est réglé depuis : annuler une demande (D-191), retirer un ami et bloquer un compte (D-186, D-190).
+- F-043 : vrai annuaire ; comptes privés ; son propre compte dans les résultats. Les comptes bloqués sont réglés (D-190).
 - F-022, F-028 : accès supposé aux seules invitations reçues et en attente.
 - F-037 : peut-on écrire à un non-ami ? Réglé depuis par FL-07 : amis seulement (D-082).
 
@@ -399,7 +411,7 @@ Restent ouverts, dans les `questions_ouvertes` des features :
 
 ## FL-07 Discuter avec un ami
 
-Un utilisateur connecté (R-02) ouvre Messages, choisit la conversation d'un ami dans P-08 et échange avec lui dans P-09 : messages en charabia, photos en art généré, réponses citées. Les messages de l'ami arrivent en direct. Mobile seulement. Décisions : D-027, D-030, D-042, D-044, D-071, D-082, D-083, D-084, D-085, D-086, D-153, D-162, D-163.
+Un utilisateur connecté (R-02) ouvre Messages, choisit la conversation d'un ami dans P-08 et échange avec lui dans P-09 : messages en charabia, photos en art généré, réponses citées. Les messages de l'ami arrivent en direct. Mobile seulement. Décisions : D-027, D-030, D-042, D-044, D-071, D-082, D-083, D-084, D-085, D-086, D-153, D-162, D-163, D-186, D-190.
 
 ### Entrées
 
@@ -421,6 +433,7 @@ Hors de ce flow : ajouter un ami (FL-04, F-034) ; voir une story depuis P-08 ou 
 | 6. Citer un message | P-09 | F-040 | — | E-11 (message cité, écrit avec l'envoi) |
 | 7. Envoyer un message | P-09 | F-041 | — | E-11 (charabia, D-083), E-10 (dernier message, heure, non lu chez l'ami, D-085) |
 | 8. Envoyer une photo | P-09 | F-042 | — | E-11 (photo), E-04 (graine et algorithme, D-086), E-10 (« Photo », heure, non lu chez l'ami, D-085) |
+| 8'. Retirer l'ami ou le bloquer | P-09 → P-31 → P-08 | F-077 ou F-078 (bouton « ⋯ ») | E-09, E-01 | E-09, E-10 et E-11 effacés chez les deux ; pour F-078 aussi E-08, E-06, E-05 et E-03 (D-186, D-190) |
 | 9. Revenir aux discussions | P-09 → P-08 | F-005 | — | — |
 
 Suite simple : P-03 → F-025 → P-08 → F-037 → P-09 → F-040 (au besoin) → F-041 ou F-042 → F-005 → P-08. Un post reçu s'ouvre en P-30 (F-075), et sa flèche ramène à P-09. Les entités suivent les `operations` des features : F-033 et F-039 lisent ; F-040, F-041 et F-042 écrivent ; F-037 et F-038 lisent et écrivent (lu, D-085).
@@ -443,6 +456,7 @@ Suite simple : P-03 → F-025 → P-08 → F-037 → P-09 → F-040 (au besoin) 
 | P-09.c | L'envoi d'un message échoue | Le message reste, « Non envoyé. » avec « Réessayer » seulement (D-027, D-030) |
 | P-09.e | L'envoi d'une photo échoue | Photo cerclée de rouge, « Non envoyée. » avec « Réessayer » (D-042) |
 | P-09 | Icône téléphone | Sans effet (question ouverte de F-039) |
+| P-31 | Retrait ou blocage confirmé depuis P-09 | Retour à P-08, sans la conversation ; l'ami n'est pas prévenu (D-190) ; échec : P-31.a |
 
 Fin du flow : retour sur P-08 ; la conversation montre le dernier message et l'heure, et passe en non lu chez l'ami.
 
@@ -462,7 +476,7 @@ Restent ouverts, dans les `questions_ouvertes` des features :
 - F-039 : appel à concevoir ou à retirer.
 - F-042 : choix de la photo ; briques de l'art généré au départ, et vidéos (D-086, D-119).
 - F-019 : un post envoyé à un ami passe-t-il la conversation en non lu chez lui ? (Son aspect est réglé par D-162.)
-- F-034 : retirer un ami ou bloquer un compte efface la conversation (D-186) ; où se trouvent ces gestes reste ouvert.
+- F-077 : ce que voit l'ami qui a la conversation ouverte quand l'autre le retire. Retirer un ami ou le bloquer efface la conversation (D-186), depuis le « ⋯ » de P-09 (D-190).
 
 ## FL-08 Rechercher
 
@@ -1038,21 +1052,29 @@ stateDiagram-v2
 
 ### SM-E-09 Relation d'amitié
 
-Entre deux comptes A et B. Modèle TLA+ : deux comptes agissent en même temps (demandes croisées, D-073).
+Entre deux comptes A et B. Modèle TLA+ : deux comptes agissent en même temps (demandes croisées, D-073 ; annulation, retrait et blocage, D-190, D-191).
 
 ```mermaid
 stateDiagram-v2
     state "Aucune" as aucune
     state "Demandée : A demandé, B en attente" as demandee
     state "Amis" as amis
+    state "Bloquée : l'un a bloqué l'autre" as bloquee
     [*] --> aucune
     aucune --> demandee : F-034 par A
     demandee --> amis : F-028 par B, ou F-034 par B
     demandee --> aucune : F-028.a par B
     amis --> amis : F-072, ami proche
+    demandee --> aucune : F-034.a par A
+    amis --> aucune : F-077 par A ou B
+    aucune --> bloquee : F-078 par A ou B
+    demandee --> bloquee : F-078 par A ou B
+    amis --> bloquee : F-078 par A ou B
+    bloquee --> aucune : F-079 par celui qui a bloqué
     aucune --> [*] : F-063 de A ou B
     demandee --> [*] : F-063 de A ou B
     amis --> [*] : F-063 de A ou B
+    bloquee --> [*] : F-063 de A ou B
 ```
 
 | Passage | Déclencheur | Effet et décisions |
@@ -1061,9 +1083,13 @@ stateDiagram-v2
 | Demandée → Amis | F-028 par B, ou F-034 par B (demande croisée, D-073) | Conversation vide créée (D-071, SM-E-10) ; invitation supprimée (D-070) ; A n'est pas notifié (D-072) |
 | Demandée → Aucune | F-028.a par B | Demande et invitation supprimées ; A revoit « Ajouter » et peut redemander (D-048) |
 | Amis → Amis | F-072 | « Ami proche » oui ou non, chacun dans sa propre liste (D-060) |
+| Demandée → Aucune | F-034.a par A | Demande et invitation supprimées, B n'est pas prévenu ; A revoit « Ajouter » (D-191) |
+| Amis → Aucune | F-077 par A ou B | Conversation et messages effacés chez les deux (SM-E-10) ; amis proches retirés des deux listes ; likes, commentaires et identifications gardés ; l'autre n'est pas prévenu (D-186, D-190) |
+| Aucune, Demandée ou Amis → Bloquée | F-078 par l'un des deux | Amitié, amis proches, conversation, messages, demandes et invitations entre eux effacés ; likes et commentaires du compte bloqué sur les posts de l'autre et identifications entre eux effacés ; le compte bloqué ne trouve plus l'autre, ne peut plus lui demander d'être ami et ne voit plus ses posts ni ses stories, sans être prévenu (D-186, D-190) |
+| Bloquée → Aucune | F-079 par celui qui a bloqué | Le blocage est retiré ; l'amitié ne revient pas (D-190) |
 | Tout état → (effacée) | F-063 de A ou de B | Relation, invitation et conversation effacées (D-101) |
 
-Impossible aujourd'hui : annuler une demande (question ouverte de F-034). Retirer un ami et bloquer un compte sont décidés (D-186) : leurs passages viennent avec leur dessin.
+Dans Bloquée, ni F-034 ni F-078 : le compte bloqué ne trouve plus l'autre, et celui qui a bloqué voit « Bloqué » désactivé dans P-11 ; un blocage ne va donc que dans un sens (D-190).
 
 ### SM-E-10 Conversation
 
@@ -1079,6 +1105,8 @@ stateDiagram-v2
     lu --> lu : reçu avec P-09 ouverte, F-038
     lu --> [*] : F-063 de A ou B
     non_lu --> [*] : F-063 de A ou B
+    lu --> [*] : F-077 ou F-078
+    non_lu --> [*] : F-077 ou F-078
 ```
 
 | Passage | Déclencheur | Effet et décisions |
@@ -1088,6 +1116,7 @@ stateDiagram-v2
 | Non lu → Lu, chez B | B ouvre la conversation (F-037) | D-085 |
 | Lu → Lu, chez B | Message reçu pendant que B a P-09 ouverte (F-038) | Le message s'ajoute en bas (D-085) |
 | Tout état → (effacée) | F-063 de A ou de B | Disparaît aussi de P-08 de l'autre (D-101) |
+| Tout état → (effacée) | F-077 ou F-078 de A ou de B | Disparaît de P-08 chez les deux, messages compris ; celui qui agit revient à P-08 (D-186, D-190) |
 
 ### SM-E-12 Story
 
@@ -1192,7 +1221,7 @@ Choisis par D-107 et D-124, écrits dans le dépôt sous `docs/system-design/` (
 | Modèle | Fichier | Règles vérifiées |
 | --- | --- | --- |
 | SM-E-04 | `SM_E_04.tla` | `D120_D123_PublishedHasArt` : un post ou une story publié a toujours ses graines, même si FL-14 les avait effacées avant (D-120, D-123) ; `D121_AbandonedNeverAttached`, `D121_AbandonedEndsErased`, `D121_ErasedStaysErased` : une photo retirée ou d'un brouillon perdu n'est jamais rattachée, finit effacée et ne revient pas (D-121, D-122, D-123) ; `D122_DroppedNeverSent`, `D122_EraseNeverHitsPublished` (D-121, D-122) ; `D123_NoOrphanForever` : aucune graine ne reste sur le serveur sans rien qui la prenne (D-123) ; `D125_OneProfilePhoto`, `D100_D125_ProfileIsCurrent`, `D100_ProfileQueueEnds` : le serveur garde une seule graine de photo de profil, celle du téléphone une fois tout envoyé (D-100, D-125) ; `D101_NothingAfterDeletion` (D-101) |
-| SM-E-09 | `SM_E_09.tla` | `D073_NoCrossedRequests`, `D073_NoRequestBetweenFriends` : jamais deux demandes en attente dans les deux sens, ni entre amis (D-073) ; `D070_InvitationWhileRequest` : l'invitation existe tant que la demande attend (D-070) ; `D071_D082_ConversationIffFriends` : une conversation existe si et seulement si les deux comptes sont amis (D-071, D-082) ; `D060_CloseFriendIsFriend` : un ami proche est toujours un ami (D-060) ; `D101_NothingLeftOfDeleted` (D-101) |
+| SM-E-09 | `SM_E_09.tla` | `D073_NoCrossedRequests`, `D073_NoRequestBetweenFriends` : jamais deux demandes en attente dans les deux sens, ni entre amis (D-073) ; `D070_InvitationWhileRequest` : l'invitation existe tant que la demande attend (D-070) ; `D071_D082_ConversationIffFriends` : une conversation existe si et seulement si les deux comptes sont amis (D-071, D-082) ; `D060_CloseFriendIsFriend` : un ami proche est toujours un ami (D-060) ; `D190_NothingBetweenBlocked` : ni amitié ni demande entre un compte et celui qui l'a bloqué (D-186, D-190) ; `D190_OneWayBlock` : un blocage ne va que dans un sens (D-190) ; `D101_NothingLeftOfDeleted` (D-101) |
 | SM-E-12 | `SM_E_12.tla` | `D079_FinishedNeverReopens` : une story finie ne se rouvre jamais, même si « vue » arrive après (D-078, D-079) ; `D080_OpensOnlyForAudience` : seuls les amis, et les amis proches pour « Amis proches », l'ouvrent (D-080) ; `D078_SeenOnlyAfterAnImage` (D-078) ; `D110_ErasedKeepsNothing`, `D110_FinishedIsErased` (D-110) ; `D101_DeletedViewerLeavesNothing` (D-101, D-109) ; `D113_WaitingVueEnds` : une « vue » en attente finit enregistrée ou abandonnée (D-108, D-113) |
 | SM-E-14 | `SM_E_14.tla` | `D024_GreyTenPercentPerCycle` : 10 % de gris par cycle écoulé, 10 cycles au plus (F-024) ; `D105_SecondCountedOnce`, `D105_D117_UsageIsForegroundTime` : deux téléphones ne font jamais compter une seconde deux fois (hors du modèle : une période arrivée plus de 7 jours après sa fin compte en entier, D-147), et le temps d'utilisation (E-15) finit égal aux secondes où au moins un téléphone était au premier plan, sans réseau compris (D-105, D-117) ; `D111_LatestChangeWins` : le réglage fait le plus tard gagne, quel que soit l'ordre d'arrivée (D-111, D-117) ; `D077_D117_EverythingEndsRecorded` : réglages et secondes renvoyés finissent enregistrés (D-077, D-117) |
 | SM-E-16 | `SM_E_16.tla` | `D095_NoErrorAfterDebit` : aucune erreur après un débit (D-095) ; `D115_RecordedOnce` : le serveur n'enregistre qu'un soutien par compte (D-092, D-115) ; `D092_SupportedOnlyIfPaid` ; `D095_D116_PaidEndsRecorded` : un achat confirmé finit enregistré, pour son compte seulement, sauf si le compte est supprimé (D-095, D-104, D-116) |
@@ -1287,7 +1316,7 @@ Chaque point d'entrée appartient à une seule feature ; ses types sont dans le 
 | Connexion | Compte tiers, demande, vérification et renvoi du code, inscription, déconnexion, déconnexion de tous les appareils, renouvellement des jetons | FL-01, FL-11 | F-001, F-003, F-007, F-008, F-070, F-071, F-076 | E-01, E-02 |
 | Fil et posts | Pages du fil, post d'un lien, likes, commentaires, collections, partages, publication | FL-02, FL-03 | F-009, F-016, F-017, F-018, F-019, F-030, F-031, F-051 | E-03, E-05, E-06, E-07 |
 | Médias | Arrivée et effacement des graines, algorithme d'art de chaque média | FL-03, FL-12, FL-14 | F-005, F-044, F-046 | E-04 |
-| Amis et notifications | Recherche de comptes, demandes et réponses, amis proches, notifications | FL-03, FL-04 | F-022, F-028, F-034, F-043, F-048, F-072 | E-08, E-09 |
+| Amis et notifications | Recherche de comptes, demandes, réponses et annulations, amis proches, retrait d'un ami, blocage et déblocage, notifications | FL-03, FL-04, FL-07 | F-022, F-028, F-034, F-043, F-048, F-072, F-077, F-078, F-079 | E-08, E-09 |
 | Minuteur et temps | Minuteur du compte, réglages, secondes passées au premier plan | FL-05, FL-09, FL-12 | F-024, F-059, F-060, F-061, F-065, F-073 | E-14, E-15 |
 | Stories | Stories en cours des amis, « vue » | FL-06, FL-13 | F-036 | E-12 |
 | Messages | Discussions, messages, photo, lu ; le direct passe par WebSocket | FL-07 | F-037, F-038, F-040, F-041, F-042 | E-10, E-11 |
@@ -1517,11 +1546,11 @@ tables:
     type: table
     stockage: N-01
     entite: E-09
-    raison: Une demande ou une amitié entre deux comptes (SM-E-09) ; « Aucune » est l'absence de ligne ; une seule ligne par paire, dans un sens ou dans l'autre (D-073).
+    raison: Une demande ou une amitié entre deux comptes (SM-E-09) ; « Aucune » est l'absence de ligne ; une seule ligne par paire, dans un sens ou dans l'autre (D-073). Pour « bloquee », demandeur_id est le compte qui a bloqué (D-190).
     colonnes:
       - {nom: demandeur_id, type: uuid, cle: primaire, reference: TB-01.id, obligatoire: true}
       - {nom: destinataire_id, type: uuid, cle: primaire, reference: TB-01.id, obligatoire: true}
-      - {nom: statut, type: "enum statut_amitie ('demandee', 'amis')", cle: '', reference: '', obligatoire: true}
+      - {nom: statut, type: "enum statut_amitie ('demandee', 'amis', 'bloquee')", cle: '', reference: '', obligatoire: true}
     index: [destinataire_id, 'unique (least, greatest) des deux comptes']
 
   - id: TB-16
@@ -1866,7 +1895,7 @@ tables:
 | SM-E-03 | Publié : une ligne de TB-06. Brouillon, En publication, Échec : en mémoire sur le téléphone (D-135) |
 | SM-E-04 | En attente : une ligne de TB-27. Graine d'un brouillon : TB-07 sans rattachement. Rattachée : post\_id, story\_id, message\_id ou profil\_de rempli |
 | SM-E-08 | Non vue, Vue : TB-14.vue |
-| SM-E-09 | Aucune : pas de ligne. Demandée, Amis : TB-15.statut, « demandee » ou « amis » |
+| SM-E-09 | Aucune : pas de ligne. Demandée, Amis, Bloquée : TB-15.statut, « demandee », « amis » ou « bloquee » ; pour Bloquée, demandeur\_id a bloqué |
 | SM-E-10 | Lu, Non lu, pour chacun : TB-17.lu\_par\_a, lu\_par\_b |
 | SM-E-12 | En cours : une ligne de TB-19 ; Finie : effacée aussitôt (FL-13). Non vue, Vue pour un ami : pas de ligne ou une ligne de TB-20 |
 | SM-E-14 | Arrêté, En marche : pas stockés ; chaque téléphone compte ses secondes (D-117) et le serveur fusionne leurs périodes (TB-23). Noir et blanc : cycles\_ecoules = 10 |
@@ -2002,10 +2031,10 @@ flux:
   - {id: DF-03, de: N-04, vers: N-07, donnees: [E-02, E-01], features: [F-001, F-003, F-005, F-007, F-008, F-070], flows: [], protocole: "écran tactile", sensible: true}
   - {id: DF-04, de: N-07, vers: N-04, donnees: [E-02, E-17], features: [F-001, F-002, F-004, F-006, F-007, F-008, F-070, F-074], flows: [], protocole: "écran", sensible: true}
   - {id: DF-05, de: N-11, vers: N-04, donnees: [E-02], features: [F-001, F-003, F-007, F-008], flows: [], protocole: "e-mail", sensible: true}
-  - {id: DF-06, de: N-05, vers: N-06, donnees: [E-01, E-03, E-04, E-05, E-06, E-07, E-08, E-09, E-10, E-11, E-12, E-13, E-14, E-16, E-17], features: [F-005, F-015, F-016, F-018, F-019, F-022, F-024, F-028, F-030, F-031, F-034, F-036, F-037, F-038, F-040, F-041, F-042, F-044, F-046, F-047, F-048, F-049, F-050, F-051, F-052, F-053, F-056, F-058, F-060, F-061, F-063, F-066, F-067, F-068, F-071, F-072, F-073, F-076], flows: [], protocole: "écran tactile", sensible: true}
-  - {id: DF-07, de: N-06, vers: N-05, donnees: [E-01, E-03, E-04, E-05, E-06, E-07, E-08, E-09, E-10, E-11, E-12, E-13, E-14, E-15, E-16, E-17], features: [F-002, F-009, F-010, F-011, F-012, F-014, F-015, F-016, F-017, F-018, F-019, F-020, F-021, F-022, F-024, F-025, F-026, F-027, F-033, F-036, F-037, F-038, F-039, F-043, F-044, F-045, F-048, F-049, F-052, F-053, F-054, F-055, F-056, F-057, F-059, F-062, F-065, F-072, F-073, F-074], flows: [], protocole: "écran", sensible: true}
-  - {id: DF-08, de: N-05, vers: N-07, donnees: [E-01, E-03, E-04, E-05, E-06, E-07, E-08, E-09, E-10, E-11, E-12, E-13, E-14, E-16, E-17], features: [F-005, F-015, F-016, F-018, F-019, F-022, F-024, F-028, F-030, F-031, F-034, F-036, F-037, F-038, F-040, F-041, F-042, F-044, F-046, F-047, F-048, F-049, F-050, F-051, F-052, F-053, F-056, F-058, F-060, F-061, F-063, F-066, F-067, F-068, F-071, F-072, F-073, F-076], flows: [], protocole: "écran tactile", sensible: true}
-  - {id: DF-09, de: N-07, vers: N-05, donnees: [E-01, E-03, E-04, E-05, E-06, E-07, E-08, E-09, E-10, E-11, E-12, E-13, E-14, E-15, E-16, E-17], features: [F-002, F-009, F-010, F-011, F-012, F-014, F-015, F-016, F-017, F-018, F-019, F-020, F-021, F-022, F-024, F-025, F-026, F-027, F-033, F-036, F-037, F-038, F-039, F-043, F-044, F-045, F-048, F-049, F-052, F-053, F-054, F-055, F-056, F-057, F-059, F-062, F-065, F-072, F-073, F-074], flows: [], protocole: "écran", sensible: true}
+  - {id: DF-06, de: N-05, vers: N-06, donnees: [E-01, E-03, E-04, E-05, E-06, E-07, E-08, E-09, E-10, E-11, E-12, E-13, E-14, E-16, E-17], features: [F-005, F-015, F-016, F-018, F-019, F-022, F-024, F-028, F-030, F-031, F-034, F-036, F-037, F-038, F-040, F-041, F-042, F-044, F-046, F-047, F-048, F-049, F-050, F-051, F-052, F-053, F-056, F-058, F-060, F-061, F-063, F-066, F-067, F-068, F-071, F-072, F-073, F-076, F-077, F-078, F-079], flows: [], protocole: "écran tactile", sensible: true}
+  - {id: DF-07, de: N-06, vers: N-05, donnees: [E-01, E-03, E-04, E-05, E-06, E-07, E-08, E-09, E-10, E-11, E-12, E-13, E-14, E-15, E-16, E-17], features: [F-002, F-009, F-010, F-011, F-012, F-014, F-015, F-016, F-017, F-018, F-019, F-020, F-021, F-022, F-024, F-025, F-026, F-027, F-033, F-036, F-037, F-038, F-039, F-043, F-044, F-045, F-048, F-049, F-052, F-053, F-054, F-055, F-056, F-057, F-059, F-062, F-065, F-072, F-073, F-074, F-077, F-078, F-079], flows: [], protocole: "écran", sensible: true}
+  - {id: DF-08, de: N-05, vers: N-07, donnees: [E-01, E-03, E-04, E-05, E-06, E-07, E-08, E-09, E-10, E-11, E-12, E-13, E-14, E-16, E-17], features: [F-005, F-015, F-016, F-018, F-019, F-022, F-024, F-028, F-030, F-031, F-034, F-036, F-037, F-038, F-040, F-041, F-042, F-044, F-046, F-047, F-048, F-049, F-050, F-051, F-052, F-053, F-056, F-058, F-060, F-061, F-063, F-066, F-067, F-068, F-071, F-072, F-073, F-076, F-077, F-078, F-079], flows: [], protocole: "écran tactile", sensible: true}
+  - {id: DF-09, de: N-07, vers: N-05, donnees: [E-01, E-03, E-04, E-05, E-06, E-07, E-08, E-09, E-10, E-11, E-12, E-13, E-14, E-15, E-16, E-17], features: [F-002, F-009, F-010, F-011, F-012, F-014, F-015, F-016, F-017, F-018, F-019, F-020, F-021, F-022, F-024, F-025, F-026, F-027, F-033, F-036, F-037, F-038, F-039, F-043, F-044, F-045, F-048, F-049, F-052, F-053, F-054, F-055, F-056, F-057, F-059, F-062, F-065, F-072, F-073, F-074, F-077, F-078, F-079], flows: [], protocole: "écran", sensible: true}
   # Connexion
   - {id: DF-10, de: N-06, vers: N-08, donnees: [E-02, E-01], features: [F-001, F-003, F-007, F-008, F-070, F-071, F-076], flows: [], protocole: "HTTPS, API JSON (D-137)", sensible: true}
   - {id: DF-11, de: N-08, vers: N-06, donnees: [E-02, E-01], features: [F-001, F-007, F-008, F-070], flows: [], protocole: "HTTPS, API JSON (D-137)", sensible: true}
@@ -2022,10 +2051,10 @@ flux:
   - {id: DF-20, de: N-07, vers: N-08, donnees: [E-04], features: [F-005, F-044, F-046], flows: [], protocole: "HTTPS, API JSON (D-137)", sensible: true}
   - {id: DF-21, de: N-08, vers: N-07, donnees: [E-04], features: [F-044, F-046], flows: [], protocole: "HTTPS, API JSON (D-137)", sensible: true}
   # Amis et notifications
-  - {id: DF-22, de: N-06, vers: N-08, donnees: [E-09, E-08, E-01], features: [F-022, F-028, F-034, F-043, F-072], flows: [], protocole: "HTTPS, API JSON (D-137)", sensible: true}
-  - {id: DF-23, de: N-08, vers: N-06, donnees: [E-09, E-08, E-01, E-04, E-05], features: [F-022, F-028, F-034, F-043, F-048, F-072, F-019], flows: [], protocole: "HTTPS, API JSON (D-137)", sensible: true}
-  - {id: DF-24, de: N-07, vers: N-08, donnees: [E-09, E-08, E-01], features: [F-022, F-028, F-034, F-043, F-072], flows: [], protocole: "HTTPS, API JSON (D-137)", sensible: true}
-  - {id: DF-25, de: N-08, vers: N-07, donnees: [E-09, E-08, E-01, E-04, E-05], features: [F-022, F-028, F-034, F-043, F-048, F-072, F-019], flows: [], protocole: "HTTPS, API JSON (D-137)", sensible: true}
+  - {id: DF-22, de: N-06, vers: N-08, donnees: [E-09, E-08, E-01], features: [F-022, F-028, F-034, F-043, F-072, F-077, F-078, F-079], flows: [], protocole: "HTTPS, API JSON (D-137)", sensible: true}
+  - {id: DF-23, de: N-08, vers: N-06, donnees: [E-09, E-08, E-01, E-04, E-05], features: [F-022, F-028, F-034, F-043, F-048, F-072, F-019, F-077, F-078, F-079], flows: [], protocole: "HTTPS, API JSON (D-137)", sensible: true}
+  - {id: DF-24, de: N-07, vers: N-08, donnees: [E-09, E-08, E-01], features: [F-022, F-028, F-034, F-043, F-072, F-077, F-078, F-079], flows: [], protocole: "HTTPS, API JSON (D-137)", sensible: true}
+  - {id: DF-25, de: N-08, vers: N-07, donnees: [E-09, E-08, E-01, E-04, E-05], features: [F-022, F-028, F-034, F-043, F-048, F-072, F-019, F-077, F-078, F-079], flows: [], protocole: "HTTPS, API JSON (D-137)", sensible: true}
   # Minuteur et temps
   - {id: DF-26, de: N-06, vers: N-08, donnees: [E-14, E-15], features: [F-024, F-060, F-061, F-073], flows: [], protocole: "HTTPS, API JSON (D-137)", sensible: true}
   - {id: DF-27, de: N-08, vers: N-06, donnees: [E-14, E-15], features: [F-015, F-024, F-059, F-065, F-073], flows: [], protocole: "HTTPS, API JSON (D-137)", sensible: true}
@@ -2098,9 +2127,9 @@ flux:
   - {id: DF-81, de: N-07, vers: N-03, donnees: [E-02], features: [F-001, F-007, F-070, F-071, F-063, F-076], flows: [], protocole: "expo-secure-store, appel local", sensible: true}
   - {id: DF-82, de: N-03, vers: N-07, donnees: [E-02], features: [F-001, F-007, F-070, F-071, F-063, F-076], flows: [], protocole: "expo-secure-store, appel local", sensible: true}
   # écritures, tâches de fond
-  - {id: DF-83, de: N-08, vers: N-01, donnees: [E-01, E-02, E-03, E-04, E-05, E-06, E-07, E-08, E-09, E-10, E-11, E-12, E-14, E-15, E-16], features: [F-001, F-003, F-005, F-007, F-008, F-009, F-010, F-011, F-012, F-015, F-016, F-017, F-018, F-019, F-020, F-022, F-024, F-028, F-030, F-031, F-033, F-034, F-036, F-037, F-038, F-039, F-040, F-041, F-042, F-043, F-044, F-046, F-048, F-051, F-052, F-053, F-054, F-056, F-057, F-058, F-059, F-060, F-061, F-062, F-063, F-065, F-070, F-071, F-072, F-073, F-076], flows: [FL-13, FL-14, FL-15, FL-16, FL-17], protocole: "PostgreSQL, TLS", sensible: true}
+  - {id: DF-83, de: N-08, vers: N-01, donnees: [E-01, E-02, E-03, E-04, E-05, E-06, E-07, E-08, E-09, E-10, E-11, E-12, E-14, E-15, E-16], features: [F-001, F-003, F-005, F-007, F-008, F-009, F-010, F-011, F-012, F-015, F-016, F-017, F-018, F-019, F-020, F-022, F-024, F-028, F-030, F-031, F-033, F-034, F-036, F-037, F-038, F-039, F-040, F-041, F-042, F-043, F-044, F-046, F-048, F-051, F-052, F-053, F-054, F-056, F-057, F-058, F-059, F-060, F-061, F-062, F-063, F-065, F-070, F-071, F-072, F-073, F-076, F-077, F-078, F-079], flows: [FL-13, FL-14, FL-15, FL-16, FL-17], protocole: "PostgreSQL, TLS", sensible: true}
   # lectures, LISTEN/NOTIFY pour le direct
-  - {id: DF-84, de: N-01, vers: N-08, donnees: [E-01, E-02, E-03, E-04, E-05, E-06, E-07, E-08, E-09, E-10, E-11, E-12, E-14, E-15, E-16], features: [F-001, F-003, F-005, F-007, F-008, F-009, F-010, F-011, F-012, F-015, F-016, F-017, F-018, F-019, F-020, F-022, F-024, F-028, F-030, F-031, F-033, F-034, F-036, F-037, F-038, F-039, F-040, F-041, F-042, F-043, F-044, F-046, F-048, F-051, F-052, F-053, F-054, F-056, F-057, F-058, F-059, F-060, F-061, F-062, F-063, F-065, F-070, F-071, F-072, F-073, F-075, F-076], flows: [FL-13, FL-14, FL-15, FL-16, FL-17], protocole: "PostgreSQL, TLS", sensible: true}
+  - {id: DF-84, de: N-01, vers: N-08, donnees: [E-01, E-02, E-03, E-04, E-05, E-06, E-07, E-08, E-09, E-10, E-11, E-12, E-14, E-15, E-16], features: [F-001, F-003, F-005, F-007, F-008, F-009, F-010, F-011, F-012, F-015, F-016, F-017, F-018, F-019, F-020, F-022, F-024, F-028, F-030, F-031, F-033, F-034, F-036, F-037, F-038, F-039, F-040, F-041, F-042, F-043, F-044, F-046, F-048, F-051, F-052, F-053, F-054, F-056, F-057, F-058, F-059, F-060, F-061, F-062, F-063, F-065, F-070, F-071, F-072, F-073, F-075, F-076, F-077, F-078, F-079], flows: [FL-13, FL-14, FL-15, FL-16, FL-17], protocole: "PostgreSQL, TLS", sensible: true}
 ```
 
 ### Features et stockages sans flux
@@ -2163,7 +2192,7 @@ Les attaques que le design invite (étape 8 de la méthode, D-182) : pour chaque
 | DF-58, DF-59, DF-64, DF-65 | Vol des données de carte | L'appli et le serveur ne les voient jamais : le store les garde | D-092 |
 | Messages et conversations : DF-34 à DF-37, DF-50 à DF-53 | Lire la conversation d'un autre | Une conversation n'existe qu'entre deux amis ; droits vérifiés à chaque requête | NFR-X-7, D-082 |
 | DF-50 à DF-53 | Recevoir encore le direct après la fermeture de la session | La connexion WebSocket est fermée avec la session | NFR-X-9, D-189 |
-| DF-34 à DF-37, DF-50 à DF-53 | Un ami gêne : messages, identifications | Retirer un ami, bloquer un compte | D-186 |
+| DF-34 à DF-37, DF-50 à DF-53 | Un ami gêne : messages, identifications | Retirer un ami ou le bloquer depuis sa conversation (F-077, F-078) | D-186 |
 | Amitiés et comptes : DF-22 à DF-25, DF-46 à DF-49 | Demandes d'ami en masse, ou encore et encore après un refus | 25 demandes par jour ; bloquer un compte | NFR-X-24, D-186 |
 | DF-22 à DF-25 | Lister tous les comptes par la recherche de comptes | 15 recherches par minute ; l'identifiant (@) est public par choix | NFR-X-24, D-118 |
 | DF-46 à DF-49 | Passer pour un autre avec un identifiant presque pareil | Identifiant unique, en minuscules seulement | D-145 |
@@ -2197,7 +2226,7 @@ Les deux pointillés vers N-14 restent hors des flux DF (D-151, D-182) : ils ne 
 | La sauvegarde du téléphone emportait la session et la base de l'appli | D-183, NFR-X-22 |
 | Rien ne disait ce que le serveur note de chaque échange, ni combien de temps | D-184, NFR-X-23 |
 | Seuls les codes de connexion étaient limités | D-185, NFR-X-24 |
-| Aucun moyen de retirer un ami ni de bloquer un compte | D-186, à dessiner (F-034) |
+| Aucun moyen de retirer un ami ni de bloquer un compte | D-186, D-190 : F-077, F-078, F-079 |
 | Une preuve d'achat pouvait soutenir plusieurs comptes | D-187, TB-37 |
 | Une appli refaite peut envoyer un texte lisible | D-188, risque accepté |
 | Base, secrets, accès à la production, direct après fermeture de la session, adresse IP des rapports de plantage | D-189, NFR-X-25, NFR-X-26, NFR-X-9, NFR-X-5 |
@@ -2207,7 +2236,7 @@ Besoin d'audit : les journaux (NFR-X-23) notent chaque connexion, chaque « Déc
 
 ## Contrats de pages
 
-Un contrat par page, P-01 à P-30, dans le dépôt : `docs/pages/P-01.yaml` à `docs/pages/P-30.yaml`. Chacun liste les composants de sa page (C-xx) avec leur nom accessible (NFR-X-14), les colonnes qu'ils lisent et écrivent, les flux qui les portent, et les conditions pour apparaître ou être actifs. Un état de page (P-01.a…) est un état d'un composant de sa page. C'est la réponse au prompt 13 de la méthode, et aucun MANQUANT ne reste : ce qu'il a trouvé est réglé par D-152 à D-161, par les entités ajoutées aux flux DF-15, DF-17, DF-23, DF-25, DF-31, DF-33, DF-35, DF-37, DF-39, DF-41, DF-47 et DF-49, par F-019 ajoutée à DF-23 et DF-25, F-020 à DF-39 et DF-41, et F-063 et F-071 à DF-71 et DF-77.
+Un contrat par page, P-01 à P-32, dans le dépôt : `docs/pages/P-01.yaml` à `docs/pages/P-32.yaml`. Chacun liste les composants de sa page (C-xx) avec leur nom accessible (NFR-X-14), les colonnes qu'ils lisent et écrivent, les flux qui les portent, et les conditions pour apparaître ou être actifs. Un état de page (P-01.a…) est un état d'un composant de sa page. C'est la réponse au prompt 13 de la méthode, et aucun MANQUANT ne reste : ce qu'il a trouvé est réglé par D-152 à D-161, par les entités ajoutées aux flux DF-15, DF-17, DF-23, DF-25, DF-31, DF-33, DF-35, DF-37, DF-39, DF-41, DF-47 et DF-49, par F-019 ajoutée à DF-23 et DF-25, F-020 à DF-39 et DF-41, et F-063 et F-071 à DF-71 et DF-77.
 
 - Les contrats sont des fichiers YAML vérifiés à chaque pull request (checks L10 et B10) : ils sont écrits dans le dépôt, comme les modèles TLA+, et citent les flux et les décisions qu'ils suivent.
 - Le grisage (F-024) et le temps d'utilisation (F-073) ont un composant sur chaque page où ils jouent, même sans rien à toucher.
