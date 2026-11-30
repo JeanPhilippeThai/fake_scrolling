@@ -19,8 +19,10 @@ permissions:
   contents: read
 
 env:
-  TLA_TOOLS_VERSION: v1.8.0
-  TLA_TOOLS_SHA256: fdffef247f563ef6edbfd44958d2a82db79e7564e07cb673262d896353fa6713
+  # v1.7.4 is a stable release: its jar never changes. v1.8.0 is a pre-release rebuilt in place,
+  # so its checksum broke on 2026-11-28.
+  TLA_TOOLS_VERSION: v1.7.4
+  TLA_TOOLS_SHA256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
 
 jobs:
   tlc:
