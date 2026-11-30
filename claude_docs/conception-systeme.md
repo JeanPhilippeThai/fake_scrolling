@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 348, exported 2026-11-30 -->
+<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 354, exported 2026-11-30 -->
 # Conception système – Fake scrolling
 
 Nov 24, 2026 · @Jp
@@ -1040,15 +1040,15 @@ stateDiagram-v2
     state "Vue" as vue
     [*] --> non_vue : F-016, F-030, F-034, F-051
     non_vue --> vue : P-04 ouvert, F-022
-    non_vue --> [*] : like retiré, invitation répondue, post ou story effacé, F-063
-    vue --> [*] : like retiré, invitation répondue, post ou story effacé, F-063
+    non_vue --> [*] : like retiré, invitation répondue ou annulée, post ou story effacé, F-063, F-078
+    vue --> [*] : like retiré, invitation répondue ou annulée, post ou story effacé, F-063, F-078
 ```
 
 | Passage | Déclencheur | Effet et décisions |
 | --- | --- | --- |
 | → Non vue | Like d'un post (F-016, D-055), commentaire (F-030, D-056), demande d'ami (F-034, D-070), identification (F-051, D-061) | Compte dans la pastille de la cloche (F-022, D-106) |
 | Non vue → Vue | Ouverture du panneau P-04 (F-022) | Toutes les notifications du compte passent en vue ; la pastille disparaît (D-106) |
-| Non vue ou Vue → (supprimée) | Like retiré (F-016) ; invitation acceptée ou refusée (F-028, F-028.a, D-070) ou demande croisée (F-034, D-073) ; F-063 de l'auteur ou du destinataire (D-101) ; post ou story effacé, story finie comprise (FL-13, D-148) | La ligne disparaît de P-04 |
+| Non vue ou Vue → (supprimée) | Like retiré (F-016) ; invitation acceptée ou refusée (F-028, F-028.a, D-070) ou demande croisée (F-034, D-073) ; demande annulée par son auteur (F-034.a, D-191) ; blocage entre l'auteur et le destinataire, qui efface l'invitation et les likes, commentaires et identifications du compte bloqué avec leurs notifications (F-078, D-190) ; F-063 de l'auteur ou du destinataire (D-101) ; post ou story effacé, story finie comprise (FL-13, D-148) | La ligne disparaît de P-04 |
 
 ### SM-E-09 Relation d'amitié
 
@@ -1248,7 +1248,7 @@ Les exigences de toute l'appli (étape 7 de la méthode), chacune avec un nombre
 | ID | Exigence | Nombre ou test | Source |
 | --- | --- | --- | --- |
 | NFR-X-6 | Tous les échanges passent en HTTPS, TLS 1.2 ou plus ; aucune connexion en clair, sur iOS (App Transport Security sans exception) comme sur Android (trafic en clair interdit). | Lint de la configuration des deux applis ; la capture ne trouve aucune requête en clair. | Contrainte des plateformes |
-| NFR-X-7 | Le serveur vérifie les droits à chaque requête : un compte ne lit jamais un post, une story, une conversation ou un message hors de son audience ou de ses amitiés, ni rien après la fermeture de sa session ou la suppression de son compte. | Test d'autorisation de chaque point d'entrée avec un compte non ami, un ami hors « Amis proches », une session fermée et un compte supprimé : refus à chaque fois. | D-024, D-080, D-082, D-088, D-101 |
+| NFR-X-7 | Le serveur vérifie les droits à chaque requête : un compte ne lit jamais un post, une story, une conversation ou un message hors de son audience ou de ses amitiés, ni rien d'un compte qui l'a bloqué (D-186, D-190), ni rien après la fermeture de sa session ou la suppression de son compte. | Test d'autorisation de chaque point d'entrée avec un compte non ami, un compte bloqué, un ami hors « Amis proches », une session fermée et un compte supprimé : refus à chaque fois. | D-024, D-080, D-082, D-088, D-101, D-186, D-190 |
 | NFR-X-8 | Le code de connexion a 6 chiffres, vaut 10 min et ne marche plus après 5 essais faux ; un nouveau code se demande après 30 s et remplace le précédent. Un code ne sert qu'une fois et se compare en temps constant. | Tests du serveur : code accepté à 9 min 59 s, refusé à 10 min ; le bon code est refusé au 6e essai après 5 faux ; après un renvoi, l'ancien code est refusé. | FL-01, F-008, D-127, D-131, D-178 |
 | NFR-X-9 | La session est gardée dans le stockage sécurisé du téléphone (Trousseau sur iOS, Keystore sur Android), jamais en clair ; le serveur la refuse dès l'échange suivant une déconnexion ou une suppression du compte, et ferme aussitôt sa connexion WebSocket (D-189). | Revue du code de stockage ; test du serveur : une session fermée ou d'un compte supprimé reçoit un refus et l'appli ouvre P-01. | D-053, D-101, contrainte des plateformes |
 | NFR-X-18 | Les codes de connexion sont limités : 5 envois par heure pour une adresse, 10 pour un téléphone, 30 pour une adresse IP ; après 10 codes faux de suite pour une adresse, elle attend 15 min, puis 1 h, puis 24 h. Le serveur ne garde pour cela que des empreintes, 24 h au plus. | Tests du serveur : le 6e envoi de l'heure à une adresse est refusé, comme le 11e d'un téléphone et le 31e d'une adresse IP ; après 10 codes faux, le bon code est refusé pendant 15 min, accepté après ; 24 h après, la table des compteurs n'a plus de ligne pour cette adresse. | D-179 |

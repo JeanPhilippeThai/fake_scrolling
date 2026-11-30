@@ -1,9 +1,9 @@
-<!-- Source: https://claude.ai/artifact/JrVRgnJKXnwGC28FuPVUwz, tab "Tab 1", rev 182, exported 2026-11-30 -->
+<!-- Source: https://claude.ai/artifact/JrVRgnJKXnwGC28FuPVUwz, tab "Tab 1", rev 183, exported 2026-11-30 -->
 # Fake scrolling — inventaire des écrans
 
 Nov 15, 2026 · @Jp
 
-Le design compte 32 écrans, de P-01 à P-32, plus 70 états de page dessinés à part (D-040, D-041). Ils suivent l'ordre du parcours : connexion, Accueil, Messages, Nouveau post, Recherche, Profil. Les panneaux de la création d'un post, ajoutés ensuite, sont à la fin (P-24 à P-26), suivis de l'inscription (P-27), du panneau Amis proches (P-28), de la page « Mise à jour requise » (P-29), du post ouvert depuis Messages (P-30), du panneau Retirer ou bloquer (P-31) et de la page Comptes bloqués (P-32).
+Le design compte 32 écrans, de P-01 à P-32, plus 71 états de page dessinés à part (D-040, D-041). Ils suivent l'ordre du parcours : connexion, Accueil, Messages, Nouveau post, Recherche, Profil. Les panneaux de la création d'un post, ajoutés ensuite, sont à la fin (P-24 à P-26), suivis de l'inscription (P-27), du panneau Amis proches (P-28), de la page « Mise à jour requise » (P-29), du post ouvert depuis Messages (P-30), du panneau Retirer ou bloquer (P-31) et de la page Comptes bloqués (P-32).
 
 - **Écran** : toute vue distincte, y compris un panneau qui se superpose à une autre page (notifications, commentaires, options…).
 - **Pas de regroupement** : un même élément présent sur plusieurs pages (menu du bas, grisage) est relisté sur chacune.

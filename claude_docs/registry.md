@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 620, exported 2026-11-30 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 621, exported 2026-11-30 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -1273,7 +1273,7 @@ features:
 
   - id: F-052
     nom: Rechercher des posts
-    description: Le téléphone change la saisie en une graine et n'envoie que la graine ; jusqu'à 18 posts visibles, les plus proches de cette graine, s'affichent (D-088, D-139).
+    description: Le téléphone change la saisie en une graine et n'envoie que la graine ; jusqu'à 18 posts visibles, les plus proches de cette graine, s'affichent (D-088, D-139). Les posts d'un compte qui a bloqué le compte connecté n'y sont jamais (D-190).
     pages: [P-14, P-15, P-15.a, P-15.b, P-15.c]
     plateformes: [mobile]
     acces: [R-02]

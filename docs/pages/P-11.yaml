@@ -97,7 +97,7 @@ composants:
     questions_ouvertes: []
   # C-11-09 à C-11-11 : ajoutés par D-190 et D-191
   - id: C-11-09
-    nom_accessible: "Demandé"
+    nom_accessible: "Demandé, toucher pour annuler la demande"
     type: bouton
     feature: F-034.a
     lit: [TB-15.statut]

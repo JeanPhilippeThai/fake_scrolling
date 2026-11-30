@@ -6,7 +6,7 @@ entree:
   conditions: ["SM-E-02 Session ouverte", "ouvert depuis « Comptes bloqués » de P-21 (C-21-10)"]
 composants:
   - id: C-32-01
-    nom_accessible: Revenir à Mon compte
+    nom_accessible: Retour
     type: bouton
     feature: F-005
     lit: []
