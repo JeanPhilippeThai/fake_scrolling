@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 617, exported 2026-11-30 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 620, exported 2026-11-30 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -176,7 +176,7 @@ pages:
   - id: P-09
     nom: Messages — conversation
     plateforme: mobile
-    features: [F-005, F-024, F-036, F-038, F-039, F-040, F-041, F-042, F-073, F-075, F-077, F-078]
+    features: [F-005, F-024, F-036, F-038, F-039, F-040, F-041, F-042, F-073, F-075, F-078]
   - id: P-09.a
     nom: 'Conversation : chargement'
     plateforme: mobile
@@ -212,7 +212,7 @@ pages:
   - id: P-11
     nom: Messages — Ajouter un ami
     plateforme: mobile
-    features: [F-005, F-024, F-034, F-034.a, F-043, F-073, F-077, F-078]
+    features: [F-005, F-024, F-034, F-034.a, F-043, F-073, F-078]
   - id: P-11.a
     nom: 'Recherche de comptes : chargement'
     plateforme: mobile
@@ -1627,7 +1627,7 @@ features:
   - id: F-077
     nom: Retirer un ami
     description: '« ⋯ » en haut de la conversation (P-09) ou sur un ami trouvé dans P-11, puis « Retirer de mes amis » dans le panneau P-31 et sa confirmation : l''amitié et la conversation sont effacées chez les deux, sans prévenir l''autre ; likes, commentaires et identifications restent (D-186, D-190).'
-    pages: [P-09, P-11, P-31, P-31.a]
+    pages: [P-31, P-31.a]
     plateformes: [mobile]
     acces: [R-02]
     variantes: []

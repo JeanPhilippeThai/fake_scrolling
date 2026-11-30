@@ -357,7 +357,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #2F4F
             <h3 id="act-confirm-title" style="margin: 0; font-size: 19px; font-weight: 600">{{act.title}}</h3>
             <p id="act-confirm-desc" style="margin: 0; font-size: 15px; line-height: 1.5; color: #5E5E5B">{{act.desc}}</p>
             <button type="button" onClick="{{act.confirm}}" aria-label="{{act.ctaAria}}" style="min-height: 48px; border: 0; border-radius: 12px; background: #B42318; color: #FFFFFF; font: 600 16px 'IBM Plex Sans', sans-serif; cursor: pointer">{{act.cta}}</button>
-            <button type="button" onClick="{{closeAct}}" style="min-height: 48px; border: 1px solid #DEDEDA; border-radius: 12px; background: #FFFFFF; color: #1C1C1C; font: 600 16px 'IBM Plex Sans', sans-serif; cursor: pointer">Annuler</button>
+            <button type="button" onClick="{{closeAct}}" aria-label="{{act.cancelAria}}" style="min-height: 48px; border: 1px solid #DEDEDA; border-radius: 12px; background: #FFFFFF; color: #1C1C1C; font: 600 16px 'IBM Plex Sans', sans-serif; cursor: pointer">Annuler</button>
           </div>
         </div>
       </sc-if>
@@ -736,7 +736,8 @@ class Component extends DCLogic {
           ? 'Votre discussion sera effacée pour vous deux. ' + w.first + ' n’en sera pas prévenu·e.'
           : 'Ce compte ne pourra plus te trouver, ni te demander en ami, ni voir tes posts et tes stories.' + (w.friend ? ' Votre amitié et votre discussion seront effacées.' : '') + ' Il n’en sera pas prévenu.',
         cta: a.kind === 'remove' ? 'Retirer' : 'Bloquer',
-        ctaAria: a.kind === 'remove' ? 'Retirer ' + w.first : 'Bloquer ' + w.handle
+        ctaAria: a.kind === 'remove' ? 'Retirer ' + w.first : 'Bloquer ' + w.handle,
+        cancelAria: a.kind === 'remove' ? 'Annuler le retrait' : 'Annuler le blocage'
       };
     }
     return {

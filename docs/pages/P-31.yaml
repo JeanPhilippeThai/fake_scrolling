@@ -72,13 +72,13 @@ composants:
     etats: [normal, "envoi : anneau, désactivé", "fait : le panneau se ferme ; depuis P-09, P-08 sans la conversation ; dans P-11, « Bloqué » (D-190)", "échec (P-31.a) : « Le blocage n’a pas abouti. Vérifie ta connexion et réessaie. », la fenêtre reste ouverte"]
     questions_ouvertes: []
   - id: C-31-07
-    nom_accessible: "Annuler"
+    nom_accessible: "Annuler <le retrait ou le blocage>"
     type: bouton
     feature: F-027
     lit: []
     ecrit: []
     flux: []
-    visible_si: ["fenêtre de confirmation ouverte"]
+    visible_si: ["C-31-02 ou C-31-03 touché : fenêtre de confirmation ouverte"]
     actif_si: []
     etats: ["ferme la fenêtre et le panneau, rien n'est effacé"]
     questions_ouvertes: []

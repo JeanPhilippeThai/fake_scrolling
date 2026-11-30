@@ -4,11 +4,11 @@ Compared on 2026-11-30. The docs now describe removing a friend, blocking and un
 
 ## Docs
 
-### Registre canonique – Fake scrolling (`registry.md`, rev 590 -> 617)
+### Registre canonique – Fake scrolling (`registry.md`, rev 590 -> 620)
 - **D-190** « Retirer un ami, bloquer, débloquer : où et comment » : « ⋯ » in the conversation (P-09) and on each account found (P-11) opens the panel P-31, with a confirmation; the other account is never told; blocking erases the blocked account's likes and comments on the person's posts, the tags between them and the pending requests; removing a friend keeps them; the blocked account sees the person as if gone; « Bloqué » greyed in the blocker's search; unblocking from « Comptes bloqués » (P-32), without confirmation, friendship not restored.
 - **D-191** « Annuler une demande d'ami » : a tap on « Demandé » cancels the request and the recipient's invitation, without telling them; failure P-11.e.
 - **D-192**: prompt 9 on the redraw, lists the new IDs.
-- New features **F-077** Retirer un ami, **F-078** Bloquer un compte, **F-079** Débloquer un compte; new variant **F-034.a** (cancel a request).
+- New features **F-077** Retirer un ami (on the panel P-31 only: the « ⋯ » of P-09 and P-11 belongs to F-078), **F-078** Bloquer un compte, **F-079** Débloquer un compte; new variant **F-034.a** (cancel a request).
 - New pages **P-31** « Messages — panneau Retirer ou bloquer » (state P-31.a) and **P-32** « Comptes bloqués » (states P-32.a to P-32.d); new state **P-11.e** « Annulation de la demande : erreur ».
 - **F-034**: no longer flagged `design_a_mettre_a_jour`; its five open questions are settled; « Demandé » is now tappable.
 - **F-043**: an account that blocked the signed-in one is not found; « Bloqué » shown for an account one blocked; its open question on blocked accounts is narrowed to private accounts.
