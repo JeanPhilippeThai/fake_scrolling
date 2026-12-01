@@ -6,7 +6,7 @@ entree:
   conditions: ["le serveur refuse la version de l'appli dans sa réponse à un appel de l'API (D-141, F-074)"]
 composants:
   - id: C-29-01
-    nom_accessible: Logo de l'appli
+    nom_accessible: Logo de l’appli
     type: image
     feature: F-002
     lit: [TB-29.theme_icone]

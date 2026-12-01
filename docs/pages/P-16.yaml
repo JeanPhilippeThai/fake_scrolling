@@ -152,7 +152,7 @@ composants:
     etats: ["nom « Enregistré dans « <collection> » » ou « Retiré de « <collection> » »", "nom « Lien copié. », « Partagé. » ou « Envoyé à <pseudo>. » (F-019)", "visible 2 s ; un nom par message (D-194)"]
     questions_ouvertes: []
   - id: C-16-14
-    nom_accessible: "Grisage de l'appli"
+    nom_accessible: "Grisage de l’appli"
     type: minuteur
     feature: F-024
     lit: [TB-22.duree_cycle_s, TB-22.temps_cycle_s, TB-22.cycles_ecoules, TB-31.duree_cycle_s, TB-31.temps_cycle_s, TB-31.cycles_ecoules]
@@ -219,7 +219,7 @@ composants:
     questions_ouvertes: []
   # Ajouté hors inventaire : F-073 est une tâche de fond sans élément visible ; ce composant lui donne sa place sur la page.
   - id: C-16-20
-    nom_accessible: "Temps d'utilisation"
+    nom_accessible: "Temps d’utilisation"
     type: minuteur
     feature: F-073
     lit: [TB-30.ecart_ms]

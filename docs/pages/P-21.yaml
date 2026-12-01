@@ -58,7 +58,7 @@ composants:
     flux: [DF-46, DF-48, DF-83, DF-75, DF-81, DF-71, DF-77]
     visible_si: ["C-21-04 touché : fenêtre « Supprimer ton compte ? » ouverte"]
     actif_si: []
-    etats: [normal, "déverrouillage du téléphone annulé ou raté : la fenêtre reste ouverte, rien n'est effacé (D-176)", "compte supprimé : « Compte supprimé » et « Merci d'être passé·e. » 2 s, puis P-01 (D-069)", "échec (P-21.a) : « Réessayer »"]
+    etats: [normal, "déverrouillage du téléphone annulé ou raté : la fenêtre reste ouverte, rien n'est effacé (D-176)", "compte supprimé : « Compte supprimé » et « Merci d’être passé·e. » 2 s, puis P-01 (D-069)", "échec (P-21.a) : nom « Réessayer »"]
     questions_ouvertes: []
   - id: C-21-06
     nom_accessible: Annuler
@@ -105,7 +105,7 @@ composants:
     flux: [DF-10, DF-12, DF-83, DF-75, DF-81, DF-71, DF-77]
     visible_si: []
     actif_si: []
-    etats: ["sans confirmation : un tap ouvre P-01 (D-174)", "échec (P-21.b) : « La déconnexion n'a pas abouti. Vérifie ta connexion et réessaie. », le bouton reste actif"]
+    etats: ["sans confirmation : un tap ouvre P-01 (D-174)", "échec (P-21.b) : « La déconnexion n’a pas abouti. Vérifie ta connexion et réessaie. », le bouton reste actif"]
     questions_ouvertes: []
   # C-21-10 : sous l'identifiant (C-21-02), ajouté par D-190
   - id: C-21-10

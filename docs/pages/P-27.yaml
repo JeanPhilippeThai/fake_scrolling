@@ -58,7 +58,7 @@ composants:
     flux: [DF-10, DF-11, DF-12, DF-13, DF-83, DF-84, DF-75, DF-81]
     visible_si: []
     actif_si: ["C-27-03 et C-27-04 remplis"]
-    etats: [désactivé, actif, "envoi (P-27.a)", "erreur (P-27.b) : « Réessayer », saisies gardées", "inscription oubliée par le serveur après 1 h (FL-16) : P-27.c, « Ton inscription a expiré. Reconnecte-toi pour la finir. » et C-27-07 (D-154)"]
+    etats: [désactivé, actif, "envoi (P-27.a) : nom « Création du compte… » (D-194)", "erreur (P-27.b) : nom « Réessayer », saisies gardées", "inscription oubliée par le serveur après 1 h (FL-16) : P-27.c, « Ton inscription a expiré. Reconnecte-toi pour la finir. » et C-27-07 (D-154)"]
     questions_ouvertes: []
   - id: C-27-07
     nom_accessible: Me reconnecter

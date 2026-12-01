@@ -91,7 +91,7 @@ composants:
     flux: [DF-14, DF-16, DF-15, DF-17, DF-83, DF-84]
     visible_si: ["F-068 : destination Fil d'actualité"]
     actif_si: []
-    etats: [normal, "publication en cours (P-13.a)", "transformation (P-13.c)", "erreur (P-13.b)", "succès : toast « Post publié. » (P-03.d)"]
+    etats: [normal, "publication en cours (P-13.a) : nom « Publication… » (D-194)", "transformation (P-13.c) : nom « Publication… »", "erreur (P-13.b)", "succès : toast « Post publié. » (P-03.d)"]
     questions_ouvertes: []
   - id: C-13-09
     nom_accessible: Réessayer
@@ -105,7 +105,7 @@ composants:
     etats: [normal]
     questions_ouvertes: []
   - id: C-13-10
-    nom_accessible: Grisage de l'appli
+    nom_accessible: Grisage de l’appli
     type: barre
     feature: F-024
     lit: [TB-22.duree_cycle_s, TB-22.temps_cycle_s, TB-22.cycles_ecoules, TB-31.duree_cycle_s, TB-31.temps_cycle_s, TB-31.cycles_ecoules]
@@ -135,5 +135,5 @@ composants:
     flux: [DF-14, DF-16, DF-15, DF-17, DF-83, DF-84]
     visible_si: ["F-068 : destination Story"]
     actif_si: []
-    etats: [normal, "publication en cours (P-13.a)", "transformation (P-13.c)", "erreur (P-13.b)", "succès : toast « Story publiée. » (P-08.b)"]
+    etats: [normal, "publication en cours (P-13.a) : nom « Publication… » (D-194)", "transformation (P-13.c) : nom « Publication… »", "erreur (P-13.b)", "succès : toast « Story publiée. » (P-08.b)"]
     questions_ouvertes: []

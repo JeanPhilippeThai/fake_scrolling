@@ -39,7 +39,7 @@ composants:
     etats: ["Aucun ami proche", "1 ami proche", "N amis proches"]
     questions_ouvertes: []
   - id: C-26-04
-    nom_accessible: Grisage de l'appli
+    nom_accessible: Grisage de l’appli
     type: barre
     feature: F-024
     lit: [TB-22.duree_cycle_s, TB-22.temps_cycle_s, TB-22.cycles_ecoules, TB-31.duree_cycle_s, TB-31.temps_cycle_s, TB-31.cycles_ecoules]

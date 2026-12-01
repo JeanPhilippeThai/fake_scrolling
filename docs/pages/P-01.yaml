@@ -6,7 +6,7 @@ entree:
   conditions: ["SM-E-02 Déconnecté"]
 composants:
   - id: C-01-01
-    nom_accessible: Logo de l'appli
+    nom_accessible: Logo de l’appli
     type: image
     feature: F-002
     lit: [TB-29.theme_icone]
@@ -61,7 +61,7 @@ composants:
     etats: [désactivé, actif, "envoi (P-01.d) : nom « Envoi du code… » (D-194)", "erreur d'envoi (P-01.e) : nom « Réessayer »", "trop de demandes (P-01.f) : désactivé, « Trop de demandes. Réessaie dans 15 min. » (D-179)"]
     questions_ouvertes: []
   - id: C-01-06
-    nom_accessible: "Pas de mot de passe : on t'envoie un code par e-mail."
+    nom_accessible: "Pas de mot de passe : on t’envoie un code par e-mail."
     type: texte
     feature: F-004
     lit: []
