@@ -82,7 +82,7 @@ composants:
     flux: [DF-18, DF-20, DF-19, DF-21, DF-83, DF-84, DF-73, DF-79]
     visible_si: []
     actif_si: []
-    etats: ["photo voilée de blanc", "numéros 1 à 10 en multiple, photos et vidéos mêlées (D-167)", "vidéo : sa durée sur la vignette (D-165)", "vidéo de plus d'1 min voilée, non choisie (D-169)", "galerie vide (P-12.a)", "accès refusé (P-12.b)"]
+    etats: ["photo voilée de blanc", "numéros 1 à 10 en multiple, photos et vidéos mêlées (D-167)", "vidéo : sa durée sur la vignette (D-165)", "vidéo de plus d'1 min voilée, non choisie (D-169)", "galerie vide (P-12.a)", "accès refusé (P-12.b ; sur Android P-12.c, D-199)"]
     questions_ouvertes: []
   - id: C-12-08
     nom_accessible: Suivant
@@ -124,9 +124,9 @@ composants:
     lit: []
     ecrit: []
     flux: []
-    visible_si: ["F-044 : accès aux photos refusé par le téléphone (P-12.b, D-034)"]
+    visible_si: ["F-044 : accès aux photos refusé par le téléphone (P-12.b, D-034 ; sur Android P-12.c, D-199)"]
     actif_si: []
-    etats: [normal]
+    etats: [normal, "sur Android (P-12.c) : nom « Ouvrir les paramètres » (D-199)"]
     questions_ouvertes: []
   - id: C-12-12
     nom_accessible:   # rien à l'écran : le temps passé appli ouverte est compté sans élément visible

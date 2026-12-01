@@ -1,16 +1,18 @@
 # Design and docs: newest vs current
 
-Compared on 2026-12-01. The registry gains two decisions that complete D-194: D-195 (durations whose unit changes) and D-196 (curly apostrophes in the contracts). NFR-X-14 now cites them. The design and the inventory are unchanged.
+Compared on 2026-12-01. Android phones get their own version of a screen only where the app's own words differ: P-12.c says « paramètres » where the iPhone says « réglages » (D-199). D-197 to D-200 record how Android and iPhone share the mobile design. The design was drawn in the repo and is not part of this import.
 
 ## Docs
 
-### Registre canonique – Fake scrolling (`registry.md`, rev 623 -> 624)
-- **D-195 added**: « Durée dont l'unité change, dans un nom lu ». A duration shown with a changing unit (« 42 min », « 1 h 05 », « 12:34 ») is spoken as shown and written `<durée>` in the contract (« <durée> passées ici », « encore <durée> »). A number with a fixed unit stays `<n>` (D-194). Cites D-143, D-194.
-- **D-196 added**: « Apostrophe des noms lus et des textes cités dans les contrats ». The spoken names and screen texts quoted in the page contracts use the typographic apostrophe ’, as the design does (« on t’envoie un code par e-mail. », « Plus d’options pour <pseudo> »). Cites D-143, D-193, D-194.
+### Registre canonique – Fake scrolling (`registry.md`, rev 624 -> 628)
+- **D-197 added**: iOS and Android keep one mobile design. A page gets an Android version only where the app's own words or behavior differ. System windows are not drawn; on Android these are the Google account chooser, the Apple page in the browser, the Google Play payment sheet, the share sheet, the photo-access request, the fingerprint or code unlock, and Google Play for updates.
+- **D-198 added**: « Continuer avec Apple » stays on P-01 under Android, signing in through a browser page.
+- **D-199 added**: on Android, the photo-access-refused state says « …dans les paramètres du téléphone. » with « Ouvrir les paramètres »: new page P-12.c.
+- **D-200 added**: Android's back gesture does what the page's back arrow, « Annuler » or « Fermer » does. On a main page without one, it returns to the feed; on the feed and on P-29, it leaves the app.
+- **P-12.c added** (Accès aux photos refusé (Android), F-044); F-044 lists it in `pages` and `etats_ui`.
 
-### Conception système – Fake scrolling (`conception-systeme.md`, rev 356 -> 357)
-- **NFR-X-14**: its sources now read « D-130, D-193, D-194, D-195, D-196, méthode (verification.md) ».
+### Fake scrolling — inventaire des écrans (`inventaire-des-ecrans.md`, rev 183 -> 184)
+- New row P-12.c, drawn in `Etat-P12-galerie-acces-refuse-android.dc.html`.
 
-## Unchanged
-
-Design canvas `fake-scrolling-app` (81 files); `inventaire-des-ecrans.md` (rev 183).
+### Conception système – Fake scrolling (`conception-systeme.md`, rev 357 -> 358)
+- FL-03's « Accès aux photos refusé » row adds « sur Android, P-12.c : « Ouvrir les paramètres » (D-199) ».

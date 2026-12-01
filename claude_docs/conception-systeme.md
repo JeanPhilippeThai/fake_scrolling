@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 357, exported 2026-12-01 -->
+<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 358, exported 2026-12-01 -->
 # Conception système – Fake scrolling
 
 Nov 24, 2026 · @Jp
@@ -180,7 +180,7 @@ Suite simple : P-03 → F-026 → P-12 → F-044 → P-13 → F-047 → (P-24 F-
 | Où | Cas | Suite |
 | --- | --- | --- |
 | P-12 | Galerie vide | P-12.a : « Ouvrir l'appareil photo » (F-046.a, D-033, D-047) |
-| P-12 | Accès aux photos refusé | P-12.b : « Ouvrir les réglages » du téléphone (F-044, D-034) |
+| P-12 | Accès aux photos refusé | P-12.b : « Ouvrir les réglages » du téléphone (F-044, D-034) ; sur Android, P-12.c : « Ouvrir les paramètres » (D-199) |
 | P-12 | Prise de vue refusée ou annulée | Non dessinée (questions ouvertes de F-046) |
 | P-12 | Sélection simple ou multiple | Une photo, ou jusqu'à 10 numérotées (F-044) |
 | P-12 | « Suivant » | Toujours actif : une photo au moins est choisie |
