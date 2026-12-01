@@ -9,5 +9,6 @@ promote-newest-claude-files
 publish-claude-design
 registry-db
 tackle-first-docs-prompt
+tackle-next-build-task
 test-code-conformity
 what-are-the-next-docs-prompts

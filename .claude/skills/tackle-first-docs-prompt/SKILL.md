@@ -21,7 +21,7 @@ Rebuilding reruns every doc test, which is slow: rebuild only when the list is o
 
 If it is outdated, follow `.claude/skills/what-are-the-next-docs-prompts/SKILL.md`, then read the new list. If not, say in one line why the list is still current.
 
-If the list says "The docs are clean", give the owner that line as it is: steps 1 to 8 are done, and step 9, Walking skeleton, comes next, outside this skill. Then stop.
+If the list says "The docs are clean", give the owner that line as it is: steps 1 to 8 are done, and step 9, Walking skeleton, comes next, with `tackle-next-build-task`. Then stop.
 
 ## 2. Take the first item
 

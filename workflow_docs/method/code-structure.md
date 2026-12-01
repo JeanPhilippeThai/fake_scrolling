@@ -1,6 +1,6 @@
 # Code structure
 
-Part of [the method](../method.md). Snapshot of the "Code structure" tab of the Claude Doc ["Building apps with Claude: the method"](https://claude.ai/artifact/CNNN4eUxaLSfQh2ohtNAP4), revision 17, taken on 2026-11-26.
+Part of [the method](../method.md). Snapshot of the "Code structure" tab of the Claude Doc ["Building apps with Claude: the method"](https://claude.ai/artifact/CNNN4eUxaLSfQh2ohtNAP4), revision 18, taken on 2026-12-01.
 
 How the code is laid out (set up in step 9, the walking skeleton, on the stack decided in step 8) and the rules every agent follows when it writes code. Read this part before touching code.
 
@@ -37,7 +37,7 @@ flowchart TB
 
 A feature's spec lives in `docs/features/F-012-apply-coupon.md`, where both its UI folder and its server folder can point to it.
 
-A feature's visible tests sit in its folders; its hidden tests (see [Verification](verification.md#tests-claude-cannot-game)) sit outside this repo, in a private repo the builder's sessions cannot read, which CI checks out.
+A feature's visible tests sit in its folders; its hidden tests (see [Verification](verification.md#tests-claude-cannot-game)) sit outside this repo, in a private repo the builder cannot read, which CI checks out.
 
 `ui/client/` and `ui/primitives/` are the app framework: written once, with navigation, rendering and IPC, and every feature plugs into them. A change to them is its own task and pull request.
 
