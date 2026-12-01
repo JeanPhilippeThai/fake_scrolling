@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 621, exported 2026-11-30 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 622, exported 2026-12-01 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -2919,6 +2919,12 @@ decisions:
     choix: 'Le design montre D-186, D-190 et D-191 : le « ⋯ » de P-09 et des lignes de P-11, le panneau P-31 et sa confirmation, « Demandé » actif et « Bloqué » sur P-11 (Chat.dc.html), la ligne « Comptes bloqués » de P-21 et la page P-32 (Profile.dc.html), et les états P-11.e, P-31.a, P-32.a à P-32.d, chacun dans son artboard. Nouveaux IDs : pages P-31 et P-32, états P-11.e, P-31.a, P-32.a à P-32.d, features F-077, F-078, F-079, variante F-034.a. E-09 et SM-E-09 gagnent l''état Bloquée, TB-15.statut la valeur « bloquee » ; F-077 à F-079 passent par le groupe « Amis et notifications » de l''API (DF-22 à DF-25) ; les contrats de P-09, P-11 et P-21 changent, P-31 et P-32 ont le leur. Ni table ni flux nouveau. F-034 ne porte plus design_a_mettre_a_jour.'
     raison: 'Le design correspond au registre (prompt 9).'
     impacte: [F-034, F-077, F-078, F-079, P-09, P-11, P-21, P-31, P-32, E-09, TB-15]
+
+  - id: D-193
+    sujet: 'Nom lu par le lecteur d''écran : celui du contrat de page'
+    choix: 'Le lecteur d''écran (VoiceOver, TalkBack) dit le nom_accessible du contrat de la page (NFR-X-14), par exemple « Liker le post » pour le cœur sous un post. Les aria-label du design sont des brouillons : ils ne sont ni tenus à jour ni redessinés pour suivre les contrats. Un élément qui montre des mots à l''écran a un nom qui contient ces mots, par exemple « Ajouter un ami pour discuter » pour le bouton « Ajouter un ami ». Le check L10-10 compare donc aux contrats le seul texte visible du design, pas ses aria-label ; un élément sans texte visible (icône, image, liste, grisage, temps d''utilisation) garde le nom de son contrat. Le design ne change pas.'
+    raison: 'Choix du propriétaire : un seul endroit fixe le nom que l''appli fait lire et que les tests cherchent (D-143), sans redessiner les libellés cachés du design.'
+    impacte: [D-130, D-143]
 
 ids_retires:
   - {id: F-013, decision: D-002}
