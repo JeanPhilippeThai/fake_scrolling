@@ -25,7 +25,7 @@ composants:
     flux: [DF-54, DF-55, DF-60, DF-61, DF-10, DF-11, DF-12, DF-13, DF-83, DF-84, DF-75, DF-76, DF-81, DF-82, DF-66]
     visible_si: []
     actif_si: []
-    etats: [normal, "chargement (P-01.a)", "erreur (P-01.b)"]
+    etats: [normal, "chargement (P-01.a) : nom « Connexion avec Google… » (D-194)", "erreur (P-01.b)"]
     questions_ouvertes: []
   - id: C-01-03
     nom_accessible: Continuer avec Apple
@@ -58,10 +58,10 @@ composants:
     flux: [DF-10, DF-11, DF-12, DF-13, DF-83, DF-84, DF-66, DF-75, DF-76, DF-81, DF-82]
     visible_si: []
     actif_si: ["adresse de C-01-04 valide pour TB-03.adresse_email"]
-    etats: [désactivé, actif, "envoi (P-01.d)", "erreur d'envoi (P-01.e) : « Réessayer »", "trop de demandes (P-01.f) : désactivé, « Trop de demandes. Réessaie dans 15 min. » (D-179)"]
+    etats: [désactivé, actif, "envoi (P-01.d) : nom « Envoi du code… » (D-194)", "erreur d'envoi (P-01.e) : nom « Réessayer »", "trop de demandes (P-01.f) : désactivé, « Trop de demandes. Réessaie dans 15 min. » (D-179)"]
     questions_ouvertes: []
   - id: C-01-06
-    nom_accessible: Pas de mot de passe, un code par e-mail
+    nom_accessible: "Pas de mot de passe : on t'envoie un code par e-mail."
     type: texte
     feature: F-004
     lit: []

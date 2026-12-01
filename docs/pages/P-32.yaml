@@ -17,7 +17,7 @@ composants:
     etats: [normal]
     questions_ouvertes: []
   - id: C-32-02
-    nom_accessible: Ce que fait un blocage
+    nom_accessible: "Ils ne peuvent pas te trouver, te demander en ami ni voir tes posts et tes stories. Ils ne savent pas que tu les as bloqués."
     type: texte
     feature: F-079
     lit: []   # texte fixe

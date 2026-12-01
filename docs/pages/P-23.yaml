@@ -28,7 +28,7 @@ composants:
     etats: ["thème Noir", "thème Orange", "thème Rouge"]
     questions_ouvertes: []
   - id: C-23-03
-    nom_accessible: Thème de l'icône
+    nom_accessible: "Thème <Noir, Orange ou Rouge>"
     type: case
     feature: F-066
     lit: [TB-29.theme_icone]

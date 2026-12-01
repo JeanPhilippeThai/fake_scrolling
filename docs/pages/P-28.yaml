@@ -17,7 +17,7 @@ composants:
     etats: [normal]   # tap sur le fond assombri : même effet ; rouvre P-26
     questions_ouvertes: []
   - id: C-28-02
-    nom_accessible: Explication des amis proches
+    nom_accessible: "Coche les amis qui voient ce que tu publies pour « Amis proches »."
     type: texte
     feature: F-072
     lit: []   # texte fixe

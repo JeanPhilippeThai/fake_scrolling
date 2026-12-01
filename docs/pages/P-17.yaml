@@ -50,7 +50,7 @@ composants:
     etats: [normal]
     questions_ouvertes: []
   - id: C-17-05
-    nom_accessible: Compteurs du profil
+    nom_accessible: "<n> posts, <n> amis, <n> likes"
     type: texte
     feature: F-057
     lit: [TB-06.auteur_id, TB-15.statut, TB-15.demandeur_id, TB-15.destinataire_id, TB-09.post_id]   # comptés à la demande (D-144) ; les likes sont ceux reçus sur ses posts (D-159)
@@ -83,7 +83,7 @@ composants:
     etats: [floutée, "nette environ 1 s après un changement, sur ce téléphone, puis art généré (D-091)"]
     questions_ouvertes: []
   - id: C-17-08
-    nom_accessible: État du minuteur
+    nom_accessible: "Cycle <n>/10, <n> % de gris, encore <durée>"
     type: texte
     feature: F-059
     lit: [TB-22.duree_cycle_s, TB-22.temps_cycle_s, TB-22.cycles_ecoules]   # cycle sur 10, % de gris, temps restant
@@ -91,7 +91,7 @@ composants:
     flux: [DF-27, DF-29, DF-84]
     visible_si: []
     actif_si: []
-    etats: [normal, "SM-E-14 Noir et blanc : « Noir et blanc. Réinitialise pour retrouver les couleurs. »"]
+    etats: [normal, "SM-E-14 Noir et blanc : nom « Noir et blanc. Réinitialise pour retrouver les couleurs. » (D-194)"]
     questions_ouvertes: []
   - id: C-17-09
     nom_accessible: Avancement des cycles

@@ -72,7 +72,7 @@ composants:
     etats: ["ouvre P-01 (D-164)"]
     questions_ouvertes: []
   - id: C-27-06
-    nom_accessible: Photo et description plus tard
+    nom_accessible: "Photo et description : plus tard, depuis ton profil."
     type: texte
     feature: F-070
     lit: []

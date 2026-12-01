@@ -212,7 +212,7 @@ composants:
     flux: [DF-15, DF-17, DF-84]
     visible_si: ["TB-06.legende de plus d'environ 80 caractères"]
     actif_si: []
-    etats: [repliée (« plus »), dépliée (« moins »)]
+    etats: ["repliée : nom « plus »", "dépliée : nom « moins » (D-194)"]
     questions_ouvertes: []
   - id: C-03-20
     nom_accessible: Notifications
@@ -234,7 +234,7 @@ composants:
     flux: [DF-15, DF-17, DF-84]
     visible_si: []
     actif_si: []
-    etats: ["Envoyé à …", "Lien copié.", "Partagé.", "Enregistré dans … ou Retiré de … (F-018)", visible 2 s]
+    etats: ["nom « Envoyé à <pseudo>. »", "nom « Lien copié. »", "nom « Partagé. »", "nom « Enregistré dans « <collection> » » ou « Retiré de « <collection> » » (F-018)", "visible 2 s ; un nom par message (D-194)"]
     questions_ouvertes: []
   - id: C-03-22
     nom_accessible: Grisage de l'appli

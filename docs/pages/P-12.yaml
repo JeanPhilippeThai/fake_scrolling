@@ -50,7 +50,7 @@ composants:
     visible_si: []
     actif_si: []
     etats: [sans effet]
-    questions_ouvertes: ["Le bouton montre le nom de l'album ouvert (« Récents ») : son nom accessible doit-il le contenir, par exemple « Choisir un album, Récents » (D-193) ?"]
+    questions_ouvertes: []   # « Récents » n'est pas dans le nom : contenu montré, non exigé (D-194)
   - id: C-12-05
     nom_accessible: Sélection multiple
     type: interrupteur
@@ -140,7 +140,7 @@ composants:
     etats: []
     questions_ouvertes: []
   - id: C-12-13
-    nom_accessible: Vidéo trop longue
+    nom_accessible: "Vidéo trop longue (1 min max)."
     type: texte
     feature: F-044
     lit: []   # durée de la vidéo touchée, lue dans la galerie du téléphone
