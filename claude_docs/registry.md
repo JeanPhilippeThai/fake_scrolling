@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 624, exported 2026-12-01 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 628, exported 2026-12-01 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -243,6 +243,10 @@ pages:
     features: [F-044, F-046.a]
   - id: P-12.b
     nom: Accès aux photos refusé
+    plateforme: mobile
+    features: [F-044]
+  - id: P-12.c
+    nom: Accès aux photos refusé (Android)
     plateforme: mobile
     features: [F-044]
   - id: P-13
@@ -1134,7 +1138,7 @@ features:
   - id: F-044
     nom: Choisir les photos d'un post
     description: Aperçu carré, grille de photos, sélection multiple jusqu'à 10, « Suivant », pour un post ou une story (D-068). Dès qu'une photo est choisie, sa graine part au serveur et l'art se prépare en arrière-plan (D-120). On peut aussi y choisir une vidéo, montrée avec sa durée (D-165), et mêler photos et vidéos dans un même post (D-167) ; une vidéo de plus d'1 min ne peut pas être choisie (D-169).
-    pages: [P-12, P-12.a, P-12.b]
+    pages: [P-12, P-12.a, P-12.b, P-12.c]
     plateformes: [mobile]
     acces: [R-02]
     variantes: []
@@ -1150,6 +1154,7 @@ features:
       - 'vidéo de plus d''1 min : vignette voilée de blanc ; un tap montre « Vidéo trop longue (1 min max). » (D-169)'
       - 'galerie vide : « Aucune photo » · « Ta galerie est vide. Prends une photo pour créer un post. » avec « Ouvrir l’appareil photo » (F-046.a, D-033, D-047)'
       - 'accès refusé : « Accès aux photos refusé » avec « Ouvrir les réglages » du téléphone (D-034)'
+      - 'accès refusé sur Android (P-12.c) : « …dans les paramètres du téléphone. » avec « Ouvrir les paramètres » (D-199)'
     questions_ouvertes:
       - Vraie galerie et autorisation d'accès
 
@@ -2943,6 +2948,30 @@ decisions:
     choix: 'Les noms lus et les textes de l''écran cités dans les contrats de pages s''écrivent avec l''apostrophe typographique ’, comme le design (« on t’envoie un code par e-mail. », « Plus d’options pour <pseudo> »). Le design ne change pas.'
     raison: 'Choix du propriétaire : un test qui cherche un élément par son texte le trouve tel que l''appli l''affiche (D-143) ; le lecteur d''écran dit les deux apostrophes de la même façon.'
     impacte: [D-143, D-193, D-194]
+
+  - id: D-197
+    sujet: 'Android et iPhone : un seul design mobile'
+    choix: 'iOS et Android gardent le même design mobile (D-132). Une page n''a une version Android que là où les mots ou le comportement de l''appli elle-même diffèrent : P-12.c (D-199). Les fenêtres du système ne sont pas dessinées : le téléphone les dessine et l''appli ne peut pas les changer. Sur Android, ce sont le choix du compte Google (F-001), la page Apple dans le navigateur (F-001.a, D-198), la feuille de paiement de Google Play (F-015, F-015.a, D-092), la feuille de partage (F-019.c), la demande d''accès aux photos (F-044), le déverrouillage par empreinte ou code (F-063, D-176) et Google Play pour la mise à jour (F-074) ; sur iPhone, leurs équivalents chez Apple.'
+    raison: 'Choix du propriétaire : des écrans propres à Android seulement là où Android diffère ; dessinées, les fenêtres du système divergeraient de ce que le téléphone montre.'
+    impacte: [D-132, F-001, F-001.a, F-015, F-015.a, F-019.c, F-044, F-063, F-074]
+
+  - id: D-198
+    sujet: 'Connexion Apple sur Android'
+    choix: '« Continuer avec Apple » (F-001.a) reste sur P-01 sous Android, au même endroit : la connexion Apple s''y fait dans une page du navigateur. P-01 ne change pas.'
+    raison: 'Choix du propriétaire : un compte Apple qui cache son adresse (relais, D-177) ne s''ouvre qu''avec Apple ; garder le bouton sur Android évite de perdre ce compte en changeant de téléphone.'
+    impacte: [F-001.a, D-177]
+
+  - id: D-199
+    sujet: 'Accès aux photos refusé : « paramètres » sur Android'
+    choix: 'Sur Android, l''état accès refusé de F-044 dit « Pour créer un post, autorise fake scrolling à accéder à tes photos dans les paramètres du téléphone. » avec « Ouvrir les paramètres », le nom qu''Android donne à ses réglages : nouvelle page P-12.c, dessinée. Sur iPhone, P-12.b garde « réglages ».'
+    raison: 'Choix du propriétaire : chaque téléphone nomme ses réglages avec ses propres mots.'
+    impacte: [F-044, P-12.b, P-12.c, D-034]
+
+  - id: D-200
+    sujet: 'Geste retour d''Android'
+    choix: 'Sur Android, le geste ou le bouton retour du système fait ce que fait la flèche retour, « Annuler » ou « Fermer » de la page (F-005). Sur une page principale sans retour, il ramène au fil (P-03) ; sur le fil, il quitte l''appli. Sur P-29 « Mise à jour requise », il quitte l''appli. Le design ne change pas.'
+    raison: 'Choix du propriétaire : le geste fait ce qu''on attend sur Android sans ouvrir de chemin que l''appli n''a pas.'
+    impacte: [F-005, P-03, P-29]
 
 ids_retires:
   - {id: F-013, decision: D-002}

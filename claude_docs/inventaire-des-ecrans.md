@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/JrVRgnJKXnwGC28FuPVUwz, tab "Tab 1", rev 183, exported 2026-11-30 -->
+<!-- Source: https://claude.ai/artifact/JrVRgnJKXnwGC28FuPVUwz, tab "Tab 1", rev 184, exported 2026-12-01 -->
 # Fake scrolling — inventaire des écrans
 
 Nov 15, 2026 · @Jp
@@ -320,6 +320,7 @@ Première étape de publication : aperçu carré en haut, galerie en dessous ; l
 | --- | --- | --- | --- |
 | P-12.a | Galerie vide | « Aucune photo » · « Ta galerie est vide. Prends une photo pour créer un post. » avec « Ouvrir l’appareil photo » | `Etat-P12-galerie-vide.dc.html` |
 | P-12.b | Accès aux photos refusé | « Accès aux photos refusé » avec « Ouvrir les réglages » du téléphone | `Etat-P12-galerie-acces-refuse.dc.html` |
+| P-12.c | Accès aux photos refusé (Android) | Sur Android : « Accès aux photos refusé » · « …dans les paramètres du téléphone. » avec « Ouvrir les paramètres » (D-199) | `Etat-P12-galerie-acces-refuse-android.dc.html` |
 
 ## P-13 Nouveau post — légende
 
