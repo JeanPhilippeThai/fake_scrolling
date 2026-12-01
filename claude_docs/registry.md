@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 623, exported 2026-12-01 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 624, exported 2026-12-01 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -2931,6 +2931,18 @@ decisions:
     choix: 'Les mots que D-193 demande dans le nom sont les mots fixes de l''élément, dans chacun de ses états : un élément dont les mots changent avec son état a un nom par état, écrit dans ses etats (« plus » puis « moins », « Envoi du code… », « Lien copié. »). Le contenu montré (pseudo, @, légende, description, aperçu d''une discussion, nom d''album ou de collection, nombre, valeur choisie à côté d''un libellé) n''est pas exigé : le bouton d''album reste « Choisir un album », sans « Récents ». Un contrat peut quand même le dire, écrit <…> (« Envoyé à <pseudo>. »). Un texte qui montre des mots fixes avec des nombres les dit tous, nombres compris, écrits <n> (« <n> posts, <n> amis, <n> likes », « encore <n> min »). Le design ne change pas.'
     raison: 'Choix du propriétaire : qui écoute le lecteur d''écran entend les mots qu''une personne voyante lit (WCAG 2.5.3, le libellé dans le nom), et les noms restent stables pour les tests (D-143).'
     impacte: [D-143, D-193]
+
+  - id: D-195
+    sujet: 'Durée dont l''unité change, dans un nom lu'
+    choix: 'Une durée que l''écran montre avec une unité qui change (« 42 min », « 1 h 05 », « 12:34 ») est dite comme elle s''affiche et écrite <durée> dans le contrat, à la place de <n> et de son unité (« <durée> passées ici », « encore <durée> »). Un nombre dont l''unité ne change pas reste écrit <n> (D-194). Le design ne change pas.'
+    raison: 'Choix du propriétaire : D-194 écrit les nombres <n>, mais une durée change d''unité ; l''écrire à part rend la règle explicite pour les tests (D-143).'
+    impacte: [D-194]
+
+  - id: D-196
+    sujet: 'Apostrophe des noms lus et des textes cités dans les contrats'
+    choix: 'Les noms lus et les textes de l''écran cités dans les contrats de pages s''écrivent avec l''apostrophe typographique ’, comme le design (« on t’envoie un code par e-mail. », « Plus d’options pour <pseudo> »). Le design ne change pas.'
+    raison: 'Choix du propriétaire : un test qui cherche un élément par son texte le trouve tel que l''appli l''affiche (D-143) ; le lecteur d''écran dit les deux apostrophes de la même façon.'
+    impacte: [D-143, D-193, D-194]
 
 ids_retires:
   - {id: F-013, decision: D-002}

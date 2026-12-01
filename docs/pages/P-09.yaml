@@ -58,7 +58,7 @@ composants:
     flux: [DF-35, DF-37, DF-84, DF-51, DF-53, DF-34, DF-36, DF-83]
     visible_si: []
     actif_si: []
-    etats: ["chargement (P-09.a)", "vide (P-09.b)", "erreur (P-09.d)", "message reçu ajouté en bas, reste lu (SM-E-10 Lu, D-085)", "toute la conversation, les plus anciens chargés par lots en remontant (D-156)", "post partagé qui n'existe plus ou n'est plus visible : « Ce post n'est plus disponible. » (D-153)"]
+    etats: ["chargement (P-09.a)", "vide (P-09.b)", "erreur (P-09.d)", "message reçu ajouté en bas, reste lu (SM-E-10 Lu, D-085)", "toute la conversation, les plus anciens chargés par lots en remontant (D-156)", "post partagé qui n'existe plus ou n'est plus visible : « Ce post n’est plus disponible. » (D-153)"]
     questions_ouvertes: []
   - id: C-09-06
     nom_accessible: "Photo du message"
@@ -162,7 +162,7 @@ composants:
     etats: ["bulle grise à trois points (D-084)"]
     questions_ouvertes: []
   - id: C-09-14
-    nom_accessible: "Grisage de l'appli"
+    nom_accessible: "Grisage de l’appli"
     type: minuteur
     feature: F-024
     lit: [TB-22.duree_cycle_s, TB-22.temps_cycle_s, TB-22.cycles_ecoules, TB-31.duree_cycle_s, TB-31.temps_cycle_s, TB-31.cycles_ecoules]
@@ -174,7 +174,7 @@ composants:
     questions_ouvertes: []
   # Ajouté hors inventaire : F-073 est une tâche de fond sans élément visible ; ce composant lui donne sa place sur la page.
   - id: C-09-15
-    nom_accessible: "Temps d'utilisation"
+    nom_accessible: "Temps d’utilisation"
     type: minuteur
     feature: F-073
     lit: [TB-30.ecart_ms]
@@ -186,7 +186,7 @@ composants:
     questions_ouvertes: []
   # C-09-17 : « ⋯ » en haut à droite, ajouté par D-190 ; ouvre P-31, qui offre aussi le retrait (F-077)
   - id: C-09-17
-    nom_accessible: "Plus d'options pour <pseudo>"
+    nom_accessible: "Plus d’options pour <pseudo>"
     type: bouton
     feature: F-078
     lit: []

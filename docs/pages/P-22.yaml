@@ -69,7 +69,7 @@ composants:
     flux: [DF-58, DF-59, DF-64, DF-65, DF-42, DF-43, DF-44, DF-45, DF-83, DF-84, DF-73, DF-74, DF-79, DF-80]
     visible_si: ["TB-24.secondes >= 3600"]
     actif_si: ["SM-E-16 Non soutenu"]
-    etats: [normal, "soutenu : « Merci pour ton soutien. » (SM-E-16 Soutenu, pas encore enregistré ou Soutenu)", "paiement échoué (P-22.a) : « Réessayer »", "paiement annulé (P-22.b)"]
+    etats: [normal, "soutenu : « Merci pour ton soutien. » (SM-E-16 Soutenu, pas encore enregistré ou Soutenu)", "paiement échoué (P-22.a) : nom « Réessayer »", "paiement annulé (P-22.b)"]
     questions_ouvertes: []
   - id: C-22-07
     nom_accessible: ''   # filtre gris de toute la page : rien à lire ni à toucher

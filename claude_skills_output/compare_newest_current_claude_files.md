@@ -1,15 +1,16 @@
 # Design and docs: newest vs current
 
-Compared on 2026-12-01. One new decision, D-194: the name a screen reader says holds the element's fixed words in every state, not the content it shows; NFR-X-14 now cites it.
+Compared on 2026-12-01. The registry gains two decisions that complete D-194: D-195 (durations whose unit changes) and D-196 (curly apostrophes in the contracts). NFR-X-14 now cites them. The design and the inventory are unchanged.
 
 ## Docs
 
-### Registre canonique – Fake scrolling (`registry.md`, rev 622 -> 623)
-- New decision **D-194**, « Mots que contient le nom lu par le lecteur d'écran »: the words D-193 asks for are the element's fixed words, in each of its states; an element whose words change with its state has one name per state, written in its `etats` (« plus » then « moins », « Envoi du code… », « Lien copié. »). Content shown (pseudo, @, légende, description, a conversation's preview, an album or collection name, a number, a chosen value next to a label) is not required: the album button stays « Choisir un album », without « Récents ». A text that shows fixed words with numbers says them all, numbers written `<n>` (« <n> posts, <n> amis, <n> likes », « encore <n> min »). Cites D-143 and D-193.
+### Registre canonique – Fake scrolling (`registry.md`, rev 623 -> 624)
+- **D-195 added**: « Durée dont l'unité change, dans un nom lu ». A duration shown with a changing unit (« 42 min », « 1 h 05 », « 12:34 ») is spoken as shown and written `<durée>` in the contract (« <durée> passées ici », « encore <durée> »). A number with a fixed unit stays `<n>` (D-194). Cites D-143, D-194.
+- **D-196 added**: « Apostrophe des noms lus et des textes cités dans les contrats ». The spoken names and screen texts quoted in the page contracts use the typographic apostrophe ’, as the design does (« on t’envoie un code par e-mail. », « Plus d’options pour <pseudo> »). Cites D-143, D-193, D-194.
 
-### Conception système – Fake scrolling (`conception-systeme.md`, rev 355 -> 356)
-- NFR-X-14 (every button, field and link has an accessible name): its sources now include D-194.
+### Conception système – Fake scrolling (`conception-systeme.md`, rev 356 -> 357)
+- **NFR-X-14**: its sources now read « D-130, D-193, D-194, D-195, D-196, méthode (verification.md) ».
 
 ## Unchanged
 
-Design canvas « Fake scrolling — app » (81 files); Fake scrolling — inventaire des écrans.
+Design canvas `fake-scrolling-app` (81 files); `inventaire-des-ecrans.md` (rev 183).

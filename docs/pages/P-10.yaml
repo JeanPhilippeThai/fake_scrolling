@@ -73,7 +73,7 @@ composants:
     etats: ["vue enregistrée si au moins une image affichée (SM-E-12 Vue)", "cercle gris ensuite dans P-08 et P-09"]
     questions_ouvertes: []
   - id: C-10-07
-    nom_accessible: "Grisage de l'appli"
+    nom_accessible: "Grisage de l’appli"
     type: minuteur
     feature: F-024
     lit: [TB-22.duree_cycle_s, TB-22.temps_cycle_s, TB-22.cycles_ecoules, TB-31.duree_cycle_s, TB-31.temps_cycle_s, TB-31.cycles_ecoules]
@@ -85,7 +85,7 @@ composants:
     questions_ouvertes: []
   # Ajouté hors inventaire : F-073 est une tâche de fond sans élément visible ; ce composant lui donne sa place sur la page.
   - id: C-10-08
-    nom_accessible: "Temps d'utilisation"
+    nom_accessible: "Temps d’utilisation"
     type: minuteur
     feature: F-073
     lit: [TB-30.ecart_ms]

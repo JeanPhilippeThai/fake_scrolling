@@ -149,7 +149,7 @@ composants:
     etats: ["non cliquables", "tous ses posts, du plus récent au plus ancien, chargés par lots au défilement (D-155)", "vide (P-17.a)", "chargement (P-17.b)", "erreur (P-17.c)"]
     questions_ouvertes: []
   - id: C-17-14
-    nom_accessible: Grisage de l'appli
+    nom_accessible: Grisage de l’appli
     type: barre
     feature: F-024
     lit: [TB-22.duree_cycle_s, TB-22.temps_cycle_s, TB-22.cycles_ecoules, TB-31.duree_cycle_s, TB-31.temps_cycle_s, TB-31.cycles_ecoules]

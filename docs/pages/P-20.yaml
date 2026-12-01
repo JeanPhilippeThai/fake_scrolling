@@ -39,7 +39,7 @@ composants:
     etats: [normal]
     questions_ouvertes: []
   - id: C-20-04
-    nom_accessible: Interface de l'appli
+    nom_accessible: Interface de l’appli
     type: bouton
     feature: F-055
     lit: []

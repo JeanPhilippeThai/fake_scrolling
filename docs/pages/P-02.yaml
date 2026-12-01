@@ -50,7 +50,7 @@ composants:
     etats: [désactivé, actif, "code faux (P-02.a)", "attente imposée (P-02.c) : désactivé, « Trop de demandes. Réessaie dans 15 min. » (D-179)"]
     questions_ouvertes: []
   - id: C-02-05
-    nom_accessible: Renvoyer le code dans 30 s
+    nom_accessible: "Renvoyer le code dans <n> s"
     type: minuteur
     feature: F-008
     lit: []   # décompte de 30 s tenu par l'appli depuis l'envoi
