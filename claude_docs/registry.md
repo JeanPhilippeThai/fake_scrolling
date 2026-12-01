@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 635, exported 2026-12-01 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 655, exported 2026-12-01 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -18,31 +18,31 @@ roles:
 
 pages:
   - id: P-01
-    nom: Connexion
+    nom: Connexion (iPhone)
     plateforme: mobile
-    features: [F-001, F-001.a, F-002, F-003, F-004]
+    features: [F-001, F-001.a, F-002, F-003, F-004, F-080]
   - id: P-01.a
-    nom: 'Compte tiers : chargement'
+    nom: 'Compte tiers : chargement (iPhone)'
     plateforme: mobile
     features: [F-001]
   - id: P-01.b
-    nom: 'Compte tiers : erreur'
+    nom: 'Compte tiers : erreur (iPhone)'
     plateforme: mobile
     features: [F-001]
   - id: P-01.c
-    nom: Adresse invalide
+    nom: Adresse invalide (iPhone)
     plateforme: mobile
     features: [F-003]
   - id: P-01.d
-    nom: Envoi du code
+    nom: Envoi du code (iPhone)
     plateforme: mobile
     features: [F-003]
   - id: P-01.e
-    nom: 'Envoi du code : erreur'
+    nom: 'Envoi du code : erreur (iPhone)'
     plateforme: mobile
     features: [F-003]
   - id: P-01.f
-    nom: Trop de demandes de code
+    nom: Trop de demandes de code (iPhone)
     plateforme: mobile
     features: [F-003]
   - id: P-02
@@ -89,6 +89,10 @@ pages:
     nom: 'Enregistrement : échec'
     plateforme: mobile
     features: [F-018]
+  - id: P-03.g
+    nom: Clé d'accès créée
+    plateforme: mobile
+    features: [F-081]
   - id: P-04
     nom: Accueil — panneau Notifications
     plateforme: mobile
@@ -433,6 +437,46 @@ pages:
     nom: 'Déblocage : erreur'
     plateforme: mobile
     features: [F-079]
+  - id: P-33
+    nom: Connexion (Android)
+    plateforme: mobile
+    features: [F-001, F-002, F-003, F-004, F-080]
+  - id: P-33.a
+    nom: 'Compte tiers : chargement (Android)'
+    plateforme: mobile
+    features: [F-001]
+  - id: P-33.b
+    nom: 'Compte tiers : erreur (Android)'
+    plateforme: mobile
+    features: [F-001]
+  - id: P-33.c
+    nom: Adresse invalide (Android)
+    plateforme: mobile
+    features: [F-003]
+  - id: P-33.d
+    nom: Envoi du code (Android)
+    plateforme: mobile
+    features: [F-003]
+  - id: P-33.e
+    nom: 'Envoi du code : erreur (Android)'
+    plateforme: mobile
+    features: [F-003]
+  - id: P-33.f
+    nom: Trop de demandes de code (Android)
+    plateforme: mobile
+    features: [F-003]
+  - id: P-34
+    nom: Proposition de clé d'accès
+    plateforme: mobile
+    features: [F-081]
+  - id: P-34.a
+    nom: Création de la clé
+    plateforme: mobile
+    features: [F-081]
+  - id: P-34.b
+    nom: 'Création de la clé : erreur'
+    plateforme: mobile
+    features: [F-081]
 ```
 
 ```yaml
@@ -441,7 +485,7 @@ features:
   - id: F-001
     nom: Se connecter avec un compte tiers
     description: Bouton qui connecte via un fournisseur externe puis ouvre l'Accueil.
-    pages: [P-01, P-01.a, P-01.b]
+    pages: [P-01, P-01.a, P-01.b, P-33, P-33.a, P-33.b]
     plateformes: [mobile]
     acces: [R-01]
     variantes:
@@ -459,12 +503,11 @@ features:
     questions_ouvertes:
       - Écran d'autorisation du fournisseur non dessiné
       - Logos officiels Google et Apple à intégrer
-    design_a_mettre_a_jour: true
 
   - id: F-002
     nom: Afficher l'icône de l'appli
     description: Carré arrondi avec un F blanc dont la couleur suit le thème choisi sur ce téléphone (D-103).
-    pages: [P-01, P-22, P-23, P-29]
+    pages: [P-01, P-22, P-23, P-29, P-33]
     plateformes: [mobile]
     acces: [R-01, R-02]
     variantes:
@@ -489,7 +532,7 @@ features:
   - id: F-003
     nom: Demander un code par e-mail
     description: Saisie de l'adresse e-mail puis envoi d'un code à 6 chiffres.
-    pages: [P-01, P-01.c, P-01.d, P-01.e, P-01.f]
+    pages: [P-01, P-01.c, P-01.d, P-01.e, P-01.f, P-33, P-33.c, P-33.d, P-33.e, P-33.f]
     plateformes: [mobile]
     acces: [R-01]
     variantes: []
@@ -507,12 +550,11 @@ features:
     questions_ouvertes:
       - Envoi réel du mail à confirmer
       - 'Moment où le message d''adresse invalide apparaît : en tapant, ou en quittant le champ ?'
-    design_a_mettre_a_jour: true
 
   - id: F-004
     nom: Lire la mention sans mot de passe
     description: Phrase qui explique qu'un code remplace le mot de passe.
-    pages: [P-01]
+    pages: [P-01, P-33]
     plateformes: [mobile]
     acces: [R-01]
     variantes: []
@@ -1684,6 +1726,42 @@ features:
       - 'déblocage : anneau dans « Débloquer », puis la ligne disparaît'
       - 'déblocage échoué (P-32.d) : « Le déblocage n’a pas abouti. » avec « Réessayer » sous la ligne'
     questions_ouvertes: []
+
+  - id: F-080
+    nom: Se connecter avec une clé d'accès
+    description: 'Premier bouton de la connexion, vert avec une clé : Face ID, empreinte ou code du téléphone dans la fenêtre du système (non dessinée, D-197), puis l''Accueil (D-201, D-205).'
+    pages: [P-01, P-33]
+    plateformes: [mobile]
+    acces: [R-01]
+    variantes: []
+    entites: [E-02, E-01]
+    operations: [lecture, écriture]
+    etats_ui:
+      - normal
+      - 'grisé pendant une autre connexion ou un envoi de code (P-01.a, P-01.d, P-33.a, P-33.d)'
+      - 'chargement : « Connexion… » dans le bouton, non dessiné (D-206)'
+      - 'erreur : « La connexion avec la clé d’accès n’a pas abouti. Réessaie, ou utilise ton adresse e-mail. » au-dessus des boutons, non dessiné (D-206)'
+      - 'fenêtre du système fermée par la personne : rien ne s''affiche (D-206)'
+    questions_ouvertes: []
+
+  - id: F-081
+    nom: Créer une clé d'accès
+    description: 'Panneau du bas par-dessus l''Accueil, proposé une seule fois après une connexion ou une inscription faite sans clé sur ce téléphone (D-201, D-205). La clé se crée dans la fenêtre du système (non dessinée, D-197).'
+    pages: [P-34, P-34.a, P-34.b, P-03.g]
+    plateformes: [mobile]
+    acces: [R-02]
+    variantes: []
+    entites: [E-02, E-01]
+    operations: [écriture]
+    etats_ui:
+      - 'normal : clé verte, « Connecte-toi plus vite la prochaine fois », « Plus besoin de code : ton visage, ton empreinte ou le code de ton téléphone suffit. », « Créer une clé d’accès » vert, « Plus tard »'
+      - 'création (P-34.a) : anneau et « Création de la clé… » dans le bouton, « Plus tard » grisé'
+      - 'erreur (P-34.b) : « La clé d’accès n’a pas pu être créée. » avec « Réessayer » et « Plus tard » (D-207)'
+      - 'créée (P-03.g) : le panneau se ferme, toast « Clé d’accès créée. » sur l''Accueil (D-207)'
+      - 'fenêtre du système fermée par la personne : le panneau reste tel quel (D-207)'
+      - '« Plus tard » : le panneau se ferme, sans message'
+    questions_ouvertes:
+      - 'Créer, voir ou retirer ses clés d''accès plus tard depuis Mon compte (P-21) ? Aujourd''hui, après « Plus tard », la proposition ne revient qu''à la prochaine connexion sans clé sur un téléphone.'
 ```
 
 ```yaml
@@ -2998,6 +3076,26 @@ decisions:
     choix: 'L''e-mail qui porte le code de connexion (F-003, F-008) finit par « Ne donne jamais ce code à personne, même à quelqu’un qui dit travailler pour Fake scrolling. » Le design ne change pas.'
     raison: 'Choix du propriétaire : l''arnaque la plus courante sur un code par e-mail est de le faire lire à voix haute.'
     impacte: [F-003, F-008]
+```
+
+```yaml
+  - id: D-205
+    sujet: 'Clé d''accès : bouton et proposition dessinés'
+    choix: 'Précise D-201. Sur P-01 (iPhone) et P-33 (Android), « Se connecter avec une clé d’accès » (F-080) est le premier bouton, vert avec une clé, au-dessus de Google et d''Apple ; il est grisé pendant une autre connexion ou un envoi de code. « Recevoir un code » ne change pas. La proposition (F-081) est un panneau du bas par-dessus l''Accueil (P-34), le même sur les deux téléphones : « Connecte-toi plus vite la prochaine fois », « Plus besoin de code : ton visage, ton empreinte ou le code de ton téléphone suffit. », « Créer une clé d’accès » et « Plus tard ». Suivant D-202, P-01 et ses états sont la version iPhone, P-33 et ses états, sans Apple, la version Android. Dessiné.'
+    raison: 'Choix du propriétaire : à l''ouverture, la clé est le seul bouton vert, donc la voie la plus rapide se voit d''abord ; le panneau laisse voir le fil et se ferme d''un tap.'
+    impacte: [D-201, D-202, F-080, F-081, P-01, P-33, P-34]
+
+  - id: D-206
+    sujet: 'Connexion par clé : chargement et erreur non dessinés'
+    choix: 'Complète D-036. Le chargement et l''erreur de F-080 suivent ceux de Google (P-01.a, P-01.b) sans artboard : « Connexion… » dans le bouton, puis « La connexion avec la clé d’accès n’a pas abouti. Réessaie, ou utilise ton adresse e-mail. » au-dessus des boutons, par exemple quand le téléphone n''a pas de clé pour l''appli. Si la personne ferme elle-même la fenêtre du système, rien ne s''affiche.'
+    raison: 'Choix du propriétaire : seul le bouton change, le motif est le même (D-036) ; fermer la fenêtre est un choix, pas une erreur.'
+    impacte: [D-036, F-080, P-01, P-33]
+
+  - id: D-207
+    sujet: 'Création de la clé : succès et échec'
+    choix: 'Après « Créer une clé d’accès » (F-081) : si la clé est créée, le panneau se ferme et l''Accueil affiche le toast « Clé d’accès créée. » (P-03.g) ; sinon, le panneau reste ouvert avec « La clé d’accès n’a pas pu être créée. », « Réessayer » et « Plus tard » (P-34.b). Si la personne ferme la fenêtre du système, le panneau reste tel quel. Dessiné.'
+    raison: 'Choix du propriétaire : la personne sait si sa clé existe, et peut réessayer sans attendre la prochaine connexion.'
+    impacte: [F-081, P-03.g, P-34, P-34.b]
 
 ids_retires:
   - {id: F-013, decision: D-002}
