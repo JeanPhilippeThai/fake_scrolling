@@ -1,6 +1,6 @@
 # Build the app
 
-Part of [the method](../method.md). Snapshot of the "Build" tab of the Claude Doc ["Building apps with Claude: the method"](https://claude.ai/artifact/CNNN4eUxaLSfQh2ohtNAP4), revision 16, taken on 2026-11-26.
+Part of [the method](../method.md). Snapshot of the "Build" tab of the Claude Doc ["Building apps with Claude: the method"](https://claude.ai/artifact/CNNN4eUxaLSfQh2ohtNAP4), revision 17, taken on 2026-12-01.
 
 Steps 9 and 10, narrow and deep: how Claude works on the repo, the loop for one feature, and what happens when the description changes after code exists. Read this part at the start of every coding session. "The description" means everything decided in [Describe the app](describe.md) and [Code structure](code-structure.md): the registry, flows, state models and system design.
 
@@ -8,7 +8,7 @@ Steps 9 and 10, narrow and deep: how Claude works on the repo, the loop for one 
 
 Claude starts every session with no memory of the last one. `CLAUDE.md` is its map: what the project is, where each source of truth lives, how to work. Keep it short, and keep it pointing to the docs instead of copying them. Start every session from the main checkout, up to date with git fetch origin main && git merge --ff-only origin/main, before opening a task's worktree: Claude Code loads the skills from the checkout the session starts in, so a checkout behind main runs old skills.
 
-The loop for one feature (step 10):
+The loop for one feature (step 10; the shared skill tackle-next-build-task runs it, and step 9 before it, one item per run):
 
 1. **Check:** open pull requests, the feature's `questions_ouvertes` and app-wide questions that block the task, the task's row in the backlog.
 2. **Detail:** write the feature's spec for this feature only, starting from its components in the page contracts (rules, criteria with their proof blocks, data, API calls, events). A contract that still holds a MANQUANT stops the feature here, citing its `F`, `FL`, `E` and `D` IDs.

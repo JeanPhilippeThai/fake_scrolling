@@ -19,7 +19,7 @@ python3 .claude/skills/registry-db/registry_db.py check CODE --all --no-fail > "
 
 Read the result from that file. `.claude/skills/registry-db/checks.sql` holds each check's query, and `.claude/skills/registry-db/reference.md` says how each name is read.
 
-- Every check says "not reached: no code yet": write in the output that there is no code yet and that step 9, Walking skeleton, comes first. Then stop.
+- Every check says "not reached: no code yet": write in the output that there is no code yet and that step 9, Walking skeleton, comes first (`tackle-next-build-task`). Then stop.
 - A check says "not reached" for another reason, or "error": copy its line as it is in the Checks table.
 
 Then read the `## Verdict` of `claude_skills_output/design_and_docs_check_output.md`, if the file exists. Do not run that check: it is slow. The header of your report gives its verdict, or "not run". If it is "Not ready", a finding here that touches a doc with an open Blocking finding says so.
