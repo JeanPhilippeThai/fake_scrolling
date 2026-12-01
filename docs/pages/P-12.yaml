@@ -50,7 +50,7 @@ composants:
     visible_si: []
     actif_si: []
     etats: [sans effet]
-    questions_ouvertes: []
+    questions_ouvertes: ["Le bouton montre le nom de l'album ouvert (« Récents ») : son nom accessible doit-il le contenir, par exemple « Choisir un album, Récents » (D-193) ?"]
   - id: C-12-05
     nom_accessible: Sélection multiple
     type: interrupteur
