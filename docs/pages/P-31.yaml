@@ -1,0 +1,107 @@
+page: P-31
+nom: "Messages — panneau Retirer ou bloquer"
+acces: [R-02]
+entree:
+  parametres: [TB-01.id]   # le compte visé
+  conditions: ["SM-E-02 Session ouverte", "ouvert depuis « ⋯ » de P-09 (C-09-17) ou de P-11 (C-11-11)", "SM-E-09 Aucune, Demandée ou Amis (D-190)"]
+composants:
+  - id: C-31-01
+    nom_accessible: "Compte"
+    type: texte
+    feature: F-078
+    lit: [TB-01.pseudo, TB-01.identifiant, TB-07.profil_de, TB-07.graine]
+    ecrit: []
+    flux: [DF-23, DF-25, DF-35, DF-37, DF-84]
+    visible_si: []
+    actif_si: []
+    etats: ["photo floue, pseudo en charabia, @ en clair"]
+    questions_ouvertes: []
+  - id: C-31-02
+    nom_accessible: "Retirer de mes amis"
+    type: bouton
+    feature: F-077
+    lit: [TB-15.statut]
+    ecrit: []
+    flux: [DF-23, DF-25, DF-35, DF-37, DF-84]
+    visible_si: ["SM-E-09 Amis"]
+    actif_si: []
+    etats: ["ouvre la fenêtre « Retirer … de tes amis ? »"]
+    questions_ouvertes: []
+  - id: C-31-03
+    nom_accessible: "Bloquer"
+    type: bouton
+    feature: F-078
+    lit: []
+    ecrit: []
+    flux: []
+    visible_si: []
+    actif_si: []
+    etats: ["ouvre la fenêtre « Bloquer @… ? »"]
+    questions_ouvertes: []
+  - id: C-31-04
+    nom_accessible: "Annuler"
+    type: bouton
+    feature: F-027
+    lit: []
+    ecrit: []
+    flux: []
+    visible_si: []
+    actif_si: []
+    etats: [normal]   # tap sur le fond assombri : même effet ; ferme le panneau
+    questions_ouvertes: []
+  - id: C-31-05
+    nom_accessible: "Retirer <pseudo>"
+    type: bouton
+    feature: F-077
+    lit: []
+    ecrit: [TB-15.demandeur_id, TB-15.destinataire_id, TB-15.statut, TB-16.compte_id, TB-16.ami_id, TB-17.id, TB-18.id]
+    flux: [DF-22, DF-24, DF-83, DF-23, DF-25]
+    visible_si: ["C-31-02 touché : fenêtre « Retirer … de tes amis ? » ouverte"]
+    actif_si: []
+    etats: [normal, "envoi : anneau, désactivé", "fait : le panneau se ferme ; depuis P-09, P-08 sans la conversation ; dans P-11, « Ajouter » (D-190)", "échec (P-31.a) : « Le retrait n’a pas abouti. Vérifie ta connexion et réessaie. », la fenêtre reste ouverte"]
+    questions_ouvertes: []
+  - id: C-31-06
+    nom_accessible: "Bloquer <identifiant>"
+    type: bouton
+    feature: F-078
+    lit: []
+    ecrit: [TB-15.demandeur_id, TB-15.destinataire_id, TB-15.statut, TB-16.compte_id, TB-16.ami_id, TB-17.id, TB-18.id, TB-14.id, TB-09.auteur_id, TB-10.auteur_id, TB-08.id, TB-13.compte_id]
+    flux: [DF-22, DF-24, DF-83, DF-23, DF-25]
+    visible_si: ["C-31-03 touché : fenêtre « Bloquer @… ? » ouverte"]
+    actif_si: []
+    etats: [normal, "envoi : anneau, désactivé", "fait : le panneau se ferme ; depuis P-09, P-08 sans la conversation ; dans P-11, « Bloqué » (D-190)", "échec (P-31.a) : « Le blocage n’a pas abouti. Vérifie ta connexion et réessaie. », la fenêtre reste ouverte"]
+    questions_ouvertes: []
+  - id: C-31-07
+    nom_accessible: "Annuler <le retrait ou le blocage>"
+    type: bouton
+    feature: F-027
+    lit: []
+    ecrit: []
+    flux: []
+    visible_si: ["C-31-02 ou C-31-03 touché : fenêtre de confirmation ouverte"]
+    actif_si: []
+    etats: ["ferme la fenêtre et le panneau, rien n'est effacé"]
+    questions_ouvertes: []
+  - id: C-31-08
+    nom_accessible: "Grisage de l'appli"
+    type: minuteur
+    feature: F-024
+    lit: [TB-22.duree_cycle_s, TB-22.temps_cycle_s, TB-22.cycles_ecoules, TB-31.duree_cycle_s, TB-31.temps_cycle_s, TB-31.cycles_ecoules]
+    ecrit: [TB-31.duree_cycle_s, TB-31.temps_cycle_s, TB-31.cycles_ecoules, TB-31.connu_le]
+    flux: [DF-27, DF-29, DF-84, DF-71, DF-72, DF-77, DF-78]
+    visible_si: ["SM-E-14 En marche", "SM-E-14 Noir et blanc"]
+    actif_si: []
+    etats: ["de couleur à noir et blanc, 10 % par cycle"]
+    questions_ouvertes: []
+  # Ajouté hors inventaire : F-073 est une tâche de fond sans élément visible ; ce composant lui donne sa place sur la page.
+  - id: C-31-09
+    nom_accessible: "Temps d'utilisation"
+    type: minuteur
+    feature: F-073
+    lit: [TB-30.ecart_ms]
+    ecrit: [TB-23.compte_id, TB-23.debut, TB-23.fin, TB-27.sorte, TB-27.contenu, TB-24.secondes, TB-27.compte_id, TB-27.fait_le]
+    flux: [DF-72, DF-78, DF-26, DF-28, DF-83, DF-73, DF-79]
+    visible_si: []
+    actif_si: []
+    etats: [invisible]
+    questions_ouvertes: []

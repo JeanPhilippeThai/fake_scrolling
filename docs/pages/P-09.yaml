@@ -184,3 +184,15 @@ composants:
     actif_si: []
     etats: [invisible]
     questions_ouvertes: []
+  # C-09-17 : « ⋯ » en haut à droite, ajouté par D-190 ; ouvre P-31, qui offre aussi le retrait (F-077)
+  - id: C-09-17
+    nom_accessible: "Plus d'options pour <pseudo>"
+    type: bouton
+    feature: F-078
+    lit: []
+    ecrit: []
+    flux: []
+    visible_si: []
+    actif_si: []
+    etats: ["ouvre P-31 avec « Retirer de mes amis » et « Bloquer »"]
+    questions_ouvertes: []

@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 590, exported 2026-11-29 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 621, exported 2026-11-30 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -176,7 +176,7 @@ pages:
   - id: P-09
     nom: Messages — conversation
     plateforme: mobile
-    features: [F-005, F-024, F-036, F-038, F-039, F-040, F-041, F-042, F-073, F-075]
+    features: [F-005, F-024, F-036, F-038, F-039, F-040, F-041, F-042, F-073, F-075, F-078]
   - id: P-09.a
     nom: 'Conversation : chargement'
     plateforme: mobile
@@ -212,7 +212,7 @@ pages:
   - id: P-11
     nom: Messages — Ajouter un ami
     plateforme: mobile
-    features: [F-005, F-024, F-034, F-043, F-073]
+    features: [F-005, F-024, F-034, F-034.a, F-043, F-073, F-078]
   - id: P-11.a
     nom: 'Recherche de comptes : chargement'
     plateforme: mobile
@@ -229,6 +229,10 @@ pages:
     nom: 'Demande d’ami : erreur'
     plateforme: mobile
     features: [F-034]
+  - id: P-11.e
+    nom: 'Annulation de la demande : erreur'
+    plateforme: mobile
+    features: [F-034.a]
   - id: P-12
     nom: Nouveau post — choix des photos
     plateforme: mobile
@@ -332,7 +336,7 @@ pages:
   - id: P-21
     nom: Mon compte
     plateforme: mobile
-    features: [F-005, F-024, F-057.a, F-063, F-071, F-073, F-076]
+    features: [F-005, F-024, F-057.a, F-063, F-071, F-073, F-076, F-079]
   - id: P-21.a
     nom: Suppression échouée
     plateforme: mobile
@@ -397,6 +401,34 @@ pages:
     nom: Messages — post ouvert
     plateforme: mobile
     features: [F-005, F-016, F-017, F-018, F-019, F-020, F-024, F-073, F-075]
+  - id: P-31
+    nom: Messages — panneau Retirer ou bloquer
+    plateforme: mobile
+    features: [F-024, F-027, F-073, F-077, F-078]
+  - id: P-31.a
+    nom: 'Retrait ou blocage : erreur'
+    plateforme: mobile
+    features: [F-077, F-078]
+  - id: P-32
+    nom: Comptes bloqués
+    plateforme: mobile
+    features: [F-005, F-024, F-073, F-079]
+  - id: P-32.a
+    nom: 'Comptes bloqués : chargement'
+    plateforme: mobile
+    features: [F-079]
+  - id: P-32.b
+    nom: Aucun compte bloqué
+    plateforme: mobile
+    features: [F-079]
+  - id: P-32.c
+    nom: 'Comptes bloqués : erreur'
+    plateforme: mobile
+    features: [F-079]
+  - id: P-32.d
+    nom: 'Déblocage : erreur'
+    plateforme: mobile
+    features: [F-079]
 ```
 
 ```yaml
@@ -487,7 +519,7 @@ features:
   - id: F-005
     nom: Revenir à l'écran précédent
     description: Flèche retour en haut à gauche.
-    pages: [P-02, P-09, P-11, P-12, P-13, P-16, P-19, P-21, P-22, P-23, P-27, P-30]
+    pages: [P-02, P-09, P-11, P-12, P-13, P-16, P-19, P-21, P-22, P-23, P-27, P-30, P-32]
     plateformes: [mobile]
     acces: [R-01, R-02]
     variantes:
@@ -809,7 +841,7 @@ features:
   - id: F-024
     nom: Voir l'app se griser
     description: Toute l'interface perd 10 % de couleur par cycle, noir et blanc après 10 cycles, sans message. Seul le temps passé dans l'appli ouverte compte (D-075) ; deux téléphones ouverts en même temps ne comptent qu'une fois (D-105), sauf une période arrivée plus de 7 jours après sa fin (D-147).
-    pages: [P-03, P-04, P-05, P-06, P-07, P-08, P-09, P-10, P-11, P-12, P-13, P-14, P-15, P-16, P-17, P-18, P-19, P-20, P-21, P-22, P-23, P-24, P-25, P-26, P-28, P-30]
+    pages: [P-03, P-04, P-05, P-06, P-07, P-08, P-09, P-10, P-11, P-12, P-13, P-14, P-15, P-16, P-17, P-18, P-19, P-20, P-21, P-22, P-23, P-24, P-25, P-26, P-28, P-30, P-31, P-32]
     plateformes: [mobile]
     acces: [R-02]
     variantes: []
@@ -852,7 +884,7 @@ features:
   - id: F-027
     nom: Fermer un panneau
     description: Croix, « OK » ou tap sur le fond assombri autour du panneau.
-    pages: [P-04, P-05, P-06, P-07, P-18, P-20, P-24, P-25, P-26, P-28]
+    pages: [P-04, P-05, P-06, P-07, P-18, P-20, P-24, P-25, P-26, P-28, P-31]
     plateformes: [mobile]
     acces: [R-02]
     variantes:
@@ -943,22 +975,22 @@ features:
     pages: [P-08, P-11, P-08.a, P-11.c, P-11.d]
     plateformes: [mobile]
     acces: [R-02]
-    variantes: []
+    variantes:
+      - id: F-034.a
+        pages: [P-11, P-11.e]
+        plateforme: mobile
+        difference: 'Annuler : un tap sur « Demandé » efface la demande et l''invitation du destinataire, sans le prévenir ; le bouton redevient « Ajouter » (D-191)'
     entites: [E-09, E-08, E-10]
     operations: [lecture, écriture, suppression]
     etats_ui:
       - Ajouter
-      - devient Demandé (désactivé)
+      - 'devient « Demandé », gris ; un tap l''annule (F-034.a, D-191)'
+      - 'annulation : anneau dans « Demandé », désactivé'
+      - 'annulation échouée (P-11.e) : « La demande n’a pas été annulée. » avec « Réessayer » ; le bouton reste « Demandé » (D-191)'
       - 'envoi : anneau dans « Ajouter », désactivé'
       - 'erreur : « La demande n’a pas été envoyée. » avec « Réessayer » ; le bouton redevient « Ajouter »'
       - 'invitation déjà reçue de ce compte : « Ajouter » l''accepte et devient « Ami » (D-073)'
-    questions_ouvertes:
-      - 'Annuler une demande envoyée : « Demandé » reste désactivé'
-      - 'Retirer un ami et bloquer un compte (D-186) : où se trouvent ces deux gestes, et sur quelles pages ?'
-      - 'Débloquer un compte (D-186) : où, et y a-t-il une liste des comptes bloqués ?'
-      - 'Ce que voit le compte bloqué quand il cherche la personne ou ouvre un de ses posts (D-186)'
-      - 'Likes, commentaires et identifications déjà faits entre deux comptes dont l''un retire ou bloque l''autre (D-186) : gardés ou effacés ?'
-    design_a_mettre_a_jour: true
+    questions_ouvertes: []
 
   - id: F-036
     nom: Voir une story
@@ -1081,7 +1113,7 @@ features:
 
   - id: F-043
     nom: Rechercher un compte par identifiant
-    description: Champ précédé d'un @, jusqu'à 8 comptes dont le @ commence par la saisie.
+    description: Champ précédé d'un @, jusqu'à 8 comptes dont le @ commence par la saisie. Un compte qui a bloqué le compte connecté n'apparaît pas (D-190).
     pages: [P-11, P-11.a, P-11.b]
     plateformes: [mobile]
     acces: [R-02]
@@ -1090,13 +1122,13 @@ features:
     operations: [lecture]
     etats_ui:
       - rien tant que vide
-      - résultats avec le statut de chaque compte (Ajouter, Demandé, Ami) ; une invitation reçue s'affiche « Ajouter » (D-073)
+      - résultats avec le statut de chaque compte (Ajouter, Demandé, Ami, Bloqué) ; une invitation reçue s'affiche « Ajouter » (D-073) ; un compte bloqué s'affiche « Bloqué », gris et désactivé, sans « ⋯ » (D-190)
       - « Aucun compte trouvé. »
       - 'chargement : anneau centré'
       - 'erreur : « La recherche n’a pas abouti. » avec « Réessayer »'
     questions_ouvertes:
       - Vrai annuaire (20 comptes de démo)
-      - 'Accès supposé : tous les comptes sont trouvables ; existe-t-il des comptes privés ou bloqués ?'
+      - 'Accès supposé : tous les comptes sont trouvables, sauf ceux qui ont bloqué le compte connecté (D-190) ; existe-t-il des comptes privés ?'
       - Son propre compte apparaît-il dans les résultats ?
 
   - id: F-044
@@ -1241,7 +1273,7 @@ features:
 
   - id: F-052
     nom: Rechercher des posts
-    description: Le téléphone change la saisie en une graine et n'envoie que la graine ; jusqu'à 18 posts visibles, les plus proches de cette graine, s'affichent (D-088, D-139).
+    description: Le téléphone change la saisie en une graine et n'envoie que la graine ; jusqu'à 18 posts visibles, les plus proches de cette graine, s'affichent (D-088, D-139). Les posts d'un compte qui a bloqué le compte connecté n'y sont jamais (D-190).
     pages: [P-14, P-15, P-15.a, P-15.b, P-15.c]
     plateformes: [mobile]
     acces: [R-02]
@@ -1538,7 +1570,7 @@ features:
   - id: F-073
     nom: Compter le temps d'utilisation
     description: 'Tâche de fond sans élément visible : chaque seconde passée appli ouverte et au premier plan s''ajoute au temps d''utilisation du compte, même après les 10 cycles de F-024 (D-093, D-096) ; deux téléphones ouverts en même temps ne comptent qu''une fois (D-105).'
-    pages: [P-03, P-04, P-05, P-06, P-07, P-08, P-09, P-10, P-11, P-12, P-13, P-14, P-15, P-16, P-17, P-18, P-19, P-20, P-21, P-22, P-23, P-24, P-25, P-26, P-28, P-30]
+    pages: [P-03, P-04, P-05, P-06, P-07, P-08, P-09, P-10, P-11, P-12, P-13, P-14, P-15, P-16, P-17, P-18, P-19, P-20, P-21, P-22, P-23, P-24, P-25, P-26, P-28, P-30, P-31, P-32]
     plateformes: [mobile]
     acces: [R-02]
     variantes: []
@@ -1591,6 +1623,60 @@ features:
       - 'sans confirmation : un tap ouvre P-01 (D-174)'
       - 'échec (P-21.b) : « La déconnexion n’a pas abouti. Vérifie ta connexion et réessaie. », le bouton reste actif'
     questions_ouvertes: []
+
+  - id: F-077
+    nom: Retirer un ami
+    description: '« ⋯ » en haut de la conversation (P-09) ou sur un ami trouvé dans P-11, puis « Retirer de mes amis » dans le panneau P-31 et sa confirmation : l''amitié et la conversation sont effacées chez les deux, sans prévenir l''autre ; likes, commentaires et identifications restent (D-186, D-190).'
+    pages: [P-31, P-31.a]
+    plateformes: [mobile]
+    acces: [R-02]
+    variantes: []
+    entites: [E-09, E-10, E-11, E-01, E-04]
+    operations: [lecture, suppression]
+    etats_ui:
+      - 'panneau : photo, pseudo et @ de l''ami, « Retirer de mes amis », « Bloquer » en rouge, « Annuler »'
+      - 'confirmation : « Retirer … de tes amis ? » · « Votre discussion sera effacée pour vous deux. … n’en sera pas prévenu·e. », bouton rouge « Retirer » et « Annuler »'
+      - 'envoi : anneau dans « Retirer », désactivé'
+      - 'fait : le panneau se ferme ; depuis P-09, retour à P-08 sans la conversation ; dans P-11, le bouton redevient « Ajouter »'
+      - 'erreur (P-31.a) : « Le retrait n’a pas abouti. Vérifie ta connexion et réessaie. » sous le bouton rouge, la confirmation reste ouverte'
+    questions_ouvertes:
+      - 'L''autre ami a la conversation ouverte (P-09) au moment du retrait : que voit-il ?'
+
+  - id: F-078
+    nom: Bloquer un compte
+    description: '« ⋯ » en haut de la conversation (P-09) ou sur un compte trouvé dans P-11, puis « Bloquer » dans le panneau P-31 et sa confirmation. Le compte bloqué ne trouve plus la personne, ne peut plus lui demander d''être ami et ne voit plus ses posts ni ses stories ; s''ils étaient amis, l''amitié et la conversation sont effacées ; ses likes et commentaires sur les posts de la personne, les identifications entre eux et les demandes en attente sont effacés ; il n''est pas prévenu (D-186, D-190).'
+    pages: [P-09, P-11, P-31, P-31.a]
+    plateformes: [mobile]
+    acces: [R-02]
+    variantes: []
+    entites: [E-09, E-10, E-11, E-08, E-06, E-05, E-03, E-01, E-04]
+    operations: [lecture, écriture, suppression]
+    etats_ui:
+      - 'confirmation : « Bloquer @… ? » · « Ce compte ne pourra plus te trouver, ni te demander en ami, ni voir tes posts et tes stories. », « Votre amitié et votre discussion seront effacées. » s''ils sont amis, « Il n’en sera pas prévenu. », bouton rouge « Bloquer » et « Annuler »'
+      - 'envoi : anneau dans « Bloquer », désactivé'
+      - 'fait : le panneau se ferme ; depuis P-09, retour à P-08 sans la conversation ; dans P-11, le compte montre « Bloqué », gris et désactivé, sans « ⋯ »'
+      - 'erreur (P-31.a) : « Le blocage n’a pas abouti. Vérifie ta connexion et réessaie. » sous le bouton rouge, la confirmation reste ouverte'
+    questions_ouvertes:
+      - 'Celle qui bloque voit-elle encore les posts « Tout le monde » du compte bloqué dans sa recherche (F-052) ?'
+
+  - id: F-079
+    nom: Débloquer un compte
+    description: 'Ligne « Comptes bloqués » de Mon compte (P-21), qui ouvre la liste des comptes bloqués (P-32) avec « Débloquer » sur chacun ; débloquer, sans confirmation, ne rend pas l''amitié (D-190).'
+    pages: [P-21, P-32, P-32.a, P-32.b, P-32.c, P-32.d]
+    plateformes: [mobile]
+    acces: [R-02]
+    variantes: []
+    entites: [E-09, E-01, E-04]
+    operations: [lecture, suppression]
+    etats_ui:
+      - 'ligne « Comptes bloqués » de P-21 avec leur nombre'
+      - 'liste : photo floue, @ et pseudo, « Débloquer » ; au-dessus, « Ils ne peuvent pas te trouver, te demander en ami ni voir tes posts et tes stories. Ils ne savent pas que tu les as bloqués. »'
+      - 'chargement (P-32.a) : anneau centré'
+      - 'vide (P-32.b) : « Aucun compte bloqué » · « Tu peux bloquer un compte depuis une conversation ou depuis « Ajouter un ami ». »'
+      - 'erreur (P-32.c) : « La liste n’a pas pu être chargée. » avec « Réessayer »'
+      - 'déblocage : anneau dans « Débloquer », puis la ligne disparaît'
+      - 'déblocage échoué (P-32.d) : « Le déblocage n’a pas abouti. » avec « Réessayer » sous la ligne'
+    questions_ouvertes: []
 ```
 
 ```yaml
@@ -1606,7 +1692,7 @@ entites:
       - nombre de posts
       - nombre d'amis
       - nombre de likes reçus
-    utilisee_par: [F-001, F-007, F-017, F-019, F-020, F-022, F-033, F-036, F-037, F-038, F-043, F-048, F-056, F-057, F-058, F-063, F-070, F-072, F-075]
+    utilisee_par: [F-001, F-007, F-017, F-019, F-020, F-022, F-033, F-036, F-037, F-038, F-043, F-048, F-056, F-057, F-058, F-063, F-070, F-072, F-075, F-077, F-078, F-079]
 
   - id: E-02
     nom: Connexion
@@ -1638,7 +1724,7 @@ entites:
       - lien
       - personnes identifiées
       - lieu
-    utilisee_par: [F-009, F-010, F-011, F-012, F-014, F-016, F-017, F-018, F-019, F-020, F-021, F-030, F-038, F-044, F-046, F-047, F-048, F-049, F-050, F-051, F-052, F-053, F-054, F-057, F-062, F-063, F-068, F-075]
+    utilisee_par: [F-009, F-010, F-011, F-012, F-014, F-016, F-017, F-018, F-019, F-020, F-021, F-030, F-038, F-044, F-046, F-047, F-048, F-049, F-050, F-051, F-052, F-053, F-054, F-057, F-062, F-063, F-068, F-075, F-078]
 
   - id: E-04
     nom: Média
@@ -1648,7 +1734,7 @@ entites:
       - durée de la vidéo
       - rang dans le carrousel
       - heure d'arrivée de la graine sur le serveur, pour l'effacer après 24 h si rien ne la prend (D-123)
-    utilisee_par: [F-005, F-010, F-011, F-012, F-017, F-019, F-020, F-022, F-030, F-036, F-037, F-038, F-042, F-043, F-044, F-045, F-046, F-048, F-051, F-052, F-053, F-058, F-062, F-063, F-072, F-075]
+    utilisee_par: [F-005, F-010, F-011, F-012, F-017, F-019, F-020, F-022, F-030, F-036, F-037, F-038, F-042, F-043, F-044, F-045, F-046, F-048, F-051, F-052, F-053, F-058, F-062, F-063, F-072, F-075, F-077, F-078, F-079]
 
   - id: E-05
     nom: Commentaire
@@ -1657,7 +1743,7 @@ entites:
       - texte, en charabia (D-118)
       - ancienneté
       - nombre de likes
-    utilisee_par: [F-016, F-017, F-022, F-030, F-063]
+    utilisee_par: [F-016, F-017, F-022, F-030, F-063, F-078]
 
   - id: E-06
     nom: Like
@@ -1665,7 +1751,7 @@ entites:
       - cible (post ou commentaire)
       - auteur
       - date
-    utilisee_par: [F-016, F-022, F-052, F-057, F-063]
+    utilisee_par: [F-016, F-022, F-052, F-057, F-063, F-078]
 
   - id: E-07
     nom: Collection
@@ -1683,15 +1769,15 @@ entites:
       - ancienneté
       - post concerné (miniature)
       - vue / non vue (ouvrir P-04 les marque toutes vues, D-106)
-    utilisee_par: [F-016, F-022, F-028, F-030, F-034, F-051, F-063]
+    utilisee_par: [F-016, F-022, F-028, F-030, F-034, F-051, F-063, F-078]
 
   - id: E-09
     nom: Relation d'amitié
     champs:
       - compte (pseudo, identifiant, photo)
-      - statut (en attente, demandé, ami)
+      - statut (en attente, demandé, ami, bloqué par l'un des deux, D-190)
       - ami proche (oui/non, D-060)
-    utilisee_par: [F-019, F-022, F-028, F-034, F-036, F-043, F-048, F-052, F-057, F-063, F-072]
+    utilisee_par: [F-019, F-022, F-028, F-034, F-036, F-043, F-048, F-052, F-057, F-063, F-072, F-077, F-078, F-079]
 
   - id: E-10
     nom: Conversation
@@ -1700,12 +1786,12 @@ entites:
       - dernier message
       - heure
       - lu / non lu, pour chacun des deux amis (D-085)
-    utilisee_par: [F-019, F-028, F-033, F-034, F-037, F-038, F-039, F-041, F-042, F-063]
+    utilisee_par: [F-019, F-028, F-033, F-034, F-037, F-038, F-039, F-041, F-042, F-063, F-077, F-078]
 
   - id: E-11
     nom: Message
     champs: [expéditeur, texte en charabia (D-083), photo en graine (D-086), message cité, post partagé, date]
-    utilisee_par: [F-019, F-037, F-038, F-040, F-041, F-042, F-063, F-075]
+    utilisee_par: [F-019, F-037, F-038, F-040, F-041, F-042, F-063, F-075, F-077, F-078]
 
   - id: E-12
     nom: Story
@@ -2815,6 +2901,24 @@ decisions:
     choix: 'La base du serveur (N-01) n''est joignable que par le serveur, et elle est chiffrée sur disque, sauvegardes comprises (NFR-X-25). Les secrets du serveur (mot de passe de la base, clés de Google, d''Apple, des stores et du service d''e-mails) ne sont jamais dans le code ni dans le dépôt ; seul le propriétaire ouvre l''hébergeur, la base, le service d''e-mails, les consoles des stores et le dépôt, avec une validation en deux étapes (NFR-X-26). La connexion WebSocket est fermée dès que sa session l''est (précise NFR-X-9). Le service de rapports de plantage ne garde pas l''adresse IP (précise D-129 et NFR-X-5). Le design ne change pas.'
     raison: 'Choix du propriétaire : les protections habituelles ; un hébergeur ou une sauvegarde volés ne livrent que des données chiffrées, et une session fermée ne reçoit plus rien.'
     impacte: [D-129, D-134]
+
+  - id: D-190
+    sujet: 'Retirer un ami, bloquer, débloquer : où et comment'
+    choix: 'Complète D-186. Un bouton « ⋯ » en haut de P-09 et un « ⋯ » sur chaque compte trouvé de P-11 ouvrent le panneau P-31 : « Retirer de mes amis » pour un ami (F-077) et « Bloquer » pour tout compte (F-078), puis une confirmation qui dit ce qui sera effacé, avec un bouton rouge et « Annuler ». L''autre compte n''est jamais prévenu, par aucune notification. Retirer un ami garde les likes, commentaires et identifications ; bloquer efface les likes et commentaires du compte bloqué sur les posts de la personne, les identifications entre eux deux dans les deux sens, et les demandes et invitations en attente entre eux. Le compte bloqué voit la personne comme si elle n''existait plus : absente de sa recherche de comptes (F-043), ses posts et stories absents de son fil, de sa recherche de posts (F-052) et de sa rangée de stories, un post d''elle reçu plus tôt montré « Ce post n’est plus disponible. » (D-153) ; rien ne lui dit qu''il est bloqué. Celle qui bloque voit encore le compte dans sa recherche de comptes, avec « Bloqué » gris et désactivé, sans « ⋯ ». Elle débloque depuis la ligne « Comptes bloqués » de P-21, qui ouvre la page P-32 : ses comptes bloqués, avec « Débloquer » sur chacun (F-079) ; débloquer retire la ligne sans confirmation et ne rend pas l''amitié. Ferme les questions ouvertes de F-034 laissées par D-186.'
+    raison: 'Choix du propriétaire : les gestes sont là où l''on croise l''autre compte, une confirmation évite d''effacer une conversation par erreur, et un compte qui ne sait pas qu''il est bloqué ne cherche pas à le contourner.'
+    impacte: [F-034, F-043, F-052, F-077, F-078, F-079, P-09, P-11, P-21, P-31, P-32, E-03, E-05, E-06, E-08, E-09, E-10, E-11, D-186]
+
+  - id: D-191
+    sujet: 'Annuler une demande d''ami'
+    choix: 'Sur P-11, « Demandé » n''est plus désactivé : un tap annule la demande envoyée (F-034.a), sans confirmation. La demande et la notification « invitation » du destinataire sont effacées, sans le prévenir, et le bouton redevient « Ajouter ». Pendant l''envoi, un anneau dans « Demandé » ; en cas d''échec, P-11.e : « La demande n’a pas été annulée. » avec « Réessayer », le bouton reste « Demandé ». Ferme la question ouverte de F-034.'
+    raison: 'Choix du propriétaire : une demande envoyée par erreur se reprend d''un tap, comme elle s''envoie.'
+    impacte: [F-034, P-11, P-11.e, E-08, E-09]
+
+  - id: D-192
+    sujet: 'Prompt 9 : retirer, bloquer, débloquer et annuler une demande dessinés'
+    choix: 'Le design montre D-186, D-190 et D-191 : le « ⋯ » de P-09 et des lignes de P-11, le panneau P-31 et sa confirmation, « Demandé » actif et « Bloqué » sur P-11 (Chat.dc.html), la ligne « Comptes bloqués » de P-21 et la page P-32 (Profile.dc.html), et les états P-11.e, P-31.a, P-32.a à P-32.d, chacun dans son artboard. Nouveaux IDs : pages P-31 et P-32, états P-11.e, P-31.a, P-32.a à P-32.d, features F-077, F-078, F-079, variante F-034.a. E-09 et SM-E-09 gagnent l''état Bloquée, TB-15.statut la valeur « bloquee » ; F-077 à F-079 passent par le groupe « Amis et notifications » de l''API (DF-22 à DF-25) ; les contrats de P-09, P-11 et P-21 changent, P-31 et P-32 ont le leur. Ni table ni flux nouveau. F-034 ne porte plus design_a_mettre_a_jour.'
+    raison: 'Le design correspond au registre (prompt 9).'
+    impacte: [F-034, F-077, F-078, F-079, P-09, P-11, P-21, P-31, P-32, E-09, TB-15]
 
 ids_retires:
   - {id: F-013, decision: D-002}

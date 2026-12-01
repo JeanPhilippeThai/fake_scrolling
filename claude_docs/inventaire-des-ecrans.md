@@ -1,9 +1,9 @@
-<!-- Source: https://claude.ai/artifact/JrVRgnJKXnwGC28FuPVUwz, tab "Tab 1", rev 176, exported 2026-11-29 -->
+<!-- Source: https://claude.ai/artifact/JrVRgnJKXnwGC28FuPVUwz, tab "Tab 1", rev 183, exported 2026-11-30 -->
 # Fake scrolling — inventaire des écrans
 
 Nov 15, 2026 · @Jp
 
-Le design compte 30 écrans, de P-01 à P-30, plus 64 états de page dessinés à part (D-040, D-041). Ils suivent l'ordre du parcours : connexion, Accueil, Messages, Nouveau post, Recherche, Profil. Les panneaux de la création d'un post, ajoutés ensuite, sont à la fin (P-24 à P-26), suivis de l'inscription (P-27), du panneau Amis proches (P-28), de la page « Mise à jour requise » (P-29) et du post ouvert depuis Messages (P-30).
+Le design compte 32 écrans, de P-01 à P-32, plus 71 états de page dessinés à part (D-040, D-041). Ils suivent l'ordre du parcours : connexion, Accueil, Messages, Nouveau post, Recherche, Profil. Les panneaux de la création d'un post, ajoutés ensuite, sont à la fin (P-24 à P-26), suivis de l'inscription (P-27), du panneau Amis proches (P-28), de la page « Mise à jour requise » (P-29), du post ouvert depuis Messages (P-30), du panneau Retirer ou bloquer (P-31) et de la page Comptes bloqués (P-32).
 
 - **Écran** : toute vue distincte, y compris un panneau qui se superpose à une autre page (notifications, commentaires, options…).
 - **Pas de regroupement** : un même élément présent sur plusieurs pages (menu du bas, grisage) est relisté sur chacune.
@@ -228,6 +228,7 @@ Fil de discussion avec un ami ; le menu du bas est masqué.
 | Voir la story du contact | Tap sur sa photo cerclée en haut, ouvre P-10 | Story du contact | Cercle vert ou gris ; sans cercle si pas de story |
 | Lire le nom du contact | Pseudo et @ en haut | Pseudo en charabia, @ en clair | — |
 | Appeler le contact | Icône téléphone en haut à droite | Aucune | Sans effet dans la maquette (appel : à confirmer) |
+| Ouvrir les options du contact | Bouton « ⋯ » en haut à droite, après le téléphone ; ouvre le panneau P-31 (D-190) | Aucune | — |
 | Lire les messages | Bulles vertes (moi) à droite, grises (contact) à gauche, repère « Aujourd'hui » | Messages en charabia + émojis | Chargement (P-09.a) ; vide (P-09.b) ; erreur (P-09.d) |
 | Voir une photo envoyée ou reçue | Image dans le fil de messages | Photo floutée | — |
 | Voir un post reçu | Carte : photo ronde, pseudo et @ de l'auteur, puis photo floue du post ; un tap ouvre P-30 (D-162, D-163) | Post envoyé par l'ami (F-019.a) | Post plus disponible : case grise « Ce post n’est plus disponible. », rien à ouvrir (D-153) |
@@ -273,15 +274,17 @@ Story d'un ami en plein écran, image par image.
 
 ## P-11 Messages — Ajouter un ami
 
-On cherche un compte par son @ et on lui envoie une demande d'ami.
+On cherche un compte par son @ et on lui envoie une demande d'ami ; on peut aussi annuler une demande ou bloquer le compte.
 
 | Élément | Description | Données | États visibles |
 | --- | --- | --- | --- |
 | Revenir à la liste | Flèche en haut à gauche, ouvre P-08 | Aucune | — |
 | Saisir un identifiant | Champ précédé d'un @, prêt à taper | Identifiant (minuscules, sans espace) | Vide ; rempli |
 | Voir les comptes trouvés | Lignes : photo floue, @, pseudo | Jusqu'à 8 comptes dont le @ commence par la saisie (annuaire de 20 comptes en démo ; vrai annuaire : à confirmer) | Rien tant que le champ est vide ; liste de résultats ; recherche en cours (P-11.a) ; erreur (P-11.b) |
-| Envoyer une demande d'ami | Bouton vert « Ajouter » | Demande d'ami | Devient « Demandé », gris et désactivé ; envoi en cours (P-11.c) ; erreur (P-11.d) |
+| Envoyer une demande d'ami | Bouton vert « Ajouter » | Demande d'ami | Devient « Demandé », gris ; un tap sur « Demandé » annule la demande et le bouton redevient « Ajouter » (D-191) ; envoi en cours (P-11.c) ; erreur (P-11.d) ; annulation échouée (P-11.e) |
 | Voir qu'un compte est déjà ami | Bouton « Ami » gris et désactivé | Lien d'amitié existant | — |
+| Voir qu'un compte est bloqué | Bouton « Bloqué » gris et désactivé, sans « ⋯ » ; on débloque depuis P-32 (D-190) | Blocage décidé par soi | — |
+| Ouvrir les options d'un compte | Bouton « ⋯ » à droite de chaque compte non bloqué ; ouvre le panneau P-31 (D-190) | Aucune | — |
 | Lire l'absence de résultat | Texte « Aucun compte trouvé. » | Aucune | Affiché si rien ne correspond |
 | Voir l'app se griser | Toute la page perd 10 % de couleur par cycle | Cycles écoulés | De couleur à noir et blanc |
 
@@ -293,6 +296,7 @@ On cherche un compte par son @ et on lui envoie une demande d'ami.
 | P-11.b | Recherche de comptes : erreur | « La recherche n’a pas abouti. » avec « Réessayer » | `Etat-P11-comptes-erreur.dc.html` |
 | P-11.c | Demande d’ami : envoi | Indicateur dans « Ajouter », désactivé | `Etat-P11-ajout-envoi.dc.html` |
 | P-11.d | Demande d’ami : erreur | « La demande n’a pas été envoyée. » avec « Réessayer » ; le bouton redevient « Ajouter » | `Etat-P11-ajout-erreur.dc.html` |
+| P-11.e | Annulation de la demande : erreur | Sous le compte : « La demande n’a pas été annulée. » avec « Réessayer » ; le bouton reste « Demandé » (D-191) | `Etat-P11-annulation-erreur.dc.html` |
 
 ## P-12 Nouveau post — choix des photos
 
@@ -500,12 +504,13 @@ Panneau qui glisse depuis la gauche et couvre la moitié de l'écran du Profil.
 
 ## P-21 Mon compte
 
-La page permet de se déconnecter, sur ce téléphone ou sur tous, ou de supprimer son compte.
+La page ouvre la liste des comptes bloqués et permet de se déconnecter, sur ce téléphone ou sur tous, ou de supprimer son compte.
 
 | Élément | Description | Données | États visibles |
 | --- | --- | --- | --- |
 | Revenir aux options | Flèche en haut à gauche, rouvre le panneau Options (P-20) | Aucune | — |
 | Voir son identifiant | « Compte » puis @moi.ici | @ en clair | — |
+| Voir ses comptes bloqués | Ligne encadrée « Comptes bloqués » sous l'identifiant, avec leur nombre et une flèche ; ouvre P-32 (D-190) | Nombre de comptes bloqués | — |
 | Se déconnecter | Bouton encadré gris « Se déconnecter », au-dessus de « Supprimer mon compte » ; ouvre P-01 sans confirmation (D-065) | Session de l'appareil fermée (D-053) | — |
 | Déconnecter tous les appareils | Bouton encadré gris « Déconnecter tous les appareils », sous « Se déconnecter » ; ouvre P-01 sans confirmation (D-174) | Toutes les sessions du compte fermées, sur tous les téléphones (D-174) | Échec (P-21.b) |
 | Supprimer son compte | Bouton rouge encadré « Supprimer mon compte » | Aucune | Ouvre une confirmation |
@@ -648,3 +653,45 @@ Un post reçu dans une conversation, ouvert seul en plein écran par un tap sur 
 | Lire le pseudo du publieur | Nom en blanc au-dessus de la légende | Pseudo en charabia | — |
 | Lire la légende | Texte blanc en bas, sans fond | Légende en charabia | — |
 | Voir l'app se griser | Toute la page perd 10 % de couleur par cycle | Cycles écoulés | De couleur à noir et blanc |
+
+## P-31 Messages — panneau Retirer ou bloquer
+
+Panneau du bas ouvert par « ⋯ » en haut d'une conversation (P-09) ou sur un compte trouvé dans « Ajouter un ami » (P-11) (D-190). Dans la maquette, il s'ouvre par-dessus la page, dans l'artboard `Chat.dc.html`.
+
+| Élément | Description | Données | États visibles |
+| --- | --- | --- | --- |
+| Voir le compte | Photo floue, pseudo et @ en haut du panneau | Pseudo en charabia, @ en clair, photo | — |
+| Retirer de mes amis | Ligne encadrée grise avec une icône, ouvre la confirmation du retrait | Aucune | Seulement pour un ami |
+| Bloquer | Ligne encadrée rouge avec une icône, ouvre la confirmation du blocage | Aucune | Toujours |
+| Fermer le panneau | Bouton « Annuler » en bas, ou un tap sur le fond assombri | Aucune | — |
+| Confirmer le retrait | Fenêtre « Retirer … de tes amis ? » · « Votre discussion sera effacée pour vous deux. … n’en sera pas prévenu·e. », bouton rouge « Retirer » | Amitié, conversation et messages effacés chez les deux (D-186) | Envoi : anneau dans le bouton ; puis retour à P-08 depuis P-09, ou « Ajouter » dans P-11 ; échec (P-31.a) |
+| Confirmer le blocage | Fenêtre « Bloquer @… ? » · « Ce compte ne pourra plus te trouver, ni te demander en ami, ni voir tes posts et tes stories. », l'amitié et la discussion effacées s'ils sont amis, « Il n’en sera pas prévenu. », bouton rouge « Bloquer » | Blocage ; amitié, conversation, likes, commentaires, identifications et demandes entre eux effacés (D-186, D-190) | Envoi : anneau dans le bouton ; puis retour à P-08 depuis P-09, ou « Bloqué » dans P-11 ; échec (P-31.a) |
+| Annuler dans la fenêtre | Bouton « Annuler » sous le bouton rouge | Aucune | La fenêtre et le panneau se ferment |
+| Voir l'app se griser | Toute la page perd 10 % de couleur par cycle | Cycles écoulés | De couleur à noir et blanc |
+
+**États dessinés à part**
+
+| État | Nom | Ce qu'il montre | Artboard |
+| --- | --- | --- | --- |
+| P-31.a | Retrait ou blocage : erreur | Dans la fenêtre, sous le bouton rouge : « Le blocage n’a pas abouti. Vérifie ta connexion et réessaie. » (« Le retrait n’a pas abouti. … » pour un retrait) ; la fenêtre reste ouverte | `Etat-P31-action-erreur.dc.html` |
+
+## P-32 Comptes bloqués
+
+Les comptes qu'on a bloqués, ouverts depuis « Comptes bloqués » de Mon compte (P-21), avec « Débloquer » sur chacun (D-190) ; pas de menu du bas. Dans la maquette, la page est dans l'artboard `Profile.dc.html`.
+
+| Élément | Description | Données | États visibles |
+| --- | --- | --- | --- |
+| Revenir à Mon compte | Flèche en haut à gauche, ouvre P-21 | Aucune | — |
+| Lire ce que fait un blocage | Phrase grise en haut : « Ils ne peuvent pas te trouver, te demander en ami ni voir tes posts et tes stories. Ils ne savent pas que tu les as bloqués. » | Texte fixe | Affichée s'il y a au moins un compte |
+| Voir les comptes bloqués | Lignes : photo floue, @, pseudo | Comptes bloqués par soi | Chargement (P-32.a) ; aucun (P-32.b) ; erreur (P-32.c) |
+| Débloquer un compte | Bouton encadré gris « Débloquer » sur chaque ligne, sans confirmation | Blocage retiré ; l'amitié ne revient pas | Envoi : anneau dans le bouton, puis la ligne disparaît ; échec (P-32.d) |
+| Voir l'app se griser | Toute la page perd 10 % de couleur par cycle | Cycles écoulés | De couleur à noir et blanc |
+
+**États dessinés à part**
+
+| État | Nom | Ce qu'il montre | Artboard |
+| --- | --- | --- | --- |
+| P-32.a | Comptes bloqués : chargement | Anneau centré sous le titre | `Etat-P32-chargement.dc.html` |
+| P-32.b | Aucun compte bloqué | « Aucun compte bloqué » · « Tu peux bloquer un compte depuis une conversation ou depuis « Ajouter un ami ». » | `Etat-P32-vide.dc.html` |
+| P-32.c | Comptes bloqués : erreur | « La liste n’a pas pu être chargée. » avec « Réessayer » | `Etat-P32-erreur.dc.html` |
+| P-32.d | Déblocage : erreur | Sous la ligne : « Le déblocage n’a pas abouti. » avec « Réessayer » | `Etat-P32-deblocage-erreur.dc.html` |

@@ -1,9 +1,9 @@
 {
  "url": "https://claude.ai/artifact/9fxJvdH8dPEDrrLKNWerJT",
  "format": 2,
- "synced": "2026-11-29T18:11:15+00:00",
+ "synced": "2026-11-30T07:17:14+00:00",
  "files": {
-  "project/Chat.dc.html": "6b8f44a789d03e50097a7bcf0a70b6d8956074009cf0d721112ba2a80ac53a9e",
+  "project/Chat.dc.html": "28343e1da046d0aec9eb4e464c6d6cab10b749188823b404d245ccf8ed176981",
   "project/Code.dc.html": "9f1091e023fa3fb8c422281ee39421bafb5547210bbb29c640514489cd1ec0a5",
   "project/Compose.dc.html": "57bacfbd3ecb4a073097f38ff7dbd83f8660b217fe3fb4bad87ef33f4b9fea58",
   "project/Etat-P01-code-limite.dc.html": "c45a6d1417a6f3b86df776d2b067adc6b65e48e431390cfad47bfe0c4f69fdc7",
@@ -44,6 +44,7 @@
   "project/Etat-P10-story-erreur.dc.html": "92a834e14601acdd5dc14801fd1153a74a351410d371021bb80f05dc8d6d70ad",
   "project/Etat-P11-ajout-envoi.dc.html": "5c2fc5f1cc45170cd2b3e70e39333ee3a361cab397a06031a9c2656964529060",
   "project/Etat-P11-ajout-erreur.dc.html": "7d53083fbeb5dc1731b965e8e8ba66490adf6ead52153ac0add6272f4546b056",
+  "project/Etat-P11-annulation-erreur.dc.html": "0665b5bc26575670e34e38c47e8fa4a66a18141540c1aacb5487949f9da468ed",
   "project/Etat-P11-comptes-chargement.dc.html": "2c2c52d58f51970123f8a78b30763d5bd590282628af9bb385cc8c882bbf5463",
   "project/Etat-P11-comptes-erreur.dc.html": "8e5cdf2c2ed3b9aff6efa7d5cb689f523c2479b599e9efb2e3d0a67aa4550594",
   "project/Etat-P12-galerie-acces-refuse.dc.html": "d8b4a409ef2b09108300e4ce0f5339f69772653bf39aede7098162175a5554aa",
@@ -71,12 +72,17 @@
   "project/Etat-P27-inscription-envoi.dc.html": "77e048588900e4a938f207116b0dad212bb864eb9d7acfcc180409bbd7f4483f",
   "project/Etat-P27-inscription-erreur.dc.html": "a028a4d4a61bf6c5f162226cf72a1adc5e0f69368bb67d8c2d11d8829b1799db",
   "project/Etat-P27-inscription-expiree.dc.html": "0a69419933efb631619bc7b6c8945e7e2bf2893af9c64c17128189b80d6cd452",
+  "project/Etat-P31-action-erreur.dc.html": "a15ab64637e65d613869be3550a1d8315c4c9350ba9fa39ea1dcabe4ec99aa57",
+  "project/Etat-P32-chargement.dc.html": "17625258c7b333bbce1c2c9953a5b80bcd2f261e3679987fa307a12d01de74b5",
+  "project/Etat-P32-deblocage-erreur.dc.html": "dfca1b5e7329fc9ce24a996d70b7a00d4d2a0623a39312ccd0eaf96ca089ca8d",
+  "project/Etat-P32-erreur.dc.html": "e1a8226af39ef7c37c0b1322dbb423b6d8ac9d994222e5733f4141231093d300",
+  "project/Etat-P32-vide.dc.html": "abefc3b17ce84fe1e5165ec771bbf2187db8aaaab1d76940dd02fb08cd5d6dcd",
   "project/Inscription.dc.html": "6ff7f0fcb4d00a784398ed9cc136c986b05fdee63b0e45538fa066a02a6830d6",
   "project/Login.dc.html": "bfa757905395a1ead79f89104cfad50a1a3f9bdcc96abc80d16dd4bd122292a3",
   "project/Main.dc.html": "a972436896660b313e567d48bc56f5a47b16d296ed415aef723f191ec96b1254",
   "project/MiseAJour.dc.html": "c055b80d8d195bf88a5158cce87ca973cb3a49c74e817748ac79c1f216c46724",
-  "project/Profile.dc.html": "5d473984fcc0e22ab2963de17ad3296d2269c3ac4a70bd87c047a5072506ccd8",
+  "project/Profile.dc.html": "f34477b65ae124df22206b0f3b4a5012a27954ef28e1c548c512e790c7bd5cfa",
   "project/Search.dc.html": "4b77121fb642214b90fb28db2acc4f0e3473aae7c8403c5d28093ab56da17bf7",
-  "project/canvas.json": "fa781ad4cea59d16df1dc101fe16770ee9c3e22cae6a68343c62ce5300c20c44"
+  "project/canvas.json": "e2497858b2c3d22d295b5a61bd5038822e3da62e550be11c8ccc74f802537ac8"
  }
 }

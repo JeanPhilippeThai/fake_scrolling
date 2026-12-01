@@ -144,7 +144,12 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #2F4F
               <span style="font: 600 15px 'IBM Plex Mono', monospace">{{u.handle}}</span>
               <span style="font-size: 14px; color: #5E5E5B">{{u.name}}</span>
             </span>
-            <button type="button" onClick="{{u.add}}" disabled="{{u.done}}" style="min-height: 36px; padding: 0 16px; border-radius: 10px; border: {{u.border}}; background: {{u.bg}}; color: {{u.fg}}; font: 600 14px 'IBM Plex Sans', sans-serif; cursor: pointer">{{u.label}}</button>
+            <button type="button" onClick="{{u.add}}" disabled="{{u.done}}" aria-label="{{u.aria}}" style="min-height: 36px; padding: 0 16px; border-radius: 10px; border: {{u.border}}; background: {{u.bg}}; color: {{u.fg}}; font: 600 14px 'IBM Plex Sans', sans-serif; cursor: pointer">{{u.label}}</button>
+            <sc-if value="{{u.hasMore}}" hint-placeholder-val="{{ true }}">
+              <button type="button" onClick="{{u.more}}" aria-label="Plus d’options pour {{u.handle}}" style="width: 36px; height: 44px; margin: 0 -10px 0 -6px; padding: 0; border: 0; background: transparent; color: #5E5E5B; display: flex; align-items: center; justify-content: center; cursor: pointer">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.8"></circle><circle cx="12" cy="12" r="1.8"></circle><circle cx="12" cy="19" r="1.8"></circle></svg>
+              </button>
+            </sc-if>
           </div>
         </sc-for>
         <sc-if value="{{addNone}}" hint-placeholder-val="{{ false }}">
@@ -179,6 +184,9 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #2F4F
       </div>
       <button type="button" aria-label="Appel" style="width: 44px; height: 44px; padding: 0; border: 0; background: transparent; color: #1C1C1C; display: flex; align-items: center; justify-content: center; cursor: pointer">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"></path></svg>
+      </button>
+      <button type="button" onClick="{{active.more}}" aria-label="Plus d’options pour {{active.first}}" style="width: 44px; height: 44px; padding: 0; border: 0; background: transparent; color: #1C1C1C; display: flex; align-items: center; justify-content: center; cursor: pointer">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"></circle><circle cx="12" cy="12" r="1.8"></circle><circle cx="19" cy="12" r="1.8"></circle></svg>
       </button>
     </header>
 
@@ -315,6 +323,47 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #2F4F
     </div>
   </sc-if>
 
+  <sc-if value="{{actOn}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; z-index: 5">
+      <button type="button" onClick="{{closeAct}}" aria-label="Fermer" style="position: absolute; inset: 0; width: 100%; border: 0; padding: 0; background: rgba(28, 28, 28, 0.5); cursor: pointer"></button>
+      <sc-if value="{{act.onMenu}}" hint-placeholder-val="{{ true }}">
+        <div role="dialog" aria-modal="true" aria-labelledby="act-title" style="position: absolute; left: 0; right: 0; bottom: 0; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px; padding: 10px 16px 28px; border-radius: 24px 24px 0 0; background: #FFFFFF">
+          <span aria-hidden="true" style="align-self: center; width: 40px; height: 4px; border-radius: 999px; background: #DEDEDA"></span>
+          <div style="display: flex; align-items: center; gap: 12px; padding: 8px 0 10px">
+            <span aria-hidden="true" style="position: relative; width: 44px; height: 44px; flex-shrink: 0; border-radius: 50%; overflow: hidden; background: {{act.avatar}}; display: block">
+              <span style="position: absolute; inset: 0; background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.65), transparent 60%); filter: blur(3px)"></span>
+            </span>
+            <span style="min-width: 0; display: flex; flex-direction: column; gap: 1px">
+              <h2 id="act-title" style="margin: 0; font-size: 16px; font-weight: 600">{{act.name}}</h2>
+              <span style="font: 500 13px 'IBM Plex Mono', monospace; color: #5E5E5B">{{act.handle}}</span>
+            </span>
+          </div>
+          <sc-if value="{{act.friend}}" hint-placeholder-val="{{ true }}">
+            <button type="button" onClick="{{act.askRemove}}" style="display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 14px; border-radius: 12px; border: 1px solid #DEDEDA; background: #FFFFFF; color: #1C1C1C; font: 600 16px 'IBM Plex Sans', sans-serif; text-align: left; cursor: pointer">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"></circle><path d="M2 21c1.2-3.6 3.8-5.5 7-5.5s5.8 1.9 7 5.5"></path><path d="M16 11h6"></path></svg>
+              Retirer de mes amis
+            </button>
+          </sc-if>
+          <button type="button" onClick="{{act.askBlock}}" style="display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 14px; border-radius: 12px; border: 1px solid #B42318; background: #FFFFFF; color: #B42318; font: 600 16px 'IBM Plex Sans', sans-serif; text-align: left; cursor: pointer">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M5.6 5.6l12.8 12.8"></path></svg>
+            Bloquer
+          </button>
+          <button type="button" onClick="{{closeAct}}" style="min-height: 48px; border: 0; border-radius: 12px; background: transparent; color: #1C1C1C; font: 600 16px 'IBM Plex Sans', sans-serif; cursor: pointer">Annuler</button>
+        </div>
+      </sc-if>
+      <sc-if value="{{act.onConfirm}}" hint-placeholder-val="{{ false }}">
+        <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 24px; pointer-events: none">
+          <div role="alertdialog" aria-modal="true" aria-labelledby="act-confirm-title" aria-describedby="act-confirm-desc" style="width: 100%; box-sizing: border-box; background: #FFFFFF; border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 12px; pointer-events: auto">
+            <h3 id="act-confirm-title" style="margin: 0; font-size: 19px; font-weight: 600">{{act.title}}</h3>
+            <p id="act-confirm-desc" style="margin: 0; font-size: 15px; line-height: 1.5; color: #5E5E5B">{{act.desc}}</p>
+            <button type="button" onClick="{{act.confirm}}" aria-label="{{act.ctaAria}}" style="min-height: 48px; border: 0; border-radius: 12px; background: #B42318; color: #FFFFFF; font: 600 16px 'IBM Plex Sans', sans-serif; cursor: pointer">{{act.cta}}</button>
+            <button type="button" onClick="{{closeAct}}" aria-label="{{act.cancelAria}}" style="min-height: 48px; border: 1px solid #DEDEDA; border-radius: 12px; background: #FFFFFF; color: #1C1C1C; font: 600 16px 'IBM Plex Sans', sans-serif; cursor: pointer">Annuler</button>
+          </div>
+        </div>
+      </sc-if>
+    </div>
+  </sc-if>
+
   <sc-if value="{{storyOn}}" hint-placeholder-val="{{ false }}">
     <div role="dialog" aria-modal="true" aria-label="Story de {{story.name}}" style="position: absolute; inset: 0; overflow: hidden; background: {{story.bg}}">
       <div style="position: absolute; inset: 0; filter: blur(16px)">
@@ -355,7 +404,7 @@ class Component extends DCLogic {
     super(...a);
     this.timers = [];
     this.listEl = null;
-    this.state = { grey: 0, convSearch: false, convQuery: '', story: null, storySeen: {}, storyFlip: false, addOpen: false, addQuery: '', requested: {}, swipe: null, replyTo: null, open: null, draft: '', typing: false, threads: {}, read: {}, postView: null, postLiked: {} };
+    this.state = { grey: 0, convSearch: false, convQuery: '', story: null, storySeen: {}, storyFlip: false, addOpen: false, addQuery: '', requested: {}, swipe: null, replyTo: null, open: null, draft: '', typing: false, threads: {}, read: {}, postView: null, postLiked: {}, act: null, blocked: {}, gone: {} };
   }
   componentDidUpdate() { if (this.listEl) this.listEl.scrollTop = this.listEl.scrollHeight; }
   componentDidMount() { this.startClock(); }
@@ -533,6 +582,23 @@ class Component extends DCLogic {
     this.setState((st) => { var sn = Object.assign({}, st.storySeen); sn[cid] = true; return { story: { cid: cid, idx: Math.max(0, idx) }, storySeen: sn, storyFlip: !st.storyFlip }; });
     this.storyTimer = setTimeout(() => this.showStory(cid, idx + 1), 5000);
   }
+  openAct(who) { this.setState({ act: { who: who, kind: null } }); }
+  doAct() {
+    var a = this.state.act;
+    if (!a || !a.kind) return;
+    this.setState((s) => {
+      var up = { act: null };
+      if (a.who.cid !== null) {
+        var g = Object.assign({}, s.gone); g[a.who.cid] = true; up.gone = g;
+        if (s.open === a.who.cid) { up.open = null; up.typing = false; up.replyTo = null; }
+      }
+      if (a.kind === 'block') {
+        var b = Object.assign({}, s.blocked); b[a.who.h] = true; up.blocked = b;
+        var r = Object.assign({}, s.requested); delete r[a.who.h]; up.requested = r;
+      }
+      return up;
+    });
+  }
   closeStory() {
     clearTimeout(this.storyTimer);
     this.setState({ story: null });
@@ -552,6 +618,7 @@ class Component extends DCLogic {
         hasStory: c.story, noStory: !c.story,
         ring: s.storySeen[c.id] ? '#C9C9C6' : '#1F6B4A',
         openStory: () => this.showStory(c.id, 0),
+        more: () => this.openAct({ h: c.handle.slice(1), handle: c.handle, name: c.name, first: c.first, avatar: c.avatar, friend: true, cid: c.id }),
         open: () => this.setState((st) => { var rd = Object.assign({}, st.read); rd[c.id] = true; return { open: c.id, read: rd, typing: false }; })
       });
     });
@@ -628,26 +695,56 @@ class Component extends DCLogic {
     var rq = s.replyTo ? byId[s.replyTo] : null;
     var DIR = ['camille.d', 'cam_ille', 'hugo.p', 'hugo_m', 'lina.r', 'lina', 'theo.v', 'manon.b', 'manon.l', 'zoe.k', 'adam.s', 'chloe.t', 'louis.g', 'emma.r', 'emma_w', 'nathan', 'sarah.c', 'enzo.f', 'lucie.m', 'paul.n'];
     var PALA = ['#EF476F','#FFD166','#06D6A0','#118AB2','#8338EC','#3A86FF','#FB5607','#2EC4B6'];
-    var known = {}; list.forEach((c) => { known[c.handle.slice(1)] = true; });
+    var known = {}; list.forEach((c) => { known[c.handle.slice(1)] = c.id; });
     var q = s.addQuery;
     var addResults = !q ? [] : DIR.concat(Object.keys(known)).filter((h, i, arr) => arr.indexOf(h) === i && h.indexOf(q) === 0).slice(0, 8).map((h) => {
-      var friend = !!known[h];
-      var asked = !!s.requested[h];
+      var cid = known[h] === undefined ? null : known[h];
+      var friend = cid !== null && !s.gone[cid];
+      var blocked = !!s.blocked[h];
+      var asked = !friend && !blocked && !!s.requested[h];
       var seed = this.hash(h);
+      var name = cid !== null ? list[cid].name : this.gib(seed, 2);
+      var avatar = cid !== null ? list[cid].avatar : PALA[seed % PALA.length];
+      var quiet = friend || asked || blocked;
       return {
         handle: '@' + h,
-        name: this.gib(seed, 2),
-        avatar: PALA[seed % PALA.length],
-        done: friend || asked,
-        label: friend ? 'Ami' : asked ? 'Demandé' : 'Ajouter',
-        bg: friend || asked ? '#FFFFFF' : '#1F6B4A',
-        fg: friend || asked ? '#5E5E5B' : '#FFFFFF',
-        border: friend || asked ? '1px solid #DEDEDA' : '0',
-        add: () => this.setState((st) => { var r = Object.assign({}, st.requested); r[h] = true; return { requested: r }; })
+        name: name,
+        avatar: avatar,
+        done: friend || blocked,
+        label: blocked ? 'Bloqué' : friend ? 'Ami' : asked ? 'Demandé' : 'Ajouter',
+        aria: blocked ? 'Bloqué' : friend ? 'Ami' : asked ? 'Demandé, toucher pour annuler la demande' : 'Ajouter',
+        bg: quiet ? '#FFFFFF' : '#1F6B4A',
+        fg: quiet ? '#5E5E5B' : '#FFFFFF',
+        border: quiet ? '1px solid #DEDEDA' : '0',
+        add: () => this.setState((st) => { var r = Object.assign({}, st.requested); if (r[h]) delete r[h]; else r[h] = true; return { requested: r }; }),
+        hasMore: !blocked,
+        more: () => this.openAct({ h: h, handle: '@' + h, name: name, first: name.split(' ')[0], avatar: avatar, friend: friend, cid: friend ? cid : null })
       };
     });
+    var a = s.act;
+    var actView = { onMenu: true, onConfirm: false, name: '', handle: '', avatar: '#DEDEDA', friend: false, title: '', desc: '', cta: '' };
+    if (a) {
+      var w = a.who;
+      actView = {
+        onMenu: !a.kind, onConfirm: !!a.kind,
+        name: w.name, handle: w.handle, avatar: w.avatar, friend: w.friend,
+        askRemove: () => this.setState({ act: { who: w, kind: 'remove' } }),
+        askBlock: () => this.setState({ act: { who: w, kind: 'block' } }),
+        confirm: () => this.doAct(),
+        title: a.kind === 'remove' ? 'Retirer ' + w.first + ' de tes amis ?' : 'Bloquer ' + w.handle + ' ?',
+        desc: a.kind === 'remove'
+          ? 'Votre discussion sera effacée pour vous deux. ' + w.first + ' n’en sera pas prévenu·e.'
+          : 'Ce compte ne pourra plus te trouver, ni te demander en ami, ni voir tes posts et tes stories.' + (w.friend ? ' Votre amitié et votre discussion seront effacées.' : '') + ' Il n’en sera pas prévenu.',
+        cta: a.kind === 'remove' ? 'Retirer' : 'Bloquer',
+        ctaAria: a.kind === 'remove' ? 'Retirer ' + w.first : 'Bloquer ' + w.handle,
+        cancelAria: a.kind === 'remove' ? 'Annuler le retrait' : 'Annuler le blocage'
+      };
+    }
     return {
       grey: s.grey,
+      actOn: !!a,
+      act: actView,
+      closeAct: () => this.setState({ act: null }),
       addOn: s.addOpen,
       openAdd: () => { this.addFocused = false; this.setState({ addOpen: true, addQuery: '' }); },
       closeAdd: () => this.setState({ addOpen: false }),
@@ -674,9 +771,9 @@ class Component extends DCLogic {
       toggleConvSearch: () => { this.convFocused = false; this.setState({ convSearch: !s.convSearch, convQuery: '' }); },
       convSearchRef: (el) => { if (el && !this.convFocused) { this.convFocused = true; try { el.focus(); } catch (x) {} } },
       onConvQuery: (e) => this.setState({ convQuery: e.target.value }),
-      convosShown: convos.filter((x) => { var q = s.convQuery.trim().toLowerCase(); return !q || x.name.toLowerCase().indexOf(q) !== -1 || x.handle.indexOf(q.replace(/^@/, '')) !== -1; }),
+      convosShown: convos.filter((x) => { var q = s.convQuery.trim().toLowerCase(); if (s.gone[x.id]) return false; return !q || x.name.toLowerCase().indexOf(q) !== -1 || x.handle.indexOf(q.replace(/^@/, '')) !== -1; }),
       markStory: () => { try { localStorage.setItem('fs-compose-dest', 'story'); } catch (e) {} },
-      storyRow: convos.filter((x) => x.hasStory).map((x) => Object.assign({}, x, { open: x.openStory })),
+      storyRow: convos.filter((x) => x.hasStory && !s.gone[x.id]).map((x) => Object.assign({}, x, { open: x.openStory })),
       typing: s.typing,
       replying: !!rq,
       replyName: rq ? (rq.me ? 'toi' : active.first) : '',
