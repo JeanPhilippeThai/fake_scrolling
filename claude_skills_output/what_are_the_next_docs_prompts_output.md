@@ -1,24 +1,11 @@
 # Next docs prompts
 
-2026-12-01 · commit 266e772 · fingerprint 12363afb64cc
+2026-12-01 · commit bf20406 · fingerprint d76eae05f40a
 
-Doc tests: all passed. The docs are at step 8, System design: D-197 to D-200 settled how iOS and Android share the mobile design, and carrying them through the docs left one Major finding (#27, T-04, on L9's data flows) and three Minor ones (#28 to #30).
-
-## Doc tests
-| Doc test | Output | Result |
-| --- | --- | --- |
-| test-design-and-docs-conformity | `claude_skills_output/design_and_docs_check_output.md` | Passed: 0 blocking, 1 Major, 27 Minor |
-
-## Where the docs are
-| Step | Status | Evidence |
-| --- | --- | --- |
-| 1 Design | Done | L1 passed (D-197 answers L1-01); B1: 1 Minor |
-| 2 Raw extraction | Done | L2, B2 passed |
-| 3 Registry, 4 Check and arbitrate | Done | L3, B3 passed; L4, B4 not run (one platform) |
-| 5 Flows | Done | L5, B5 passed |
-| 6 Entities and states | Done | L6: 1 Minor; B6 passed |
-| 7 NFRs | Done | L7, B7: 1 Minor each |
-| 8 System design | Not done | L8, L10, B8, B9, B10 passed; L9: 1 Minor; T-04 #27 (Major) reaches L9's flows DF-62, DF-63 and the threat model |
+Doc tests: last run passed (0 blocking, 1 Major, 27 Minor). Since then the owner settled sign-in on current standards (NIST SP 800-63B-4, OWASP ASVS 5.0): passkeys first (D-201), Apple on iPhone only with one screen per phone where they differ (D-202), alert e-mails (D-203), a warning in the code e-mail (D-204). F-001 and F-003 are flagged for redrawing. The docs are at step 8, System design, and D-201 reopens steps 1, 5, 6 and 8 for sign-in.
 
 ## Next prompts
-1. **Prompt 8: sort the check's findings** (step 8), on findings #27 (Major, class B) and #28 to #30 (Minor, class A) of `claude_skills_output/design_and_docs_check_output.md`. #27: how Apple's sign-in in a browser page (D-198) comes back to the Android app: question 5 of the report (recommended: Apple answers the server, which hands the session to the app through an Android App Link; new flow, DF-62 and DF-63 updated, a threat-model row). #28: mark as system windows, not drawn (D-197), the provider screens and the photo-access request in F-001's and F-044's questions, inventory lines 25 and 313, « Conception système » lines 38 and 70. #29: add P-12.c beside P-12.b on inventory line 313. #30: carry D-200 (Android back gesture) into F-005. Leads to settle with them: P-12.b's name now means the iPhone state; F-058's open question on a refused gallery (if it reuses F-044's state, P-18 needs D-199's words). It produces: the Claude Docs edited, imported and promoted, then `registry_db.py check`. Open questions: F-058: Autorisation d'accès à la galerie ; si elle est refusée, même état que F-044 (D-034) ?
+1. **Redraw, then prompt 9** (design cycle step 4). Redraw in `claude_design/` the flagged features F-001 and F-003 (L1-04), as D-201 and D-202 say. P-01 and its states get one version per phone: the iPhone with « Continuer avec Apple », Android without it. Both get a first button « Se connecter avec une clé d’accès ». Draw the one-time offer after sign-in: « Connecte-toi plus vite la prochaine fois » with « Créer une clé d’accès » and « Plus tard ». Then run prompt 9 on what was drawn (new IDs for passkey sign-in and passkey creation, their pages, flags cleared), and `publish-claude-design`.
+2. **Prompt 5 on FL-01 Se connecter** (step 5), then prompt 6 (step 6). Add passkey sign-in, passkey creation, and the backup e-mail code as recovery with its alert (D-201, D-203), the code e-mail's warning (D-204), and Apple on the iPhone only (D-202). Update SM-E-02 Connexion and add a passkey entity.
+3. **Step 8 for sign-in**: add the passkey table to the data model; add data flows for the WebAuthn creation and sign-in and for the alert e-mails; mark DF-62 and DF-63 (Apple from the Android app, N-07) as gone under D-202; add threat-model rows (passkey, e-mail code as recovery); add an NFR for WebAuthn (user verification required, challenge single-use and valid 5 min, key bound to the app's domain); update the P-01 contract per phone and add the contract of the new offer page.
+4. **Prompt 8: sort the check's findings** (step 8), on #28 to #30 (Minor, class A) of `claude_skills_output/design_and_docs_check_output.md`. #27 is settled by D-202. #28: mark the provider screens and the photo-access request as system windows, not drawn (D-197). #29: add P-12.c beside P-12.b on inventory line 313, and name P-12.b's inventory row for the iPhone. #30: carry D-200 into F-005. Open questions: F-058: Autorisation d'accès à la galerie ; si elle est refusée, même état que F-044 (D-034) ?

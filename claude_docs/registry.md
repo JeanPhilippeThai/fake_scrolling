@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 628, exported 2026-12-01 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 635, exported 2026-12-01 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -242,7 +242,7 @@ pages:
     plateforme: mobile
     features: [F-044, F-046.a]
   - id: P-12.b
-    nom: Accès aux photos refusé
+    nom: Accès aux photos refusé (iPhone)
     plateforme: mobile
     features: [F-044]
   - id: P-12.c
@@ -448,7 +448,7 @@ features:
       - id: F-001.a
         pages: [P-01]
         plateforme: mobile
-        difference: 'Apple au lieu de Google : bouton noir, compte Apple'
+        difference: 'Apple au lieu de Google : bouton noir, compte Apple ; sur iPhone seulement (D-202)'
     entites: [E-02, E-01]
     operations: [lecture, écriture]
     etats_ui:
@@ -459,6 +459,7 @@ features:
     questions_ouvertes:
       - Écran d'autorisation du fournisseur non dessiné
       - Logos officiels Google et Apple à intégrer
+    design_a_mettre_a_jour: true
 
   - id: F-002
     nom: Afficher l'icône de l'appli
@@ -506,6 +507,7 @@ features:
     questions_ouvertes:
       - Envoi réel du mail à confirmer
       - 'Moment où le message d''adresse invalide apparaît : en tapant, ou en quittant le champ ?'
+    design_a_mettre_a_jour: true
 
   - id: F-004
     nom: Lire la mention sans mot de passe
@@ -2795,7 +2797,7 @@ decisions:
 
   - id: D-171
     sujet: 'Connexion : pas de passkeys'
-    choix: 'La connexion reste le code par e-mail (F-003, F-007), Google ou Apple (F-001) : pas de passkey, pas de mot de passe, pas de second facteur. Le design ne change pas.'
+    choix: 'La connexion reste le code par e-mail (F-003, F-007), Google ou Apple (F-001) : pas de passkey, pas de mot de passe, pas de second facteur. Le design ne change pas. Remplacée par D-201.'
     raison: 'Choix du propriétaire : gardée à côté du code, une passkey apporte du confort, pas de sécurité ; à sa place, elle demande des codes de secours et une récupération, trop pour cette appli, où la session reste ouverte (D-053) et où rien de lisible ne quitte le téléphone (NFR-X-1, NFR-X-2).'
     impacte: [F-001, F-003, F-007]
 
@@ -2957,7 +2959,7 @@ decisions:
 
   - id: D-198
     sujet: 'Connexion Apple sur Android'
-    choix: '« Continuer avec Apple » (F-001.a) reste sur P-01 sous Android, au même endroit : la connexion Apple s''y fait dans une page du navigateur. P-01 ne change pas.'
+    choix: '« Continuer avec Apple » (F-001.a) reste sur P-01 sous Android, au même endroit : la connexion Apple s''y fait dans une page du navigateur. P-01 ne change pas. Remplacée par D-202.'
     raison: 'Choix du propriétaire : un compte Apple qui cache son adresse (relais, D-177) ne s''ouvre qu''avec Apple ; garder le bouton sur Android évite de perdre ce compte en changeant de téléphone.'
     impacte: [F-001.a, D-177]
 
@@ -2972,6 +2974,30 @@ decisions:
     choix: 'Sur Android, le geste ou le bouton retour du système fait ce que fait la flèche retour, « Annuler » ou « Fermer » de la page (F-005). Sur une page principale sans retour, il ramène au fil (P-03) ; sur le fil, il quitte l''appli. Sur P-29 « Mise à jour requise », il quitte l''appli. Le design ne change pas.'
     raison: 'Choix du propriétaire : le geste fait ce qu''on attend sur Android sans ouvrir de chemin que l''appli n''a pas.'
     impacte: [F-005, P-03, P-29]
+
+  - id: D-201
+    sujet: 'Connexion : la clé d''accès d''abord'
+    choix: 'Remplace D-171. On se connecte d''abord avec une clé d''accès (passkey) : Face ID, empreinte ou code du téléphone, dans la fenêtre du système (non dessinée, D-197). La clé est gardée par le trousseau iCloud sur iPhone et par le gestionnaire de mots de passe de Google sur Android : elle est déjà là sur un nouveau téléphone du même trousseau. P-01 gagne en premier un bouton « Se connecter avec une clé d’accès ». Après une connexion ou une inscription faite sans clé sur ce téléphone, l''appli propose une seule fois « Connecte-toi plus vite la prochaine fois » avec « Créer une clé d’accès » et « Plus tard » ; un tap crée la clé dans la fenêtre du système. Le code par e-mail (F-003, F-007), Google et Apple (F-001, D-202) restent comme moyens de secours, sans mot de passe ni codes de récupération. Le serveur suit WebAuthn : clé liée au domaine de l''appli, vérification de la personne exigée, défi tiré au hasard, à usage unique et valable 5 min. À dessiner, sur iPhone et sur Android (D-202) : le bouton de P-01 et la proposition après la connexion. F-001 et F-003 portent design_a_mettre_a_jour: true jusqu''à ce que le prompt 9 constate que le design correspond.'
+    raison: 'Choix du propriétaire, sur NIST SP 800-63B-4 (2025, section 3.1.3.2 : l''e-mail ne sert pas à s''authentifier) et OWASP ASVS 5.0 (V6.3.6) : une clé d''accès ne se hameçonne pas et reste la connexion la plus simple, sans code à taper ni à garder. Le code par e-mail, gardé en secours, garde son risque, réduit par D-203 et D-204.'
+    impacte: [D-171, D-178, F-001, F-003, F-007, P-01]
+
+  - id: D-202
+    sujet: 'Apple seulement sur iPhone ; un écran par téléphone là où ils diffèrent'
+    choix: 'Remplace D-198 et précise D-197. Sur Android, P-01 et ses états ne montrent pas « Continuer avec Apple » (F-001.a) : restent la clé d''accès, Google et le code par e-mail. Là où les écrans diffèrent, chaque téléphone a le sien, nommé pour lui : P-01 et ses états en une version iPhone (avec Apple) et une version Android (sans Apple), P-12.b pour l''iPhone et P-12.c pour Android (D-199). Les écrans identiques restent communs. Complète D-177 : le code par e-mail envoyé à l''adresse de relais Apple d''un compte (…@privaterelay.appleid.com), qu''Apple fait suivre, ouvre ce compte ; c''est ainsi que quelqu''un qui passe de l''iPhone à Android retrouve un compte Apple. Apple ne servant que sur iPhone, son retour vers l''appli Android par le navigateur (DF-62, DF-63) n''a plus lieu d''être. À dessiner : P-01 et ses états pour Android. F-001 porte design_a_mettre_a_jour: true.'
+    raison: 'Choix du propriétaire : presque personne n''a de compte Apple sur Android, le passage par le navigateur ajoutait un risque, et chaque téléphone montre ce qui le concerne.'
+    impacte: [D-177, D-197, D-198, F-001, F-001.a, P-01, P-12.b, P-12.c]
+
+  - id: D-203
+    sujet: 'Alertes par e-mail : nouvelle clé d''accès, connexion de secours'
+    choix: 'Complète D-175. Le serveur envoie un e-mail à l''adresse du compte quand une clé d''accès y est ajoutée (objet « Nouvelle clé d’accès sur ton compte ») et quand un compte qui a déjà une clé d''accès s''ouvre par le code par e-mail (objet « Connexion de secours à ton compte »). Chaque texte dit le jour et l''heure, et finit comme celui de D-175 : « Si c’est toi, tu n’as rien à faire. Sinon, ouvre l’appli, va dans Mon compte et touche « Déconnecter tous les appareils ». ». Un même événement n''envoie qu''un e-mail : la connexion de secours remplace l''alerte de nouveau téléphone. Le design ne change pas.'
+    raison: 'Choix du propriétaire, sur NIST SP 800-63B-4 (4.1.2.1 et 4.2.3) : un nouveau moyen de connexion et une récupération sont toujours signalés.'
+    impacte: [D-175, D-201, F-003, F-007]
+
+  - id: D-204
+    sujet: 'E-mail du code : mise en garde'
+    choix: 'L''e-mail qui porte le code de connexion (F-003, F-008) finit par « Ne donne jamais ce code à personne, même à quelqu’un qui dit travailler pour Fake scrolling. » Le design ne change pas.'
+    raison: 'Choix du propriétaire : l''arnaque la plus courante sur un code par e-mail est de le faire lire à voix haute.'
+    impacte: [F-003, F-008]
 
 ids_retires:
   - {id: F-013, decision: D-002}
