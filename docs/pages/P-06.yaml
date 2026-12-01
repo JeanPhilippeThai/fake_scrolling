@@ -28,7 +28,7 @@ composants:
     etats: ["collection choisie encadrée en vert « enregistré » (TB-12.collection_id)", le panneau se ferme, "échec (P-03.f)"]
     questions_ouvertes: []
   - id: C-06-03
-    nom_accessible: Retirer de la collection
+    nom_accessible: "Enregistré, retirer de la collection"
     type: bouton
     feature: F-018
     lit: [TB-12.collection_id]

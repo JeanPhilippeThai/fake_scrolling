@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 622, exported 2026-12-01 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 623, exported 2026-12-01 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -2925,6 +2925,12 @@ decisions:
     choix: 'Le lecteur d''écran (VoiceOver, TalkBack) dit le nom_accessible du contrat de la page (NFR-X-14), par exemple « Liker le post » pour le cœur sous un post. Les aria-label du design sont des brouillons : ils ne sont ni tenus à jour ni redessinés pour suivre les contrats. Un élément qui montre des mots à l''écran a un nom qui contient ces mots, par exemple « Ajouter un ami pour discuter » pour le bouton « Ajouter un ami ». Le check L10-10 compare donc aux contrats le seul texte visible du design, pas ses aria-label ; un élément sans texte visible (icône, image, liste, grisage, temps d''utilisation) garde le nom de son contrat. Le design ne change pas.'
     raison: 'Choix du propriétaire : un seul endroit fixe le nom que l''appli fait lire et que les tests cherchent (D-143), sans redessiner les libellés cachés du design.'
     impacte: [D-130, D-143]
+
+  - id: D-194
+    sujet: 'Mots que contient le nom lu par le lecteur d''écran'
+    choix: 'Les mots que D-193 demande dans le nom sont les mots fixes de l''élément, dans chacun de ses états : un élément dont les mots changent avec son état a un nom par état, écrit dans ses etats (« plus » puis « moins », « Envoi du code… », « Lien copié. »). Le contenu montré (pseudo, @, légende, description, aperçu d''une discussion, nom d''album ou de collection, nombre, valeur choisie à côté d''un libellé) n''est pas exigé : le bouton d''album reste « Choisir un album », sans « Récents ». Un contrat peut quand même le dire, écrit <…> (« Envoyé à <pseudo>. »). Un texte qui montre des mots fixes avec des nombres les dit tous, nombres compris, écrits <n> (« <n> posts, <n> amis, <n> likes », « encore <n> min »). Le design ne change pas.'
+    raison: 'Choix du propriétaire : qui écoute le lecteur d''écran entend les mots qu''une personne voyante lit (WCAG 2.5.3, le libellé dans le nom), et les noms restent stables pour les tests (D-143).'
+    impacte: [D-143, D-193]
 
 ids_retires:
   - {id: F-013, decision: D-002}
