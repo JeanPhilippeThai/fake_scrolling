@@ -1,7 +1,7 @@
 {
  "url": "https://claude.ai/artifact/9fxJvdH8dPEDrrLKNWerJT",
  "format": 2,
- "synced": "2026-12-02T09:13:21+00:00",
+ "synced": "2026-12-02T09:45:11+00:00",
  "files": {
   "project/Chat.dc.html": "28343e1da046d0aec9eb4e464c6d6cab10b749188823b404d245ccf8ed176981",
   "project/CleAcces.dc.html": "7b054351b6df3723ed1ce3f2b8beeb04cdc86b5a200aa420dff32e58698081f6",
@@ -88,13 +88,29 @@
   "project/Etat-P34-cle-creee.dc.html": "d77b9a58f7a5cca58fede3698683340b14eec7d0dc9e09228c7ecf1d33240d4d",
   "project/Etat-P34-creation-envoi.dc.html": "9db97576647466cfdbd8c1dcd0010417e6554f901623e3f0311837c1b4aee778",
   "project/Etat-P34-creation-erreur.dc.html": "f3080a5e10cd5374252404fdd5ad2ee2f6797ddf6bafd1f671423d17bf6d4e64",
+  "project/Etat-P35-chargement.dc.html": "e750aa18d4bd9593f87e26a1ee448bba3d8cb9a386575729c62a3579b554ccfd",
+  "project/Etat-P35-cle-existante.dc.html": "2635c0ab8b74790b0d9dea1bf3cf8c6ea3a4126e811947546f6232ac382d7678",
+  "project/Etat-P35-creation-erreur.dc.html": "c813e3479f25df1ca1c74c2548cf57d785526f33ebcf8ff6635251882ef67f8b",
+  "project/Etat-P35-erreur.dc.html": "0f795c6f67fbfc349a932d90d28e392377528edfbb621eb2e9c9d620a374b41e",
+  "project/Etat-P35-retrait-erreur.dc.html": "1bd09790e86cd40a7e5e4bf33e16c4d177f2ab51d68688ad8c6e4aaf7091575f",
+  "project/Etat-P35-vide.dc.html": "6504ede0c11690d5adb2045797d011b46b8f9707abce36ec9e2c6ca1d0437706",
   "project/Inscription.dc.html": "c69f2b256e69df7796614d982afd553f9b9ad4056d8048bb22b02457e08ecfd4",
   "project/Login.dc.html": "cea64c23108427516586fcd5398779b9414186e10ed748bc61c02bed0ba28fb6",
   "project/LoginAndroid.dc.html": "a2196033ef43d99dc794f9334831811ed73e59d95b1d3b04e212186988cbfdf7",
   "project/Main.dc.html": "a972436896660b313e567d48bc56f5a47b16d296ed415aef723f191ec96b1254",
   "project/MiseAJour.dc.html": "c055b80d8d195bf88a5158cce87ca973cb3a49c74e817748ac79c1f216c46724",
-  "project/Profile.dc.html": "f34477b65ae124df22206b0f3b4a5012a27954ef28e1c548c512e790c7bd5cfa",
+  "project/Profile.dc.html": "7ed7009956d5040d803ccbf21f9589a3c867224352d12a4ec7b3bb3eb7aa545b",
   "project/Search.dc.html": "4b77121fb642214b90fb28db2acc4f0e3473aae7c8403c5d28093ab56da17bf7",
-  "project/canvas.json": "6c38a0a31e592a1725b68f1780e18ef47a52c7358d5cd63edc7159eb842c31dc"
+  "project/canvas.json": "a0ed0bec38a10cdf09e13a0f802aa348d766c56c931fc00d448dd4c788d4edb9"
+ },
+ "round": {
+  "project/Etat-P35-chargement.dc.html": "added",
+  "project/Etat-P35-cle-existante.dc.html": "added",
+  "project/Etat-P35-creation-erreur.dc.html": "added",
+  "project/Etat-P35-erreur.dc.html": "added",
+  "project/Etat-P35-retrait-erreur.dc.html": "added",
+  "project/Etat-P35-vide.dc.html": "added",
+  "project/Profile.dc.html": "changed",
+  "project/canvas.json": "changed"
  }
 }
