@@ -1,25 +1,23 @@
 # Design and docs: newest vs current
 
-Compared on 2026-12-02. Three new decisions on the passkey sign-in: Android's back on P-33 and P-34 (D-212), a 32-byte challenge (D-213), and passkeys to create, list and remove in Mon compte (D-214, to draw). The design is unchanged.
+Compared on 2026-12-02. The docs now hold the « Clés d’accès » page of Mon compte (P-35, F-082, D-215, D-216) that the repo drew and published in this round; the design on claude.ai is the repo's, unchanged.
 
 ## Docs
 
-### Registre canonique – Fake scrolling (`registry.md`, rev 680 -> 685)
-- **D-212** (new): on P-33, Android's back quits the app; on P-34, the back, a tap on the dimmed feed and a swipe down on the handle do what « Plus tard » does, except during the creation (P-34.a). The design does not change.
-- **D-213** (new): the passkey challenge is 32 bytes (WebAuthn asks for at least 16).
-- **D-214** (new): Mon compte (P-21) gets a « Clés d’accès » row: the account's keys, each with the manager that keeps it and its creation date, « Retirer » on each, and « Créer une clé d’accès ». To draw on both phones. Settles F-081's question.
-- **F-081**: its « Plus tard » state names the gestures of D-212; its question is replaced by two new ones (confirm and alert on « Retirer »; the key manager's column in TB-38); `design_a_mettre_a_jour: true`.
-- **D-197**: ends with « Précisée par D-202 : P-01 et ses états ont aussi leur version Android, P-33 ; Apple n'est plus sur Android. »
-- **D-202**: ends with « Partout où un document renvoie à la connexion (P-01), Android ouvre P-33. »
-- **P-34**: renamed « Accueil — panneau Proposition de clé d'accès », like the other panels over the feed.
+### Registre canonique – Fake scrolling (`registry.md`, rev 685 -> 696)
+- New page P-35 « Clés d'accès » and its states P-35.a to P-35.f; P-21 gains F-082; F-005, F-024 and F-073 cover P-35.
+- New feature F-082 « Voir et retirer ses clés d'accès »: list with manager and creation date, « Retirer » after « Retirer cette clé ? », e-mail « Clé d’accès retirée de ton compte ».
+- F-081 is also created from P-35 (P-35.e error, P-35.f « Ce téléphone a déjà une clé d’accès pour ton compte. »); its two questions are closed and it no longer carries design_a_mettre_a_jour.
+- E-18 gains the manager of each key (AAGUID); E-01 and E-18 are used by F-082.
+- D-215 (owner's choices: own page, confirmation, alert e-mail, one drawing for both phones, message when the key exists), D-216 (prompt 9) and D-217: a key from a manager the app does not know is named « Autre gestionnaire ».
 
-### Fake scrolling — inventaire des écrans (`inventaire-des-ecrans.md`, rev 205 -> 206)
-- **P-34**, « Remettre à plus tard »: the back, the dimmed feed and the handle do the same, except during the creation (D-212).
+### Fake scrolling — inventaire des écrans (`inventaire-des-ecrans.md`, rev 206 -> 209)
+- 35 screens and 87 states; P-21 gets the « Voir ses clés d'accès » row; new section P-35 with its six states.
 
-### Conception système – Fake scrolling (`conception-systeme.md`, rev 445 -> 449)
-- **FL-01** and **FL-05**: P-33 joins the pages never greyed (P-01, P-33, P-02, P-27).
-- **NFR-X-28**: sources « D-201, D-213 ».
+### Conception système – Fake scrolling (`conception-systeme.md`, rev 449 -> 473)
+- FL-11 steps 7', 7'' and 7''' and seven P-35 error rows; FL-01's F-081 gap closed.
+- TB-38 gains `aaguid`; F-082 on DF-05, DF-10 to DF-13, DF-66, DF-83, DF-84; NFR-X-29 and the threat rows cover the removal e-mail; the page contracts run to P-35.
 
 ## Unchanged
 
-Design canvas `fake-scrolling-app` (93 files).
+Design canvas « Fake scrolling — app » (claude.ai holds the repo's version, published in this round).
