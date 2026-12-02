@@ -1,7 +1,7 @@
 {
  "url": "https://claude.ai/artifact/9fxJvdH8dPEDrrLKNWerJT",
  "format": 2,
- "synced": "2026-12-02T06:46:50+00:00",
+ "synced": "2026-12-02T08:32:48+00:00",
  "files": {
   "project/Chat.dc.html": "28343e1da046d0aec9eb4e464c6d6cab10b749188823b404d245ccf8ed176981",
   "project/CleAcces.dc.html": "7b054351b6df3723ed1ce3f2b8beeb04cdc86b5a200aa420dff32e58698081f6",
@@ -96,29 +96,5 @@
   "project/Profile.dc.html": "f34477b65ae124df22206b0f3b4a5012a27954ef28e1c548c512e790c7bd5cfa",
   "project/Search.dc.html": "4b77121fb642214b90fb28db2acc4f0e3473aae7c8403c5d28093ab56da17bf7",
   "project/canvas.json": "6c38a0a31e592a1725b68f1780e18ef47a52c7358d5cd63edc7159eb842c31dc"
- },
- "round": {
-  "project/CleAcces.dc.html": "added",
-  "project/Code.dc.html": "changed",
-  "project/Etat-P01-code-limite.dc.html": "changed",
-  "project/Etat-P01-email-envoi.dc.html": "changed",
-  "project/Etat-P01-email-erreur.dc.html": "changed",
-  "project/Etat-P01-email-invalide.dc.html": "changed",
-  "project/Etat-P01-tiers-chargement.dc.html": "changed",
-  "project/Etat-P01-tiers-erreur.dc.html": "changed",
-  "project/Etat-P12-galerie-acces-refuse-android.dc.html": "added",
-  "project/Etat-P33-code-limite.dc.html": "added",
-  "project/Etat-P33-email-envoi.dc.html": "added",
-  "project/Etat-P33-email-erreur.dc.html": "added",
-  "project/Etat-P33-email-invalide.dc.html": "added",
-  "project/Etat-P33-tiers-chargement.dc.html": "added",
-  "project/Etat-P33-tiers-erreur.dc.html": "added",
-  "project/Etat-P34-cle-creee.dc.html": "added",
-  "project/Etat-P34-creation-envoi.dc.html": "added",
-  "project/Etat-P34-creation-erreur.dc.html": "added",
-  "project/Inscription.dc.html": "changed",
-  "project/Login.dc.html": "changed",
-  "project/LoginAndroid.dc.html": "added",
-  "project/canvas.json": "changed"
  }
 }

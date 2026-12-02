@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 437, exported 2026-12-02 -->
+<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 442, exported 2026-12-02 -->
 # Conception système – Fake scrolling
 
 Nov 24, 2026 · @Jp
@@ -609,7 +609,7 @@ Restent ouverts, dans les `questions_ouvertes` des features :
 
 ## FL-11 Gérer son profil et son compte
 
-Un utilisateur connecté (R-02) consulte son profil (P-17), change son pseudo, sa description (P-19) ou sa photo (P-18), règle l'interface de l'appli (P-23), puis peut se déconnecter ou supprimer son compte (P-21). Mobile seulement. Décisions : D-023, D-053, D-063, D-065, D-069, D-083, D-086, D-091, D-098, D-099, D-100, D-101, D-102, D-103, D-104, D-116, D-128, D-174, D-176, D-210.
+Un utilisateur connecté (R-02) consulte son profil (P-17), change son pseudo, sa description (P-19) ou sa photo (P-18), règle l'interface de l'appli (P-23), puis peut se déconnecter ou supprimer son compte (P-21). Mobile seulement. Décisions : D-023, D-053, D-063, D-065, D-069, D-083, D-086, D-091, D-098, D-099, D-100, D-101, D-102, D-103, D-104, D-116, D-128, D-150, D-174, D-176, D-208, D-210.
 
 ### Entrées
 
@@ -630,9 +630,9 @@ Hors de ce flow : le minuteur de couleur de P-17 (F-059 à F-061) et le grisage 
 | 5. Ouvrir les options | Engrenage | P-17 → P-20 | F-055, F-027.b | — | — |
 | 6. Régler l'interface | Ligne « Interface de l'appli » | P-20 → P-23 → P-20 (F-005, D-023) | F-002.b, F-066, F-067 | E-17 (sur le téléphone, D-103) | E-17 |
 | 7. Voir son compte | Ligne « Gérer mon compte » | P-20 → P-21 | F-057.a | E-01 (@) | — |
-| 8a. Se déconnecter | Bouton « Se déconnecter », sans confirmation | P-21 → P-01 | F-071 | — | E-02 (session de ce téléphone fermée, D-053, D-065) |
-| 8a'. Déconnecter tous les appareils | Bouton « Déconnecter tous les appareils », sans confirmation | P-21 → P-01 | F-076 | — | E-02 (toutes les sessions du compte fermées, sur tous les téléphones, D-174) |
-| 8b. Supprimer son compte | « Supprimer mon compte », puis « Supprimer définitivement », puis le déverrouillage du téléphone (D-176) | P-21 → « Compte supprimé » 2 s → P-01 (D-069) | F-063 | — | Tout le compte effacé (D-101) : E-01 à E-12, E-14, E-15, E-16 ; seul son numéro interne est gardé 7 jours, et les sauvegardes qui le portent sont effacées en 7 jours (D-128, FL-15) |
+| 8a. Se déconnecter | Bouton « Se déconnecter », sans confirmation | P-21 → P-01 | F-071 | — | E-02 (session de ce téléphone fermée, D-053, D-065), E-14 (dernier minuteur gardé sur ce téléphone effacé ; celui du compte reste sur le serveur, D-074, D-150) |
+| 8a'. Déconnecter tous les appareils | Bouton « Déconnecter tous les appareils », sans confirmation | P-21 → P-01 | F-076 | — | E-02 (toutes les sessions du compte fermées, sur tous les téléphones, D-174), E-14 (dernier minuteur gardé sur ce téléphone effacé ; celui du compte reste sur le serveur, D-074, D-150), E-18 (toutes les clés d'accès du compte effacées, D-208) |
+| 8b. Supprimer son compte | « Supprimer mon compte », puis « Supprimer définitivement », puis le déverrouillage du téléphone (D-176) | P-21 → « Compte supprimé » 2 s → P-01 (D-069) | F-063 | — | Tout le compte effacé (D-101) : E-01 à E-12, E-14, E-15, E-16, E-18 ; seul son numéro interne est gardé 7 jours, et les sauvegardes qui le portent sont effacées en 7 jours (D-128, FL-15) |
 
 Suite simple : P-17 → F-056 → P-19 → P-17 ; P-17 → F-058 → P-18 → P-17 ; P-17 → F-055 → P-20 → P-23 (F-066, F-067) ou P-21 → F-071 / F-076 / F-063 → P-01. Les entités suivent les `operations` des features : F-057 et F-062 lisent E-01 et E-03 ; F-056 lit et écrit E-01 ; F-058 écrit E-01 et E-04 ; F-066 et F-067 écrivent E-17, que F-002 lit ; F-071, F-076 et F-063 suppriment.
 
@@ -1761,7 +1761,7 @@ tables:
     type: table
     stockage: N-02
     entite: E-14
-    raison: Le dernier état du minuteur reçu du serveur, pour griser sans réseau après une fermeture de l'appli (D-150) ; effacé à la déconnexion (F-071) et à la suppression du compte (F-063).
+    raison: Le dernier état du minuteur reçu du serveur, pour griser sans réseau après une fermeture de l'appli (D-150) ; effacé à la déconnexion (F-071, F-076) et à la suppression du compte (F-063).
     colonnes:
       - {nom: compte_id, type: TEXT, cle: primaire, reference: '', obligatoire: true}
       - {nom: duree_cycle_s, type: INTEGER, cle: '', reference: '', obligatoire: true}
