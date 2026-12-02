@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/JrVRgnJKXnwGC28FuPVUwz, tab "Tab 1", rev 195, exported 2026-12-01 -->
+<!-- Source: https://claude.ai/artifact/JrVRgnJKXnwGC28FuPVUwz, tab "Tab 1", rev 197, exported 2026-12-02 -->
 # Fake scrolling — inventaire des écrans
 
 Nov 15, 2026 · @Jp
@@ -515,7 +515,7 @@ La page ouvre la liste des comptes bloqués et permet de se déconnecter, sur ce
 | Voir son identifiant | « Compte » puis @moi.ici | @ en clair | — |
 | Voir ses comptes bloqués | Ligne encadrée « Comptes bloqués » sous l'identifiant, avec leur nombre et une flèche ; ouvre P-32 (D-190) | Nombre de comptes bloqués | — |
 | Se déconnecter | Bouton encadré gris « Se déconnecter », au-dessus de « Supprimer mon compte » ; ouvre P-01 sans confirmation (D-065) | Session de l'appareil fermée (D-053) | — |
-| Déconnecter tous les appareils | Bouton encadré gris « Déconnecter tous les appareils », sous « Se déconnecter » ; ouvre P-01 sans confirmation (D-174) | Toutes les sessions du compte fermées, sur tous les téléphones (D-174) | Échec (P-21.b) |
+| Déconnecter tous les appareils | Bouton encadré gris « Déconnecter tous les appareils », sous « Se déconnecter » ; ouvre P-01 sans confirmation (D-174) | Toutes les sessions du compte fermées, sur tous les téléphones (D-174), et toutes ses clés d'accès effacées (D-208) | Échec (P-21.b) |
 | Supprimer son compte | Bouton rouge encadré « Supprimer mon compte » | Aucune | Ouvre une confirmation |
 | Confirmer la suppression | Fenêtre « Supprimer ton compte ? » : posts, messages et amis effacés, définitif ; bouton rouge « Supprimer définitivement », qui demande d'abord le déverrouillage du téléphone (D-176) | Compte, posts, messages, amis ; session de l'appareil fermée (D-053) ; effacés tout de suite et pour de bon, partout (D-101) | Puis état « Compte supprimé » + « Merci d'être passé·e. », 2 s, puis P-01 s'ouvre (D-069) ; échec (P-21.a) |
 | Annuler la suppression | Bouton « Annuler » dans la fenêtre | Aucune | La fenêtre se ferme |
@@ -733,6 +733,7 @@ Panneau qui monte du bas sur l'Accueil (P-03), proposé une seule fois après un
 | Lire la proposition | Clé verte, « Connecte-toi plus vite la prochaine fois » · « Plus besoin de code : ton visage, ton empreinte ou le code de ton téléphone suffit. » | Texte fixe | Toujours affichée |
 | Créer une clé d'accès | Bouton vert, ouvre la fenêtre du système (non dessinée, D-197) qui crée la clé | Clé d'accès du compte, gardée par le téléphone (D-201) | Création (P-34.a) ; erreur (P-34.b) ; créée : le panneau se ferme, toast sur l'Accueil (P-03.g) ; fenêtre fermée par la personne : le panneau reste tel quel (D-207) |
 | Remettre à plus tard | Bouton texte « Plus tard », sous le bouton vert | Aucune ; la proposition ne revient qu'à la prochaine connexion sans clé sur un téléphone (D-201) | Grisé pendant la création (P-34.a) ; ferme le panneau sans message |
+| Voir l'app se griser | Le panneau et l'Accueil derrière perdent 10 % de couleur par cycle | Cycles écoulés | De couleur à noir et blanc |
 
 **États dessinés à part**
 

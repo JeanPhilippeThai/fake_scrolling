@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 655, exported 2026-12-01 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 669, exported 2026-12-02 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -468,7 +468,7 @@ pages:
   - id: P-34
     nom: Proposition de clé d'accès
     plateforme: mobile
-    features: [F-081]
+    features: [F-024, F-073, F-081]
   - id: P-34.a
     nom: Création de la clé
     plateforme: mobile
@@ -889,7 +889,7 @@ features:
   - id: F-024
     nom: Voir l'app se griser
     description: Toute l'interface perd 10 % de couleur par cycle, noir et blanc après 10 cycles, sans message. Seul le temps passé dans l'appli ouverte compte (D-075) ; deux téléphones ouverts en même temps ne comptent qu'une fois (D-105), sauf une période arrivée plus de 7 jours après sa fin (D-147).
-    pages: [P-03, P-04, P-05, P-06, P-07, P-08, P-09, P-10, P-11, P-12, P-13, P-14, P-15, P-16, P-17, P-18, P-19, P-20, P-21, P-22, P-23, P-24, P-25, P-26, P-28, P-30, P-31, P-32]
+    pages: [P-03, P-04, P-05, P-06, P-07, P-08, P-09, P-10, P-11, P-12, P-13, P-14, P-15, P-16, P-17, P-18, P-19, P-20, P-21, P-22, P-23, P-24, P-25, P-26, P-28, P-30, P-31, P-32, P-34]
     plateformes: [mobile]
     acces: [R-02]
     variantes: []
@@ -1504,7 +1504,7 @@ features:
     plateformes: [mobile]
     acces: [R-02]
     variantes: []
-    entites: [E-01, E-02, E-03, E-04, E-05, E-06, E-07, E-08, E-09, E-10, E-11, E-12, E-14, E-15, E-16]
+    entites: [E-01, E-02, E-03, E-04, E-05, E-06, E-07, E-08, E-09, E-10, E-11, E-12, E-14, E-15, E-16, E-18]
     operations: [suppression]
     etats_ui:
       - confirmation
@@ -1619,7 +1619,7 @@ features:
   - id: F-073
     nom: Compter le temps d'utilisation
     description: 'Tâche de fond sans élément visible : chaque seconde passée appli ouverte et au premier plan s''ajoute au temps d''utilisation du compte, même après les 10 cycles de F-024 (D-093, D-096) ; deux téléphones ouverts en même temps ne comptent qu''une fois (D-105).'
-    pages: [P-03, P-04, P-05, P-06, P-07, P-08, P-09, P-10, P-11, P-12, P-13, P-14, P-15, P-16, P-17, P-18, P-19, P-20, P-21, P-22, P-23, P-24, P-25, P-26, P-28, P-30, P-31, P-32]
+    pages: [P-03, P-04, P-05, P-06, P-07, P-08, P-09, P-10, P-11, P-12, P-13, P-14, P-15, P-16, P-17, P-18, P-19, P-20, P-21, P-22, P-23, P-24, P-25, P-26, P-28, P-30, P-31, P-32, P-34]
     plateformes: [mobile]
     acces: [R-02]
     variantes: []
@@ -1661,12 +1661,12 @@ features:
 
   - id: F-076
     nom: Déconnecter tous les appareils
-    description: 'Bouton « Déconnecter tous les appareils » sur Mon compte, sous « Se déconnecter » : ferme d''un tap, sans confirmation, toutes les sessions du compte, celle de ce téléphone comprise, et ramène à la Connexion (D-174).'
+    description: 'Bouton « Déconnecter tous les appareils » sur Mon compte, sous « Se déconnecter » : ferme d''un tap, sans confirmation, toutes les sessions du compte, celle de ce téléphone comprise, et ramène à la Connexion (D-174). Efface aussi toutes les clés d''accès du compte (D-208).'
     pages: [P-21, P-21.b]
     plateformes: [mobile]
     acces: [R-02]
     variantes: []
-    entites: [E-02, E-14]
+    entites: [E-02, E-14, E-18]
     operations: [suppression]
     etats_ui:
       - 'sans confirmation : un tap ouvre P-01 (D-174)'
@@ -1734,7 +1734,7 @@ features:
     plateformes: [mobile]
     acces: [R-01]
     variantes: []
-    entites: [E-02, E-01]
+    entites: [E-02, E-01, E-18]
     operations: [lecture, écriture]
     etats_ui:
       - normal
@@ -1751,7 +1751,7 @@ features:
     plateformes: [mobile]
     acces: [R-02]
     variantes: []
-    entites: [E-02, E-01]
+    entites: [E-02, E-01, E-18]
     operations: [écriture]
     etats_ui:
       - 'normal : clé verte, « Connecte-toi plus vite la prochaine fois », « Plus besoin de code : ton visage, ton empreinte ou le code de ton téléphone suffit. », « Créer une clé d’accès » vert, « Plus tard »'
@@ -1777,7 +1777,7 @@ entites:
       - nombre de posts
       - nombre d'amis
       - nombre de likes reçus
-    utilisee_par: [F-001, F-007, F-017, F-019, F-020, F-022, F-033, F-036, F-037, F-038, F-043, F-048, F-056, F-057, F-058, F-063, F-070, F-072, F-075, F-077, F-078, F-079]
+    utilisee_par: [F-001, F-007, F-017, F-019, F-020, F-022, F-033, F-036, F-037, F-038, F-043, F-048, F-056, F-057, F-058, F-063, F-070, F-072, F-075, F-077, F-078, F-079, F-080, F-081]
 
   - id: E-02
     nom: Connexion
@@ -1793,7 +1793,8 @@ entites:
       - dernière utilisation de la session, fermée après 90 jours (D-173)
       - téléphones déjà utilisés par le compte, et adresse où l'alerte est envoyée (D-175)
       - envois de codes et codes faux comptés, attente imposée (D-179)
-    utilisee_par: [F-001, F-003, F-006, F-007, F-008, F-063, F-070, F-071, F-076]
+      - défi de clé d'accès : tiré au hasard, à usage unique, valable 5 min (D-201)
+    utilisee_par: [F-001, F-003, F-006, F-007, F-008, F-063, F-070, F-071, F-076, F-080, F-081]
 
   - id: E-03
     nom: Post
@@ -1935,6 +1936,16 @@ entites:
       - thème d'icône (Noir, Orange, Rouge)
       - carrousels de pause (oui/non)
     utilisee_par: [F-002, F-012, F-015, F-066, F-067]
+
+  - id: E-18
+    nom: Clé d'accès
+    champs:
+      - compte
+      - identifiant de la clé, fait par le téléphone
+      - clé publique ; la clé privée reste dans le trousseau du téléphone (D-201)
+      - compteur de signatures
+      - date de création et dernière utilisation
+    utilisee_par: [F-063, F-076, F-080, F-081]
 ```
 
 ```yaml
@@ -3097,6 +3108,12 @@ decisions:
     raison: 'Choix du propriétaire : la personne sait si sa clé existe, et peut réessayer sans attendre la prochaine connexion.'
     impacte: [F-081, P-03.g, P-34, P-34.b]
 
+  - id: D-208
+    sujet: '« Déconnecter tous les appareils » efface aussi les clés d''accès'
+    choix: 'Complète D-174 et D-203. F-076 ferme toutes les sessions du compte et efface aussi toutes ses clés d''accès (E-18) : on se reconnecte avec Google, Apple ou un code, et l''appli propose de nouveau de créer une clé (F-081). Le design ne change pas.'
+    raison: 'Choix du propriétaire : une clé ajoutée par quelqu''un qui a pris le compte ne doit pas lui laisser d''entrée ; l''alerte de D-203 envoie justement vers ce bouton.'
+    impacte: [D-174, D-203, F-076, F-081]
+
 ids_retires:
   - {id: F-013, decision: D-002}
   - {id: F-023, decision: D-017}
@@ -3108,6 +3125,8 @@ ids_retires:
   - {id: F-067.a, decision: D-021}
   - {id: F-069, decision: D-047}
   - {id: F-020.a, decision: D-049}
+  - {id: DF-62, decision: D-202}
+  - {id: DF-63, decision: D-202}
 ```
 
 ## Regroupements effectués
