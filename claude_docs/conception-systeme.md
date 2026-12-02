@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 473, exported 2026-12-02 -->
+<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 474, exported 2026-12-02 -->
 # Conception système – Fake scrolling
 
 Nov 24, 2026 · @Jp
@@ -26,7 +26,7 @@ Une personne non connectée (R-01) arrive sur P-01 et en ressort connectée (R-0
 | 3b. Saisie du code | P-02 | F-006, F-007 | E-02 (adresse, code), E-01 (compte existant ?) | E-02 (essais faux, D-127 ; compteurs de limites, D-179 ; session et ses jetons, D-172 ; téléphone connu, D-175) |
 | 3b'. Renvoi du code | P-02 | F-008 | E-02 (délai avant renvoi) | E-02 (nouveau code, heure d'envoi, essais faux remis à 0 ; l'ancien code ne marche plus, D-131) |
 | 4. Inscription, si aucun compte | P-27 | F-070 | E-02 (fournisseur ou adresse) | E-01 (pseudo, identifiant), E-02 (session), E-14, E-15 et E-16 (valeurs de départ, D-114) |
-| 4'. Proposition de clé, après une connexion ou une inscription sans clé | P-34 → P-34.a → P-03.g | F-081 | E-02 (défi de 5 min) | E-18 (nouvelle clé : identifiant, clé publique), E-02 (défi effacé) |
+| 4'. Proposition de clé, après une connexion ou une inscription sans clé | P-34 → P-34.a → P-03.g | F-081 | E-02 (défi de 5 min) | E-18 (nouvelle clé : identifiant, clé publique, gestionnaire), E-02 (défi effacé) |
 | 5. Arrivée sur le fil | P-03.a → P-03 | F-009 | E-03 (posts ; d'abord le post du lien, D-054) | — |
 
 Suite simple : P-01 → F-080 → P-03 ; P-01 → F-001 / F-001.a → (P-27 → F-070) → P-03 ; ou P-01 → F-003 → P-02 → F-007 → (P-27 → F-070) → P-03. Après F-001, F-007 ou F-070, P-34 (F-081) s'ouvre une fois par-dessus P-03. Sur Android, P-33 remplace P-01, sans F-001.a (D-202). Les entités suivent les `operations` des features : F-003 écrit E-02 ; F-006 la lit ; F-001, F-007, F-008, F-070 et F-080 lisent et écrivent ; F-081 écrit E-18. À partir de P-03, le grisage F-024 s'applique ; P-01, P-33, P-02 et P-27 ne sont jamais grisées (D-009, D-019, D-052).

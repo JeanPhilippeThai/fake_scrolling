@@ -22,7 +22,7 @@ composants:
     type: bouton
     feature: F-081
     lit: [TB-39.defi, TB-39.sorte, TB-39.compte_id, TB-39.cree_le, TB-02.adresse_email]
-    ecrit: [TB-39.defi, TB-39.sorte, TB-39.compte_id, TB-39.cree_le, TB-38.id, TB-38.compte_id, TB-38.cle_publique, TB-38.compteur, TB-38.cree_le]
+    ecrit: [TB-39.defi, TB-39.sorte, TB-39.compte_id, TB-39.cree_le, TB-38.id, TB-38.compte_id, TB-38.cle_publique, TB-38.compteur, TB-38.cree_le, TB-38.aaguid]
     flux: [DF-85, DF-86, DF-87, DF-88, DF-10, DF-11, DF-12, DF-13, DF-83, DF-84, DF-66]
     visible_si: []
     actif_si: ["hors de P-34.a, création en cours (D-207)"]

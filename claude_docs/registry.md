@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 698, exported 2026-12-02 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 699, exported 2026-12-02 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -1780,7 +1780,7 @@ features:
     acces: [R-02]
     variantes: []
     entites: [E-02, E-01, E-18]
-    operations: [écriture]
+    operations: [lecture, écriture]
     etats_ui:
       - 'normal : clé verte, « Connecte-toi plus vite la prochaine fois », « Plus besoin de code : ton visage, ton empreinte ou le code de ton téléphone suffit. », « Créer une clé d’accès » vert, « Plus tard »'
       - 'création (P-34.a) : anneau et « Création de la clé… » dans le bouton, « Plus tard » grisé'
