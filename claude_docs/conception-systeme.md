@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 358, exported 2026-12-01 -->
+<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 429, exported 2026-12-02 -->
 # Conception système – Fake scrolling
 
 Nov 24, 2026 · @Jp
@@ -7,7 +7,7 @@ Les flows de l'appli (prompt 5 de la méthode), un par section, écrits uniqueme
 
 ## FL-01 Se connecter
 
-Une personne non connectée (R-01) arrive sur P-01 et en ressort connectée (R-02) sur P-03, par un compte tiers ou par un code reçu par e-mail. Mobile seulement. Décisions : D-024, D-052, D-053, D-054, D-069, D-114, D-127, D-131, D-141, D-171, D-172, D-173, D-175, D-177, D-178, D-179.
+Une personne non connectée (R-01) arrive sur P-01 et en ressort connectée (R-02) sur P-03, par une clé d'accès, un compte tiers ou un code reçu par e-mail. Mobile seulement : P-01 sur iPhone, P-33 sur Android (D-202). Décisions : D-024, D-052, D-053, D-054, D-069, D-114, D-127, D-131, D-141, D-172, D-173, D-175, D-177, D-178, D-179, D-201, D-202, D-203, D-204, D-205, D-206, D-207, D-208.
 
 ### Entrées
 
@@ -19,21 +19,23 @@ Une personne non connectée (R-01) arrive sur P-01 et en ressort connectée (R-0
 
 | Étape | Page | Feature | Entités lues | Entités écrites |
 | --- | --- | --- | --- | --- |
-| 1. Accueil de la connexion | P-01 | F-002, F-004 | E-17 (thème de l'icône) | — |
-| 2a. Compte tiers | P-01 → P-01.a | F-001 (Google) ou F-001.a (Apple) | E-02 (fournisseur), E-01 (compte existant ?) | E-02 (fournisseur ; session et ses jetons, D-172 ; téléphone connu, D-175) |
-| 2b. Demande du code | P-01 → P-01.d | F-003 | — | E-02 (adresse e-mail, code à 6 chiffres, heure d'envoi, délai avant renvoi ; compteurs de limites, D-179) |
+| 1. Accueil de la connexion | P-01 ou P-33 | F-002, F-004 | E-17 (thème de l'icône) | — |
+| 2a. Compte tiers | P-01 → P-01.a, ou P-33 → P-33.a | F-001 (Google) ou F-001.a (Apple, iPhone seulement, D-202) | E-02 (fournisseur), E-01 (compte existant ?) | E-02 (fournisseur ; session et ses jetons, D-172 ; téléphone connu, D-175) |
+| 2b. Demande du code | P-01 → P-01.d, ou P-33 → P-33.d | F-003 | — | E-02 (adresse e-mail, code à 6 chiffres, heure d'envoi, délai avant renvoi ; compteurs de limites, D-179) |
+| 2c. Clé d'accès | P-01 ou P-33, puis la fenêtre du système | F-080 | E-02 (défi de 5 min), E-18 (clé publique, compteur) | E-02 (défi effacé ; session et ses jetons, D-172 ; téléphone connu, D-175), E-18 (compteur, dernière utilisation) |
 | 3b. Saisie du code | P-02 | F-006, F-007 | E-02 (adresse, code), E-01 (compte existant ?) | E-02 (essais faux, D-127 ; compteurs de limites, D-179 ; session et ses jetons, D-172 ; téléphone connu, D-175) |
 | 3b'. Renvoi du code | P-02 | F-008 | E-02 (délai avant renvoi) | E-02 (nouveau code, heure d'envoi, essais faux remis à 0 ; l'ancien code ne marche plus, D-131) |
 | 4. Inscription, si aucun compte | P-27 | F-070 | E-02 (fournisseur ou adresse) | E-01 (pseudo, identifiant), E-02 (session), E-14, E-15 et E-16 (valeurs de départ, D-114) |
+| 4'. Proposition de clé, après une connexion ou une inscription sans clé | P-34 → P-34.a → P-03.g | F-081 | E-02 (défi de 5 min) | E-18 (nouvelle clé : identifiant, clé publique), E-02 (défi effacé) |
 | 5. Arrivée sur le fil | P-03.a → P-03 | F-009 | E-03 (posts ; d'abord le post du lien, D-054) | — |
 
-Suite simple : P-01 → F-001 / F-001.a → (P-27 → F-070) → P-03, ou P-01 → F-003 → P-02 → F-007 → (P-27 → F-070) → P-03. Les entités suivent les `operations` des features : F-003 écrit E-02 ; F-006 la lit ; F-001, F-007, F-008, F-070 lisent et écrivent. À partir de P-03, le grisage F-024 s'applique ; P-01, P-02 et P-27 ne sont jamais grisées (D-009, D-019, D-052).
+Suite simple : P-01 → F-080 → P-03 ; P-01 → F-001 / F-001.a → (P-27 → F-070) → P-03 ; ou P-01 → F-003 → P-02 → F-007 → (P-27 → F-070) → P-03. Après F-001, F-007 ou F-070, P-34 (F-081) s'ouvre une fois par-dessus P-03. Sur Android, P-33 remplace P-01, sans F-001.a (D-202). Les entités suivent les `operations` des features : F-003 écrit E-02 ; F-006 la lit ; F-001, F-007, F-008, F-070 et F-080 lisent et écrivent ; F-081 écrit E-18. À partir de P-03, le grisage F-024 s'applique ; P-01, P-02 et P-27 ne sont jamais grisées (D-009, D-019, D-052).
 
 ### Points de décision et erreurs
 
 | Où | Cas | Suite |
 | --- | --- | --- |
-| P-01 | Compte tiers ou e-mail | F-001 / F-001.a, ou F-003 |
+| P-01 | Clé d'accès, compte tiers ou e-mail | F-080, F-001 / F-001.a (iPhone seulement, D-202), ou F-003 |
 | P-01.a | Le fournisseur échoue | P-01.b : réessayer F-001 / F-001.a, ou passer à F-003 |
 | P-01.a | Annulation sur l'écran du fournisseur | Retour à P-01, à confirmer avec cet écran (question ouverte de F-001) |
 | P-01 | Adresse invalide | P-01.c : bouton désactivé, on reste sur P-01 |
@@ -47,6 +49,13 @@ Suite simple : P-01 → F-001 / F-001.a → (P-27 → F-070) → P-03, ou P-01 �
 | F-001 | Jeton d'identité Google ou Apple refusé : signature, aud, iss, exp ou nonce (D-178) | P-01.b, comme un échec du fournisseur |
 | F-001, F-007 | Adresse vérifiée qui a déjà un compte par un autre moyen (D-177) | Le même compte s'ouvre ; une adresse de relais Apple ne relie jamais |
 | F-001, F-007 | Compte trouvé, téléphone jamais utilisé par ce compte (D-175) | P-03, et e-mail « Nouvelle connexion à ton compte » à l'adresse du compte |
+| F-080 | La personne ferme la fenêtre du système | Retour à P-01 ou P-33, sans message (D-206) |
+| F-080 | Pas de clé pour l'appli sur ce téléphone, signature refusée, défi de plus de 5 min ou déjà servi (D-201) | « La connexion avec la clé d’accès n’a pas abouti. Réessaie, ou utilise ton adresse e-mail. » au-dessus des boutons (D-206) ; puis F-080, F-001 ou F-003 |
+| F-007 | Bon code pour un compte qui a déjà une clé d'accès | P-03, et e-mail « Connexion de secours à ton compte » à l'adresse du compte, à la place de l'alerte de nouveau téléphone (D-203) |
+| F-003, F-008 | E-mail qui porte le code | Il finit par « Ne donne jamais ce code à personne, même à quelqu’un qui dit travailler pour Fake scrolling. » (D-204) |
+| F-001, F-007, F-070 | Connexion ou inscription faite sans clé sur ce téléphone | P-03, puis P-34 par-dessus, une fois (D-201, D-205) |
+| P-34 | « Créer une clé d’accès » | Fenêtre du système, puis P-34.a ; clé créée : P-03.g et e-mail « Nouvelle clé d’accès sur ton compte » (D-203, D-207) ; échec : P-34.b, « Réessayer » ou « Plus tard » ; fenêtre fermée par la personne : P-34 reste tel quel (D-207) |
+| P-34 | « Plus tard » | P-03, sans message ; la proposition revient à la prochaine connexion sans clé |
 | Ouverture de l'appli | Session fermée par le serveur : 90 jours sans usage (D-173), « Déconnecter tous les appareils » sur un autre téléphone (D-174), ancien jeton présenté (D-172) | P-01, sans message ; les envois en attente restent pour le même compte (D-104) |
 | F-001, F-007 | Compte trouvé (lecture E-01) | P-03 |
 | F-001, F-007 | Aucun compte | P-27, F-070 (D-052) |
@@ -55,7 +64,7 @@ Suite simple : P-01 → F-001 / F-001.a → (P-27 → F-070) → P-03, ou P-01 �
 | P-03.a | Le fil ne charge pas | P-03.b : « Réessayer » (F-009) |
 | P-03 | Post du lien supprimé ou hors audience | Non défini (question ouverte de F-009) |
 
-Fin du flow : P-03, en R-02, session ouverte (D-053). Depuis le 29 novembre 2026, D-171 à D-179 fixent les jetons de la session, ses fermetures, l'alerte sur un nouveau téléphone, le compte unique par adresse vérifiée et les limites sur les codes ; pas de passkeys (D-171).
+Fin du flow : P-03, en R-02, session ouverte (D-053). Depuis le 29 novembre 2026, D-171 à D-179 fixent les jetons de la session, ses fermetures, l'alerte sur un nouveau téléphone, le compte unique par adresse vérifiée et les limites sur les codes. Depuis le 1er décembre 2026, D-201 à D-208 mettent la clé d'accès en premier (F-080, F-081), gardent le code par e-mail en secours avec ses alertes, réservent Apple à l'iPhone et font effacer les clés par « Déconnecter tous les appareils ».
 
 ### Manques du registre
 
@@ -72,6 +81,7 @@ Restent ouverts, dans les `questions_ouvertes` des features :
 - F-070 : règles de l'identifiant (photo et description viennent plus tard, D-063 ; états dessinés, D-064).
 - F-071 : réglé depuis, pas de confirmation (D-065).
 - F-009 : post du lien devenu invisible.
+- F-081 : créer, voir ou retirer ses clés d'accès depuis Mon compte.
 
 ## FL-02 Parcourir le fil et réagir à un post
 
@@ -844,7 +854,7 @@ Aucune feature ni page ne manque : la tâche n'a rien à l'écran. La liste des 
 
 ## FL-16 Oublier les connexions inachevées
 
-Tâche de fond du serveur, sans geste de l'utilisateur : 1 h au plus après l'envoi d'un code ou le début d'une inscription, le serveur oublie l'adresse e-mail, ou le compte Google ou Apple, qui n'a pas mené à un compte ; il efface aussi les sessions restées 90 jours sans usage (D-173) et les compteurs de limites vieux de 24 h (D-179). Mobile seulement. Décisions : D-127, D-131, D-149, D-173, D-179.
+Tâche de fond du serveur, sans geste de l'utilisateur : 1 h au plus après l'envoi d'un code ou le début d'une inscription, le serveur oublie l'adresse e-mail, ou le compte Google ou Apple, qui n'a pas mené à un compte ; il efface aussi les sessions restées 90 jours sans usage (D-173), les compteurs de limites vieux de 24 h (D-179) et les défis de clé d'accès de plus de 5 min (D-201). Mobile seulement. Décisions : D-127, D-131, D-149, D-173, D-179, D-201.
 
 ### Entrées
 
@@ -860,8 +870,9 @@ Hors de ce flow : la vérification du code et ses 10 min, dans FL-01 (D-127) ; l
 | 2. Effacer les vieilles inscriptions | 1 h après le début d'une inscription que F-070 n'a pas finie | — | — | E-02 (début de l'inscription) | E-02 : l'inscription et son adresse ou son compte tiers effacés (D-149) |
 | 3. Fermer les vieilles sessions | 90 jours après la dernière utilisation d'une session | — | — | E-02 (dernière utilisation) | E-02 : la session effacée (D-173) |
 | 4. Effacer les vieux compteurs | 24 h après le dernier envoi, le dernier essai ou la fin de l'attente | — | — | E-02 (compteurs de limites) | E-02 : le compteur et son empreinte effacés (D-179) |
+| 5. Effacer les vieux défis | 5 min après la création d'un défi de clé d'accès qui n'a pas servi | — | — | E-02 (défi) | E-02 : le défi effacé (D-201) |
 
-Suite simple : code envoyé → 1 ; inscription commencée → 2 ; session sans usage → 3 ; compteur de limites → 4. Ni l'une ni l'autre n'est portée par une feature.
+Suite simple : code envoyé → 1 ; inscription commencée → 2 ; session sans usage → 3 ; compteur de limites → 4 ; défi de clé d'accès → 5. Ni l'une ni l'autre n'est portée par une feature.
 
 ### Points de décision et erreurs
 
@@ -914,11 +925,11 @@ Aucune feature ni page ne manque : la tâche n'a rien à l'écran.
 
 ## États des entités
 
-Étape 6 de la méthode : un diagramme d'états `SM-E-xx` par entité aux états non triviaux (D-107), tiré des flows FL-01 à FL-09 et FL-11 à FL-14 et des décisions du registre. Chaque passage cite la feature ou la tâche de fond qui le déclenche. Les autres entités (E-01, E-05 à E-07, E-11, E-13, E-15, E-17) ne font qu'exister puis être effacées ; leurs échecs d'envoi (« Non envoyé. », « Non publié. ») restent sur le téléphone et sont décrits dans les flows. Le seuil d'1 h de E-15 est une garde de SM-E-16. Partout, la suppression du compte (F-063) efface tout, tout de suite (D-101) ; seuls les sauvegardes du serveur et le numéro interne du compte restent 7 jours au plus (D-128, FL-15).
+Étape 6 de la méthode : un diagramme d'états `SM-E-xx` par entité aux états non triviaux (D-107), tiré des flows FL-01 à FL-09 et FL-11 à FL-14 et des décisions du registre. Chaque passage cite la feature ou la tâche de fond qui le déclenche. Les autres entités (E-01, E-05 à E-07, E-11, E-13, E-15, E-17, E-18) ne font qu'exister puis être effacées ; leurs échecs d'envoi (« Non envoyé. », « Non publié. ») restent sur le téléphone et sont décrits dans les flows. Le seuil d'1 h de E-15 est une garde de SM-E-16. Partout, la suppression du compte (F-063) efface tout, tout de suite (D-101) ; seuls les sauvegardes du serveur et le numéro interne du compte restent 7 jours au plus (D-128, FL-15).
 
 ### SM-E-02 Connexion
 
-Une par téléphone (D-053). Pas de modèle TLA+ : un seul téléphone, une suite linéaire. Les jetons de la session (D-172), ses fermetures par le serveur (D-173, D-174) et les limites sur les codes (D-179) n'ajoutent pas d'état.
+Une par téléphone (D-053). Pas de modèle TLA+ : un seul téléphone, une suite linéaire. Les jetons de la session (D-172), ses fermetures par le serveur (D-173, D-174) et les limites sur les codes (D-179) n'ajoutent pas d'état, pas plus que la création d'une clé d'accès (F-081, D-207), faite en Session ouverte.
 
 ```mermaid
 stateDiagram-v2
@@ -945,6 +956,7 @@ stateDiagram-v2
     code_renvoyable --> inscription : F-007, aucun compte
     deconnecte --> session : F-001, compte trouvé
     deconnecte --> inscription : F-001, aucun compte
+    deconnecte --> session : F-080, clé acceptée
     inscription --> session : F-070
     inscription --> deconnecte : F-005
     inscription --> deconnecte : 1 h, FL-16
@@ -963,10 +975,11 @@ stateDiagram-v2
 | Code envoyé, renvoyable ou expiré → le même état | F-007 ou F-008 pendant qu'une limite tient ; 10e code faux de suite pour l'adresse | P-02.c ; aucun code ne part et aucun essai n'est accepté jusqu'à la fin de l'attente : 15 min, puis 1 h, puis 24 h (D-179) |
 | Code envoyé ou renvoyable → Déconnecté | F-005 | Mauvaise adresse, retour à P-01 |
 | Code envoyé ou renvoyable, ou Déconnecté → Session ouverte | F-007 bon code, ou F-001 / F-001.a, compte trouvé | P-03 |
+| Déconnecté → Session ouverte | F-080, clé acceptée : signature vérifiée sur un défi de 5 min, à usage unique (D-201) | P-03 ; échec ou fenêtre du système fermée : on reste Déconnecté (D-206) |
 | Code envoyé ou renvoyable, ou Déconnecté → Inscription | Même déclencheur, aucun compte | P-27 (D-052) |
 | Inscription → Session ouverte | F-070 | Compte créé, avec son minuteur, son temps d'utilisation et son soutien (D-052, D-064, D-114) |
 | Inscription → Déconnecté | F-005 | Abandon, aucun compte créé. Sans F-070, le serveur oublie l'inscription 1 h après son début (FL-16, D-149) ; ce que voit alors la personne est fixé par D-154 |
-| Session ouverte → Déconnecté | F-071 ; F-063 ; au prochain échange avec le serveur : compte supprimé sur un autre téléphone, F-076 sur un téléphone du compte (D-174), 90 jours sans usage (D-173), ancien jeton de renouvellement présenté (D-172) | P-01 (D-053, D-065, D-069, D-101) ; les envois en attente restent rattachés au compte après F-071 (D-104) |
+| Session ouverte → Déconnecté | F-071 ; F-063 ; au prochain échange avec le serveur : compte supprimé sur un autre téléphone, F-076 sur un téléphone du compte (D-174), 90 jours sans usage (D-173), ancien jeton de renouvellement présenté (D-172) | P-01 (D-053, D-065, D-069, D-101) ; les envois en attente restent rattachés au compte après F-071 (D-104) ; F-076 efface aussi les clés d'accès du compte (D-208) |
 
 ### SM-E-03 Post
 
@@ -1261,6 +1274,8 @@ Les exigences de toute l'appli (étape 7 de la méthode), chacune avec un nombre
 | NFR-X-25 | La base du serveur n'est joignable que par le serveur, et elle est chiffrée sur disque, sauvegardes comprises. | Configuration de l'hébergeur : aucune adresse publique pour la base, chiffrement au repos activé pour la base et ses sauvegardes. Test : une connexion à la base depuis internet échoue. | D-189 |
 | NFR-X-26 | Aucun secret du serveur n'est dans le code ni dans le dépôt ; seul le propriétaire ouvre l'hébergeur, la base, le service d'e-mails, les consoles des stores et le dépôt, avec une validation en deux étapes. | Recherche de secrets dans le dépôt à chaque pull request : 0 trouvé. Revue des accès avant chaque mise en ligne sur les stores : un seul compte par service, validation en deux étapes activée. | D-189 |
 | NFR-X-27 | Le serveur valide chaque requête contre son type (D-133) avant tout traitement, et ne parle à la base que par des requêtes paramétrées. | Tests du serveur : une requête mal formée sur chaque point d'entrée reçoit un refus, sans rien écrire. Lint : aucune requête SQL faite en assemblant du texte. | Modèle de menaces, D-133 |
+| NFR-X-28 | La connexion par clé d'accès suit WebAuthn : clé liée au domaine de l'appli, vérification de la personne exigée (visage, empreinte ou code du téléphone), défi de 32 octets tiré au hasard, à usage unique et valable 5 min. Le serveur ne garde que la clé publique et son compteur. | Tests du serveur : une signature sur un défi déjà servi, sur un défi de plus de 5 min, pour un autre domaine ou sans vérification de la personne est refusée, et aucune session n'est ouverte ; la base ne tient aucune clé privée. | D-201 |
+| NFR-X-29 | Le serveur envoie « Nouvelle clé d’accès sur ton compte » à l'adresse du compte à chaque clé ajoutée, et « Connexion de secours à ton compte » à chaque connexion par code d'un compte qui a une clé, un seul e-mail par événement ; « Déconnecter tous les appareils » efface toutes les clés du compte. | Tests du serveur : une clé créée envoie un e-mail ; un bon code sur un compte qui a une clé envoie l'e-mail de secours et pas l'alerte de nouveau téléphone ; après F-076, une signature avec une ancienne clé est refusée. | D-175, D-203, D-208 |
 
 ### Rapidité
 
@@ -1313,7 +1328,7 @@ Chaque point d'entrée appartient à une seule feature ; ses types sont dans le 
 
 | Groupe | Ce qu'il porte | Flows | Features | Entités |
 | --- | --- | --- | --- | --- |
-| Connexion | Compte tiers, demande, vérification et renvoi du code, inscription, déconnexion, déconnexion de tous les appareils, renouvellement des jetons | FL-01, FL-11 | F-001, F-003, F-007, F-008, F-070, F-071, F-076 | E-01, E-02 |
+| Connexion | Clé d'accès (défi, création, connexion), compte tiers, demande, vérification et renvoi du code, inscription, déconnexion, déconnexion de tous les appareils, renouvellement des jetons | FL-01, FL-11 | F-001, F-003, F-007, F-008, F-070, F-071, F-076, F-080, F-081 | E-01, E-02, E-18 |
 | Fil et posts | Pages du fil, post d'un lien, likes, commentaires, collections, partages, publication | FL-02, FL-03 | F-009, F-016, F-017, F-018, F-019, F-030, F-031, F-051 | E-03, E-05, E-06, E-07 |
 | Médias | Arrivée et effacement des graines, algorithme d'art de chaque média | FL-03, FL-12, FL-14 | F-005, F-044, F-046 | E-04 |
 | Amis et notifications | Recherche de comptes, demandes, réponses et annulations, amis proches, retrait d'un ami, blocage et déblocage, notifications | FL-03, FL-04, FL-07 | F-022, F-028, F-034, F-043, F-048, F-072, F-077, F-078, F-079 | E-08, E-09 |
@@ -1340,7 +1355,7 @@ Restent ouverts, dans les `questions_ouvertes` des features : F-009, quels posts
 
 ## Modèle de données
 
-37 tables, TB-01 à TB-37, dans trois stockages : la base PostgreSQL du serveur (N-01, D-134), la base SQLite du téléphone (N-02, D-135, D-150) et son stockage sécurisé (N-03). Les stockages sont des nœuds de la section « Flux de données ». Les règles du modèle sont dans D-144 : l'id de ce que crée un geste est fait par le téléphone, tout ce qui vient d'un compte s'efface avec lui, et les compteurs sont comptés à la demande. C'est la réponse au prompt 11 de la méthode. D-180 y ajoute les jetons de session, les téléphones connus et les limites de connexion ; D-187, les achats déjà utilisés (TB-37).
+39 tables, TB-01 à TB-39, dans trois stockages : la base PostgreSQL du serveur (N-01, D-134), la base SQLite du téléphone (N-02, D-135, D-150) et son stockage sécurisé (N-03). Les stockages sont des nœuds de la section « Flux de données ». Les règles du modèle sont dans D-144 : l'id de ce que crée un geste est fait par le téléphone, tout ce qui vient d'un compte s'efface avec lui, et les compteurs sont comptés à la demande. C'est la réponse au prompt 11 de la méthode. D-180 y ajoute les jetons de session, les téléphones connus et les limites de connexion ; D-187, les achats déjà utilisés (TB-37) ; D-201, les clés d'accès et leurs défis (TB-38, TB-39).
 
 ### Tables
 
@@ -1827,6 +1842,34 @@ tables:
     colonnes:
       - {nom: empreinte, type: bytea, cle: primaire, reference: '', obligatoire: true}
     index: []
+
+  - id: TB-38
+    nom: cles_acces
+    type: table
+    stockage: N-01
+    entite: E-18
+    raison: Une ligne par clé d'accès d'un compte (D-201) ; id est l'identifiant de la clé fait par le téléphone ; seule la clé publique est gardée, la clé privée reste dans le trousseau du téléphone (NFR-X-28) ; effacée avec le compte (D-101) et par « Déconnecter tous les appareils » (D-208).
+    colonnes:
+      - {nom: id, type: bytea, cle: primaire, reference: '', obligatoire: true}
+      - {nom: compte_id, type: uuid, cle: '', reference: TB-01.id, obligatoire: true}
+      - {nom: cle_publique, type: bytea, cle: '', reference: '', obligatoire: true}
+      - {nom: compteur, type: bigint, cle: '', reference: '', obligatoire: true}
+      - {nom: cree_le, type: timestamptz, cle: '', reference: '', obligatoire: true}
+      - {nom: utilisee_le, type: timestamptz, cle: '', reference: '', obligatoire: false}
+    index: [compte_id]
+
+  - id: TB-39
+    nom: defis_cles
+    type: table
+    stockage: N-01
+    entite: E-02
+    raison: Le défi d'une connexion par clé (F-080) ou d'une création de clé (F-081), tiré au hasard, à usage unique et valable 5 min (D-201, NFR-X-28) ; effacé dès qu'il sert, sinon par FL-16 après 5 min ; compte_id n'est rempli que pour une création.
+    colonnes:
+      - {nom: defi, type: bytea, cle: primaire, reference: '', obligatoire: true}
+      - {nom: sorte, type: "enum sorte_defi ('connexion', 'creation')", cle: '', reference: '', obligatoire: true}
+      - {nom: compte_id, type: uuid, cle: '', reference: TB-01.id, obligatoire: false}
+      - {nom: cree_le, type: timestamptz, cle: '', reference: '', obligatoire: true}
+    index: [cree_le]
 ```
 
 ### Champs d'entité sans colonne
@@ -1891,7 +1934,7 @@ tables:
 
 | Diagramme | Où se lit chaque état |
 | --- | --- |
-| SM-E-02 | Déconnecté : aucune ligne. Code envoyé, renvoyable, expiré : une ligne de TB-03, selon envoye\_le (30 s, 10 min) et essais\_faux (5). Inscription : TB-04. Session ouverte : TB-05 et TB-32. L'attente imposée de P-01.f et P-02.c se lit dans TB-35 |
+| SM-E-02 | Déconnecté : aucune ligne. Code envoyé, renvoyable, expiré : une ligne de TB-03, selon envoye\_le (30 s, 10 min) et essais\_faux (5). Inscription : TB-04. Session ouverte : TB-05 et TB-32. L'attente imposée de P-01.f et P-02.c se lit dans TB-35 ; le défi d'une clé d'accès, dans TB-39 |
 | SM-E-03 | Publié : une ligne de TB-06. Brouillon, En publication, Échec : en mémoire sur le téléphone (D-135) |
 | SM-E-04 | En attente : une ligne de TB-27. Graine d'un brouillon : TB-07 sans rattachement. Rattachée : post\_id, story\_id, message\_id ou profil\_de rempli |
 | SM-E-08 | Non vue, Vue : TB-14.vue |
@@ -1905,7 +1948,7 @@ Reste ouvert, dans les `questions_ouvertes` de F-053 : ce que comptent les tenda
 
 ## Flux de données
 
-14 nœuds et 84 flux, DF-01 à DF-84, choisis par D-151 : les deux rôles, une appli par téléphone (iOS, Android), le serveur, les trois stockages et six services tiers, dont les rapports de plantage (N-14), qu'aucun flux DF n'atteint. Chaque flux va dans un seul sens et cite les entités qu'il porte et les features qui le déclenchent. C'est la réponse au prompt 12 de la méthode.
+15 nœuds et 86 flux, DF-01 à DF-88 sauf DF-62 et DF-63, retirés par D-202, choisis par D-151 : les deux rôles, une appli par téléphone (iOS, Android), le serveur, les trois stockages et sept services tiers, dont le gestionnaire de clés d'accès du téléphone (N-15, D-201) et les rapports de plantage (N-14), qu'aucun flux DF n'atteint. Chaque flux va dans un seul sens et cite les entités qu'il porte et les features qui le déclenchent. C'est la réponse au prompt 12 de la méthode.
 
 ### Le graphe
 
@@ -1927,6 +1970,7 @@ flowchart LR
     N12{{"N-12 App Store"}}
     N13{{"N-13 Google Play"}}
     N14{{"N-14 Rapports de plantage"}}
+    N15{{"N-15 Gestionnaire de clés d'accès du téléphone"}}
     N04 -->|DF-01| N06
     N06 -->|DF-02| N04
     N04 -->|DF-03| N07
@@ -1948,10 +1992,12 @@ flowchart LR
     N12 -->|DF-59| N06
     N07 -->|DF-60| N09
     N09 -->|DF-61| N07
-    N07 -->|DF-62| N10
-    N10 -->|DF-63| N07
     N07 -->|DF-64| N13
     N13 -->|DF-65| N07
+    N06 -->|DF-85| N15
+    N15 -->|DF-86| N06
+    N07 -->|DF-87| N15
+    N15 -->|DF-88| N07
     N08 -->|DF-66| N11
     N08 -->|DF-67| N12
     N12 -->|DF-68| N08
@@ -2011,7 +2057,7 @@ noeuds:
     nom: "Connexion Google (F-001)"
   - id: N-10
     type: tiers
-    nom: "Connexion Apple (F-001)"
+    nom: "Connexion Apple (F-001.a, iPhone seulement, D-202)"
   - id: N-11
     type: tiers
     nom: "Service d'envoi des e-mails (F-003)"
@@ -2024,22 +2070,25 @@ noeuds:
   - id: N-14
     type: tiers
     nom: "Service de rapports de plantage (D-129, NFR-X-5)"
+  - id: N-15
+    type: tiers
+    nom: "Gestionnaire de clés d'accès du téléphone : trousseau iCloud ou gestionnaire de mots de passe de Google (F-080, F-081, D-201)"
 
 flux:
-  - {id: DF-01, de: N-04, vers: N-06, donnees: [E-02, E-01], features: [F-001, F-003, F-005, F-007, F-008, F-070], flows: [], protocole: "écran tactile", sensible: true}
-  - {id: DF-02, de: N-06, vers: N-04, donnees: [E-02, E-17], features: [F-001, F-002, F-004, F-006, F-007, F-008, F-070, F-074], flows: [], protocole: "écran", sensible: true}
-  - {id: DF-03, de: N-04, vers: N-07, donnees: [E-02, E-01], features: [F-001, F-003, F-005, F-007, F-008, F-070], flows: [], protocole: "écran tactile", sensible: true}
-  - {id: DF-04, de: N-07, vers: N-04, donnees: [E-02, E-17], features: [F-001, F-002, F-004, F-006, F-007, F-008, F-070, F-074], flows: [], protocole: "écran", sensible: true}
-  - {id: DF-05, de: N-11, vers: N-04, donnees: [E-02], features: [F-001, F-003, F-007, F-008], flows: [], protocole: "e-mail", sensible: true}
-  - {id: DF-06, de: N-05, vers: N-06, donnees: [E-01, E-03, E-04, E-05, E-06, E-07, E-08, E-09, E-10, E-11, E-12, E-13, E-14, E-16, E-17], features: [F-005, F-015, F-016, F-018, F-019, F-022, F-024, F-028, F-030, F-031, F-034, F-036, F-037, F-038, F-040, F-041, F-042, F-044, F-046, F-047, F-048, F-049, F-050, F-051, F-052, F-053, F-056, F-058, F-060, F-061, F-063, F-066, F-067, F-068, F-071, F-072, F-073, F-076, F-077, F-078, F-079], flows: [], protocole: "écran tactile", sensible: true}
-  - {id: DF-07, de: N-06, vers: N-05, donnees: [E-01, E-03, E-04, E-05, E-06, E-07, E-08, E-09, E-10, E-11, E-12, E-13, E-14, E-15, E-16, E-17], features: [F-002, F-009, F-010, F-011, F-012, F-014, F-015, F-016, F-017, F-018, F-019, F-020, F-021, F-022, F-024, F-025, F-026, F-027, F-033, F-036, F-037, F-038, F-039, F-043, F-044, F-045, F-048, F-049, F-052, F-053, F-054, F-055, F-056, F-057, F-059, F-062, F-065, F-072, F-073, F-074, F-077, F-078, F-079], flows: [], protocole: "écran", sensible: true}
-  - {id: DF-08, de: N-05, vers: N-07, donnees: [E-01, E-03, E-04, E-05, E-06, E-07, E-08, E-09, E-10, E-11, E-12, E-13, E-14, E-16, E-17], features: [F-005, F-015, F-016, F-018, F-019, F-022, F-024, F-028, F-030, F-031, F-034, F-036, F-037, F-038, F-040, F-041, F-042, F-044, F-046, F-047, F-048, F-049, F-050, F-051, F-052, F-053, F-056, F-058, F-060, F-061, F-063, F-066, F-067, F-068, F-071, F-072, F-073, F-076, F-077, F-078, F-079], flows: [], protocole: "écran tactile", sensible: true}
-  - {id: DF-09, de: N-07, vers: N-05, donnees: [E-01, E-03, E-04, E-05, E-06, E-07, E-08, E-09, E-10, E-11, E-12, E-13, E-14, E-15, E-16, E-17], features: [F-002, F-009, F-010, F-011, F-012, F-014, F-015, F-016, F-017, F-018, F-019, F-020, F-021, F-022, F-024, F-025, F-026, F-027, F-033, F-036, F-037, F-038, F-039, F-043, F-044, F-045, F-048, F-049, F-052, F-053, F-054, F-055, F-056, F-057, F-059, F-062, F-065, F-072, F-073, F-074, F-077, F-078, F-079], flows: [], protocole: "écran", sensible: true}
+  - {id: DF-01, de: N-04, vers: N-06, donnees: [E-02, E-01], features: [F-001, F-003, F-005, F-007, F-008, F-070, F-080], flows: [], protocole: "écran tactile", sensible: true}
+  - {id: DF-02, de: N-06, vers: N-04, donnees: [E-02, E-17], features: [F-001, F-002, F-004, F-006, F-007, F-008, F-070, F-074, F-080], flows: [], protocole: "écran", sensible: true}
+  - {id: DF-03, de: N-04, vers: N-07, donnees: [E-02, E-01], features: [F-001, F-003, F-005, F-007, F-008, F-070, F-080], flows: [], protocole: "écran tactile", sensible: true}
+  - {id: DF-04, de: N-07, vers: N-04, donnees: [E-02, E-17], features: [F-001, F-002, F-004, F-006, F-007, F-008, F-070, F-074, F-080], flows: [], protocole: "écran", sensible: true}
+  - {id: DF-05, de: N-11, vers: N-04, donnees: [E-02], features: [F-001, F-003, F-007, F-008, F-081], flows: [], protocole: "e-mail", sensible: true}
+  - {id: DF-06, de: N-05, vers: N-06, donnees: [E-01, E-03, E-04, E-05, E-06, E-07, E-08, E-09, E-10, E-11, E-12, E-13, E-14, E-16, E-17], features: [F-005, F-015, F-016, F-018, F-019, F-022, F-024, F-028, F-030, F-031, F-034, F-036, F-037, F-038, F-040, F-041, F-042, F-044, F-046, F-047, F-048, F-049, F-050, F-051, F-052, F-053, F-056, F-058, F-060, F-061, F-063, F-066, F-067, F-068, F-071, F-072, F-073, F-076, F-077, F-078, F-079, F-081], flows: [], protocole: "écran tactile", sensible: true}
+  - {id: DF-07, de: N-06, vers: N-05, donnees: [E-01, E-03, E-04, E-05, E-06, E-07, E-08, E-09, E-10, E-11, E-12, E-13, E-14, E-15, E-16, E-17], features: [F-002, F-009, F-010, F-011, F-012, F-014, F-015, F-016, F-017, F-018, F-019, F-020, F-021, F-022, F-024, F-025, F-026, F-027, F-033, F-036, F-037, F-038, F-039, F-043, F-044, F-045, F-048, F-049, F-052, F-053, F-054, F-055, F-056, F-057, F-059, F-062, F-065, F-072, F-073, F-074, F-077, F-078, F-079, F-081], flows: [], protocole: "écran", sensible: true}
+  - {id: DF-08, de: N-05, vers: N-07, donnees: [E-01, E-03, E-04, E-05, E-06, E-07, E-08, E-09, E-10, E-11, E-12, E-13, E-14, E-16, E-17], features: [F-005, F-015, F-016, F-018, F-019, F-022, F-024, F-028, F-030, F-031, F-034, F-036, F-037, F-038, F-040, F-041, F-042, F-044, F-046, F-047, F-048, F-049, F-050, F-051, F-052, F-053, F-056, F-058, F-060, F-061, F-063, F-066, F-067, F-068, F-071, F-072, F-073, F-076, F-077, F-078, F-079, F-081], flows: [], protocole: "écran tactile", sensible: true}
+  - {id: DF-09, de: N-07, vers: N-05, donnees: [E-01, E-03, E-04, E-05, E-06, E-07, E-08, E-09, E-10, E-11, E-12, E-13, E-14, E-15, E-16, E-17], features: [F-002, F-009, F-010, F-011, F-012, F-014, F-015, F-016, F-017, F-018, F-019, F-020, F-021, F-022, F-024, F-025, F-026, F-027, F-033, F-036, F-037, F-038, F-039, F-043, F-044, F-045, F-048, F-049, F-052, F-053, F-054, F-055, F-056, F-057, F-059, F-062, F-065, F-072, F-073, F-074, F-077, F-078, F-079, F-081], flows: [], protocole: "écran", sensible: true}
   # Connexion
-  - {id: DF-10, de: N-06, vers: N-08, donnees: [E-02, E-01], features: [F-001, F-003, F-007, F-008, F-070, F-071, F-076], flows: [], protocole: "HTTPS, API JSON (D-137)", sensible: true}
-  - {id: DF-11, de: N-08, vers: N-06, donnees: [E-02, E-01], features: [F-001, F-007, F-008, F-070], flows: [], protocole: "HTTPS, API JSON (D-137)", sensible: true}
-  - {id: DF-12, de: N-07, vers: N-08, donnees: [E-02, E-01], features: [F-001, F-003, F-007, F-008, F-070, F-071, F-076], flows: [], protocole: "HTTPS, API JSON (D-137)", sensible: true}
-  - {id: DF-13, de: N-08, vers: N-07, donnees: [E-02, E-01], features: [F-001, F-007, F-008, F-070], flows: [], protocole: "HTTPS, API JSON (D-137)", sensible: true}
+  - {id: DF-10, de: N-06, vers: N-08, donnees: [E-02, E-01, E-18], features: [F-001, F-003, F-007, F-008, F-070, F-071, F-076, F-080, F-081], flows: [], protocole: "HTTPS, API JSON (D-137)", sensible: true}
+  - {id: DF-11, de: N-08, vers: N-06, donnees: [E-02, E-01, E-18], features: [F-001, F-007, F-008, F-070, F-080, F-081], flows: [], protocole: "HTTPS, API JSON (D-137)", sensible: true}
+  - {id: DF-12, de: N-07, vers: N-08, donnees: [E-02, E-01, E-18], features: [F-001, F-003, F-007, F-008, F-070, F-071, F-076, F-080, F-081], flows: [], protocole: "HTTPS, API JSON (D-137)", sensible: true}
+  - {id: DF-13, de: N-08, vers: N-07, donnees: [E-02, E-01, E-18], features: [F-001, F-007, F-008, F-070, F-080, F-081], flows: [], protocole: "HTTPS, API JSON (D-137)", sensible: true}
   # Fil et posts
   - {id: DF-14, de: N-06, vers: N-08, donnees: [E-03, E-12, E-05, E-06, E-07], features: [F-009, F-016, F-018, F-019, F-030, F-031, F-051], flows: [], protocole: "HTTPS, API JSON (D-137)", sensible: true}
   - {id: DF-15, de: N-08, vers: N-06, donnees: [E-03, E-04, E-05, E-06, E-07, E-01], features: [F-009, F-010, F-011, F-012, F-016, F-017, F-018, F-020, F-030, F-031, F-051], flows: [], protocole: "HTTPS, API JSON (D-137)", sensible: true}
@@ -2099,15 +2148,17 @@ flux:
   - {id: DF-59, de: N-12, vers: N-06, donnees: [E-16], features: [F-015], flows: [], protocole: "HTTPS, achat intégré du store", sensible: true}
   - {id: DF-60, de: N-07, vers: N-09, donnees: [E-02], features: [F-001], flows: [], protocole: "HTTPS, SDK du fournisseur", sensible: true}
   - {id: DF-61, de: N-09, vers: N-07, donnees: [E-02], features: [F-001], flows: [], protocole: "HTTPS, SDK du fournisseur", sensible: true}
-  - {id: DF-62, de: N-07, vers: N-10, donnees: [E-02], features: [F-001], flows: [], protocole: "HTTPS, SDK du fournisseur", sensible: true}
-  - {id: DF-63, de: N-10, vers: N-07, donnees: [E-02], features: [F-001], flows: [], protocole: "HTTPS, SDK du fournisseur", sensible: true}
   - {id: DF-64, de: N-07, vers: N-13, donnees: [E-16], features: [F-015], flows: [], protocole: "HTTPS, achat intégré du store", sensible: true}
   - {id: DF-65, de: N-13, vers: N-07, donnees: [E-16], features: [F-015], flows: [], protocole: "HTTPS, achat intégré du store", sensible: true}
-  - {id: DF-66, de: N-08, vers: N-11, donnees: [E-02], features: [F-001, F-003, F-007, F-008], flows: [], protocole: "HTTPS, API du service", sensible: true}
+  - {id: DF-66, de: N-08, vers: N-11, donnees: [E-02], features: [F-001, F-003, F-007, F-008, F-081], flows: [], protocole: "HTTPS, API du service", sensible: true}
   - {id: DF-67, de: N-08, vers: N-12, donnees: [E-16], features: [F-015], flows: [], protocole: "HTTPS, API de vérification du store", sensible: true}
   - {id: DF-68, de: N-12, vers: N-08, donnees: [E-16], features: [F-015], flows: [], protocole: "HTTPS, API de vérification du store", sensible: true}
   - {id: DF-69, de: N-08, vers: N-13, donnees: [E-16], features: [F-015], flows: [], protocole: "HTTPS, API de vérification du store", sensible: true}
   - {id: DF-70, de: N-13, vers: N-08, donnees: [E-16], features: [F-015], flows: [], protocole: "HTTPS, API de vérification du store", sensible: true}
+  - {id: DF-85, de: N-06, vers: N-15, donnees: [E-18, E-02], features: [F-080, F-081], flows: [], protocole: "WebAuthn, API du système (AuthenticationServices)", sensible: true}
+  - {id: DF-86, de: N-15, vers: N-06, donnees: [E-18, E-02], features: [F-080, F-081], flows: [], protocole: "WebAuthn, API du système (AuthenticationServices)", sensible: true}
+  - {id: DF-87, de: N-07, vers: N-15, donnees: [E-18, E-02], features: [F-080, F-081], flows: [], protocole: "WebAuthn, API du système (Credential Manager)", sensible: true}
+  - {id: DF-88, de: N-15, vers: N-07, donnees: [E-18, E-02], features: [F-080, F-081], flows: [], protocole: "WebAuthn, API du système (Credential Manager)", sensible: true}
   # recherche, préférences, minuteur connu
   - {id: DF-71, de: N-06, vers: N-02, donnees: [E-13, E-17, E-14], features: [F-002, F-012, F-024, F-052, F-053, F-066, F-067, F-063, F-071, F-076], flows: [], protocole: "expo-sqlite, appel local", sensible: true}
   - {id: DF-72, de: N-02, vers: N-06, donnees: [E-13, E-17, E-14], features: [F-002, F-012, F-024, F-052, F-053, F-066, F-067], flows: [], protocole: "expo-sqlite, appel local", sensible: true}
@@ -2115,8 +2166,8 @@ flux:
   - {id: DF-73, de: N-06, vers: N-02, donnees: [E-04, E-12, E-14, E-15, E-16, E-01], features: [F-005, F-015, F-024, F-036, F-044, F-046, F-058, F-060, F-061, F-073], flows: [FL-12], protocole: "expo-sqlite, appel local", sensible: true}
   - {id: DF-74, de: N-02, vers: N-06, donnees: [E-04, E-12, E-14, E-15, E-16, E-01], features: [F-005, F-015, F-024, F-036, F-044, F-046, F-058, F-060, F-061, F-073], flows: [FL-12], protocole: "expo-sqlite, appel local", sensible: true}
   # session
-  - {id: DF-75, de: N-06, vers: N-03, donnees: [E-02], features: [F-001, F-007, F-070, F-071, F-063, F-076], flows: [], protocole: "expo-secure-store, appel local", sensible: true}
-  - {id: DF-76, de: N-03, vers: N-06, donnees: [E-02], features: [F-001, F-007, F-070, F-071, F-063, F-076], flows: [], protocole: "expo-secure-store, appel local", sensible: true}
+  - {id: DF-75, de: N-06, vers: N-03, donnees: [E-02], features: [F-001, F-007, F-070, F-071, F-063, F-076, F-080], flows: [], protocole: "expo-secure-store, appel local", sensible: true}
+  - {id: DF-76, de: N-03, vers: N-06, donnees: [E-02], features: [F-001, F-007, F-070, F-071, F-063, F-076, F-080], flows: [], protocole: "expo-secure-store, appel local", sensible: true}
   # recherche, préférences, minuteur connu
   - {id: DF-77, de: N-07, vers: N-02, donnees: [E-13, E-17, E-14], features: [F-002, F-012, F-024, F-052, F-053, F-066, F-067, F-063, F-071, F-076], flows: [], protocole: "expo-sqlite, appel local", sensible: true}
   - {id: DF-78, de: N-02, vers: N-07, donnees: [E-13, E-17, E-14], features: [F-002, F-012, F-024, F-052, F-053, F-066, F-067], flows: [], protocole: "expo-sqlite, appel local", sensible: true}
@@ -2124,12 +2175,12 @@ flux:
   - {id: DF-79, de: N-07, vers: N-02, donnees: [E-04, E-12, E-14, E-15, E-16, E-01], features: [F-005, F-015, F-024, F-036, F-044, F-046, F-058, F-060, F-061, F-073], flows: [FL-12], protocole: "expo-sqlite, appel local", sensible: true}
   - {id: DF-80, de: N-02, vers: N-07, donnees: [E-04, E-12, E-14, E-15, E-16, E-01], features: [F-005, F-015, F-024, F-036, F-044, F-046, F-058, F-060, F-061, F-073], flows: [FL-12], protocole: "expo-sqlite, appel local", sensible: true}
   # session
-  - {id: DF-81, de: N-07, vers: N-03, donnees: [E-02], features: [F-001, F-007, F-070, F-071, F-063, F-076], flows: [], protocole: "expo-secure-store, appel local", sensible: true}
-  - {id: DF-82, de: N-03, vers: N-07, donnees: [E-02], features: [F-001, F-007, F-070, F-071, F-063, F-076], flows: [], protocole: "expo-secure-store, appel local", sensible: true}
+  - {id: DF-81, de: N-07, vers: N-03, donnees: [E-02], features: [F-001, F-007, F-070, F-071, F-063, F-076, F-080], flows: [], protocole: "expo-secure-store, appel local", sensible: true}
+  - {id: DF-82, de: N-03, vers: N-07, donnees: [E-02], features: [F-001, F-007, F-070, F-071, F-063, F-076, F-080], flows: [], protocole: "expo-secure-store, appel local", sensible: true}
   # écritures, tâches de fond
-  - {id: DF-83, de: N-08, vers: N-01, donnees: [E-01, E-02, E-03, E-04, E-05, E-06, E-07, E-08, E-09, E-10, E-11, E-12, E-14, E-15, E-16], features: [F-001, F-003, F-005, F-007, F-008, F-009, F-010, F-011, F-012, F-015, F-016, F-017, F-018, F-019, F-020, F-022, F-024, F-028, F-030, F-031, F-033, F-034, F-036, F-037, F-038, F-039, F-040, F-041, F-042, F-043, F-044, F-046, F-048, F-051, F-052, F-053, F-054, F-056, F-057, F-058, F-059, F-060, F-061, F-062, F-063, F-065, F-070, F-071, F-072, F-073, F-076, F-077, F-078, F-079], flows: [FL-13, FL-14, FL-15, FL-16, FL-17], protocole: "PostgreSQL, TLS", sensible: true}
+  - {id: DF-83, de: N-08, vers: N-01, donnees: [E-01, E-02, E-03, E-04, E-05, E-06, E-07, E-08, E-09, E-10, E-11, E-12, E-14, E-15, E-16, E-18], features: [F-001, F-003, F-005, F-007, F-008, F-009, F-010, F-011, F-012, F-015, F-016, F-017, F-018, F-019, F-020, F-022, F-024, F-028, F-030, F-031, F-033, F-034, F-036, F-037, F-038, F-039, F-040, F-041, F-042, F-043, F-044, F-046, F-048, F-051, F-052, F-053, F-054, F-056, F-057, F-058, F-059, F-060, F-061, F-062, F-063, F-065, F-070, F-071, F-072, F-073, F-076, F-077, F-078, F-079, F-080, F-081], flows: [FL-13, FL-14, FL-15, FL-16, FL-17], protocole: "PostgreSQL, TLS", sensible: true}
   # lectures, LISTEN/NOTIFY pour le direct
-  - {id: DF-84, de: N-01, vers: N-08, donnees: [E-01, E-02, E-03, E-04, E-05, E-06, E-07, E-08, E-09, E-10, E-11, E-12, E-14, E-15, E-16], features: [F-001, F-003, F-005, F-007, F-008, F-009, F-010, F-011, F-012, F-015, F-016, F-017, F-018, F-019, F-020, F-022, F-024, F-028, F-030, F-031, F-033, F-034, F-036, F-037, F-038, F-039, F-040, F-041, F-042, F-043, F-044, F-046, F-048, F-051, F-052, F-053, F-054, F-056, F-057, F-058, F-059, F-060, F-061, F-062, F-063, F-065, F-070, F-071, F-072, F-073, F-075, F-076, F-077, F-078, F-079], flows: [FL-13, FL-14, FL-15, FL-16, FL-17], protocole: "PostgreSQL, TLS", sensible: true}
+  - {id: DF-84, de: N-01, vers: N-08, donnees: [E-01, E-02, E-03, E-04, E-05, E-06, E-07, E-08, E-09, E-10, E-11, E-12, E-14, E-15, E-16, E-18], features: [F-001, F-003, F-005, F-007, F-008, F-009, F-010, F-011, F-012, F-015, F-016, F-017, F-018, F-019, F-020, F-022, F-024, F-028, F-030, F-031, F-033, F-034, F-036, F-037, F-038, F-039, F-040, F-041, F-042, F-043, F-044, F-046, F-048, F-051, F-052, F-053, F-054, F-056, F-057, F-058, F-059, F-060, F-061, F-062, F-063, F-065, F-070, F-071, F-072, F-073, F-075, F-076, F-077, F-078, F-079, F-080, F-081], flows: [FL-13, FL-14, FL-15, FL-16, FL-17], protocole: "PostgreSQL, TLS", sensible: true}
 ```
 
 ### Features et stockages sans flux
@@ -2138,11 +2189,11 @@ Aucune feature qui lit ou écrit des données ne manque, et chaque stockage est 
 
 ### Flux sensibles
 
-82 flux portent des données liées à un compte, des identifiants ou un paiement (D-151, D-166) : un lieu, une personne identifiée, un like ou une vue de story lient un compte à un endroit ou à un autre compte, et la graine d'un média, gardée avec son compte et son heure, à un moment. Seuls DF-38 et DF-40 (graine d'une recherche, que le serveur ne garde pas) n'y comptent pas. Le chemin vers les rapports de plantage (N-14) est à examiner aussi, pour NFR-X-5. Repris dans « Modèle de menaces ».
+84 flux portent des données liées à un compte, des identifiants ou un paiement (D-151, D-166) : un lieu, une personne identifiée, un like ou une vue de story lient un compte à un endroit ou à un autre compte, et la graine d'un média, gardée avec son compte et son heure, à un moment. Seuls DF-38 et DF-40 (graine d'une recherche, que le serveur ne garde pas) n'y comptent pas. Le chemin vers les rapports de plantage (N-14) est à examiner aussi, pour NFR-X-5. Repris dans « Modèle de menaces ».
 
 | Ce qu'ils portent | Entre | Flux |
 | --- | --- | --- |
-| Identifiants de connexion (E-02) | Personne non connectée et appli ; appli et serveur ; appli et Google ou Apple ; serveur et service d'e-mails, puis la personne ; appli et stockage sécurisé | DF-01 à DF-05, DF-10 à DF-13, DF-54 à DF-57, DF-60 à DF-63, DF-66, DF-75, DF-76, DF-81, DF-82 |
+| Identifiants de connexion et clés d'accès (E-02, E-18) | Personne non connectée et appli ; appli et serveur ; appli et Google ou Apple ; serveur et service d'e-mails, puis la personne ; appli et stockage sécurisé ; appli et gestionnaire de clés du téléphone | DF-01 à DF-05, DF-10 à DF-13, DF-54 à DF-57, DF-60, DF-61, DF-66, DF-75, DF-76, DF-81, DF-82, DF-85 à DF-88 |
 | Paiement du soutien (E-16) | Appli et serveur ; appli et store ; serveur et store | DF-42 à DF-45, DF-58, DF-59, DF-64, DF-65, DF-67 à DF-70 |
 | Messages et conversations (E-10, E-11) | Appli et serveur, par l'API et en direct | DF-34 à DF-37, DF-50 à DF-53 |
 | Amitiés et comptes (E-01, E-09) | Appli et serveur | DF-22 à DF-25, DF-46 à DF-49 |
@@ -2155,7 +2206,7 @@ Aucune feature qui lit ou écrit des données ne manque, et chaque stockage est 
 
 ## Modèle de menaces
 
-Les attaques que le design invite (étape 8 de la méthode, D-182) : pour chaque groupe de flux sensibles, chaque stockage et le chemin des rapports de plantage, la menace, la protection, et l'exigence ou la décision qui la tient. Les 82 flux sensibles de « Flux sensibles » sont tous couverts. Les manques trouvés le 29 novembre 2026 sont réglés par D-183 à D-189. À revoir à chaque changement des flux, des nœuds ou des stockages.
+Les attaques que le design invite (étape 8 de la méthode, D-182) : pour chaque groupe de flux sensibles, chaque stockage et le chemin des rapports de plantage, la menace, la protection, et l'exigence ou la décision qui la tient. Les 84 flux sensibles de « Flux sensibles » sont tous couverts. Les manques trouvés le 29 novembre 2026 sont réglés par D-183 à D-189. Le 1er décembre 2026, la clé d'accès (D-201 à D-208) ajoute N-15 et DF-85 à DF-88, et retire DF-62 et DF-63. À revoir à chaque changement des flux, des nœuds ou des stockages.
 
 ### Qui attaque
 
@@ -2182,11 +2233,14 @@ Les attaques que le design invite (étape 8 de la méthode, D-182) : pour chaque
 | DF-14 à DF-17, DF-30 à DF-37, DF-46 à DF-53 | Une appli refaite envoie un texte lisible au lieu du charabia | Aucune : risque accepté, il ne touche que les amis de ce compte | D-188 |
 | Identifiants de connexion : DF-01 à DF-05, DF-10 à DF-13, DF-66 | Deviner le code | 6 chiffres, 10 min, 5 essais, un seul usage, comparaison en temps constant ; attente après 10 codes faux | NFR-X-8, NFR-X-18, D-179 |
 | DF-10 à DF-13, DF-66, DF-05 | Inonder une adresse de codes | 5 envois par heure pour une adresse, 10 pour un téléphone, 30 pour une adresse IP | NFR-X-18 |
-| DF-05, DF-66 | Quelqu'un lit la boîte e-mail, ou le service d'e-mails (N-11) est compromis : il reçoit le code | Accepté, sans second facteur ; alerte par e-mail à chaque nouveau téléphone, et « Déconnecter tous les appareils » | D-171, D-175, D-174 |
+| DF-05, DF-66 | Quelqu'un lit la boîte e-mail, ou le service d'e-mails (N-11) est compromis : il reçoit le code | Le code n'est plus que le secours de la clé d'accès ; e-mail « Connexion de secours à ton compte » si le compte a une clé, alerte à chaque nouveau téléphone, mise en garde dans l'e-mail du code, et « Déconnecter tous les appareils », qui efface aussi les clés | D-201, D-203, D-204, D-175, D-174, D-208, NFR-X-29 |
+| Clés d'accès : DF-10 à DF-13, DF-85 à DF-88 | Hameçonnage : un faux site ou une fausse appli demande la clé | La clé est liée au domaine de l'appli : le téléphone ne la donne à aucun autre | NFR-X-28, D-201 |
+| DF-10 à DF-13, DF-85 à DF-88 | Rejouer une signature, ou se servir d'un téléphone volé et déverrouillé | Défi tiré au hasard, à usage unique, valable 5 min ; visage, empreinte ou code du téléphone exigé à chaque usage | NFR-X-28, D-201 |
+| DF-10 à DF-13, DF-05, DF-66 | Ajouter sa propre clé au compte de quelqu'un, après lui avoir pris une session ou un code | E-mail « Nouvelle clé d’accès sur ton compte » à chaque clé ajoutée ; « Déconnecter tous les appareils » efface toutes les clés du compte | NFR-X-29, D-203, D-208 |
 | DF-10 à DF-13 | Savoir si une adresse a un compte | Le code part pour toute adresse et la réponse ne dit rien du compte ; une adresse sans compte est oubliée après 1 h | D-052, D-149 |
-| DF-54 à DF-57, DF-60 à DF-63 | Faux jeton d'identité Google ou Apple, ou jeton fait pour une autre appli | Signature, aud, iss, exp et nonce vérifiés | NFR-X-20, D-178 |
-| DF-10 à DF-13, DF-54 à DF-57, DF-60 à DF-63 | Prendre un compte avec une adresse qu'on n'a pas prouvée | Un compte par adresse vérifiée ; un relais Apple ne relie jamais | D-177 |
-| DF-54 à DF-65 | Un service tiers apprend ce que fait la personne | L'appli ne lui parle que pour ce qu'un flow exige ; aucune mesure d'audience ni traceur | NFR-X-5, D-129 |
+| DF-54 à DF-57, DF-60, DF-61 | Faux jeton d'identité Google ou Apple, ou jeton fait pour une autre appli | Signature, aud, iss, exp et nonce vérifiés | NFR-X-20, D-178 |
+| DF-10 à DF-13, DF-54 à DF-57, DF-60, DF-61 | Prendre un compte avec une adresse qu'on n'a pas prouvée | Un compte par adresse vérifiée ; un relais Apple ne relie jamais | D-177 |
+| DF-54 à DF-61, DF-64, DF-65, DF-85 à DF-88 | Un service tiers apprend ce que fait la personne | L'appli ne lui parle que pour ce qu'un flow exige ; aucune mesure d'audience ni traceur | NFR-X-5, D-129 |
 | Paiement du soutien : DF-42 à DF-45, DF-58, DF-59, DF-64, DF-65, DF-67 à DF-70 | Fausse preuve d'achat | Le serveur vérifie chaque achat auprès du store | D-092, D-136 |
 | DF-42 à DF-45 | La même preuve d'achat sert à plusieurs comptes, ou deux fois | Un achat ne soutient qu'un compte, même après sa suppression (TB-37) ; un seul soutien par compte | D-187, D-115 |
 | DF-58, DF-59, DF-64, DF-65 | Vol des données de carte | L'appli et le serveur ne les voient jamais : le store les garde | D-092 |
@@ -2208,13 +2262,14 @@ Les attaques que le design invite (étape 8 de la méthode, D-182) : pour chaque
 
 | Stockage | Menace | Protection | Tenu par |
 | --- | --- | --- | --- |
-| N-01 Base PostgreSQL du serveur : DF-83, DF-84 | La base ou une sauvegarde est volée, ou l'hébergeur la lit | Elle ne tient ni texte ni photo ; jetons et codes hachés, limites en empreintes ; base joignable par le serveur seul, chiffrée sur disque, sauvegardes comprises et gardées 7 jours. Restent lisibles pour qui passe le chiffrement : adresses e-mail, identifiants, lieux, et qui est ami avec qui | NFR-X-1, NFR-X-2, NFR-X-9, NFR-X-18, NFR-X-25, D-134 |
+| N-01 Base PostgreSQL du serveur : DF-83, DF-84 | La base ou une sauvegarde est volée, ou l'hébergeur la lit | Elle ne tient ni texte ni photo ; jetons et codes hachés, clés d'accès réduites à leur clé publique, limites en empreintes ; base joignable par le serveur seul, chiffrée sur disque, sauvegardes comprises et gardées 7 jours. Restent lisibles pour qui passe le chiffrement : adresses e-mail, identifiants, lieux, et qui est ami avec qui | NFR-X-1, NFR-X-2, NFR-X-9, NFR-X-18, NFR-X-25, D-134 |
 | N-01 | Un secret du serveur fuit, ou quelqu'un d'autre que le propriétaire ouvre la production | Aucun secret dans le code ni le dépôt ; le propriétaire seul, avec validation en deux étapes | NFR-X-26, D-189 |
 | N-01 | Un compte supprimé reste quelque part | Tout effacé à la suppression ; numéro interne, sauvegardes et journaux 7 jours au plus | NFR-X-4, NFR-X-23, D-128 |
 | N-01 | Une preuve d'achat gardée après la suppression relie à un compte | TB-37 ne garde qu'une empreinte, sans rien du compte | D-187 |
 | N-02 Base SQLite du téléphone : DF-71 à DF-74, DF-77 à DF-80 | Téléphone volé ou sauvegarde lue : envois en attente, dernier minuteur, dernière recherche | Base dans le bac à sable de l'appli, hors de toute sauvegarde ; pas d'historique de recherche ; minuteur effacé à la déconnexion. Téléphone débridé : accepté avec le niveau 1 de MASVS | NFR-X-22, NFR-X-3, D-089, D-150, NFR-X-21 |
 | N-03 Stockage sécurisé du téléphone : DF-75, DF-76, DF-81, DF-82 | Les jetons de la session sont volés | Trousseau ou Keystore ; jeton d'accès de 15 min ; le jeton de renouvellement change à chaque usage, et sa copie ferme la session ; session fermée après 90 jours ; « Déconnecter tous les appareils » | NFR-X-9, NFR-X-19, D-174 |
 | N-03 | Une sauvegarde restaurée sur un autre téléphone y ouvre la session | Le stockage sécurisé est gardé pour ce téléphone seulement | NFR-X-22, D-183 |
+| N-15 Gestionnaire de clés d'accès du téléphone : DF-85 à DF-88 | Le trousseau iCloud ou le compte Google de la personne est pris | Hors de l'appli : accepté. Chaque usage de la clé exige le visage, l'empreinte ou le code du téléphone ; alerte à chaque clé ajoutée ; « Déconnecter tous les appareils » efface les clés | NFR-X-28, NFR-X-29, D-201, D-208 |
 | N-14 Rapports de plantage : les deux pointillés depuis N-06 et N-07 | Un rapport emporte un texte tapé, une graine ou un identifiant ; le service voit l'adresse IP | Données techniques seulement ; adresse IP non gardée | NFR-X-5, D-129, D-189 |
 
 Les deux pointillés vers N-14 restent hors des flux DF (D-151, D-182) : ils ne portent aucune donnée d'entité.
@@ -2231,15 +2286,16 @@ Les deux pointillés vers N-14 restent hors des flux DF (D-151, D-182) : ils ne 
 | Une appli refaite peut envoyer un texte lisible | D-188, risque accepté |
 | Base, secrets, accès à la production, direct après fermeture de la session, adresse IP des rapports de plantage | D-189, NFR-X-25, NFR-X-26, NFR-X-9, NFR-X-5 |
 | Validation des requêtes et injection SQL | NFR-X-27 |
+| Le code par e-mail, seul moyen sans service tiers, se laissait lire ou hameçonner ; rien ne signalait une connexion de secours ni une clé ajoutée | D-201, D-203, D-204, D-208, NFR-X-28, NFR-X-29 |
 
 Besoin d'audit : les journaux (NFR-X-23) notent chaque connexion, chaque « Déconnecter tous les appareils », chaque suppression de compte et chaque soutien enregistré ou refusé, par le numéro interne du compte.
 
 ## Contrats de pages
 
-Un contrat par page, P-01 à P-32, dans le dépôt : `docs/pages/P-01.yaml` à `docs/pages/P-32.yaml`. Chacun liste les composants de sa page (C-xx) avec leur nom accessible (NFR-X-14), les colonnes qu'ils lisent et écrivent, les flux qui les portent, et les conditions pour apparaître ou être actifs. Un état de page (P-01.a…) est un état d'un composant de sa page. C'est la réponse au prompt 13 de la méthode, et aucun MANQUANT ne reste : ce qu'il a trouvé est réglé par D-152 à D-161, par les entités ajoutées aux flux DF-15, DF-17, DF-23, DF-25, DF-31, DF-33, DF-35, DF-37, DF-39, DF-41, DF-47 et DF-49, par F-019 ajoutée à DF-23 et DF-25, F-020 à DF-39 et DF-41, et F-063 et F-071 à DF-71 et DF-77.
+Un contrat par page, P-01 à P-34, dans le dépôt : `docs/pages/P-01.yaml` à `docs/pages/P-34.yaml`. Chacun liste les composants de sa page (C-xx) avec leur nom accessible (NFR-X-14), les colonnes qu'ils lisent et écrivent, les flux qui les portent, et les conditions pour apparaître ou être actifs. Un état de page (P-01.a…) est un état d'un composant de sa page. C'est la réponse au prompt 13 de la méthode, et aucun MANQUANT ne reste : ce qu'il a trouvé est réglé par D-152 à D-161, par les entités ajoutées aux flux DF-15, DF-17, DF-23, DF-25, DF-31, DF-33, DF-35, DF-37, DF-39, DF-41, DF-47 et DF-49, par F-019 ajoutée à DF-23 et DF-25, F-020 à DF-39 et DF-41, et F-063 et F-071 à DF-71 et DF-77.
 
 - Les contrats sont des fichiers YAML vérifiés à chaque pull request (checks L10 et B10) : ils sont écrits dans le dépôt, comme les modèles TLA+, et citent les flux et les décisions qu'ils suivent.
 - Le grisage (F-024) et le temps d'utilisation (F-073) ont un composant sur chaque page où ils jouent, même sans rien à toucher.
 - Un texte tapé et pas encore envoyé, et le brouillon d'un post ou d'une story (D-135), ne sont dans aucune colonne : `lit` et `ecrit` restent vides.
-- Chaque flux est cité pour les deux applis (iOS et Android), avec DF-83 ou DF-84 quand la donnée est dans la base du serveur.
+- Chaque flux est cité pour les deux applis (iOS et Android), avec DF-83 ou DF-84 quand la donnée est dans la base du serveur ; sur une page propre à un téléphone (P-01 pour l'iPhone, P-33 pour Android, D-202), seulement pour son appli.
 - Les questions ouvertes restent dans les features ; un composant n'en porte que s'il en a une à lui.

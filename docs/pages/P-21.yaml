@@ -101,7 +101,7 @@ composants:
     type: bouton
     feature: F-076
     lit: []
-    ecrit: [TB-05.jeton_hash, TB-32.jeton, TB-32.jeton_acces, TB-32.compte_id, TB-31.compte_id]
+    ecrit: [TB-05.jeton_hash, TB-38.id, TB-32.jeton, TB-32.jeton_acces, TB-32.compte_id, TB-31.compte_id]   # TB-38.id : les clés d'accès du compte, effacées aussi (D-208)
     flux: [DF-10, DF-12, DF-83, DF-75, DF-81, DF-71, DF-77]
     visible_si: []
     actif_si: []

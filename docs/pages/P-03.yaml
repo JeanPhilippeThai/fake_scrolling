@@ -326,3 +326,15 @@ composants:
     actif_si: []
     etats: ["visible puis disparaît (P-03.d)"]
     questions_ouvertes: []
+  # Toast de l'état P-03.g, après « Créer une clé d’accès » dans P-34 (D-207).
+  - id: C-03-30
+    nom_accessible: "Clé d’accès créée."
+    type: texte
+    feature: F-081
+    lit: []
+    ecrit: []
+    flux: []
+    visible_si: ["juste après la création d'une clé d'accès dans P-34 (D-207)"]
+    actif_si: []
+    etats: ["visible puis disparaît (P-03.g)"]
+    questions_ouvertes: []

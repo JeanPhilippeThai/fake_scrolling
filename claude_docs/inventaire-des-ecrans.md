@@ -1,9 +1,9 @@
-<!-- Source: https://claude.ai/artifact/JrVRgnJKXnwGC28FuPVUwz, tab "Tab 1", rev 184, exported 2026-12-01 -->
+<!-- Source: https://claude.ai/artifact/JrVRgnJKXnwGC28FuPVUwz, tab "Tab 1", rev 197, exported 2026-12-02 -->
 # Fake scrolling — inventaire des écrans
 
 Nov 15, 2026 · @Jp
 
-Le design compte 32 écrans, de P-01 à P-32, plus 71 états de page dessinés à part (D-040, D-041). Ils suivent l'ordre du parcours : connexion, Accueil, Messages, Nouveau post, Recherche, Profil. Les panneaux de la création d'un post, ajoutés ensuite, sont à la fin (P-24 à P-26), suivis de l'inscription (P-27), du panneau Amis proches (P-28), de la page « Mise à jour requise » (P-29), du post ouvert depuis Messages (P-30), du panneau Retirer ou bloquer (P-31) et de la page Comptes bloqués (P-32).
+Le design compte 34 écrans, de P-01 à P-34, plus 81 états de page dessinés à part (D-040, D-041). Ils suivent l'ordre du parcours : connexion, Accueil, Messages, Nouveau post, Recherche, Profil. Les panneaux de la création d'un post, ajoutés ensuite, sont à la fin (P-24 à P-26), suivis de l'inscription (P-27), du panneau Amis proches (P-28), de la page « Mise à jour requise » (P-29), du post ouvert depuis Messages (P-30), du panneau Retirer ou bloquer (P-31), de la page Comptes bloqués (P-32), de la connexion sur Android (P-33) et du panneau qui propose une clé d'accès (P-34).
 
 - **Écran** : toute vue distincte, y compris un panneau qui se superpose à une autre page (notifications, commentaires, options…).
 - **Pas de regroupement** : un même élément présent sur plusieurs pages (menu du bas, grisage) est relisté sur chacune.
@@ -14,13 +14,14 @@ Le design compte 32 écrans, de P-01 à P-32, plus 71 états de page dessinés �
 
 **Vocabulaire** : « légende » désigne le texte d'un post ; « description » est réservé au profil.
 
-## P-01 Connexion
+## P-01 Connexion (iPhone)
 
-Premier écran : on se connecte avec Google, Apple ou un code envoyé par e-mail.
+Premier écran sur iPhone : on se connecte avec une clé d'accès, Google, Apple ou un code envoyé par e-mail (D-201, D-202). Sur Android, c'est P-33.
 
 | Élément | Description | Données | États visibles |
 | --- | --- | --- | --- |
 | Voir le logo de l'appli | Carré arrondi avec un F blanc, puis le nom « fake scrolling » | Thème d'icône choisi dans P-23 (Noir par défaut) | Fond noir, dégradé orange ou rouge selon le thème |
+| Se connecter avec une clé d'accès | Premier bouton, vert avec une clé : Face ID, empreinte ou code du téléphone dans la fenêtre du système (non dessinée, D-197), puis ouvre P-03 (D-205) | Clé d'accès gardée par le téléphone (D-201) | Normal ; grisé pendant une autre connexion ou un envoi de code (P-01.a, P-01.d) ; chargement et erreur comme pour Google, non dessinés (D-206) |
 | Continuer avec Google | Bouton blanc qui connecte et ouvre P-03 | Compte Google (écran d'autorisation Google : à confirmer) | Normal ; chargement (P-01.a) ; erreur (P-01.b) |
 | Continuer avec Apple | Bouton noir qui connecte et ouvre P-03 | Compte Apple (écran d'autorisation Apple : à confirmer) | Normal ; chargement et erreur comme pour Google, non dessinés (D-036) |
 | Saisir son adresse e-mail | Champ « Adresse e-mail », exemple toi@exemple.fr | Adresse e-mail (modifiée) | Vide ; rempli ; adresse invalide (P-01.c) |
@@ -31,12 +32,12 @@ Premier écran : on se connecte avec Google, Apple ou un code envoyé par e-mail
 
 | État | Nom | Ce qu'il montre | Artboard |
 | --- | --- | --- | --- |
-| P-01.a | Compte tiers : chargement | « Connexion avec Google… » à la place du bouton Google | `Etat-P01-tiers-chargement.dc.html` |
-| P-01.b | Compte tiers : erreur | « La connexion avec Google n’a pas abouti. Réessaie, ou utilise ton adresse e-mail. » | `Etat-P01-tiers-erreur.dc.html` |
-| P-01.c | Adresse invalide | « Cette adresse e-mail n’est pas valide. » sous le champ | `Etat-P01-email-invalide.dc.html` |
-| P-01.d | Envoi du code | « Envoi du code… » à la place de « Recevoir un code » | `Etat-P01-email-envoi.dc.html` |
-| P-01.e | Envoi du code : erreur | « Le code n’a pas pu être envoyé. Vérifie ta connexion et réessaie. » avec « Réessayer » | `Etat-P01-email-erreur.dc.html` |
-| P-01.f | Trop de demandes de code | « Trop de demandes. Réessaie dans 15 min. » sous le champ, « Recevoir un code » gris (D-179) | `Etat-P01-code-limite.dc.html` |
+| P-01.a | Compte tiers : chargement (iPhone) | « Connexion avec Google… » à la place du bouton Google | `Etat-P01-tiers-chargement.dc.html` |
+| P-01.b | Compte tiers : erreur (iPhone) | « La connexion avec Google n’a pas abouti. Réessaie, ou utilise ton adresse e-mail. » | `Etat-P01-tiers-erreur.dc.html` |
+| P-01.c | Adresse invalide (iPhone) | « Cette adresse e-mail n’est pas valide. » sous le champ | `Etat-P01-email-invalide.dc.html` |
+| P-01.d | Envoi du code (iPhone) | « Envoi du code… » à la place de « Recevoir un code » | `Etat-P01-email-envoi.dc.html` |
+| P-01.e | Envoi du code : erreur (iPhone) | « Le code n’a pas pu être envoyé. Vérifie ta connexion et réessaie. » avec « Réessayer » | `Etat-P01-email-erreur.dc.html` |
+| P-01.f | Trop de demandes de code (iPhone) | « Trop de demandes. Réessaie dans 15 min. » sous le champ, « Recevoir un code » gris (D-179) | `Etat-P01-code-limite.dc.html` |
 
 ## P-02 Code reçu par e-mail
 
@@ -103,6 +104,7 @@ Fil plein écran, un post à la fois, avec actions en colonne à droite et cloch
 | P-03.d | Post publié | Toast « Post publié. » sur le post qu’on vient de publier | `Etat-P13-publication-succes.dc.html` |
 | P-03.e | Like non enregistré | Cœur redevenu vide ; « Le like n’a pas été enregistré. » en bas du fil | `Etat-P03-like-echec.dc.html` |
 | P-03.f | Enregistrement : échec | Signet redevenu vide ; « Le post n’a pas été enregistré. » en bas du fil | `Etat-P03-enregistrement-echec.dc.html` |
+| P-03.g | Clé d'accès créée | Toast « Clé d’accès créée. » sur l'Accueil, après « Créer une clé d’accès » dans P-34 (D-207) | `Etat-P34-cle-creee.dc.html` |
 
 ## P-04 Accueil — panneau Notifications
 
@@ -513,7 +515,7 @@ La page ouvre la liste des comptes bloqués et permet de se déconnecter, sur ce
 | Voir son identifiant | « Compte » puis @moi.ici | @ en clair | — |
 | Voir ses comptes bloqués | Ligne encadrée « Comptes bloqués » sous l'identifiant, avec leur nombre et une flèche ; ouvre P-32 (D-190) | Nombre de comptes bloqués | — |
 | Se déconnecter | Bouton encadré gris « Se déconnecter », au-dessus de « Supprimer mon compte » ; ouvre P-01 sans confirmation (D-065) | Session de l'appareil fermée (D-053) | — |
-| Déconnecter tous les appareils | Bouton encadré gris « Déconnecter tous les appareils », sous « Se déconnecter » ; ouvre P-01 sans confirmation (D-174) | Toutes les sessions du compte fermées, sur tous les téléphones (D-174) | Échec (P-21.b) |
+| Déconnecter tous les appareils | Bouton encadré gris « Déconnecter tous les appareils », sous « Se déconnecter » ; ouvre P-01 sans confirmation (D-174) | Toutes les sessions du compte fermées, sur tous les téléphones (D-174), et toutes ses clés d'accès effacées (D-208) | Échec (P-21.b) |
 | Supprimer son compte | Bouton rouge encadré « Supprimer mon compte » | Aucune | Ouvre une confirmation |
 | Confirmer la suppression | Fenêtre « Supprimer ton compte ? » : posts, messages et amis effacés, définitif ; bouton rouge « Supprimer définitivement », qui demande d'abord le déverrouillage du téléphone (D-176) | Compte, posts, messages, amis ; session de l'appareil fermée (D-053) ; effacés tout de suite et pour de bon, partout (D-101) | Puis état « Compte supprimé » + « Merci d'être passé·e. », 2 s, puis P-01 s'ouvre (D-069) ; échec (P-21.a) |
 | Annuler la suppression | Bouton « Annuler » dans la fenêtre | Aucune | La fenêtre se ferme |
@@ -696,3 +698,46 @@ Les comptes qu'on a bloqués, ouverts depuis « Comptes bloqués » de Mon compt
 | P-32.b | Aucun compte bloqué | « Aucun compte bloqué » · « Tu peux bloquer un compte depuis une conversation ou depuis « Ajouter un ami ». » | `Etat-P32-vide.dc.html` |
 | P-32.c | Comptes bloqués : erreur | « La liste n’a pas pu être chargée. » avec « Réessayer » | `Etat-P32-erreur.dc.html` |
 | P-32.d | Déblocage : erreur | Sous la ligne : « Le déblocage n’a pas abouti. » avec « Réessayer » | `Etat-P32-deblocage-erreur.dc.html` |
+
+## P-33 Connexion (Android)
+
+Premier écran sur Android : P-01 sans « Continuer avec Apple » (D-202). Mêmes textes et même ordre ; ses états dessinés à part sont ceux de P-01, sans Apple.
+
+| Élément | Description | Données | États visibles |
+| --- | --- | --- | --- |
+| Voir le logo de l'appli | Carré arrondi avec un F blanc, puis le nom « fake scrolling » | Thème d'icône choisi dans P-23 (Noir par défaut) | Fond noir, dégradé orange ou rouge selon le thème |
+| Se connecter avec une clé d'accès | Premier bouton, vert avec une clé : empreinte, visage ou code du téléphone dans la fenêtre du système (non dessinée, D-197), puis ouvre P-03 (D-205) | Clé d'accès gardée par le téléphone (D-201) | Normal ; grisé pendant une autre connexion ou un envoi de code (P-33.a, P-33.d) ; chargement et erreur comme pour Google, non dessinés (D-206) |
+| Continuer avec Google | Bouton blanc qui connecte et ouvre P-03 | Compte Google (écran d'autorisation Google : à confirmer) | Normal ; chargement (P-33.a) ; erreur (P-33.b) |
+| Saisir son adresse e-mail | Champ « Adresse e-mail », exemple toi@exemple.fr | Adresse e-mail (modifiée) | Vide ; rempli ; adresse invalide (P-33.c) |
+| Recevoir un code | Demande l'envoi d'un code et ouvre P-02 | Adresse e-mail saisie (envoi réel du mail : à confirmer) | Désactivé gris tant que l'adresse n'est pas valide ; actif vert ; envoi en cours (P-33.d) ; erreur d'envoi (P-33.e) ; trop de demandes (P-33.f) |
+| Lire la mention sans mot de passe | Phrase sous le bouton : pas de mot de passe, un code par e-mail | Texte fixe | Toujours affichée |
+
+**États dessinés à part**
+
+| État | Nom | Ce qu'il montre | Artboard |
+| --- | --- | --- | --- |
+| P-33.a | Compte tiers : chargement (Android) | « Connexion avec Google… » à la place du bouton Google | `Etat-P33-tiers-chargement.dc.html` |
+| P-33.b | Compte tiers : erreur (Android) | « La connexion avec Google n’a pas abouti. Réessaie, ou utilise ton adresse e-mail. » | `Etat-P33-tiers-erreur.dc.html` |
+| P-33.c | Adresse invalide (Android) | « Cette adresse e-mail n’est pas valide. » sous le champ | `Etat-P33-email-invalide.dc.html` |
+| P-33.d | Envoi du code (Android) | « Envoi du code… » à la place de « Recevoir un code » | `Etat-P33-email-envoi.dc.html` |
+| P-33.e | Envoi du code : erreur (Android) | « Le code n’a pas pu être envoyé. Vérifie ta connexion et réessaie. » avec « Réessayer » | `Etat-P33-email-erreur.dc.html` |
+| P-33.f | Trop de demandes de code (Android) | « Trop de demandes. Réessaie dans 15 min. » sous le champ, « Recevoir un code » gris (D-179) | `Etat-P33-code-limite.dc.html` |
+
+## P-34 Accueil — panneau Proposition de clé d'accès
+
+Panneau qui monte du bas sur l'Accueil (P-03), proposé une seule fois après une connexion ou une inscription faite sans clé sur ce téléphone ; le même sur iPhone et sur Android (D-201, D-205). Dans la maquette, il s'ouvre après Google ou Apple sur P-01, « Se connecter » sur P-02 et « Créer mon compte » sur P-27, dans l'artboard `CleAcces.dc.html`.
+
+| Élément | Description | Données | États visibles |
+| --- | --- | --- | --- |
+| Voir l'Accueil derrière | Le fil assombri sous le panneau | Fil du jour | — |
+| Lire la proposition | Clé verte, « Connecte-toi plus vite la prochaine fois » · « Plus besoin de code : ton visage, ton empreinte ou le code de ton téléphone suffit. » | Texte fixe | Toujours affichée |
+| Créer une clé d'accès | Bouton vert, ouvre la fenêtre du système (non dessinée, D-197) qui crée la clé | Clé d'accès du compte, gardée par le téléphone (D-201) | Création (P-34.a) ; erreur (P-34.b) ; créée : le panneau se ferme, toast sur l'Accueil (P-03.g) ; fenêtre fermée par la personne : le panneau reste tel quel (D-207) |
+| Remettre à plus tard | Bouton texte « Plus tard », sous le bouton vert | Aucune ; la proposition ne revient qu'à la prochaine connexion sans clé sur un téléphone (D-201) | Grisé pendant la création (P-34.a) ; ferme le panneau sans message |
+| Voir l'app se griser | Le panneau et l'Accueil derrière perdent 10 % de couleur par cycle | Cycles écoulés | De couleur à noir et blanc |
+
+**États dessinés à part**
+
+| État | Nom | Ce qu'il montre | Artboard |
+| --- | --- | --- | --- |
+| P-34.a | Création de la clé | Anneau et « Création de la clé… » dans le bouton, « Plus tard » grisé | `Etat-P34-creation-envoi.dc.html` |
+| P-34.b | Création de la clé : erreur | « La clé d’accès n’a pas pu être créée. » avec « Réessayer » et « Plus tard » | `Etat-P34-creation-erreur.dc.html` |
