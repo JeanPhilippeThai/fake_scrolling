@@ -1,16 +1,19 @@
 # Design and docs: newest vs current
 
-Compared on 2026-12-02. Only « Conception système » changed: signing out on every phone (FL-11, F-076) now erases the account's passkeys (E-18, D-208), and both sign-outs erase the timer the phone keeps (E-14, D-150). The design did not change.
+Compared on 2026-12-02. A code sent to the Apple relay address of an account now opens that Apple account, in every doc that names the relay (D-202). The code boxes of P-02 fill in one go from the code the phone offers or a pasted code (D-211).
 
 ## Docs
 
-### Conception système – Fake scrolling (`conception-systeme.md`, rev 437 -> 442)
-- FL-11: decisions now include D-150 and D-208.
-- FL-11 step 8a « Se déconnecter » (F-071) also writes « E-14 (dernier minuteur gardé sur ce téléphone effacé ; celui du compte reste sur le serveur, D-074, D-150) ».
-- FL-11 step 8a' « Déconnecter tous les appareils » (F-076) also writes the same E-14 line and « E-18 (toutes les clés d'accès du compte effacées, D-208) ».
-- FL-11 step 8b « Supprimer son compte » (F-063): E-18 joins the entities erased.
-- TB-31 `minuteur_connu`: its `raison` says it is erased at sign-out by F-071 and F-076, not F-071 alone.
+### Registre canonique – Fake scrolling (`registry.md`, rev 676 -> 680)
+- **D-177**: ends its relay sentence with « Complétée par D-202 : un code envoyé à l'adresse de relais ouvre le compte Apple qui l'a ».
+- **D-211** (new): « Code par e-mail : rempli par le téléphone ». On P-02, a tap on the code the phone offers above the keyboard, or a pasted code, fills the 6 boxes at once and turns on « Se connecter ». The app never reads e-mails. The design does not change.
+- **F-007**: new UI state « code proposé par le téléphone ou collé : les 6 cases remplies d'un coup, bouton actif (D-211) »; its open question on autofill now gives the answer and links to D-211.
+
+### Conception système – Fake scrolling (`conception-systeme.md`, rev 442 -> 445)
+- **FL-01**: the « Adresse vérifiée qui a déjà un compte » row adds « un code envoyé à l'adresse de relais d'un compte Apple ouvre ce compte (D-202) ».
+- **TB-02**: `raison` adds « une adresse de relais Apple a aussi sa ligne e-mail, pour son seul compte (D-202) », which is where F-007 finds the account.
+- **Threat model**: the « Prendre un compte avec une adresse qu'on n'a pas prouvée » row adds « un code envoyé au relais n'ouvre que le compte Apple qui l'a (D-202) ».
 
 ## Unchanged
 
-Design canvas « Fake scrolling — app » (93 files); « Registre canonique – Fake scrolling » (rev 676); « Fake scrolling — inventaire des écrans » (rev 205).
+Design canvas `fake-scrolling-app` (93 files); `inventaire-des-ecrans.md` (rev 205).

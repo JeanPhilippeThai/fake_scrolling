@@ -5,6 +5,7 @@ entree:
   parametres: []
   conditions: ["SM-E-02 Session ouverte", "une fois, juste après une connexion ou une inscription faite sans clé sur ce téléphone, par-dessus P-03 (D-201, D-205)"]
 composants:
+  # « Voir l’Accueil derrière » de l’inventaire : le fil assombri sous le panneau est celui de P-03 ; aucun composant ici.
   - id: C-34-01
     nom_accessible: "Connecte-toi plus vite la prochaine fois"
     type: texte

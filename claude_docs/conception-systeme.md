@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 442, exported 2026-12-02 -->
+<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 445, exported 2026-12-02 -->
 # Conception système – Fake scrolling
 
 Nov 24, 2026 · @Jp
@@ -47,7 +47,7 @@ Suite simple : P-01 → F-080 → P-03 ; P-01 → F-001 / F-001.a → (P-27 → 
 | P-01 | Trop de codes demandés : 5 par heure pour l'adresse, 10 pour le téléphone, 30 pour l'adresse IP, ou adresse en attente (D-179) | P-01.f : « Trop de demandes. Réessaie dans 15 min. », avec l'attente réelle ; bouton désactivé, aucun code ne part |
 | P-02 | 10 codes faux de suite pour l'adresse, ou trop de renvois (D-179) | P-02.c : même message ; ni « Se connecter » ni « Renvoyer un code » jusqu'à la fin de l'attente (15 min, puis 1 h, puis 24 h) |
 | F-001 | Jeton d'identité Google ou Apple refusé : signature, aud, iss, exp ou nonce (D-178) | P-01.b, comme un échec du fournisseur |
-| F-001, F-007 | Adresse vérifiée qui a déjà un compte par un autre moyen (D-177) | Le même compte s'ouvre ; une adresse de relais Apple ne relie jamais |
+| F-001, F-007 | Adresse vérifiée qui a déjà un compte par un autre moyen (D-177) | Le même compte s'ouvre ; une adresse de relais Apple ne relie jamais ; un code envoyé à l'adresse de relais d'un compte Apple ouvre ce compte (D-202) |
 | F-001, F-007 | Compte trouvé, téléphone jamais utilisé par ce compte (D-175) | P-03, et e-mail « Nouvelle connexion à ton compte » à l'adresse du compte |
 | F-080 | La personne ferme la fenêtre du système | Retour à P-01 ou P-33, sans message (D-206) |
 | F-080 | Pas de clé pour l'appli sur ce téléphone, signature refusée, défi de plus de 5 min ou déjà servi (D-201) | « La connexion avec la clé d’accès n’a pas abouti. Réessaie, ou utilise ton adresse e-mail. » au-dessus des boutons (D-206) ; puis F-080, F-001 ou F-003 |
@@ -1379,7 +1379,7 @@ tables:
     type: table
     stockage: N-01
     entite: E-02
-    raison: Comment on se connecte à un compte, par Google, Apple ou e-mail (F-001, F-003) ; une adresse vérifiée y a sa ligne e-mail, quel que soit le moyen (D-177) ; adresse_email est l'adresse donnée par Google ou Apple, relais compris, pour l'alerte (D-175).
+    raison: Comment on se connecte à un compte, par Google, Apple ou e-mail (F-001, F-003) ; une adresse vérifiée y a sa ligne e-mail, quel que soit le moyen (D-177) ; une adresse de relais Apple a aussi sa ligne e-mail, pour son seul compte (D-202) ; adresse_email est l'adresse donnée par Google ou Apple, relais compris, pour l'alerte (D-175).
     colonnes:
       - {nom: fournisseur, type: "enum fournisseur ('google', 'apple', 'email')", cle: primaire, reference: '', obligatoire: true}
       - {nom: cle, type: text, cle: primaire, reference: '', obligatoire: true}
@@ -2239,7 +2239,7 @@ Les attaques que le design invite (étape 8 de la méthode, D-182) : pour chaque
 | DF-10 à DF-13, DF-05, DF-66 | Ajouter sa propre clé au compte de quelqu'un, après lui avoir pris une session ou un code | E-mail « Nouvelle clé d’accès sur ton compte » à chaque clé ajoutée ; « Déconnecter tous les appareils » efface toutes les clés du compte | NFR-X-29, D-203, D-208 |
 | DF-10 à DF-13 | Savoir si une adresse a un compte | Le code part pour toute adresse et la réponse ne dit rien du compte ; une adresse sans compte est oubliée après 1 h | D-052, D-149 |
 | DF-54 à DF-57, DF-60, DF-61 | Faux jeton d'identité Google ou Apple, ou jeton fait pour une autre appli | Signature, aud, iss, exp et nonce vérifiés | NFR-X-20, D-178 |
-| DF-10 à DF-13, DF-54 à DF-57, DF-60, DF-61 | Prendre un compte avec une adresse qu'on n'a pas prouvée | Un compte par adresse vérifiée ; un relais Apple ne relie jamais | D-177 |
+| DF-10 à DF-13, DF-54 à DF-57, DF-60, DF-61 | Prendre un compte avec une adresse qu'on n'a pas prouvée | Un compte par adresse vérifiée ; un relais Apple ne relie jamais, et un code envoyé au relais n'ouvre que le compte Apple qui l'a (D-202) | D-177 |
 | DF-54 à DF-61, DF-64, DF-65, DF-85 à DF-88 | Un service tiers apprend ce que fait la personne | L'appli ne lui parle que pour ce qu'un flow exige ; aucune mesure d'audience ni traceur | NFR-X-5, D-129 |
 | Paiement du soutien : DF-42 à DF-45, DF-58, DF-59, DF-64, DF-65, DF-67 à DF-70 | Fausse preuve d'achat | Le serveur vérifie chaque achat auprès du store | D-092, D-136 |
 | DF-42 à DF-45 | La même preuve d'achat sert à plusieurs comptes, ou deux fois | Un achat ne soutient qu'un compte, même après sa suppression (TB-37) ; un seul soutien par compte | D-187, D-115 |
