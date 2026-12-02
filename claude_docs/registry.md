@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 669, exported 2026-12-02 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 676, exported 2026-12-02 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -500,8 +500,8 @@ features:
       - 'chargement : « Connexion avec Google… » dans le bouton'
       - 'erreur : « La connexion avec Google n’a pas abouti. Réessaie, ou utilise ton adresse e-mail. » au-dessus des boutons'
       - mêmes états pour Apple (F-001.a), par analogie (D-036)
+      - 'fenêtre du fournisseur fermée par la personne : retour à P-01 ou P-33, sans message (D-209)'
     questions_ouvertes:
-      - Écran d'autorisation du fournisseur non dessiné
       - Logos officiels Google et Apple à intégrer
 
   - id: F-002
@@ -566,7 +566,7 @@ features:
 
   - id: F-005
     nom: Revenir à l'écran précédent
-    description: Flèche retour en haut à gauche.
+    description: Flèche retour en haut à gauche ; sur Android, aussi le geste ou le bouton retour du système, sur toute page (D-200).
     pages: [P-02, P-09, P-11, P-12, P-13, P-16, P-19, P-21, P-22, P-23, P-27, P-30, P-32]
     plateformes: [mobile]
     acces: [R-01, R-02]
@@ -1200,7 +1200,7 @@ features:
       - 'accès refusé : « Accès aux photos refusé » avec « Ouvrir les réglages » du téléphone (D-034)'
       - 'accès refusé sur Android (P-12.c) : « …dans les paramètres du téléphone. » avec « Ouvrir les paramètres » (D-199)'
     questions_ouvertes:
-      - Vraie galerie et autorisation d'accès
+      - Vraie galerie (la demande d'accès est une fenêtre du système, D-197)
 
   - id: F-045
     nom: Choisir un album
@@ -1422,7 +1422,7 @@ features:
 
   - id: F-058
     nom: Changer sa photo de profil
-    description: Photo ronde avec badge puis panneau de choix ; la photo se floute.
+    description: Photo ronde avec badge puis panneau de choix ; la galerie s'ouvre dans la fenêtre photo du téléphone, sans demande d'accès (D-210) ; la photo se floute.
     pages: [P-17, P-18, P-18.a]
     plateformes: [mobile]
     acces: [R-02]
@@ -1434,8 +1434,7 @@ features:
       - floutée
       - 'erreur de fichier : « Cette image n’a pas pu être utilisée. Choisis-en une autre. » (P-18)'
       - 'enregistrement : appliqué tout de suite, renvoyé sans message tant que le serveur ne l''a pas (D-100)'
-    questions_ouvertes:
-      - Autorisation d'accès à la galerie ; si elle est refusée, même état que F-044 (D-034) ?
+    questions_ouvertes: []
 
   - id: F-059
     nom: Suivre le minuteur de couleur
@@ -3113,6 +3112,18 @@ decisions:
     choix: 'Complète D-174 et D-203. F-076 ferme toutes les sessions du compte et efface aussi toutes ses clés d''accès (E-18) : on se reconnecte avec Google, Apple ou un code, et l''appli propose de nouveau de créer une clé (F-081). Le design ne change pas.'
     raison: 'Choix du propriétaire : une clé ajoutée par quelqu''un qui a pris le compte ne doit pas lui laisser d''entrée ; l''alerte de D-203 envoie justement vers ce bouton.'
     impacte: [D-174, D-203, F-076, F-081]
+
+  - id: D-209
+    sujet: 'Fenêtre du fournisseur fermée'
+    choix: 'Complète D-197 et D-206. Si la personne ferme elle-même la fenêtre de Google ou d''Apple (F-001, F-001.a), elle revient sur P-01 ou P-33 tel qu''avant le tap, sans message, tous les boutons actifs. Le design ne change pas.'
+    raison: 'Choix du propriétaire : fermer la fenêtre est un choix, pas une erreur, comme pour la clé d''accès (D-206).'
+    impacte: [D-197, D-206, F-001, F-001.a, P-01, P-33]
+
+  - id: D-210
+    sujet: 'Photo de profil : la fenêtre photo du téléphone'
+    choix: 'Complète D-197. « Choisir dans ta galerie » (F-058, P-18) ouvre la fenêtre photo du téléphone (PHPicker sur iPhone, sélecteur de photos d''Android), une fenêtre du système non dessinée. Elle ne demande pas l''accès à toute la galerie : cet accès ne peut pas être refusé, et P-18 n''a pas d''état « accès refusé ». L''erreur de fichier (P-18.a) reste. Le design ne change pas.'
+    raison: 'Choix du propriétaire : pour une seule photo, la fenêtre du téléphone suffit, sans demande d''accès ni écran à dessiner.'
+    impacte: [D-197, F-058, P-18]
 
 ids_retires:
   - {id: F-013, decision: D-002}
