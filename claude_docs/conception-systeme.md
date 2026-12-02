@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 445, exported 2026-12-02 -->
+<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 449, exported 2026-12-02 -->
 # Conception système – Fake scrolling
 
 Nov 24, 2026 · @Jp
@@ -29,7 +29,7 @@ Une personne non connectée (R-01) arrive sur P-01 et en ressort connectée (R-0
 | 4'. Proposition de clé, après une connexion ou une inscription sans clé | P-34 → P-34.a → P-03.g | F-081 | E-02 (défi de 5 min) | E-18 (nouvelle clé : identifiant, clé publique), E-02 (défi effacé) |
 | 5. Arrivée sur le fil | P-03.a → P-03 | F-009 | E-03 (posts ; d'abord le post du lien, D-054) | — |
 
-Suite simple : P-01 → F-080 → P-03 ; P-01 → F-001 / F-001.a → (P-27 → F-070) → P-03 ; ou P-01 → F-003 → P-02 → F-007 → (P-27 → F-070) → P-03. Après F-001, F-007 ou F-070, P-34 (F-081) s'ouvre une fois par-dessus P-03. Sur Android, P-33 remplace P-01, sans F-001.a (D-202). Les entités suivent les `operations` des features : F-003 écrit E-02 ; F-006 la lit ; F-001, F-007, F-008, F-070 et F-080 lisent et écrivent ; F-081 écrit E-18. À partir de P-03, le grisage F-024 s'applique ; P-01, P-02 et P-27 ne sont jamais grisées (D-009, D-019, D-052).
+Suite simple : P-01 → F-080 → P-03 ; P-01 → F-001 / F-001.a → (P-27 → F-070) → P-03 ; ou P-01 → F-003 → P-02 → F-007 → (P-27 → F-070) → P-03. Après F-001, F-007 ou F-070, P-34 (F-081) s'ouvre une fois par-dessus P-03. Sur Android, P-33 remplace P-01, sans F-001.a (D-202). Les entités suivent les `operations` des features : F-003 écrit E-02 ; F-006 la lit ; F-001, F-007, F-008, F-070 et F-080 lisent et écrivent ; F-081 écrit E-18. À partir de P-03, le grisage F-024 s'applique ; P-01, P-33, P-02 et P-27 ne sont jamais grisées (D-009, D-019, D-052).
 
 ### Points de décision et erreurs
 
@@ -317,7 +317,7 @@ Tâche de fond, sans geste de l'utilisateur : tant qu'un utilisateur connecté (
 - Ouverture de l'appli avec une session ouverte (D-053), ou retour de l'appli au premier plan.
 - Sur P-17 : changer la durée du cycle (F-060) ou réinitialiser (F-061).
 
-Hors de ce flow : P-01, P-02 et P-27, jamais grisées (D-009, D-019, D-052) ; le temps d'utilisation (E-15) et le post Premium (F-015, F-065), dans FL-09.
+Hors de ce flow : P-01, P-33, P-02 et P-27, jamais grisées (D-009, D-019, D-052) ; le temps d'utilisation (E-15) et le post Premium (F-015, F-065), dans FL-09.
 
 ### Séquence
 
@@ -340,7 +340,7 @@ Suite simple : ouverture → F-024 (1 → 2 → 3, dix fois) → noir et blanc, 
 | --- | --- | --- |
 | Pages de F-024 | Appli au premier plan | Le minuteur avance (D-075), même sans réseau : le téléphone grise de lui-même et ses secondes repartent par FL-12 (D-117) |
 | Toutes | Appli fermée ou en arrière-plan | Le minuteur s'arrête, rien ne grise (D-075) |
-| P-01, P-02, P-27 | Pas encore connecté, ou inscription | Jamais grisées (D-009, D-019, D-052) |
+| P-01, P-33, P-02, P-27 | Pas encore connecté, ou inscription | Jamais grisées (D-009, D-019, D-052) |
 | FL-01 | Reconnexion, ou autre téléphone | Le minuteur du compte reprend au même gris (D-074) |
 | Pages de F-024 | 10 cycles écoulés | Noir et blanc sans message ; sur P-17, F-059 dit « Noir et blanc. Réinitialise pour retrouver les couleurs. » |
 | P-17 | Flèche à 1 ou 30 min | Flèche grisée (F-060) |
@@ -1274,7 +1274,7 @@ Les exigences de toute l'appli (étape 7 de la méthode), chacune avec un nombre
 | NFR-X-25 | La base du serveur n'est joignable que par le serveur, et elle est chiffrée sur disque, sauvegardes comprises. | Configuration de l'hébergeur : aucune adresse publique pour la base, chiffrement au repos activé pour la base et ses sauvegardes. Test : une connexion à la base depuis internet échoue. | D-189 |
 | NFR-X-26 | Aucun secret du serveur n'est dans le code ni dans le dépôt ; seul le propriétaire ouvre l'hébergeur, la base, le service d'e-mails, les consoles des stores et le dépôt, avec une validation en deux étapes. | Recherche de secrets dans le dépôt à chaque pull request : 0 trouvé. Revue des accès avant chaque mise en ligne sur les stores : un seul compte par service, validation en deux étapes activée. | D-189 |
 | NFR-X-27 | Le serveur valide chaque requête contre son type (D-133) avant tout traitement, et ne parle à la base que par des requêtes paramétrées. | Tests du serveur : une requête mal formée sur chaque point d'entrée reçoit un refus, sans rien écrire. Lint : aucune requête SQL faite en assemblant du texte. | Modèle de menaces, D-133 |
-| NFR-X-28 | La connexion par clé d'accès suit WebAuthn : clé liée au domaine de l'appli, vérification de la personne exigée (visage, empreinte ou code du téléphone), défi de 32 octets tiré au hasard, à usage unique et valable 5 min. Le serveur ne garde que la clé publique et son compteur. | Tests du serveur : une signature sur un défi déjà servi, sur un défi de plus de 5 min, pour un autre domaine ou sans vérification de la personne est refusée, et aucune session n'est ouverte ; la base ne tient aucune clé privée. | D-201 |
+| NFR-X-28 | La connexion par clé d'accès suit WebAuthn : clé liée au domaine de l'appli, vérification de la personne exigée (visage, empreinte ou code du téléphone), défi de 32 octets tiré au hasard, à usage unique et valable 5 min. Le serveur ne garde que la clé publique et son compteur. | Tests du serveur : une signature sur un défi déjà servi, sur un défi de plus de 5 min, pour un autre domaine ou sans vérification de la personne est refusée, et aucune session n'est ouverte ; la base ne tient aucune clé privée. | D-201, D-213 |
 | NFR-X-29 | Le serveur envoie « Nouvelle clé d’accès sur ton compte » à l'adresse du compte à chaque clé ajoutée, et « Connexion de secours à ton compte » à chaque connexion par code d'un compte qui a une clé, un seul e-mail par événement ; « Déconnecter tous les appareils » efface toutes les clés du compte. | Tests du serveur : une clé créée envoie un e-mail ; un bon code sur un compte qui a une clé envoie l'e-mail de secours et pas l'alerte de nouveau téléphone ; après F-076, une signature avec une ancienne clé est refusée. | D-175, D-203, D-208 |
 
 ### Rapidité

@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 680, exported 2026-12-02 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 685, exported 2026-12-02 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -466,7 +466,7 @@ pages:
     plateforme: mobile
     features: [F-003]
   - id: P-34
-    nom: Proposition de clé d'accès
+    nom: Accueil — panneau Proposition de clé d'accès
     plateforme: mobile
     features: [F-024, F-073, F-081]
   - id: P-34.a
@@ -1759,9 +1759,11 @@ features:
       - 'erreur (P-34.b) : « La clé d’accès n’a pas pu être créée. » avec « Réessayer » et « Plus tard » (D-207)'
       - 'créée (P-03.g) : le panneau se ferme, toast « Clé d’accès créée. » sur l''Accueil (D-207)'
       - 'fenêtre du système fermée par la personne : le panneau reste tel quel (D-207)'
-      - '« Plus tard » : le panneau se ferme, sans message'
+      - '« Plus tard » : le panneau se ferme, sans message ; de même pour le retour d''Android, un tap sur le fond assombri ou la poignée glissée vers le bas, sauf pendant la création (D-212)'
     questions_ouvertes:
-      - 'Créer, voir ou retirer ses clés d''accès plus tard depuis Mon compte (P-21) ? Aujourd''hui, après « Plus tard », la proposition ne revient qu''à la prochaine connexion sans clé sur un téléphone.'
+      - 'Retirer une clé dans Mon compte (D-214) : demander de confirmer ? Envoyer un e-mail d''alerte, comme pour une clé ajoutée (D-203) ?'
+      - 'TB-38 ne garde pas le gestionnaire de chaque clé (son AAGUID), que la liste de Mon compte montre (D-214) : colonne à ajouter avec le dessin.'
+    design_a_mettre_a_jour: true
 ```
 
 ```yaml
@@ -3042,7 +3044,7 @@ decisions:
 
   - id: D-197
     sujet: 'Android et iPhone : un seul design mobile'
-    choix: 'iOS et Android gardent le même design mobile (D-132). Une page n''a une version Android que là où les mots ou le comportement de l''appli elle-même diffèrent : P-12.c (D-199). Les fenêtres du système ne sont pas dessinées : le téléphone les dessine et l''appli ne peut pas les changer. Sur Android, ce sont le choix du compte Google (F-001), la page Apple dans le navigateur (F-001.a, D-198), la feuille de paiement de Google Play (F-015, F-015.a, D-092), la feuille de partage (F-019.c), la demande d''accès aux photos (F-044), le déverrouillage par empreinte ou code (F-063, D-176) et Google Play pour la mise à jour (F-074) ; sur iPhone, leurs équivalents chez Apple.'
+    choix: 'iOS et Android gardent le même design mobile (D-132). Une page n''a une version Android que là où les mots ou le comportement de l''appli elle-même diffèrent : P-12.c (D-199). Les fenêtres du système ne sont pas dessinées : le téléphone les dessine et l''appli ne peut pas les changer. Sur Android, ce sont le choix du compte Google (F-001), la page Apple dans le navigateur (F-001.a, D-198), la feuille de paiement de Google Play (F-015, F-015.a, D-092), la feuille de partage (F-019.c), la demande d''accès aux photos (F-044), le déverrouillage par empreinte ou code (F-063, D-176) et Google Play pour la mise à jour (F-074) ; sur iPhone, leurs équivalents chez Apple. Précisée par D-202 : P-01 et ses états ont aussi leur version Android, P-33 ; Apple n''est plus sur Android.'
     raison: 'Choix du propriétaire : des écrans propres à Android seulement là où Android diffère ; dessinées, les fenêtres du système divergeraient de ce que le téléphone montre.'
     impacte: [D-132, F-001, F-001.a, F-015, F-015.a, F-019.c, F-044, F-063, F-074]
 
@@ -3072,7 +3074,7 @@ decisions:
 
   - id: D-202
     sujet: 'Apple seulement sur iPhone ; un écran par téléphone là où ils diffèrent'
-    choix: 'Remplace D-198 et précise D-197. Sur Android, P-01 et ses états ne montrent pas « Continuer avec Apple » (F-001.a) : restent la clé d''accès, Google et le code par e-mail. Là où les écrans diffèrent, chaque téléphone a le sien, nommé pour lui : P-01 et ses états en une version iPhone (avec Apple) et une version Android (sans Apple), P-12.b pour l''iPhone et P-12.c pour Android (D-199). Les écrans identiques restent communs. Complète D-177 : le code par e-mail envoyé à l''adresse de relais Apple d''un compte (…@privaterelay.appleid.com), qu''Apple fait suivre, ouvre ce compte ; c''est ainsi que quelqu''un qui passe de l''iPhone à Android retrouve un compte Apple. Apple ne servant que sur iPhone, son retour vers l''appli Android par le navigateur (DF-62, DF-63) n''a plus lieu d''être. À dessiner : P-01 et ses états pour Android. F-001 porte design_a_mettre_a_jour: true.'
+    choix: 'Remplace D-198 et précise D-197. Sur Android, P-01 et ses états ne montrent pas « Continuer avec Apple » (F-001.a) : restent la clé d''accès, Google et le code par e-mail. Là où les écrans diffèrent, chaque téléphone a le sien, nommé pour lui : P-01 et ses états en une version iPhone (avec Apple) et une version Android (sans Apple), P-12.b pour l''iPhone et P-12.c pour Android (D-199). Les écrans identiques restent communs. Complète D-177 : le code par e-mail envoyé à l''adresse de relais Apple d''un compte (…@privaterelay.appleid.com), qu''Apple fait suivre, ouvre ce compte ; c''est ainsi que quelqu''un qui passe de l''iPhone à Android retrouve un compte Apple. Apple ne servant que sur iPhone, son retour vers l''appli Android par le navigateur (DF-62, DF-63) n''a plus lieu d''être. À dessiner : P-01 et ses états pour Android. F-001 porte design_a_mettre_a_jour: true. Partout où un document renvoie à la connexion (P-01), Android ouvre P-33.'
     raison: 'Choix du propriétaire : presque personne n''a de compte Apple sur Android, le passage par le navigateur ajoutait un risque, et chaque téléphone montre ce qui le concerne.'
     impacte: [D-177, D-197, D-198, F-001, F-001.a, P-01, P-12.b, P-12.c]
 
@@ -3131,6 +3133,24 @@ decisions:
     choix: 'Règle la question de F-007. Sur P-02, quand le téléphone propose au-dessus du clavier le code reçu par e-mail (sur iPhone, et sur certains Android), un tap dessus remplit les 6 cases d''un coup et active « Se connecter » ; un code collé fait de même. L''appli ne lit jamais les e-mails : c''est le téléphone qui propose le code. Le design ne change pas.'
     raison: 'Choix du propriétaire : la personne n''a pas à recopier 6 chiffres que son téléphone connaît déjà.'
     impacte: [F-007, P-02]
+
+  - id: D-212
+    sujet: 'Retour d''Android sur P-33 et P-34'
+    choix: 'Complète D-200. Sur P-33, le geste ou le bouton retour d''Android quitte l''appli, comme sur P-03 et P-29. Sur P-34, le retour, un tap sur le fond assombri et un glissement vers le bas de la poignée font ce que fait « Plus tard » : le panneau se ferme sans message, et la proposition ne revient qu''à la prochaine connexion sans clé sur un téléphone (D-201). Pendant la création (P-34.a), ils ne font rien, comme « Plus tard » grisé. Le design ne change pas.'
+    raison: 'Choix du propriétaire : chaque geste fait ce qu''il fait sur les autres pages et panneaux, et la clé reste proposée plus tard.'
+    impacte: [D-200, F-005, F-081, P-33, P-34]
+
+  - id: D-213
+    sujet: 'Clé d''accès : taille du défi'
+    choix: 'Précise D-201. Le défi que le serveur tire au hasard pour une connexion par clé (F-080) ou une création de clé (F-081) fait 32 octets ; WebAuthn en demande au moins 16. NFR-X-28 le teste. Le design ne change pas.'
+    raison: 'Choix du propriétaire : 32 octets est la taille d''usage, au-delà du minimum du standard.'
+    impacte: [D-201, F-080, F-081]
+
+  - id: D-214
+    sujet: 'Clés d''accès dans Mon compte'
+    choix: 'Règle la question de F-081. Mon compte (P-21) gagne une rangée « Clés d’accès » : la liste des clés du compte, chacune avec le gestionnaire qui la garde (trousseau iCloud, gestionnaire de mots de passe de Google…) et sa date de création, « Retirer » sur chaque clé, et « Créer une clé d’accès », qui ouvre la même fenêtre du système que P-34. Une clé retirée n''ouvre plus le compte ; Google, Apple et le code par e-mail restent. À dessiner, sur iPhone et sur Android. F-081 porte design_a_mettre_a_jour: true jusqu''à ce que le prompt 9 constate que le design correspond.'
+    raison: 'Choix du propriétaire : après « Plus tard », la personne crée une clé quand elle veut, et retire celle d''un téléphone perdu sans effacer les autres ; c''est ce que conseillent les guides des clés d''accès.'
+    impacte: [F-076, F-081, P-21, E-18]
 
 ids_retires:
   - {id: F-013, decision: D-002}

@@ -1,6 +1,6 @@
 # Next docs prompts
 
-2026-12-02 · commit dbca7ac · fingerprint b131933582bc
+2026-12-02 · commit dbca7ac · fingerprint 2ac9a879a4cc
 
 Doc tests: all passed (0 blocking, 3 Major, 29 Minor). The docs are at step 5, Flows: FL-11 does not yet erase the passkeys that D-208 erases (#31). Steps 6 and 7 have only Minor findings, and step 8 has one Major (#36), plus one Major trace (#32).
 
@@ -16,4 +16,4 @@ Doc tests: all passed (0 blocking, 3 Major, 29 Minor). The docs are at step 5, F
 | 8 System design | Not done | L10: 1 Major (#36); L8, L9 (1 Minor), B8, B9, B10 passed |
 
 ## Next prompts
-1. **Prompt 8: sort the check's findings** (step 8), on the owner's questions 6 and 7 (#35, #38, Minor, class B), with the Minor class A fixes of the same sign-in work (#33, #34, #37). Question 6: what Android's back does on P-33, and what back, the handle and the dimmed feed do on P-34 (the check recommends quit on P-33, and « Plus tard » on P-34). Question 7: record « défi de 32 octets » in D-201, or drop the size from NFR-X-28. Open questions: F-081: Créer, voir ou retirer ses clés d'accès plus tard depuis Mon compte (P-21) ?
+1. **Redraw F-081, then prompt 9** (step 4 of the design cycle). D-214: Mon compte (P-21) gets a « Clés d’accès » row: the account's keys, each with the manager that keeps it and its creation date, « Retirer » on each, and « Créer une clé d’accès », on iPhone and Android. Draw it in `claude_design/`, run prompt 9 on it (new IDs, F-081's flag cleared), then `publish-claude-design`. Open questions: F-081: Retirer une clé dans Mon compte : demander de confirmer ? Envoyer un e-mail d'alerte, comme pour une clé ajoutée (D-203) ?; F-081: TB-38 ne garde pas le gestionnaire de chaque clé (son AAGUID) : colonne à ajouter avec le dessin.

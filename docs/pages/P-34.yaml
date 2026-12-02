@@ -1,5 +1,5 @@
 page: P-34
-nom: "Proposition de clé d'accès"
+nom: "Accueil — panneau Proposition de clé d'accès"
 acces: [R-02]
 entree:
   parametres: []
@@ -37,7 +37,7 @@ composants:
     flux: []
     visible_si: []
     actif_si: ["hors de P-34.a, création en cours (D-207)"]
-    etats: [normal, "désactivé pendant la création (P-34.a)", "ferme le panneau sans message"]
+    etats: [normal, "désactivé pendant la création (P-34.a)", "ferme le panneau sans message ; le retour d’Android, un tap sur le fond assombri ou la poignée glissée vers le bas font de même, sauf pendant la création (D-212)"]
     questions_ouvertes: []
   - id: C-34-04
     nom_accessible: "Grisage de l’appli"

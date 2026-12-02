@@ -2,7 +2,7 @@ page: P-27
 nom: Inscription
 acces: [R-01]
 entree:
-  parametres: [TB-04.jeton_hash]   # jeton d'inscription renvoyé par le serveur après F-007 (P-02) ou F-001 (P-01), aucun compte trouvé
+  parametres: [TB-04.jeton_hash]   # jeton d'inscription renvoyé par le serveur après F-007 (P-02) ou F-001 (P-01, P-33), aucun compte trouvé
   conditions: ["SM-E-02 Inscription"]
 composants:
   - id: C-27-01
