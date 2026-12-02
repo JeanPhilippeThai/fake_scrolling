@@ -2,7 +2,7 @@ page: P-02
 nom: Code reçu par e-mail
 acces: [R-01]
 entree:
-  parametres: [TB-03.adresse_email]   # saisie sur P-01 (C-01-05, F-003)
+  parametres: [TB-03.adresse_email]   # saisie sur P-01 (C-01-05) ou P-33 (C-33-05), F-003
   conditions: ["SM-E-02 Code envoyé"]
 composants:
   - id: C-02-01

@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/JrVRgnJKXnwGC28FuPVUwz, tab "Tab 1", rev 205, exported 2026-12-02 -->
+<!-- Source: https://claude.ai/artifact/JrVRgnJKXnwGC28FuPVUwz, tab "Tab 1", rev 206, exported 2026-12-02 -->
 # Fake scrolling — inventaire des écrans
 
 Nov 15, 2026 · @Jp
@@ -732,7 +732,7 @@ Panneau qui monte du bas sur l'Accueil (P-03), proposé une seule fois après un
 | Voir l'Accueil derrière | Le fil assombri sous le panneau | Fil du jour | — |
 | Lire la proposition | Clé verte, « Connecte-toi plus vite la prochaine fois » · « Plus besoin de code : ton visage, ton empreinte ou le code de ton téléphone suffit. » | Texte fixe | Toujours affichée |
 | Créer une clé d'accès | Bouton vert, ouvre la fenêtre du système (non dessinée, D-197) qui crée la clé | Clé d'accès du compte, gardée par le téléphone (D-201) | Création (P-34.a) ; erreur (P-34.b) ; créée : le panneau se ferme, toast sur l'Accueil (P-03.g) ; fenêtre fermée par la personne : le panneau reste tel quel (D-207) |
-| Remettre à plus tard | Bouton texte « Plus tard », sous le bouton vert | Aucune ; la proposition ne revient qu'à la prochaine connexion sans clé sur un téléphone (D-201) | Grisé pendant la création (P-34.a) ; ferme le panneau sans message |
+| Remettre à plus tard | Bouton texte « Plus tard », sous le bouton vert | Aucune ; la proposition ne revient qu'à la prochaine connexion sans clé sur un téléphone (D-201) | Grisé pendant la création (P-34.a) ; ferme le panneau sans message ; le retour d'Android, un tap sur le fond assombri ou la poignée glissée vers le bas font de même, sauf pendant la création (D-212) |
 | Voir l'app se griser | Le panneau et l'Accueil derrière perdent 10 % de couleur par cycle | Cycles écoulés | De couleur à noir et blanc |
 
 **États dessinés à part**
