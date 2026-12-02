@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 429, exported 2026-12-02 -->
+<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 437, exported 2026-12-02 -->
 # Conception système – Fake scrolling
 
 Nov 24, 2026 · @Jp
@@ -7,7 +7,7 @@ Les flows de l'appli (prompt 5 de la méthode), un par section, écrits uniqueme
 
 ## FL-01 Se connecter
 
-Une personne non connectée (R-01) arrive sur P-01 et en ressort connectée (R-02) sur P-03, par une clé d'accès, un compte tiers ou un code reçu par e-mail. Mobile seulement : P-01 sur iPhone, P-33 sur Android (D-202). Décisions : D-024, D-052, D-053, D-054, D-069, D-114, D-127, D-131, D-141, D-172, D-173, D-175, D-177, D-178, D-179, D-201, D-202, D-203, D-204, D-205, D-206, D-207, D-208.
+Une personne non connectée (R-01) arrive sur P-01 et en ressort connectée (R-02) sur P-03, par une clé d'accès, un compte tiers ou un code reçu par e-mail. Mobile seulement : P-01 sur iPhone, P-33 sur Android (D-202). Décisions : D-024, D-052, D-053, D-054, D-069, D-114, D-127, D-131, D-141, D-172, D-173, D-175, D-177, D-178, D-179, D-201, D-202, D-203, D-204, D-205, D-206, D-207, D-208, D-209.
 
 ### Entrées
 
@@ -37,7 +37,7 @@ Suite simple : P-01 → F-080 → P-03 ; P-01 → F-001 / F-001.a → (P-27 → 
 | --- | --- | --- |
 | P-01 | Clé d'accès, compte tiers ou e-mail | F-080, F-001 / F-001.a (iPhone seulement, D-202), ou F-003 |
 | P-01.a | Le fournisseur échoue | P-01.b : réessayer F-001 / F-001.a, ou passer à F-003 |
-| P-01.a | Annulation sur l'écran du fournisseur | Retour à P-01, à confirmer avec cet écran (question ouverte de F-001) |
+| P-01.a | La personne ferme la fenêtre du fournisseur (non dessinée, D-197) | Retour à P-01 ou P-33, sans message (D-209) |
 | P-01 | Adresse invalide | P-01.c : bouton désactivé, on reste sur P-01 |
 | P-01.d | L'envoi du code échoue | P-01.e : « Réessayer » relance P-01.d |
 | P-02 | Mauvaise adresse | F-005 : retour à P-01 |
@@ -76,7 +76,7 @@ Ajoutés le 24 novembre 2026 :
 
 Restent ouverts, dans les `questions_ouvertes` des features :
 
-- F-001 : l'écran d'autorisation du fournisseur et son annulation.
+- F-001 : réglé depuis, la fenêtre du fournisseur n'est pas dessinée (D-197) et la fermer ramène à P-01 ou P-33 sans message (D-209).
 - F-007 : réglé depuis, le code vaut 10 min et 5 essais faux (D-127), seul le dernier envoyé marche (D-131).
 - F-070 : règles de l'identifiant (photo et description viennent plus tard, D-063 ; états dessinés, D-064).
 - F-071 : réglé depuis, pas de confirmation (D-065).
@@ -224,7 +224,7 @@ Réglés le 25 novembre 2026 : sans réseau, les graines et leurs effacements at
 
 Restent ouverts, dans les `questions_ouvertes` des features :
 
-- F-044, F-045 : vraie galerie, autorisation d'accès, liste des albums.
+- F-044, F-045 : vraie galerie, liste des albums ; la demande d'accès est une fenêtre du système (D-197).
 - F-046 : écran de prise de vue, autorisation de l'appareil photo.
 - F-047 : limite de longueur de la légende.
 - F-048 : liste de démo ; seuls des amis peuvent être identifiés.
@@ -609,7 +609,7 @@ Restent ouverts, dans les `questions_ouvertes` des features :
 
 ## FL-11 Gérer son profil et son compte
 
-Un utilisateur connecté (R-02) consulte son profil (P-17), change son pseudo, sa description (P-19) ou sa photo (P-18), règle l'interface de l'appli (P-23), puis peut se déconnecter ou supprimer son compte (P-21). Mobile seulement. Décisions : D-023, D-053, D-063, D-065, D-069, D-083, D-086, D-091, D-098, D-099, D-100, D-101, D-102, D-103, D-104, D-116, D-128, D-174, D-176.
+Un utilisateur connecté (R-02) consulte son profil (P-17), change son pseudo, sa description (P-19) ou sa photo (P-18), règle l'interface de l'appli (P-23), puis peut se déconnecter ou supprimer son compte (P-21). Mobile seulement. Décisions : D-023, D-053, D-063, D-065, D-069, D-083, D-086, D-091, D-098, D-099, D-100, D-101, D-102, D-103, D-104, D-116, D-128, D-174, D-176, D-210.
 
 ### Entrées
 
@@ -649,7 +649,7 @@ Suite simple : P-17 → F-056 → P-19 → P-17 ; P-17 → F-058 → P-18 → P-
 | P-19.a | L'enregistrement échoue | P-19.b : « Tes modifications n’ont pas été enregistrées. Vérifie ta connexion et réessaie. » avec « Réessayer », saisies gardées (D-027) |
 | P-18 | Fichier inutilisable | P-18.a : « Cette image n’a pas pu être utilisée. Choisis-en une autre. » |
 | P-18 | Pas de réseau | Photo appliquée sur le téléphone, renvoyée sans message (D-100, FL-12) |
-| P-18 | Accès à la galerie refusé | Ouvert : F-058 |
+| P-18 | Accès à la galerie refusé | Ne peut pas arriver : la fenêtre photo du téléphone ne demande pas d'accès (D-210) |
 | P-23 | Nouveau téléphone ou réinstallation | Thème Noir, carrousels de pause activés (D-103) |
 | P-21 | « Annuler » dans la fenêtre | La fenêtre se ferme, rien n'est effacé |
 | P-21 | La suppression échoue | P-21.a : « Ton compte n’a pas pu être supprimé. Rien n’a été effacé. » avec « Réessayer » : tout ou rien (D-101) |
@@ -679,7 +679,7 @@ Réglés le 25 novembre 2026 :
 Restent ouverts, dans les `questions_ouvertes` des features :
 
 - F-057 : calcul réel des compteurs.
-- F-058 : autorisation d'accès à la galerie, et l'état si elle est refusée.
+- F-058 : réglé depuis, la fenêtre photo du téléphone ne demande pas d'accès (D-210).
 - F-062 : ouvrir un de ses posts ; nombre de posts de la grille.
 - F-066 : changement réel de l'icône du téléphone.
 - F-070 : règles de l'identifiant (longueur, caractères permis, message s'il est pris).

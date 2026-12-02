@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/JrVRgnJKXnwGC28FuPVUwz, tab "Tab 1", rev 197, exported 2026-12-02 -->
+<!-- Source: https://claude.ai/artifact/JrVRgnJKXnwGC28FuPVUwz, tab "Tab 1", rev 205, exported 2026-12-02 -->
 # Fake scrolling — inventaire des écrans
 
 Nov 15, 2026 · @Jp
@@ -22,8 +22,8 @@ Premier écran sur iPhone : on se connecte avec une clé d'accès, Google, Apple
 | --- | --- | --- | --- |
 | Voir le logo de l'appli | Carré arrondi avec un F blanc, puis le nom « fake scrolling » | Thème d'icône choisi dans P-23 (Noir par défaut) | Fond noir, dégradé orange ou rouge selon le thème |
 | Se connecter avec une clé d'accès | Premier bouton, vert avec une clé : Face ID, empreinte ou code du téléphone dans la fenêtre du système (non dessinée, D-197), puis ouvre P-03 (D-205) | Clé d'accès gardée par le téléphone (D-201) | Normal ; grisé pendant une autre connexion ou un envoi de code (P-01.a, P-01.d) ; chargement et erreur comme pour Google, non dessinés (D-206) |
-| Continuer avec Google | Bouton blanc qui connecte et ouvre P-03 | Compte Google (écran d'autorisation Google : à confirmer) | Normal ; chargement (P-01.a) ; erreur (P-01.b) |
-| Continuer avec Apple | Bouton noir qui connecte et ouvre P-03 | Compte Apple (écran d'autorisation Apple : à confirmer) | Normal ; chargement et erreur comme pour Google, non dessinés (D-036) |
+| Continuer avec Google | Bouton blanc qui connecte et ouvre P-03 | Compte Google, choisi dans une fenêtre du système non dessinée (D-197) ; fenêtre fermée : retour sans message (D-209) | Normal ; chargement (P-01.a) ; erreur (P-01.b) |
+| Continuer avec Apple | Bouton noir qui connecte et ouvre P-03 | Compte Apple, choisi dans une fenêtre du système non dessinée (D-197) ; fenêtre fermée : retour sans message (D-209) | Normal ; chargement et erreur comme pour Google, non dessinés (D-036) |
 | Saisir son adresse e-mail | Champ « Adresse e-mail », exemple toi@exemple.fr | Adresse e-mail (modifiée) | Vide ; rempli ; adresse invalide (P-01.c) |
 | Recevoir un code | Demande l'envoi d'un code et ouvre P-02 | Adresse e-mail saisie (envoi réel du mail : à confirmer) | Désactivé gris tant que l'adresse n'est pas valide ; actif vert ; envoi en cours (P-01.d) ; erreur d'envoi (P-01.e) ; trop de demandes (P-01.f) |
 | Lire la mention sans mot de passe | Phrase sous le bouton : pas de mot de passe, un code par e-mail | Texte fixe | Toujours affichée |
@@ -312,7 +312,7 @@ Première étape de publication : aperçu carré en haut, galerie en dessous ; l
 | Choisir un album | Bouton « Récents » avec chevron | Album (liste des albums : à confirmer) | Sans effet dans la maquette |
 | Activer la sélection multiple | Rond à deux carrés à droite de « Récents » | Mode simple ou multiple | Fond noir quand actif ; repasse à une seule photo quand on désactive |
 | Ouvrir l'appareil photo | Rond avec appareil photo | Aucune (prise de photo : à confirmer) | Sans effet dans la maquette |
-| Choisir une photo ou une vidéo | Tap dans la grille de 4 colonnes | 24 photos et vidéos de démo (vraie galerie et autorisation : à confirmer) ; la graine de la photo part au serveur dès le choix (D-120) | Photo affichée voilée de blanc ; en multiple : numéro de 1 à 10, second tap retire, et le serveur efface sa graine (D-121) ; vidéo : sa durée en bas à droite de la vignette (D-165) ; en multiple, photos et vidéos mêlées (D-167) ; vidéo de plus d'1 min voilée de blanc, un tap montre « Vidéo trop longue (1 min max). » sans la choisir (D-169) ; galerie vide (P-12.a) ; accès refusé (P-12.b) |
+| Choisir une photo ou une vidéo | Tap dans la grille de 4 colonnes | 24 photos et vidéos de démo (vraie galerie : à confirmer ; la demande d'accès est une fenêtre du système, D-197) ; la graine de la photo part au serveur dès le choix (D-120) | Photo affichée voilée de blanc ; en multiple : numéro de 1 à 10, second tap retire, et le serveur efface sa graine (D-121) ; vidéo : sa durée en bas à droite de la vignette (D-165) ; en multiple, photos et vidéos mêlées (D-167) ; vidéo de plus d'1 min voilée de blanc, un tap montre « Vidéo trop longue (1 min max). » sans la choisir (D-169) ; galerie vide (P-12.a) ; accès refusé (P-12.b ; sur Android P-12.c, D-199) |
 | Passer à la légende | Lien « Suivant » en haut à droite, ouvre P-13 | Photos choisies | Toujours actif (au moins une photo choisie) |
 | Voir l'app se griser | Toute la page perd 10 % de couleur par cycle | Cycles écoulés | De couleur à noir et blanc |
 
@@ -321,7 +321,7 @@ Première étape de publication : aperçu carré en haut, galerie en dessous ; l
 | État | Nom | Ce qu'il montre | Artboard |
 | --- | --- | --- | --- |
 | P-12.a | Galerie vide | « Aucune photo » · « Ta galerie est vide. Prends une photo pour créer un post. » avec « Ouvrir l’appareil photo » | `Etat-P12-galerie-vide.dc.html` |
-| P-12.b | Accès aux photos refusé | « Accès aux photos refusé » avec « Ouvrir les réglages » du téléphone | `Etat-P12-galerie-acces-refuse.dc.html` |
+| P-12.b | Accès aux photos refusé (iPhone) | « Accès aux photos refusé » avec « Ouvrir les réglages » du téléphone | `Etat-P12-galerie-acces-refuse.dc.html` |
 | P-12.c | Accès aux photos refusé (Android) | Sur Android : « Accès aux photos refusé » · « …dans les paramètres du téléphone. » avec « Ouvrir les paramètres » (D-199) | `Etat-P12-galerie-acces-refuse-android.dc.html` |
 
 ## P-13 Nouveau post — légende
@@ -463,7 +463,7 @@ Panneau qui monte du bas pour changer de photo de profil.
 | Élément | Description | Données | États visibles |
 | --- | --- | --- | --- |
 | Fermer le panneau | Croix ou tap sur le fond assombri | Aucune | — |
-| Choisir dans sa galerie | Bouton noir « Choisir dans ta galerie » | Vraie image de l'appareil (autorisation d'accès : à confirmer) | Fichier refusé (P-18.a) ; accès refusé non dessiné |
+| Choisir dans sa galerie | Bouton noir « Choisir dans ta galerie » | Vraie image de l'appareil, choisie dans la fenêtre photo du téléphone, sans demande d'accès (D-210) | Fichier refusé (P-18.a) |
 | Choisir une image de démo | 4 ronds sous « Ou une image de démo » | Image choisie | Image actuelle cerclée de noir ; le panneau se ferme et P-17 montre la photo nette puis floutée ; propre à la maquette, hors registre (décision D-020) |
 | Voir l'app se griser | Toute la page perd 10 % de couleur par cycle | Cycles écoulés | De couleur à noir et blanc |
 
@@ -707,7 +707,7 @@ Premier écran sur Android : P-01 sans « Continuer avec Apple » (D-202). Même
 | --- | --- | --- | --- |
 | Voir le logo de l'appli | Carré arrondi avec un F blanc, puis le nom « fake scrolling » | Thème d'icône choisi dans P-23 (Noir par défaut) | Fond noir, dégradé orange ou rouge selon le thème |
 | Se connecter avec une clé d'accès | Premier bouton, vert avec une clé : empreinte, visage ou code du téléphone dans la fenêtre du système (non dessinée, D-197), puis ouvre P-03 (D-205) | Clé d'accès gardée par le téléphone (D-201) | Normal ; grisé pendant une autre connexion ou un envoi de code (P-33.a, P-33.d) ; chargement et erreur comme pour Google, non dessinés (D-206) |
-| Continuer avec Google | Bouton blanc qui connecte et ouvre P-03 | Compte Google (écran d'autorisation Google : à confirmer) | Normal ; chargement (P-33.a) ; erreur (P-33.b) |
+| Continuer avec Google | Bouton blanc qui connecte et ouvre P-03 | Compte Google, choisi dans une fenêtre du système non dessinée (D-197) ; fenêtre fermée : retour sans message (D-209) | Normal ; chargement (P-33.a) ; erreur (P-33.b) |
 | Saisir son adresse e-mail | Champ « Adresse e-mail », exemple toi@exemple.fr | Adresse e-mail (modifiée) | Vide ; rempli ; adresse invalide (P-33.c) |
 | Recevoir un code | Demande l'envoi d'un code et ouvre P-02 | Adresse e-mail saisie (envoi réel du mail : à confirmer) | Désactivé gris tant que l'adresse n'est pas valide ; actif vert ; envoi en cours (P-33.d) ; erreur d'envoi (P-33.e) ; trop de demandes (P-33.f) |
 | Lire la mention sans mot de passe | Phrase sous le bouton : pas de mot de passe, un code par e-mail | Texte fixe | Toujours affichée |
