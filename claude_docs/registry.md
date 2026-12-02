@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 676, exported 2026-12-02 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 680, exported 2026-12-02 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -615,12 +615,13 @@ features:
       - partiel
       - complet
       - bouton désactivé sous 6 chiffres
+      - 'code proposé par le téléphone ou collé : les 6 cases remplies d''un coup, bouton actif (D-211)'
       - bouton actif
       - 'code faux : « Ce code n’est pas le bon. Vérifie-le et réessaie. », bouton « Se connecter » désactivé'
       - 'code expiré : « Ce code a expiré. Demande-en un nouveau. », « Se connecter » remplacé par « Renvoyer un code » (F-008)'
       - 'attente imposée (P-02.c) : après 10 codes faux de suite pour une adresse, « Trop de demandes. Réessaie dans 15 min. », avec l''attente réelle ; ni « Se connecter » ni « Renvoyer un code » ne marchent (D-179)'
     questions_ouvertes:
-      - Remplissage automatique depuis l'e-mail selon le téléphone
+      - 'Remplissage automatique depuis l''e-mail selon le téléphone : le code que le téléphone propose, ou un code collé, remplit les 6 cases (D-211)'
 
   - id: F-008
     nom: Renvoyer le code
@@ -2921,7 +2922,7 @@ decisions:
 
   - id: D-177
     sujet: 'Un compte par adresse e-mail vérifiée'
-    choix: 'Une même adresse e-mail vérifiée ouvre un seul compte, quel que soit le moyen : le code par e-mail (F-007), Google quand il dit l''adresse vérifiée, ou Apple quand la personne partage sa vraie adresse (F-001). Une adresse de relais Apple (…@privaterelay.appleid.com) ne relie jamais : ce compte Apple garde son propre compte. Un compte Google ou Apple déjà connu du serveur ouvre toujours son compte, même si son adresse a changé depuis. Une adresse que le fournisseur ne dit pas vérifiée ne relie pas. Le design ne change pas.'
+    choix: 'Une même adresse e-mail vérifiée ouvre un seul compte, quel que soit le moyen : le code par e-mail (F-007), Google quand il dit l''adresse vérifiée, ou Apple quand la personne partage sa vraie adresse (F-001). Une adresse de relais Apple (…@privaterelay.appleid.com) ne relie jamais : ce compte Apple garde son propre compte. Complétée par D-202 : un code envoyé à l''adresse de relais ouvre le compte Apple qui l''a. Un compte Google ou Apple déjà connu du serveur ouvre toujours son compte, même si son adresse a changé depuis. Une adresse que le fournisseur ne dit pas vérifiée ne relie pas. Le design ne change pas.'
     raison: 'Choix du propriétaire : une personne, un compte ; et personne ne prend un compte avec une adresse qu''il n''a pas prouvée.'
     impacte: [E-02, F-001, F-007, F-070, FL-01, TB-02]
 
@@ -3124,6 +3125,12 @@ decisions:
     choix: 'Complète D-197. « Choisir dans ta galerie » (F-058, P-18) ouvre la fenêtre photo du téléphone (PHPicker sur iPhone, sélecteur de photos d''Android), une fenêtre du système non dessinée. Elle ne demande pas l''accès à toute la galerie : cet accès ne peut pas être refusé, et P-18 n''a pas d''état « accès refusé ». L''erreur de fichier (P-18.a) reste. Le design ne change pas.'
     raison: 'Choix du propriétaire : pour une seule photo, la fenêtre du téléphone suffit, sans demande d''accès ni écran à dessiner.'
     impacte: [D-197, F-058, P-18]
+
+  - id: D-211
+    sujet: 'Code par e-mail : rempli par le téléphone'
+    choix: 'Règle la question de F-007. Sur P-02, quand le téléphone propose au-dessus du clavier le code reçu par e-mail (sur iPhone, et sur certains Android), un tap dessus remplit les 6 cases d''un coup et active « Se connecter » ; un code collé fait de même. L''appli ne lit jamais les e-mails : c''est le téléphone qui propose le code. Le design ne change pas.'
+    raison: 'Choix du propriétaire : la personne n''a pas à recopier 6 chiffres que son téléphone connaît déjà.'
+    impacte: [F-007, P-02]
 
 ids_retires:
   - {id: F-013, decision: D-002}

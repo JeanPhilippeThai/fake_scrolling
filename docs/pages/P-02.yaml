@@ -36,7 +36,7 @@ composants:
     flux: []
     visible_si: []
     actif_si: []
-    etats: [vide, "case en cours encadrée", partiel, complet]
+    etats: [vide, "case en cours encadrée", partiel, complet, "code proposé par le téléphone ou collé : les 6 cases remplies d’un coup (D-211)"]
     questions_ouvertes: []
   - id: C-02-04
     nom_accessible: Se connecter
