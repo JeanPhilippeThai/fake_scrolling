@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 699, exported 2026-12-02 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 700, exported 2026-12-02 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -1812,7 +1812,9 @@ features:
       - 'clé retirée : la fenêtre se ferme et la ligne disparaît, sans toast ; e-mail « Clé d’accès retirée de ton compte » (D-215)'
       - 'retrait échoué (P-35.d) : dans la fenêtre, « La clé n’a pas pu être retirée. », le bouton rouge devient « Réessayer »'
       - 'gestionnaire que l''appli ne reconnaît pas (identifiant nul ou absent de sa liste) : « Autre gestionnaire » sur sa ligne (D-217)'
-    questions_ouvertes: []
+    questions_ouvertes:
+      - 'Deux clés du même gestionnaire ont le même nom accessible « Retirer la clé <gestionnaire> » : y ajouter la date de création ?'
+      - 'Une clé retirée reste dans le gestionnaire du téléphone : l''appli lui demande-t-elle de l''oublier ?'
 ```
 
 ```yaml
