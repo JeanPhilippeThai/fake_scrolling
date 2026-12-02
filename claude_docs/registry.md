@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 685, exported 2026-12-02 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 700, exported 2026-12-02 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -344,7 +344,7 @@ pages:
   - id: P-21
     nom: Mon compte
     plateforme: mobile
-    features: [F-005, F-024, F-057.a, F-063, F-071, F-073, F-076, F-079]
+    features: [F-005, F-024, F-057.a, F-063, F-071, F-073, F-076, F-079, F-082]
   - id: P-21.a
     nom: Suppression échouée
     plateforme: mobile
@@ -477,6 +477,34 @@ pages:
     nom: 'Création de la clé : erreur'
     plateforme: mobile
     features: [F-081]
+  - id: P-35
+    nom: Clés d'accès
+    plateforme: mobile
+    features: [F-005, F-024, F-073, F-081, F-082]
+  - id: P-35.a
+    nom: 'Clés d’accès : chargement'
+    plateforme: mobile
+    features: [F-082]
+  - id: P-35.b
+    nom: Aucune clé d'accès
+    plateforme: mobile
+    features: [F-082]
+  - id: P-35.c
+    nom: 'Clés d’accès : erreur'
+    plateforme: mobile
+    features: [F-082]
+  - id: P-35.d
+    nom: 'Retrait de la clé : erreur'
+    plateforme: mobile
+    features: [F-082]
+  - id: P-35.e
+    nom: 'Création de la clé : erreur (Clés d’accès)'
+    plateforme: mobile
+    features: [F-081]
+  - id: P-35.f
+    nom: Clé déjà sur ce téléphone
+    plateforme: mobile
+    features: [F-081]
 ```
 
 ```yaml
@@ -567,7 +595,7 @@ features:
   - id: F-005
     nom: Revenir à l'écran précédent
     description: Flèche retour en haut à gauche ; sur Android, aussi le geste ou le bouton retour du système, sur toute page (D-200).
-    pages: [P-02, P-09, P-11, P-12, P-13, P-16, P-19, P-21, P-22, P-23, P-27, P-30, P-32]
+    pages: [P-02, P-09, P-11, P-12, P-13, P-16, P-19, P-21, P-22, P-23, P-27, P-30, P-32, P-35]
     plateformes: [mobile]
     acces: [R-01, R-02]
     variantes:
@@ -890,7 +918,7 @@ features:
   - id: F-024
     nom: Voir l'app se griser
     description: Toute l'interface perd 10 % de couleur par cycle, noir et blanc après 10 cycles, sans message. Seul le temps passé dans l'appli ouverte compte (D-075) ; deux téléphones ouverts en même temps ne comptent qu'une fois (D-105), sauf une période arrivée plus de 7 jours après sa fin (D-147).
-    pages: [P-03, P-04, P-05, P-06, P-07, P-08, P-09, P-10, P-11, P-12, P-13, P-14, P-15, P-16, P-17, P-18, P-19, P-20, P-21, P-22, P-23, P-24, P-25, P-26, P-28, P-30, P-31, P-32, P-34]
+    pages: [P-03, P-04, P-05, P-06, P-07, P-08, P-09, P-10, P-11, P-12, P-13, P-14, P-15, P-16, P-17, P-18, P-19, P-20, P-21, P-22, P-23, P-24, P-25, P-26, P-28, P-30, P-31, P-32, P-34, P-35]
     plateformes: [mobile]
     acces: [R-02]
     variantes: []
@@ -1619,7 +1647,7 @@ features:
   - id: F-073
     nom: Compter le temps d'utilisation
     description: 'Tâche de fond sans élément visible : chaque seconde passée appli ouverte et au premier plan s''ajoute au temps d''utilisation du compte, même après les 10 cycles de F-024 (D-093, D-096) ; deux téléphones ouverts en même temps ne comptent qu''une fois (D-105).'
-    pages: [P-03, P-04, P-05, P-06, P-07, P-08, P-09, P-10, P-11, P-12, P-13, P-14, P-15, P-16, P-17, P-18, P-19, P-20, P-21, P-22, P-23, P-24, P-25, P-26, P-28, P-30, P-31, P-32, P-34]
+    pages: [P-03, P-04, P-05, P-06, P-07, P-08, P-09, P-10, P-11, P-12, P-13, P-14, P-15, P-16, P-17, P-18, P-19, P-20, P-21, P-22, P-23, P-24, P-25, P-26, P-28, P-30, P-31, P-32, P-34, P-35]
     plateformes: [mobile]
     acces: [R-02]
     variantes: []
@@ -1746,13 +1774,13 @@ features:
 
   - id: F-081
     nom: Créer une clé d'accès
-    description: 'Panneau du bas par-dessus l''Accueil, proposé une seule fois après une connexion ou une inscription faite sans clé sur ce téléphone (D-201, D-205). La clé se crée dans la fenêtre du système (non dessinée, D-197).'
-    pages: [P-34, P-34.a, P-34.b, P-03.g]
+    description: 'Panneau du bas par-dessus l''Accueil, proposé une seule fois après une connexion ou une inscription faite sans clé sur ce téléphone (D-201, D-205). Elle se crée aussi depuis « Créer une clé d’accès » de la page Clés d''accès (P-35), ouverte depuis Mon compte (D-214, D-215). La clé se crée dans la fenêtre du système (non dessinée, D-197).'
+    pages: [P-34, P-34.a, P-34.b, P-03.g, P-35, P-35.e, P-35.f]
     plateformes: [mobile]
     acces: [R-02]
     variantes: []
     entites: [E-02, E-01, E-18]
-    operations: [écriture]
+    operations: [lecture, écriture]
     etats_ui:
       - 'normal : clé verte, « Connecte-toi plus vite la prochaine fois », « Plus besoin de code : ton visage, ton empreinte ou le code de ton téléphone suffit. », « Créer une clé d’accès » vert, « Plus tard »'
       - 'création (P-34.a) : anneau et « Création de la clé… » dans le bouton, « Plus tard » grisé'
@@ -1760,10 +1788,33 @@ features:
       - 'créée (P-03.g) : le panneau se ferme, toast « Clé d’accès créée. » sur l''Accueil (D-207)'
       - 'fenêtre du système fermée par la personne : le panneau reste tel quel (D-207)'
       - '« Plus tard » : le panneau se ferme, sans message ; de même pour le retour d''Android, un tap sur le fond assombri ou la poignée glissée vers le bas, sauf pendant la création (D-212)'
+      - 'depuis P-35, création : anneau et « Création de la clé… » dans le bouton, désactivé ; clé créée : elle s''ajoute en haut de la liste, toast « Clé d’accès créée. » et e-mail « Nouvelle clé d’accès sur ton compte » (D-203, D-215)'
+      - 'depuis P-35, erreur (P-35.e) : « La clé d’accès n’a pas pu être créée. » sous le bouton, qui devient « Réessayer » (D-215)'
+      - 'depuis P-35, le gestionnaire du téléphone a déjà une clé du compte (P-35.f) : « Ce téléphone a déjà une clé d’accès pour ton compte. » sous le bouton, rien n''est créé (D-215)'
+      - 'depuis P-35, fenêtre du système fermée par la personne : la page reste telle quelle (D-215)'
+    questions_ouvertes: []
+
+  - id: F-082
+    nom: Voir et retirer ses clés d'accès
+    description: 'Ligne « Clés d’accès » de Mon compte (P-21), avec leur nombre, qui ouvre la page Clés d''accès (P-35) : chaque clé du compte avec le gestionnaire qui la garde et sa date de création, et « Retirer » sur chacune, après une confirmation. Une clé retirée n''ouvre plus le compte ; les autres clés, Google, Apple et le code par e-mail restent, et le serveur envoie un e-mail d''alerte (D-214, D-215).'
+    pages: [P-21, P-35, P-35.a, P-35.b, P-35.c, P-35.d]
+    plateformes: [mobile]
+    acces: [R-02]
+    variantes: []
+    entites: [E-18, E-01]
+    operations: [lecture, suppression]
+    etats_ui:
+      - 'normal : phrase grise « Chaque clé ouvre ton compte avec ton visage, ton empreinte ou le code du téléphone. Retire celle d’un téléphone perdu : les autres restent. », puis une ligne par clé : clé verte, gestionnaire (« Trousseau iCloud », « Gestionnaire de mots de passe de Google »…), « Créée le 12 novembre 2026 », bouton encadré « Retirer »'
+      - 'chargement (P-35.a) : anneau centré'
+      - 'vide (P-35.b) : « Aucune clé d’accès » · « Avec une clé, ton visage, ton empreinte ou le code du téléphone suffit pour te connecter. », avec « Créer une clé d’accès » (F-081)'
+      - 'erreur (P-35.c) : « La liste n’a pas pu être chargée. » avec « Réessayer »'
+      - 'confirmation : fenêtre « Retirer cette clé ? » · « La clé « <gestionnaire> » n’ouvrira plus ton compte. Tu pourras toujours te connecter avec un code reçu par e-mail. », bouton rouge « Retirer » et « Annuler » (D-215)'
+      - 'clé retirée : la fenêtre se ferme et la ligne disparaît, sans toast ; e-mail « Clé d’accès retirée de ton compte » (D-215)'
+      - 'retrait échoué (P-35.d) : dans la fenêtre, « La clé n’a pas pu être retirée. », le bouton rouge devient « Réessayer »'
+      - 'gestionnaire que l''appli ne reconnaît pas (identifiant nul ou absent de sa liste) : « Autre gestionnaire » sur sa ligne (D-217)'
     questions_ouvertes:
-      - 'Retirer une clé dans Mon compte (D-214) : demander de confirmer ? Envoyer un e-mail d''alerte, comme pour une clé ajoutée (D-203) ?'
-      - 'TB-38 ne garde pas le gestionnaire de chaque clé (son AAGUID), que la liste de Mon compte montre (D-214) : colonne à ajouter avec le dessin.'
-    design_a_mettre_a_jour: true
+      - 'Deux clés du même gestionnaire ont le même nom accessible « Retirer la clé <gestionnaire> » : y ajouter la date de création ?'
+      - 'Une clé retirée reste dans le gestionnaire du téléphone : l''appli lui demande-t-elle de l''oublier ?'
 ```
 
 ```yaml
@@ -1779,7 +1830,7 @@ entites:
       - nombre de posts
       - nombre d'amis
       - nombre de likes reçus
-    utilisee_par: [F-001, F-007, F-017, F-019, F-020, F-022, F-033, F-036, F-037, F-038, F-043, F-048, F-056, F-057, F-058, F-063, F-070, F-072, F-075, F-077, F-078, F-079, F-080, F-081]
+    utilisee_par: [F-001, F-007, F-017, F-019, F-020, F-022, F-033, F-036, F-037, F-038, F-043, F-048, F-056, F-057, F-058, F-063, F-070, F-072, F-075, F-077, F-078, F-079, F-080, F-081, F-082]
 
   - id: E-02
     nom: Connexion
@@ -1947,7 +1998,8 @@ entites:
       - clé publique ; la clé privée reste dans le trousseau du téléphone (D-201)
       - compteur de signatures
       - date de création et dernière utilisation
-    utilisee_par: [F-063, F-076, F-080, F-081]
+      - gestionnaire qui la garde, reconnu à son identifiant (AAGUID) (D-214)
+    utilisee_par: [F-063, F-076, F-080, F-081, F-082]
 ```
 
 ```yaml
@@ -3151,6 +3203,24 @@ decisions:
     choix: 'Règle la question de F-081. Mon compte (P-21) gagne une rangée « Clés d’accès » : la liste des clés du compte, chacune avec le gestionnaire qui la garde (trousseau iCloud, gestionnaire de mots de passe de Google…) et sa date de création, « Retirer » sur chaque clé, et « Créer une clé d’accès », qui ouvre la même fenêtre du système que P-34. Une clé retirée n''ouvre plus le compte ; Google, Apple et le code par e-mail restent. À dessiner, sur iPhone et sur Android. F-081 porte design_a_mettre_a_jour: true jusqu''à ce que le prompt 9 constate que le design correspond.'
     raison: 'Choix du propriétaire : après « Plus tard », la personne crée une clé quand elle veut, et retire celle d''un téléphone perdu sans effacer les autres ; c''est ce que conseillent les guides des clés d''accès.'
     impacte: [F-076, F-081, P-21, E-18]
+
+  - id: D-215
+    sujet: 'Page Clés d''accès : retrait confirmé, alerte, clé déjà là'
+    choix: 'Précise D-214 et complète D-203. La rangée « Clés d’accès » de Mon compte (P-21), avec le nombre de clés et une flèche, ouvre sa propre page (P-35), comme « Comptes bloqués ». « Retirer » ouvre d''abord la fenêtre « Retirer cette clé ? », avec un bouton rouge « Retirer » et « Annuler ». Une clé retirée envoie un e-mail à l''adresse du compte, objet « Clé d’accès retirée de ton compte », qui dit le jour et l''heure et finit comme ceux de D-203. « Créer une clé d’accès », en bas de la page, suit D-207 : la clé créée s''ajoute à la liste avec le toast « Clé d’accès créée. » ; un échec dit « La clé d’accès n’a pas pu être créée. » sous le bouton, qui devient « Réessayer » ; si le gestionnaire du téléphone a déjà une clé du compte, « Ce téléphone a déjà une clé d’accès pour ton compte. » sous le bouton ; la fenêtre du système fermée par la personne ne change rien. La page est la même sur iPhone et sur Android : un seul dessin, dont l''exemple montre une clé du trousseau iCloud et une du gestionnaire de mots de passe de Google. Voir et retirer ses clés est une feature à part, F-082 ; F-081 garde la création, depuis P-34 et depuis P-35.'
+    raison: 'Choix du propriétaire : la page garde Mon compte court ; la confirmation évite de retirer une clé d''un doigt qui glisse, et l''e-mail fait remarquer un retrait qu''on n''a pas fait ; un seul dessin suffit quand seul le nom du gestionnaire change.'
+    impacte: [D-203, D-207, D-214, F-081, F-082, P-21, P-35, E-18]
+
+  - id: D-216
+    sujet: 'Prompt 9 : clés d''accès dans Mon compte dessinées'
+    choix: 'Le design montre D-214 et D-215 : la rangée « Clés d’accès » de P-21 et la page P-35 avec sa fenêtre « Retirer cette clé ? » (Profile.dc.html), et les états P-35.a à P-35.f, chacun dans son artboard. Nouveaux IDs : page P-35, états P-35.a à P-35.f, feature F-082. E-18 gagne le gestionnaire de la clé, gardé dans la nouvelle colonne TB-38.aaguid ; F-082 passe par le groupe « Connexion » de l''API (DF-10 à DF-13) et son e-mail par DF-66 ; le contrat de P-21 gagne C-21-11 et P-35 a le sien. F-081 ne porte plus design_a_mettre_a_jour ; ses deux questions sont closes par D-215 et par TB-38.aaguid.'
+    raison: 'Le design correspond au registre (prompt 9).'
+    impacte: [D-214, D-215, F-081, F-082, P-21, P-35, E-18, TB-38]
+
+  - id: D-217
+    sujet: 'Clé d''accès d''un gestionnaire inconnu'
+    choix: 'Règle la question de F-082. Sur P-35, une clé dont l''appli ne reconnaît pas le gestionnaire (TB-38.aaguid nul ou absent de la liste que garde l''appli) porte le nom « Autre gestionnaire », avec sa date de création comme les autres. Le design ne change pas.'
+    raison: 'Choix du propriétaire : un nom neutre ; la date suffit à distinguer les clés.'
+    impacte: [F-082, P-35, TB-38]
 
 ids_retires:
   - {id: F-013, decision: D-002}

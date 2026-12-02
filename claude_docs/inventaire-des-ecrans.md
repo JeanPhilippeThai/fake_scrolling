@@ -1,9 +1,9 @@
-<!-- Source: https://claude.ai/artifact/JrVRgnJKXnwGC28FuPVUwz, tab "Tab 1", rev 206, exported 2026-12-02 -->
+<!-- Source: https://claude.ai/artifact/JrVRgnJKXnwGC28FuPVUwz, tab "Tab 1", rev 209, exported 2026-12-02 -->
 # Fake scrolling — inventaire des écrans
 
 Nov 15, 2026 · @Jp
 
-Le design compte 34 écrans, de P-01 à P-34, plus 81 états de page dessinés à part (D-040, D-041). Ils suivent l'ordre du parcours : connexion, Accueil, Messages, Nouveau post, Recherche, Profil. Les panneaux de la création d'un post, ajoutés ensuite, sont à la fin (P-24 à P-26), suivis de l'inscription (P-27), du panneau Amis proches (P-28), de la page « Mise à jour requise » (P-29), du post ouvert depuis Messages (P-30), du panneau Retirer ou bloquer (P-31), de la page Comptes bloqués (P-32), de la connexion sur Android (P-33) et du panneau qui propose une clé d'accès (P-34).
+Le design compte 35 écrans, de P-01 à P-35, plus 87 états de page dessinés à part (D-040, D-041). Ils suivent l'ordre du parcours : connexion, Accueil, Messages, Nouveau post, Recherche, Profil. Les panneaux de la création d'un post, ajoutés ensuite, sont à la fin (P-24 à P-26), suivis de l'inscription (P-27), du panneau Amis proches (P-28), de la page « Mise à jour requise » (P-29), du post ouvert depuis Messages (P-30), du panneau Retirer ou bloquer (P-31), de la page Comptes bloqués (P-32), de la connexion sur Android (P-33), du panneau qui propose une clé d'accès (P-34) et de la page Clés d'accès (P-35).
 
 - **Écran** : toute vue distincte, y compris un panneau qui se superpose à une autre page (notifications, commentaires, options…).
 - **Pas de regroupement** : un même élément présent sur plusieurs pages (menu du bas, grisage) est relisté sur chacune.
@@ -507,13 +507,14 @@ Panneau qui glisse depuis la gauche et couvre la moitié de l'écran du Profil.
 
 ## P-21 Mon compte
 
-La page ouvre la liste des comptes bloqués et permet de se déconnecter, sur ce téléphone ou sur tous, ou de supprimer son compte.
+La page ouvre la liste des comptes bloqués et celle des clés d'accès, et permet de se déconnecter, sur ce téléphone ou sur tous, ou de supprimer son compte.
 
 | Élément | Description | Données | États visibles |
 | --- | --- | --- | --- |
 | Revenir aux options | Flèche en haut à gauche, rouvre le panneau Options (P-20) | Aucune | — |
 | Voir son identifiant | « Compte » puis @moi.ici | @ en clair | — |
 | Voir ses comptes bloqués | Ligne encadrée « Comptes bloqués » sous l'identifiant, avec leur nombre et une flèche ; ouvre P-32 (D-190) | Nombre de comptes bloqués | — |
+| Voir ses clés d'accès | Ligne encadrée « Clés d’accès » sous « Comptes bloqués », avec une clé, leur nombre et une flèche ; ouvre P-35 (D-214, D-215) | Nombre de clés d'accès du compte | — |
 | Se déconnecter | Bouton encadré gris « Se déconnecter », au-dessus de « Supprimer mon compte » ; ouvre P-01 sans confirmation (D-065) | Session de l'appareil fermée (D-053) | — |
 | Déconnecter tous les appareils | Bouton encadré gris « Déconnecter tous les appareils », sous « Se déconnecter » ; ouvre P-01 sans confirmation (D-174) | Toutes les sessions du compte fermées, sur tous les téléphones (D-174), et toutes ses clés d'accès effacées (D-208) | Échec (P-21.b) |
 | Supprimer son compte | Bouton rouge encadré « Supprimer mon compte » | Aucune | Ouvre une confirmation |
@@ -741,3 +742,28 @@ Panneau qui monte du bas sur l'Accueil (P-03), proposé une seule fois après un
 | --- | --- | --- | --- |
 | P-34.a | Création de la clé | Anneau et « Création de la clé… » dans le bouton, « Plus tard » grisé | `Etat-P34-creation-envoi.dc.html` |
 | P-34.b | Création de la clé : erreur | « La clé d’accès n’a pas pu être créée. » avec « Réessayer » et « Plus tard » | `Etat-P34-creation-erreur.dc.html` |
+
+## P-35 Clés d'accès
+
+Les clés d'accès du compte, ouvertes depuis « Clés d’accès » de Mon compte (P-21), avec « Retirer » sur chacune et « Créer une clé d’accès » en bas (D-214, D-215) ; pas de menu du bas. La même page sur iPhone et sur Android : l'exemple montre une clé de chaque gestionnaire. Dans la maquette, la page est dans l'artboard `Profile.dc.html`.
+
+| Élément | Description | Données | États visibles |
+| --- | --- | --- | --- |
+| Revenir à Mon compte | Flèche en haut à gauche, ouvre P-21 | Aucune | — |
+| Lire ce que fait une clé | Phrase grise en haut : « Chaque clé ouvre ton compte avec ton visage, ton empreinte ou le code du téléphone. Retire celle d’un téléphone perdu : les autres restent. » | Texte fixe | Affichée s'il y a au moins une clé |
+| Voir ses clés | Lignes : clé verte, gestionnaire qui la garde (« Trousseau iCloud », « Gestionnaire de mots de passe de Google »), « Créée le 12 novembre 2026 » | Clés d'accès du compte : gestionnaire, date de création | Chargement (P-35.a) ; aucune (P-35.b) ; erreur (P-35.c) |
+| Retirer une clé | Bouton encadré gris « Retirer » sur chaque ligne ; ouvre une confirmation | Aucune | Ouvre une confirmation |
+| Confirmer le retrait | Fenêtre « Retirer cette clé ? » : « La clé « Trousseau iCloud » n’ouvrira plus ton compte. Tu pourras toujours te connecter avec un code reçu par e-mail. » ; bouton rouge « Retirer » et « Annuler » | Clé effacée ; e-mail « Clé d’accès retirée de ton compte » (D-215) | La fenêtre se ferme et la ligne disparaît, sans toast ; échec (P-35.d) |
+| Créer une clé d'accès | Bouton vert en bas de la page, ouvre la fenêtre du système (non dessinée, D-197) | Nouvelle clé du compte, gardée par le téléphone ; e-mail « Nouvelle clé d’accès sur ton compte » (D-203) | Création : anneau et « Création de la clé… » dans le bouton ; créée : la clé s'ajoute en haut de la liste, toast « Clé d’accès créée. » ; erreur (P-35.e) ; clé déjà sur ce téléphone (P-35.f) ; fenêtre fermée par la personne : rien ne change (D-215) |
+| Voir l'app se griser | Toute la page perd 10 % de couleur par cycle | Cycles écoulés | De couleur à noir et blanc |
+
+**États dessinés à part**
+
+| État | Nom | Ce qu'il montre | Artboard |
+| --- | --- | --- | --- |
+| P-35.a | Clés d’accès : chargement | Anneau centré sous le titre | `Etat-P35-chargement.dc.html` |
+| P-35.b | Aucune clé d'accès | « Aucune clé d’accès » · « Avec une clé, ton visage, ton empreinte ou le code du téléphone suffit pour te connecter. », avec « Créer une clé d’accès » | `Etat-P35-vide.dc.html` |
+| P-35.c | Clés d’accès : erreur | « La liste n’a pas pu être chargée. » avec « Réessayer » | `Etat-P35-erreur.dc.html` |
+| P-35.d | Retrait de la clé : erreur | Dans la fenêtre de confirmation : « La clé n’a pas pu être retirée. », le bouton rouge devient « Réessayer » | `Etat-P35-retrait-erreur.dc.html` |
+| P-35.e | Création de la clé : erreur (Clés d’accès) | Sous le bouton : « La clé d’accès n’a pas pu être créée. », le bouton devient « Réessayer » | `Etat-P35-creation-erreur.dc.html` |
+| P-35.f | Clé déjà sur ce téléphone | Sous le bouton : « Ce téléphone a déjà une clé d’accès pour ton compte. » | `Etat-P35-cle-existante.dc.html` |
