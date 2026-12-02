@@ -119,3 +119,15 @@ composants:
     actif_si: []
     etats: ["avec le nombre de comptes bloqués ; ouvre P-32"]
     questions_ouvertes: []
+  # C-21-11 : sous « Comptes bloqués » (C-21-10), ajouté par D-215
+  - id: C-21-11
+    nom_accessible: Clés d’accès
+    type: bouton
+    feature: F-082
+    lit: [TB-38.id, TB-38.compte_id]
+    ecrit: []
+    flux: [DF-10, DF-12, DF-11, DF-13, DF-84]
+    visible_si: []
+    actif_si: []
+    etats: ["avec le nombre de clés d’accès du compte ; ouvre P-35"]
+    questions_ouvertes: []
