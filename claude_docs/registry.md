@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 700, exported 2026-12-02 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 701, exported 2026-12-05 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -3221,6 +3221,18 @@ decisions:
     choix: 'Règle la question de F-082. Sur P-35, une clé dont l''appli ne reconnaît pas le gestionnaire (TB-38.aaguid nul ou absent de la liste que garde l''appli) porte le nom « Autre gestionnaire », avec sa date de création comme les autres. Le design ne change pas.'
     raison: 'Choix du propriétaire : un nom neutre ; la date suffit à distinguer les clés.'
     impacte: [F-082, P-35, TB-38]
+
+  - id: D-218
+    sujet: 'Étape 9 : hébergeur du serveur'
+    choix: 'Le serveur (N-08, D-133) tourne sur Google Cloud Run et sa base PostgreSQL (N-01, D-134) sur Cloud SQL, dans la région de Paris (europe-west9). La base n''a qu''une adresse privée, joignable par le serveur seul, et elle est chiffrée sur disque, sauvegardes comprises (NFR-X-25) ; les journaux de Cloud Logging sont gardés 7 jours au plus (NFR-X-23). Une préproduction (staging) tourne à part, sur le même modèle. Le design ne change pas.'
+    raison: 'Choix du propriétaire, parmi Render, Scaleway et Google Cloud : Google Cloud est le plus solide et tient NFR-X-23 et NFR-X-25 par ses réglages, au prix de plus de mise en place et d''une base payante dès le premier jour.'
+    impacte: [D-133, D-134]
+
+  - id: D-219
+    sujet: 'Étape 9 : service de rapports de plantage'
+    choix: 'Le service de rapports de plantage (N-14, D-129) est Sentry, dans sa région européenne, pour l''appli (iPhone et Android) et pour le serveur. Il ne garde pas l''adresse IP (D-189) et ne reçoit que les données techniques de NFR-X-5. Le design ne change pas.'
+    raison: 'Choix du propriétaire : Sentry marche avec Expo sans autre réglage, a des serveurs en Europe, sait ne pas garder l''adresse IP et il est gratuit à cette taille.'
+    impacte: [D-129, D-189]
 
 ids_retires:
   - {id: F-013, decision: D-002}
