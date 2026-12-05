@@ -1,10 +1,10 @@
 # Designs — Fake scrolling
 
-Imported 2026-12-02 by the `import-design-and-docs-artifact` skill.
+Imported 2026-12-05 by the `import-design-and-docs-artifact` skill.
 
 | Canvas | Folder | Source |
 | --- | --- | --- |
-| Fake scrolling — app (80 artboards) | `fake-scrolling-app/` | https://claude.ai/artifact/9fxJvdH8dPEDrrLKNWerJT |
+| Fake scrolling — app (98 artboards) | `fake-scrolling-app/` | https://claude.ai/artifact/9fxJvdH8dPEDrrLKNWerJT |
 
 `fake-scrolling-app/.claude-ai.json` records what claude.ai held at this import, file by file (the method's design cycle).
 

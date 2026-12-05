@@ -1,7 +1,7 @@
 {
  "url": "https://claude.ai/artifact/9fxJvdH8dPEDrrLKNWerJT",
  "format": 2,
- "synced": "2026-12-02T09:45:11+00:00",
+ "synced": "2026-12-05T16:00:23+00:00",
  "files": {
   "project/Chat.dc.html": "28343e1da046d0aec9eb4e464c6d6cab10b749188823b404d245ccf8ed176981",
   "project/CleAcces.dc.html": "7b054351b6df3723ed1ce3f2b8beeb04cdc86b5a200aa420dff32e58698081f6",
@@ -102,15 +102,5 @@
   "project/Profile.dc.html": "7ed7009956d5040d803ccbf21f9589a3c867224352d12a4ec7b3bb3eb7aa545b",
   "project/Search.dc.html": "4b77121fb642214b90fb28db2acc4f0e3473aae7c8403c5d28093ab56da17bf7",
   "project/canvas.json": "a0ed0bec38a10cdf09e13a0f802aa348d766c56c931fc00d448dd4c788d4edb9"
- },
- "round": {
-  "project/Etat-P35-chargement.dc.html": "added",
-  "project/Etat-P35-cle-existante.dc.html": "added",
-  "project/Etat-P35-creation-erreur.dc.html": "added",
-  "project/Etat-P35-erreur.dc.html": "added",
-  "project/Etat-P35-retrait-erreur.dc.html": "added",
-  "project/Etat-P35-vide.dc.html": "added",
-  "project/Profile.dc.html": "changed",
-  "project/canvas.json": "changed"
  }
 }
