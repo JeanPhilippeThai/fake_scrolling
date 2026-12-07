@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 920, exported 2026-12-07 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 927, exported 2026-12-07 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -547,7 +547,7 @@ features:
       - 'pastille avec le nombre de notifications non vues ; ouvrir P-04 les marque toutes vues et la pastille disparaît (D-106)'
       - sans pastille
       - section Invitations masquée si vide
-      - 'invitation acceptée par un bot : ligne « … a accepté ton invitation » dans « Activité », avec l''ancienneté, sans miniature ; un tap ne fait rien (D-238)'
+      - 'invitation acceptée par un bot : ligne « … a accepté ton invitation » dans « Activité », avec l''ancienneté, sans miniature ; un tap ne fait rien (D-238) ; appli fermée, elle est là à la prochaine ouverture, datée du moment où le bot a accepté (D-255)'
       - 'vide : « Aucune notification » · « Les invitations, les likes, les commentaires et les identifications reçus s’affichent ici. » (D-066)'
       - 'chargement : anneau centré'
       - 'erreur : « Les notifications n’ont pas pu être chargées. » avec « Réessayer »'
@@ -683,7 +683,7 @@ features:
 
   - id: F-034
     nom: Ajouter un ami
-    description: 'Bouton + des Messages puis « Ajouter » sur un compte fictif trouvé : le bot accepte après un délai de quelques secondes à quelques minutes, avec une notification (D-221). Aussi depuis « Ajouter un ami » de l''état vide de P-08 (D-035). Sur un compte qui a déjà envoyé une invitation, « Ajouter » l''accepte (D-073).'
+    description: 'Bouton + des Messages puis « Ajouter » sur un compte fictif trouvé : le bot accepte après un délai de quelques secondes à quelques minutes, avec une notification (D-221), même appli fermée (D-255). Aussi depuis « Ajouter un ami » de l''état vide de P-08 (D-035). Sur un compte qui a déjà envoyé une invitation, « Ajouter » l''accepte (D-073).'
     pages: [P-08, P-11, P-08.a]
     plateformes: [mobile]
     acces: [R-02]
@@ -691,7 +691,7 @@ features:
       - id: F-034.a
         pages: [P-11]
         plateforme: mobile
-        difference: 'Annuler : un tap sur « Demandé » efface la demande et l''invitation du destinataire, sans le prévenir ; le bouton redevient « Ajouter » (D-191)'
+        difference: 'Annuler : un tap sur « Demandé » efface la demande et l''invitation du destinataire, sans le prévenir ; le bouton redevient « Ajouter » (D-191). Le bot n''accepte jamais une demande annulée ; un nouvel « Ajouter » tire un nouveau délai (D-256)'
     entites: [E-09, E-08, E-10]
     operations: [lecture, écriture, suppression]
     etats_ui:
@@ -736,6 +736,7 @@ features:
     operations: [lecture, écriture]
     etats_ui:
       - 'non lu : gras et point bleu'
+      - 'nouvel ami : conversation vide en haut de la liste, sans gras ni point bleu (D-071, D-257)'
       - lu
       - 'vide : « Aucune discussion » · « Ajoute un ami pour commencer à discuter. » avec « Ajouter un ami » (F-034, D-035)'
       - 'chargement : anneau centré'
@@ -806,7 +807,7 @@ features:
 
   - id: F-043
     nom: Rechercher un compte par identifiant
-    description: Champ précédé d'un @ ; l'appli invente jusqu'à 8 comptes fictifs dont le @ commence par la saisie (D-221).
+    description: Champ précédé d'un @ ; l'appli invente jusqu'à 8 comptes fictifs dont le @ commence par la saisie (D-221). La même saisie donne toujours les mêmes comptes (D-258).
     pages: [P-11, P-11.a, P-11.b]
     plateformes: [mobile]
     acces: [R-02]
@@ -820,7 +821,6 @@ features:
       - 'chargement : anneau centré'
       - 'erreur : « La recherche n’a pas abouti. » avec « Réessayer »'
     questions_ouvertes:
-      - 'Le même @ donne-t-il toujours le même compte fictif, et un compte déjà ami revient-il dans les résultats (D-221) ?'
       - '« Aucun compte trouvé. » : seulement pour une saisie qui ne peut pas être un @ ?'
       - Son propre compte apparaît-il dans les résultats ?
 
@@ -2925,6 +2925,30 @@ decisions:
     choix: 'Règle la question de F-044. La grille de P-12 montre les photos et les vidéos de la galerie du téléphone. Le téléphone demande une fois l''accès aux photos, par sa propre fenêtre (D-197) ; une galerie vide montre P-12.a, un accès refusé P-12.b, ou P-12.c sur Android (D-199). Les photos de démo du design ne sont qu''un exemple. Le design ne change pas.'
     raison: 'Choix du propriétaire, le 2026-12-07.'
     impacte: [F-044, P-12, P-12.a, P-12.b, P-12.c]
+
+  - id: D-255
+    sujet: 'Le délai d''un bot court aussi appli fermée'
+    choix: 'Précise D-221. Le délai avant qu''un bot accepte une invitation du joueur (F-034) court aussi quand l''appli est fermée ou en arrière-plan. À la prochaine ouverture, la notification (F-022, D-238) et la nouvelle conversation (D-071) sont déjà là, datées du moment où le bot a accepté. Rien ne s''affiche sur le téléphone hors de l''appli : aucune notification du système. Le minuteur de couleur, lui, ne compte toujours que le temps où l''appli est ouverte (D-075). Le design ne change pas.'
+    raison: 'Choix du propriétaire, le 2026-12-07.'
+    impacte: [D-221, F-022, F-034, F-037, E-08, E-10, P-04, P-08]
+
+  - id: D-256
+    sujet: 'Demander à nouveau après une annulation'
+    choix: 'Précise D-191 et D-221. Annuler une demande (F-034.a) l''oublie pour de bon : le bot ne l''accepte jamais, même si son délai n''était pas écoulé. Un nouvel « Ajouter » sur le même compte envoie une nouvelle demande, avec un nouveau délai tiré au hasard, de quelques secondes à quelques minutes. Le design ne change pas.'
+    raison: 'Choix du propriétaire, le 2026-12-07.'
+    impacte: [D-191, D-221, F-034, F-034.a, E-09, P-11]
+
+  - id: D-257
+    sujet: 'La conversation vide d''un nouvel ami dans Messages'
+    choix: 'Précise D-071 et D-085. Quand un bot accepte une invitation du joueur, la conversation vide (E-10) apparaît en haut de la liste des discussions (P-08, F-037), en caractères normaux, sans point bleu : elle n''a encore aucun message à lire, et la cloche (F-022) a déjà prévenu le joueur.'
+    raison: 'Choix du propriétaire, le 2026-12-07.'
+    impacte: [D-071, D-085, F-037, E-10, P-08]
+
+  - id: D-258
+    sujet: 'La même saisie donne les mêmes comptes fictifs'
+    choix: 'Règle la première question de F-043 et précise D-221. Sur « Ajouter un ami » (P-11), les mêmes lettres donnent toujours les mêmes comptes fictifs. Ceux à qui le joueur a demandé d''être ami s''affichent « Demandé », ceux qui ont accepté « Ami » : un ami revient donc dans les résultats. Le design ne change pas.'
+    raison: 'Choix du propriétaire, le 2026-12-07.'
+    impacte: [D-221, F-043, E-01, E-09, P-11]
 
 ids_retires:
   - {id: F-013, decision: D-002}

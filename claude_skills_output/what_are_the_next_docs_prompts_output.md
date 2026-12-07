@@ -1,6 +1,6 @@
 # Next docs prompts
 
-2026-12-07 · commit d3a13e4 · fingerprint 28efdcc04a5c
+2026-12-07 · commit d3a13e4 · fingerprint 97b98a659049
 
 The docs are not clean: fix them before running the next prompts.
 
