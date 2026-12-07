@@ -1,6 +1,6 @@
 # Verification
 
-Part of [the method](../method.md). Snapshot of the "Verification" tab of the Claude Doc ["Building apps with Claude: the method"](https://claude.ai/artifact/CNNN4eUxaLSfQh2ohtNAP4), revision 14, taken on 2026-12-01.
+Part of [the method](../method.md). Snapshot of the "Verification" tab of the Claude Doc ["Building apps with Claude: the method"](https://claude.ai/artifact/CNNN4eUxaLSfQh2ohtNAP4), revision 16, taken on 2026-12-07.
 
 How Claude checks its own work before anything reaches users. TLA+ models check the design (step 6), runtime proofs check the running app (step 10), and a set of automated checks guards the code in CI. What happens once code reaches users is in [Release and watch](release.md). Read this part when writing a state model or a feature's proof blocks, and before shipping a feature.
 
@@ -72,6 +72,22 @@ Rules:
 - A failing proof sends the work back to Build. Like a test, a proof block is never weakened to make it pass.
 - The proof is evidence for your review, not a replacement for it: you look at the screenshots in the pull request.
 
+### Using it like a real person
+
+Proof blocks check what someone thought to check. Before review, a user agent uses each feature the way a real person would, off-script: a subagent that has read neither the spec, nor the tests, nor the code, so nothing steers it toward what the code already does. It gets the feature's registry entry (what it is for, its pages, the roles allowed), the flows that reach it, and the `app` command. On every platform the feature is on, it:
+
+- starts the app from scratch and reaches the feature through its flows, never by a direct link, once as each role allowed and once as a role that is not;
+- goes back, reloads, leaves and comes back in the middle of an action, clicks twice, submits twice;
+- types what nobody planned: nothing, a very long text, accents and emoji, pasted text, a value just past a limit;
+- works on a slow network, then offline, on the smallest screen the app targets, and with the keyboard only;
+- reports each thing that broke, was lost or confused it, with the steps that led there and a screenshot.
+
+Rules:
+
+- Each problem goes back to the builder, and becomes a check ("Corrections become checks" in [Build](build.md#corrections-become-checks)).
+- A finding that shows a behaviour the spec never settled is a question for you, not a bug: it becomes a rule only once you decide.
+- The user agent is not the builder and not the session that read the spec: whoever built the feature never judges it.
+
 ## Tests Claude cannot game
 
 All tests green must mean the code follows the spec, not that it was shaped to the tests. So the agent that builds a feature never writes its tests, cannot change them and cannot see all of them, and every test must fail before the code that makes it pass exists. No guard alone makes cheating impossible; together they leave one way to turn the suite green: code that applies the rules.
@@ -99,7 +115,7 @@ Mutation tests and runtime proofs complete these guards: the first catch tests t
 
 Rules:
 
-- The test writer, the hidden-tests repo, the gaming scan and the reviewer are set up in step 9, with the walking skeleton. You create the private repo and the key CI reads it with.
+- The test writer, the hidden-tests repo, the gaming scan, the reviewer and the one-way gate are set up in step 9, with the walking skeleton. You create the private repo and the key CI reads it with.
 - A failing hidden test sends the work back to step 4 with the ID it checks. The builder fixes the code from the spec and never asks to see the test.
 - Hidden tests are named after their IDs like visible ones (`it("BR-012-3: refuses an expired coupon")`), and traceability counts both.
 - When a feature's spec changes, the test writer updates both sets before any code changes.
@@ -119,6 +135,7 @@ Each of these is set up once, mostly in steps 8 and 9, then runs on its own.
 | Load and soak tests | The server failing at peak, or degrading over hours (leaks, growing queues) | The server; soak tests also for the desktop app | Before each server release, against staging |
 | Threat model | Attacks the design invites: who can do what, what leaks if one part is compromised | The whole app, written in step 8 from the data-flow graph (every flow marked sensitive is examined) and updated with every design change | Its findings become security requirements (`NFR-X`) and auditing needs |
 | Penetration tests | What the threat model missed | Server and apps | Before the first public release, then on a schedule |
+| One-way gate | A one-way door gone through without your decision: a destructive migration, an API contract changed or removed ("One-way doors" in [Build](build.md#one-way-doors)) | The database migrations and the API contracts in shared/, plus each kind of door added since | On each pull request; it fails unless the pull request cites an existing decision on a line "One-way door: D-NN" |
 
 ## Pitfalls
 
@@ -131,3 +148,4 @@ Each of these is set up once, mostly in steps 8 and 9, then runs on its own.
 | Hollow tests | Claude's tests pass but would also pass on broken code | Mutation tests on every changed file |
 | Testing the server only against the latest app | Users who have not updated start seeing errors | Contract tests against every supported app version |
 | Code shaped to the tests | Every test is green while the bug is still there: special cases for the test values, or behavior that changes under test | Tests written and locked by another agent, hidden tests, red before green, the gaming scan (Tests Claude cannot game) |
+| Proving only the scripted path | Real people go back, reload, click twice, lose the network and type what nobody planned | A user agent that never read the spec uses each feature off-script ([Using it like a real person](#using-it-like-a-real-person)) |
