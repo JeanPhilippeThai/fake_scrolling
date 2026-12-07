@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 805, exported 2026-12-07 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 813, exported 2026-12-07 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -916,7 +916,7 @@ features:
 
   - id: F-044
     nom: Choisir les photos d'un post
-    description: Aperçu carré, grille de photos, sélection multiple jusqu'à 10, « Suivant », pour un post ou une story (D-068). Dès qu'une photo est choisie, sa graine part au serveur et l'art se prépare en arrière-plan (D-120). On peut aussi y choisir une vidéo, montrée avec sa durée (D-165), et mêler photos et vidéos dans un même post (D-167) ; une vidéo de plus d'1 min ne peut pas être choisie (D-169).
+    description: Aperçu carré, grille de photos, sélection multiple jusqu'à 10, « Suivant », pour un post ou une story (D-068). Dès qu'une photo est choisie, l'art se prépare en arrière-plan sur le téléphone (D-120, D-224). On peut aussi y choisir une vidéo, montrée avec sa durée (D-165), et mêler photos et vidéos dans un même post (D-167) ; une vidéo de plus d'1 min ne peut pas être choisie (D-169).
     pages: [P-12, P-12.a, P-12.b, P-12.c]
     plateformes: [mobile]
     acces: [R-02]
@@ -952,7 +952,7 @@ features:
 
   - id: F-046
     nom: Prendre une photo
-    description: 'Bouton appareil photo au-dessus de la grille : la photo prise devient la photo du post ou de la story (D-068). Sa graine part aussitôt au serveur (D-120).'
+    description: 'Bouton appareil photo au-dessus de la grille : la photo prise devient la photo du post ou de la story (D-068). Son art se prépare aussitôt en arrière-plan sur le téléphone (D-120, D-224).'
     pages: [P-12]
     plateformes: [mobile]
     acces: [R-02]
@@ -1169,7 +1169,7 @@ features:
       - nette environ 1 s, sur son seul téléphone, puis art généré (D-091)
       - floutée
       - 'erreur de fichier : « Cette image n’a pas pu être utilisée. Choisis-en une autre. » (P-18)'
-      - 'enregistrement : appliqué tout de suite, renvoyé sans message tant que le serveur ne l''a pas (D-100)'
+      - 'enregistrement : appliqué tout de suite (D-224)'
     questions_ouvertes: []
 
   - id: F-059
@@ -1433,11 +1433,10 @@ entites:
   - id: E-04
     nom: Média
     champs:
-      - graine (empreinte de la photo ou de la vidéo, seule à quitter le téléphone, D-086)
-      - algorithme qui dessine l'art généré, choisi par le serveur et décrit en données (D-086, D-119)
+      - graine (empreinte de la photo ou de la vidéo, qui ne quitte pas le téléphone, D-086, D-224)
+      - algorithme qui dessine l'art généré, choisi par le téléphone (D-224)
       - durée de la vidéo
       - rang dans le carrousel
-      - heure d'arrivée de la graine sur le serveur, pour l'effacer après 24 h si rien ne la prend (D-123)
     utilisee_par: [F-005, F-010, F-011, F-012, F-017, F-019, F-020, F-022, F-030, F-036, F-037, F-038, F-042, F-043, F-044, F-045, F-046, F-048, F-051, F-052, F-053, F-058, F-062, F-063, F-072, F-075, F-077, F-078, F-079]
 
   - id: E-05
@@ -1515,7 +1514,7 @@ entites:
     nom: Recherche
     champs:
       - texte saisi (sur le téléphone seulement, D-087)
-      - graine obtenue (seule envoyée, D-139)
+      - graine obtenue (sur le téléphone, D-139, D-224)
       - suggestions (tirées au hasard, sans historique, D-089)
       - tendances (rang et nombre de posts ; ce que compte ce nombre est ouvert dans F-053, D-139)
     utilisee_par: [F-052, F-053]
@@ -2844,6 +2843,12 @@ decisions:
     choix: 'Retire F-039 : la conversation (P-09) n''a plus d''icône téléphone. À dessiner : l''en-tête de P-09.'
     raison: 'Choix du propriétaire : pas d''appel dans le jeu.'
     impacte: [F-039, F-038, P-09]
+
+  - id: D-232
+    sujet: 'Graines : tout reste sur le téléphone'
+    choix: 'Remplace D-123 et la part serveur de D-100 et D-120, en suivant D-224. La graine et l''algorithme d''un média (E-04) restent sur le téléphone, qui choisit l''algorithme. L''art d''une photo choisie ou prise (F-044, F-046) se prépare en arrière-plan sur le téléphone. Une nouvelle photo de profil (F-058) s''applique tout de suite, sans rien envoyer. La graine d''une recherche (E-13) reste sur le téléphone. Plus de tâche qui efface après 24 h les graines rattachées à rien. Le design ne change pas.'
+    raison: 'Choix du propriétaire : le jeu est hors ligne (D-220), rien ne quitte le téléphone (D-224).'
+    impacte: [E-04, E-13, F-044, F-046, F-058, D-100, D-120, D-123]
 
 ids_retires:
   - {id: F-013, decision: D-002}
