@@ -31,6 +31,11 @@ Pistes, chacune un choix du propriétaire :
 - Garder l'appli comme projet personnel.
 - Choisir un prix plus haut (Q-03).
 - Chercher des aides (Bourse French Tech de Bpifrance, aides régionales, fonds pour la création numérique).
+- Vendre sous le statut de micro-entrepreneur plutôt que par une société, tant que l'appli ne paie pas de salaire : les frais de société (environ 2 900 € par an) tombent presque tous. À faire vérifier par un comptable. Il reste alors surtout le compte Apple Developer (99 $ par an) et le compte Google Play (25 $ une fois) : une cinquantaine de ventes par an à 2,99 € suffisent à les payer.
+- Téléchargement gratuit, puis un seul achat dans l'appli pour débloquer le jeu entier : le joueur essaie avant de payer, ce qui lève le frein du prix (Q-03). Cela reviendrait sur « rien n'est à acheter » (D-228, D-229) et demanderait de dessiner l'essai et l'écran d'achat.
+- Proposer le jeu à Google Play Pass et Apple Arcade, des abonnements qui paient les jeux qu'ils prennent. Apple Arcade choisit peu de jeux.
+
+Avis de Claude, le 2026-12-07 : comme projet personnel, le modèle tient, car le jeu ne coûte presque rien à faire vivre (pas de serveur) et une vente unique va avec un jeu qui pousse à poser le téléphone. Comme salaire, il ne tient pas sans un succès qui ne se prévoit pas (mise en avant par un store, vidéo virale) : il faudrait 14 000 à 33 000 nouveaux acheteurs chaque année, alors qu'une appli payante inconnue, sans budget de promotion, en trouve le plus souvent quelques centaines.
 
 ## Q-03 : le prix de l'appli
 
@@ -49,3 +54,9 @@ Les états de chargement, d'échec d'envoi et d'erreur de la plupart des pages (
 Ouverte le 2026-12-07. À trancher par le propriétaire avant de construire le charabia.
 
 Le charabia reste du charabia dans toutes les langues (D-233). Il est fait de syllabes en lettres latines (« vralo mizé »). Pour un joueur dont le téléphone est en chinois, la question est de savoir s'il reste en lettres latines ou s'il prend des caractères chinois. Recommandation : le même charabia en lettres latines partout, comme le reste du jeu, qui est le même pour tous.
+
+## Q-06 : un jeu qui imite un réseau social, face aux stores et aux marques
+
+Ouverte le 2026-12-07. À vérifier avant la première version publique.
+
+Le jeu imite un réseau social (D-220). Apple refuse les applis qui copient une appli connue ou trompent sur ce qu'elles sont, et une marque peut se plaindre d'un nom, d'un logo, d'icônes ou d'une allure trop proches des siens. Recommandation : vérifier que le design ne reprend ni le nom, ni le logo, ni les icônes, ni l'allure reconnaissable d'un vrai réseau social, et dire clairement sur la fiche du store que c'est un jeu, sans vrais comptes ni vraies personnes.
