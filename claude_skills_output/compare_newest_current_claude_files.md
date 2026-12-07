@@ -1,16 +1,16 @@
 # Design and docs: newest vs current
 
-Compared on 2026-12-07. Le jeu devient gratuit au téléchargement, avec 30 min de jeu gratuit puis un seul achat à 2,99 € pour tout débloquer (D-253). Le design ne change pas encore : P-36 et la ligne de P-20 sont à dessiner.
+Compared on 2026-12-07. The photo grid of a new post now reads the phone's own gallery (D-254), and the screen inventory no longer sends a chosen photo to a server.
 
 ## Docs
 
-### Registre canonique – Fake scrolling (`registry.md`, rev 913 -> 918)
-- **D-253** « Gratuit au téléchargement, un achat pour tout débloquer » : remplace D-229 (appli payante) ; 30 min de jeu gratuit, comptées appli ouverte et au premier plan (D-075) ; ensuite P-36 couvre l'appli, rien n'est perdu ; achat unique à 2,99 € sur l'App Store et Google Play ; aucun temps restant affiché ; « Effacer mes données » ne rend pas de temps gratuit ; l'achat et sa restauration sont la seule exception à « pas de réseau » (D-220). Règle Q-03.
-- **P-36** « Débloquer le jeu », avec ses états **P-36.a** Achat en cours, **P-36.b** Achat échoué, **P-36.c** Paiement en attente, **P-36.d** Aucun achat à restaurer.
-- **F-083** « Débloquer le jeu complet » et **F-084** « Restaurer l'achat », tous deux `design_a_mettre_a_jour: true`. F-083 a trois questions ouvertes : les textes de P-36, son grisage (recommandation : non), le partage familial de l'App Store (recommandation : oui).
-- **E-19** « Déblocage du jeu » : temps gratuit passé et déblocage, gardés à part des données du jeu.
-- **P-20** Panneau Options gagne F-083 (ligne « Débloquer le jeu complet »).
+### Fake scrolling — inventaire des écrans (`inventaire-des-ecrans.md`, rev 213 -> 215)
+- P-12 « Choisir une photo ou une vidéo »: the input is now « Les photos et vidéos de la galerie du téléphone (D-254 …) ; l'art de la photo se prépare en arrière-plan sur le téléphone dès le choix (D-224, D-232) », instead of 24 demo photos whose seed « part au serveur dès le choix (D-120) ». The second tap only removes the photo: « et le serveur efface sa graine (D-121) » is gone. Fixes finding #58.
+
+### Registre canonique – Fake scrolling (`registry.md`, rev 918 -> 920)
+- D-254 added: the grid of P-12 shows the photos and videos of the phone's gallery; the phone asks once for access in its own window (D-197); empty gallery P-12.a, access refused P-12.b, or P-12.c on Android. The design does not change.
+- F-044: its open question « Vraie galerie » is settled by D-254 and removed.
 
 ## Unchanged
 
-Design `fake-scrolling-app` (44 files), Conception système, inventaire des écrans.
+Design canvas `fake-scrolling-app` (44 files); Conception système (`conception-systeme.md`, rev 481).

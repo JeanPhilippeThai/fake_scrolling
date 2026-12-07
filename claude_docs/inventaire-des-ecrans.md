@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/JrVRgnJKXnwGC28FuPVUwz, tab "Tab 1", rev 213, exported 2026-12-07 -->
+<!-- Source: https://claude.ai/artifact/JrVRgnJKXnwGC28FuPVUwz, tab "Tab 1", rev 215, exported 2026-12-07 -->
 # Fake scrolling — inventaire des écrans
 
 Nov 15, 2026 · @Jp
@@ -238,7 +238,7 @@ Première étape de publication : aperçu carré en haut, galerie en dessous ; l
 | Choisir un album | Bouton « Récents » avec chevron | Album (liste des albums : à confirmer) | Sans effet dans la maquette |
 | Activer la sélection multiple | Rond à deux carrés à droite de « Récents » | Mode simple ou multiple | Fond noir quand actif ; repasse à une seule photo quand on désactive |
 | Ouvrir l'appareil photo | Rond avec appareil photo | Aucune (prise de photo : à confirmer) | Sans effet dans la maquette |
-| Choisir une photo ou une vidéo | Tap dans la grille de 4 colonnes | 24 photos et vidéos de démo (vraie galerie : à confirmer ; la demande d'accès est une fenêtre du système, D-197) ; la graine de la photo part au serveur dès le choix (D-120) | Photo affichée voilée de blanc ; en multiple : numéro de 1 à 10, second tap retire, et le serveur efface sa graine (D-121) ; vidéo : sa durée en bas à droite de la vignette (D-165) ; en multiple, photos et vidéos mêlées (D-167) ; vidéo de plus d'1 min voilée de blanc, un tap montre « Vidéo trop longue (1 min max). » sans la choisir (D-169) ; galerie vide (P-12.a) ; accès refusé (P-12.b ; sur Android P-12.c, D-199) |
+| Choisir une photo ou une vidéo | Tap dans la grille de 4 colonnes | Les photos et vidéos de la galerie du téléphone (D-254 ; la demande d'accès est une fenêtre du système, D-197) ; l'art de la photo se prépare en arrière-plan sur le téléphone dès le choix (D-224, D-232) | Photo affichée voilée de blanc ; en multiple : numéro de 1 à 10, second tap retire ; vidéo : sa durée en bas à droite de la vignette (D-165) ; en multiple, photos et vidéos mêlées (D-167) ; vidéo de plus d'1 min voilée de blanc, un tap montre « Vidéo trop longue (1 min max). » sans la choisir (D-169) ; galerie vide (P-12.a) ; accès refusé (P-12.b ; sur Android P-12.c, D-199) |
 | Passer à la légende | Lien « Suivant » en haut à droite, ouvre P-13 | Photos choisies | Toujours actif (au moins une photo choisie) |
 | Voir l'app se griser | Toute la page perd 10 % de couleur par cycle | Cycles écoulés | De couleur à noir et blanc |
 

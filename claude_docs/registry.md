@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 918, exported 2026-12-07 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 920, exported 2026-12-07 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -844,8 +844,7 @@ features:
       - 'galerie vide : « Aucune photo » · « Ta galerie est vide. Prends une photo pour créer un post. » avec « Ouvrir l’appareil photo » (F-046.a, D-033, D-047)'
       - 'accès refusé : « Accès aux photos refusé » avec « Ouvrir les réglages » du téléphone (D-034)'
       - 'accès refusé sur Android (P-12.c) : « …dans les paramètres du téléphone. » avec « Ouvrir les paramètres » (D-199)'
-    questions_ouvertes:
-      - Vraie galerie (la demande d'accès est une fenêtre du système, D-197)
+    questions_ouvertes: []
 
   - id: F-045
     nom: Choisir un album
@@ -2920,6 +2919,12 @@ decisions:
     choix: 'Remplace D-229, précise D-228 et D-220. L''appli se télécharge gratuitement. Le joueur joue 30 min sans payer, comptées comme le minuteur de couleur : seul le temps où l''appli est ouverte et au premier plan compte (D-075). Ensuite, la nouvelle page P-36 « Débloquer le jeu » couvre l''appli : rien n''est perdu, et le jeu reprend dès l''achat. L''achat est unique, à 2,99 € (le palier équivalent dans les autres pays), sur l''App Store et Google Play, et débloque tout le jeu pour toujours ; rien d''autre n''est à acheter (F-083). Avant la fin du temps gratuit, la ligne « Débloquer le jeu complet » du panneau Options (P-20) ouvre P-36 ; aucun temps restant n''est affiché. « Restaurer l''achat » sur P-36 rend un déblocage déjà payé (F-084). Le temps gratuit passé et le déblocage (E-19) sont gardés à part des données du jeu : « Effacer mes données » (F-063) ne rend pas de temps gratuit et ne retire pas le déblocage. Sur iPhone, le temps passé survit à une réinstallation ; sur Android, une réinstallation rend les 30 min. L''achat et sa restauration passent par le store du téléphone, qui utilise le réseau : c''est la seule exception à D-220, et l''appli n''a toujours aucun serveur. Règle Q-03. À dessiner : P-36 et ses états, et la ligne de P-20.'
     raison: 'Choix du propriétaire, le 2026-12-07 : le joueur essaie avant de payer, ce qui lève le frein du prix d''une appli payante (Q-02).'
     impacte: [D-220, D-228, D-229, F-055, F-063, F-083, F-084, P-20, P-36, E-19]
+
+  - id: D-254
+    sujet: 'Choisir les photos d''un post : la galerie du téléphone'
+    choix: 'Règle la question de F-044. La grille de P-12 montre les photos et les vidéos de la galerie du téléphone. Le téléphone demande une fois l''accès aux photos, par sa propre fenêtre (D-197) ; une galerie vide montre P-12.a, un accès refusé P-12.b, ou P-12.c sur Android (D-199). Les photos de démo du design ne sont qu''un exemple. Le design ne change pas.'
+    raison: 'Choix du propriétaire, le 2026-12-07.'
+    impacte: [F-044, P-12, P-12.a, P-12.b, P-12.c]
 
 ids_retires:
   - {id: F-013, decision: D-002}
