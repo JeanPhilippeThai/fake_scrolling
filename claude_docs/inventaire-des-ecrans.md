@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/JrVRgnJKXnwGC28FuPVUwz, tab "Tab 1", rev 210, exported 2026-12-07 -->
+<!-- Source: https://claude.ai/artifact/JrVRgnJKXnwGC28FuPVUwz, tab "Tab 1", rev 213, exported 2026-12-07 -->
 # Fake scrolling — inventaire des écrans
 
 Nov 15, 2026 · @Jp
@@ -113,14 +113,13 @@ Panneau qui monte du bas sur un post du fil (P-03) ou un résultat de recherche 
 
 ## P-07 Panneau Partager
 
-Panneau qui monte du bas sur un post du fil (P-03) ou un résultat de recherche (P-16, D-050) : trois façons de partager le post.
+Panneau qui monte du bas sur un post du fil (P-03) ou un résultat de recherche (P-16, D-050) : deux façons de partager le post (D-242).
 
 | Élément | Description | Données | États visibles |
 | --- | --- | --- | --- |
 | Fermer le panneau | Croix ou tap sur le fond assombri | Aucune | — |
 | Envoyer à un ami | Rangée d'amis en tête du panneau ; un tap envoie le post à cet ami | Post envoyé en message (reçu dans la conversation de l'ami, D-044) ; message « Envoyé à … » sur P-03 ou P-16 | Chargement de la rangée : anneau centré ; erreur : message sur place avec « Réessayer » (D-043, non dessinés) |
-| Copier le lien | Ligne qui copie le lien du post | Lien du post, copié dans le presse-papiers (D-044) | Message « Lien copié. » sur P-03 et P-16 (D-051) |
-| Partager ailleurs | Ligne vers d'autres apps | Post, via la feuille de partage du téléphone (D-044) | Message « Partagé. » sur P-03 et P-16 (D-051) |
+| Partager ailleurs | Ligne vers d'autres apps | Image générée du post, via la feuille de partage du téléphone (D-242) | Message « Partagé. » sur P-03 et P-16 (D-051) |
 | Voir l'app se griser | Toute la page perd 10 % de couleur par cycle | Cycles écoulés | De couleur à noir et blanc |
 
 ## P-08 Messages — liste des discussions

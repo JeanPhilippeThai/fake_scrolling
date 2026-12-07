@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 905, exported 2026-12-07 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 909, exported 2026-12-07 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -488,11 +488,7 @@ features:
     etats_ui:
       - message « Envoyé à … » ou « Partagé. » en bas du fil ou du résultat pendant 2 s, sans mention du flou (D-051)
       - 'rangée d''amis (F-019.a) en chargement : anneau centré ; en échec : message sur place avec « Réessayer » (D-043)'
-    questions_ouvertes:
-      - 'Peut-on partager un post « Amis proches » ? Agir sur un post suit son audience (D-138)'
-      - 'Envoyer à un ami (F-019.a) : amis seulement (ami ou non, E-09)'
-      - 'Un post envoyé à un ami (F-019.a) passe-t-il la conversation en non lu chez lui, comme un message (F-041, D-085) ?'
-    design_a_mettre_a_jour: true
+    questions_ouvertes: []
 
   - id: F-020
     nom: Lire l'auteur et la légende d'un post
@@ -2796,6 +2792,30 @@ decisions:
     choix: 'Règle la question 9 du contrôle (constat #49) et précise D-220. Ne s''appliquent plus, parce qu''elles supposent un serveur, une connexion, un compte en ligne, le soutien ou plusieurs téléphones : D-005, D-019, D-036, D-042 (remplacée par D-239), D-053, D-054, D-064 (remplacée par D-235 et D-239), D-065, D-095, D-096, D-104, D-107, D-108, D-109, D-112, D-113, D-115, D-116, D-121, D-122, D-124, D-125, D-127, D-128, D-131, D-136, D-137, D-138, D-140, D-141, D-142, D-144, D-149, D-150, D-151, D-152, D-154, D-164, D-166, D-171, D-172, D-173, D-174, D-175, D-177 à D-182, D-183 (remplacée par D-227), D-184, D-185, D-188, D-189, D-198, D-201, D-203 à D-209 et D-211 à D-217. S''appliquent seulement pour ce qui suit : D-009, le grisage couvre toutes les pages de F-024 ; D-022, Inspire / Expire (F-014) reste à part ; D-023, depuis Mon compte et Interface de l''appli, la flèche retour rouvre le panneau Options ; D-024, les rôles sont ceux de D-225, et le compte @fakescrolling est un contenu système, pas un rôle ; D-027, une erreur s''affiche sur place avec « Réessayer », sans rien perdre de ce qui a été saisi ; D-077, un changement de durée ou une réinitialisation du minuteur s''applique tout de suite ; D-087, le texte d''une recherche ne quitte jamais le téléphone ; D-103, les préférences d''interface (E-17) restent sur le téléphone, vont dans sa sauvegarde (D-227) et sont effacées avec les données (F-063, D-226) ; D-114, créer son profil (F-070) crée le minuteur de couleur (E-14), arrêté et sans cycle écoulé ; D-126, sur les téléphones de référence (iPhone 12, Samsung Galaxy A52), le fil montre son premier post au plus 2 s après le toucher de l''icône, les posts suivants au plus 0,5 s après l''arrivée en bas du fil, et le défilement reste à 60 images par seconde, art généré compris ; D-130 et D-132, en entier ; D-135, le brouillon d''un post ou d''une story reste en mémoire et se perd si l''appli est fermée de force ; D-143, Maestro, sur un simulateur iPhone et un émulateur Android, sans test à deux téléphones ; D-148, une story finie (D-234) efface ses notifications, et P-04 ne montre jamais une notification qui mène à un contenu effacé ; D-157, le lieu est tapé librement, 60 caractères au plus, et reste lisible ; D-158, les suggestions et les tendances sont composées par le téléphone à l''ouverture de P-14, à partir des posts qu''il garde ; D-160, la couleur d''une collection est choisie à sa création et gardée ; D-165, une vidéo de la galerie peut être choisie, et sa graine et sa durée restent sur le téléphone (D-232) ; D-169, une vidéo de plus de 60 s ne peut pas être choisie ; D-186, retirer un ami et bloquer un compte restent ; D-191, un tap sur « Demandé » annule la demande tout de suite (D-239) ; D-193, pour les contrats de pages à venir ; D-197, un seul design mobile, et les fenêtres du système non dessinées sont la feuille de partage (F-019.c), l''accès aux photos (F-044, D-210) et le déverrouillage du téléphone (F-063, D-176) ; D-200, le retour d''Android, sauf sur P-29 ; D-202, P-12.b pour l''iPhone et P-12.c pour Android. Leurs renvois aux exigences et aux diagrammes d''états d''avant (NFR-X, SM-E) ne valent plus : la nouvelle conception système donne les siens. Les autres décisions de D-001 à D-219 s''appliquent ; un « compte » y est le joueur ou un compte fictif (D-221). Cela clôt la question de F-009 sur le post d''un lien partagé (D-054).'
     raison: 'Choix du propriétaire, le 2026-12-07 : une seule liste, vérifiée par lui, pour que la suite ne cite que des décisions en vigueur.'
     impacte: [D-220, F-009, D-005, D-009, D-019, D-022, D-023, D-024, D-027, D-036, D-042, D-053, D-054, D-064, D-065, D-077, D-087, D-095, D-096, D-103, D-104, D-107, D-108, D-109, D-112, D-113, D-114, D-115, D-116, D-121, D-122, D-124, D-125, D-126, D-127, D-128, D-130, D-131, D-132, D-135, D-136, D-137, D-138, D-140, D-141, D-142, D-143, D-144, D-148, D-149, D-150, D-151, D-152, D-154, D-157, D-158, D-160, D-164, D-165, D-166, D-169, D-171, D-172, D-173, D-174, D-175, D-177, D-178, D-179, D-180, D-181, D-182, D-183, D-184, D-185, D-186, D-188, D-189, D-191, D-193, D-197, D-198, D-200, D-201, D-202, D-203, D-204, D-205, D-206, D-207, D-208, D-209, D-211, D-212, D-213, D-214, D-215, D-216, D-217]
+
+  - id: D-244
+    sujet: 'Prompt 9 : le panneau Partager sans « Copier le lien »'
+    choix: 'Le design montre D-242 : le panneau Partager (P-07), ouvert depuis le fil (P-03, Main.dc.html) et depuis un résultat de recherche (P-16, Search.dc.html), n''a plus « Copier le lien » ni le message « Lien copié. ». Il garde la rangée « Envoyer à » (F-019.a) et « Partager ailleurs » (F-019.c), dont le message reste « Partagé. » ; la feuille de partage du téléphone n''est pas dessinée (D-197, D-243). Aucun nouvel ID. F-019 ne porte plus design_a_mettre_a_jour.'
+    raison: 'Le design correspond au registre (prompt 9).'
+    impacte: [F-019, F-019.c, P-07]
+
+  - id: D-245
+    sujet: 'Partager un post « Amis proches »'
+    choix: 'Règle la question de F-019. Un post « Amis proches » se partage comme tout autre post : la flèche, l''envoi à un ami (F-019.a) et « Partager ailleurs » (F-019.c) restent. Tout reste sur le téléphone (D-220) : il n''y a pas d''audience à protéger.'
+    raison: 'Choix du propriétaire, le 2026-12-07.'
+    impacte: [F-019, F-019.a, F-019.c]
+
+  - id: D-246
+    sujet: 'Qui figure dans « Envoyer à »'
+    choix: 'Règle la question de F-019. La rangée « Envoyer à » du panneau Partager (P-07, F-019.a) ne montre que les amis du joueur, les comptes dont l''invitation est acceptée (E-09). Un compte à qui le joueur a seulement demandé d''être ami n''y figure pas.'
+    raison: 'Choix du propriétaire, le 2026-12-07.'
+    impacte: [F-019, F-019.a, P-07, E-09]
+
+  - id: D-247
+    sujet: 'Les réactions des bots sont imprévisibles'
+    choix: 'Règle la question de F-019 sur un post envoyé à un ami, et précise D-222 et D-223 pour toutes les réactions des bots. Un bot réagit ou non, sans qu''on puisse le prévoir : à un post envoyé (F-019.a), à un message, à un post ou à une story du joueur. Quand il réagit, sa réaction varie : un like ou non, un texte en charabia court ou long, avec ou sans emoji, avec ou sans point d''exclamation. Les délais et les fréquences sont donnés par le flux « La vie des bots ».'
+    raison: 'Choix du propriétaire, le 2026-12-07 : un réseau vivant ne réagit jamais deux fois de la même façon.'
+    impacte: [F-019, F-019.a, F-038, F-041, D-222, D-223]
 
 ids_retires:
   - {id: F-013, decision: D-002}
