@@ -1,10 +1,11 @@
 {
  "url": "https://claude.ai/artifact/9fxJvdH8dPEDrrLKNWerJT",
  "format": 2,
- "synced": "2026-12-07T15:08:40+00:00",
+ "synced": "2026-12-07T19:52:52+00:00",
  "files": {
   "project/Chat.dc.html": "28dd328c70602df998f3dd99cb4ef4d79c1493204644732855df4c6138d4cef7",
   "project/Compose.dc.html": "0daab5a939b0c53c63b99d9efb07dc4f0067e219eeec81c46295c185a85ad0e0",
+  "project/Debloquer.dc.html": "8139e5b40c0723fa42f44da65d52e0508da90362e59abe336a20f3dd2c99b9d1",
   "project/Etat-P03-fil-chargement.dc.html": "dbbfa22739633c288a921566d220d8d84512debbab58c05e69ba048e29405bee",
   "project/Etat-P03-fil-erreur.dc.html": "9d91346390ad587603f67f22b37fb3672e75b92f64902a539048d05e0b2917f6",
   "project/Etat-P04-notifications-chargement.dc.html": "d338383e79ee568076a02e7bd894d3361852e709da964ea6a339ddf44bbfe20f",
@@ -42,14 +43,25 @@
   "project/Etat-P32-chargement.dc.html": "17625258c7b333bbce1c2c9953a5b80bcd2f261e3679987fa307a12d01de74b5",
   "project/Etat-P32-erreur.dc.html": "e1a8226af39ef7c37c0b1322dbb423b6d8ac9d994222e5733f4141231093d300",
   "project/Etat-P32-vide.dc.html": "abefc3b17ce84fe1e5165ec771bbf2187db8aaaab1d76940dd02fb08cd5d6dcd",
+  "project/Etat-P36-achat-echoue.dc.html": "706f21e8c8fbf9efce89fc0104e4129f6fb1579bdfaad9464e7d7cc7e3e62a6b",
+  "project/Etat-P36-achat-en-cours.dc.html": "389e8033d87998548ce3e6859cc64f9b3d21bf1557707d18ecf9e6a7af1c8d7f",
+  "project/Etat-P36-aucun-achat.dc.html": "5038cc8615a354160e923dca36fe674a5208d64e1c31864ce3d9dde421ec2c53",
+  "project/Etat-P36-paiement-en-attente.dc.html": "52015712da70c03fe16c6f3c562b1593be99cddf31fb5858b27cebb14a57ea3d",
   "project/Inscription.dc.html": "9d337507e3f76fafcb572bf937bbb59aaba51b4e34ca70944359927cc3bad232",
   "project/Main.dc.html": "487e141d07b759c5f84eee71b37d672f1efb7413e21b5f2d4f04df00fe1dcac3",
-  "project/Profile.dc.html": "523a8b0a862a2427b261b5352ab7fc85fafa3f298cf658c5a5a6b5427afd243b",
+  "project/Profile.dc.html": "c0a5befc99b84d6f46e269decac01acbd70d5f5dd6f5b17f0a903aecd5871bf4",
   "project/Search.dc.html": "8941f3c6ea5160bc511639a3efd5f646ccb12f24e88e326cd64435d5b75aef66",
-  "project/canvas.json": "e6e49cfdd818dc8aaaab05f1cda1a18bc4e79b3ac2fecb0b8586f8a1996c076c"
+  "project/canvas.json": "13ba011925b4988219aa277ad0348d1ec0dd64af49494ede061000fad900d43a"
  },
  "round": {
+  "project/Debloquer.dc.html": "added",
+  "project/Etat-P36-achat-echoue.dc.html": "added",
+  "project/Etat-P36-achat-en-cours.dc.html": "added",
+  "project/Etat-P36-aucun-achat.dc.html": "added",
+  "project/Etat-P36-paiement-en-attente.dc.html": "added",
   "project/Main.dc.html": "changed",
-  "project/Search.dc.html": "changed"
+  "project/Profile.dc.html": "changed",
+  "project/Search.dc.html": "changed",
+  "project/canvas.json": "changed"
  }
 }
