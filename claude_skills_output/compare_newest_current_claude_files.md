@@ -1,15 +1,12 @@
 # Design and docs: newest vs current
 
-Compared on 2026-12-07. The registry now says the seed and the drawing algorithm of a photo stay on the phone (D-224), and a new decision, D-232, replaces the 24 h cleanup of orphan seeds (D-123).
+Compared on 2026-12-07. The color timer now belongs to the phone (D-230): the rules for two phones and for a server are gone from the registry.
 
 ## Docs
 
-### Registre canonique – Fake scrolling (`registry.md`, rev 805 -> 813)
-- **E-04 Média**: the seed « ne quitte pas le téléphone (D-086, D-224) »; the algorithm is « choisi par le téléphone (D-224) »; the field « heure d'arrivée de la graine sur le serveur » (D-123) is removed.
-- **E-13 Recherche**: « graine obtenue (sur le téléphone, D-139, D-224) ».
-- **F-044 Choisir les photos d'un post** and **F-046 Prendre une photo**: the art is prepared in the background on the phone (D-120, D-224); nothing goes to a server.
-- **F-058 Changer sa photo de profil**: state « enregistrement : appliqué tout de suite (D-224) », without the server resend.
-- **D-232 (new)**: « Graines : tout reste sur le téléphone ». Replaces D-123 and the server part of D-100 and D-120; no more 24 h cleanup; the design does not change.
+### Registre canonique – Fake scrolling (`registry.md`, rev 813 -> 816)
+- **E-14 Minuteur de couleur**: first field « téléphone, pas le compte (D-230) », replacing the account and the two-phone rules (D-074, D-105, D-147); « temps passé appli ouverte dans le cycle en cours (D-075) » without « y compris sans réseau (D-117) ».
+- **F-060 Régler la durée du cycle**: the state « deux téléphones hors connexion : le serveur garde le changement fait le plus tard (D-111) » is removed.
 
 ## Unchanged
 
