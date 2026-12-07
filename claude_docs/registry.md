@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 892, exported 2026-12-07 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 905, exported 2026-12-07 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -72,7 +72,7 @@ pages:
   - id: P-07
     nom: Panneau Partager
     plateforme: mobile
-    features: [F-019.a, F-019.b, F-019.c, F-024, F-027]
+    features: [F-019.a, F-019.c, F-024, F-027]
   - id: P-08
     nom: Messages — liste des discussions
     plateforme: mobile
@@ -341,7 +341,6 @@ features:
       - 'chargement : anneau et « Chargement des posts suivants… » en bas du fil'
       - 'erreur : « Les posts suivants n’ont pas pu être chargés. » avec « Réessayer » (D-032)'
     questions_ouvertes:
-      - 'Post du lien partagé supprimé ou hors de son audience après la connexion (D-054)'
       - 'Quels posts montre le fil (ceux des amis seulement, les siens, ceux en « Tout le monde ») et dans quel ordre ? L''appli le compose, avec les posts des comptes fictifs (D-223)'
 
   - id: F-010
@@ -480,24 +479,20 @@ features:
         pages: [P-07]
         plateforme: mobile
         difference: 'Envoyer à un ami : rangée d''amis en tête du panneau, un tap envoie le post à cet ami'
-      - id: F-019.b
-        pages: [P-07]
-        plateforme: mobile
-        difference: Copier le lien du post
       - id: F-019.c
         pages: [P-07]
         plateforme: mobile
-        difference: Ouvrir les autres apps de partage du téléphone
+        difference: 'Partager ailleurs : la feuille de partage du téléphone, avec l''image générée du post (D-242)'
     entites: [E-03, E-11, E-10, E-01, E-04, E-09]
     operations: [lecture, écriture]
     etats_ui:
-      - message « Envoyé à … », « Lien copié. » ou « Partagé. » en bas du fil ou du résultat pendant 2 s, sans mention du flou (D-051)
+      - message « Envoyé à … » ou « Partagé. » en bas du fil ou du résultat pendant 2 s, sans mention du flou (D-051)
       - 'rangée d''amis (F-019.a) en chargement : anneau centré ; en échec : message sur place avec « Réessayer » (D-043)'
     questions_ouvertes:
       - 'Peut-on partager un post « Amis proches » ? Agir sur un post suit son audience (D-138)'
       - 'Envoyer à un ami (F-019.a) : amis seulement (ami ou non, E-09)'
-      - 'Sans réseau, que deviennent « Copier le lien » (F-019.b) et les autres apps de partage (F-019.c) ? Proposé : retirer F-019.b ; garder F-019.c pour partager l''image générée du post.'
-      - 'Un post envoyé à un ami (F-019.a) passe-t-il la conversation en non lu chez lui, comme un message (F-041, D-085, SM-E-10) ?'
+      - 'Un post envoyé à un ami (F-019.a) passe-t-il la conversation en non lu chez lui, comme un message (F-041, D-085) ?'
+    design_a_mettre_a_jour: true
 
   - id: F-020
     nom: Lire l'auteur et la légende d'un post
@@ -2660,7 +2655,7 @@ decisions:
 
   - id: D-220
     sujet: 'Refonte : un jeu hors ligne'
-    choix: 'Fake scrolling devient un jeu vidéo qui imite un réseau social. L''appli n''a aucune fonction en ligne et n''utilise pas le réseau : pas de serveur de notre côté, pas de compte en ligne, pas de rapport de plantage envoyé par l''appli (ceux de l''App Store et de Google Play suffisent), pas de mise à jour imposée. Tout reste sur le téléphone : profil, posts, amis, messages, réglages. Les autres comptes sont des comptes fictifs que l''appli invente, et chaque ami est un bot (D-221 à D-223). Les décisions qui supposent un serveur, une connexion ou plusieurs téléphones ne s''appliquent plus ; la conception système repart de zéro. Retire F-074 et P-29, et tout ce que la conception système d''avant définissait : ses flows (FL), nœuds (N), tables (TB) et flux de données (DF), les composants des contrats de pages (C) et les modèles TLA+.'
+    choix: 'Fake scrolling devient un jeu vidéo qui imite un réseau social. L''appli n''a aucune fonction en ligne et n''utilise pas le réseau : pas de serveur de notre côté, pas de compte en ligne, pas de rapport de plantage envoyé par l''appli (ceux de l''App Store et de Google Play suffisent), pas de mise à jour imposée. Tout reste sur le téléphone : profil, posts, amis, messages, réglages. Les autres comptes sont des comptes fictifs que l''appli invente, et chaque ami est un bot (D-221 à D-223). Les décisions qui supposent un serveur, une connexion ou plusieurs téléphones ne s''appliquent plus ; la conception système repart de zéro. Retire F-074 et P-29, et tout ce que la conception système d''avant définissait : ses flows (FL), nœuds (N), tables (TB) et flux de données (DF), ses exigences (NFR) et ses diagrammes d''états (SM-E), les composants des contrats de pages (C) et les modèles TLA+.'
     raison: 'Choix du propriétaire, le 2026-12-07 : l''appli est un jeu, pas un vrai réseau social.'
     impacte: [D-129, D-133, D-134, D-218, D-219, F-074, P-29]
 
@@ -2789,6 +2784,18 @@ decisions:
     choix: 'Le design montre D-221, D-225, D-226, D-228, D-231 et D-235 à D-240 : P-27 en premier écran, sans flèche retour, au début du canvas (Inscription.dc.html) ; P-21 sans « Se déconnecter », « Déconnecter tous les appareils » ni « Clés d’accès », avec « Effacer mes données », qui rouvre P-27 ; P-20 sans « Premium » ; P-09 et ses états sans icône téléphone ; P-03 sans post Premium ; P-04 avec la ligne d''une invitation acceptée. Les écrans et les états retirés par D-220, D-225, D-228 et D-239 ne sont plus dans le design : 43 artboards au lieu de 98. Aucun nouvel ID. F-022, F-038, F-055, F-063 et F-070 ne portent plus design_a_mettre_a_jour ; E-08 gagne le type « invitation acceptée » et E-03 perd le type « premium ».'
     raison: 'Le design correspond au registre (prompt 9).'
     impacte: [F-022, F-038, F-055, F-063, F-070, E-03, E-08, P-03, P-04, P-09, P-20, P-21, P-27]
+
+  - id: D-242
+    sujet: 'Partager un post : plus de « Copier le lien »'
+    choix: 'Règle la question de F-019 sur le partage sans réseau. Le jeu n''a rien en ligne (D-220) : un lien de post n''ouvrirait rien. Retire F-019.b « Copier le lien » et son message « Lien copié. ». « Partager ailleurs » (F-019.c) reste : il ouvre la feuille de partage du téléphone avec l''image générée du post (D-086, D-224). Remplace la part de D-044 sur F-019.b ; le compteur de partages de D-058 ne compte plus que l''envoi à un ami (F-019.a) et la feuille de partage (F-019.c). À dessiner : le panneau Partager (P-07) sans « Copier le lien ».'
+    raison: 'Choix du propriétaire, le 2026-12-07 : un lien qui n''ouvre rien n''a pas de sens hors ligne ; partager l''image du post garde un vrai partage.'
+    impacte: [F-019, F-019.b, F-019.c, P-07, D-044, D-058]
+
+  - id: D-243
+    sujet: 'Décisions d''avant le jeu hors ligne : ce qui reste'
+    choix: 'Règle la question 9 du contrôle (constat #49) et précise D-220. Ne s''appliquent plus, parce qu''elles supposent un serveur, une connexion, un compte en ligne, le soutien ou plusieurs téléphones : D-005, D-019, D-036, D-042 (remplacée par D-239), D-053, D-054, D-064 (remplacée par D-235 et D-239), D-065, D-095, D-096, D-104, D-107, D-108, D-109, D-112, D-113, D-115, D-116, D-121, D-122, D-124, D-125, D-127, D-128, D-131, D-136, D-137, D-138, D-140, D-141, D-142, D-144, D-149, D-150, D-151, D-152, D-154, D-164, D-166, D-171, D-172, D-173, D-174, D-175, D-177 à D-182, D-183 (remplacée par D-227), D-184, D-185, D-188, D-189, D-198, D-201, D-203 à D-209 et D-211 à D-217. S''appliquent seulement pour ce qui suit : D-009, le grisage couvre toutes les pages de F-024 ; D-022, Inspire / Expire (F-014) reste à part ; D-023, depuis Mon compte et Interface de l''appli, la flèche retour rouvre le panneau Options ; D-024, les rôles sont ceux de D-225, et le compte @fakescrolling est un contenu système, pas un rôle ; D-027, une erreur s''affiche sur place avec « Réessayer », sans rien perdre de ce qui a été saisi ; D-077, un changement de durée ou une réinitialisation du minuteur s''applique tout de suite ; D-087, le texte d''une recherche ne quitte jamais le téléphone ; D-103, les préférences d''interface (E-17) restent sur le téléphone, vont dans sa sauvegarde (D-227) et sont effacées avec les données (F-063, D-226) ; D-114, créer son profil (F-070) crée le minuteur de couleur (E-14), arrêté et sans cycle écoulé ; D-126, sur les téléphones de référence (iPhone 12, Samsung Galaxy A52), le fil montre son premier post au plus 2 s après le toucher de l''icône, les posts suivants au plus 0,5 s après l''arrivée en bas du fil, et le défilement reste à 60 images par seconde, art généré compris ; D-130 et D-132, en entier ; D-135, le brouillon d''un post ou d''une story reste en mémoire et se perd si l''appli est fermée de force ; D-143, Maestro, sur un simulateur iPhone et un émulateur Android, sans test à deux téléphones ; D-148, une story finie (D-234) efface ses notifications, et P-04 ne montre jamais une notification qui mène à un contenu effacé ; D-157, le lieu est tapé librement, 60 caractères au plus, et reste lisible ; D-158, les suggestions et les tendances sont composées par le téléphone à l''ouverture de P-14, à partir des posts qu''il garde ; D-160, la couleur d''une collection est choisie à sa création et gardée ; D-165, une vidéo de la galerie peut être choisie, et sa graine et sa durée restent sur le téléphone (D-232) ; D-169, une vidéo de plus de 60 s ne peut pas être choisie ; D-186, retirer un ami et bloquer un compte restent ; D-191, un tap sur « Demandé » annule la demande tout de suite (D-239) ; D-193, pour les contrats de pages à venir ; D-197, un seul design mobile, et les fenêtres du système non dessinées sont la feuille de partage (F-019.c), l''accès aux photos (F-044, D-210) et le déverrouillage du téléphone (F-063, D-176) ; D-200, le retour d''Android, sauf sur P-29 ; D-202, P-12.b pour l''iPhone et P-12.c pour Android. Leurs renvois aux exigences et aux diagrammes d''états d''avant (NFR-X, SM-E) ne valent plus : la nouvelle conception système donne les siens. Les autres décisions de D-001 à D-219 s''appliquent ; un « compte » y est le joueur ou un compte fictif (D-221). Cela clôt la question de F-009 sur le post d''un lien partagé (D-054).'
+    raison: 'Choix du propriétaire, le 2026-12-07 : une seule liste, vérifiée par lui, pour que la suite ne cite que des décisions en vigueur.'
+    impacte: [D-220, F-009, D-005, D-009, D-019, D-022, D-023, D-024, D-027, D-036, D-042, D-053, D-054, D-064, D-065, D-077, D-087, D-095, D-096, D-103, D-104, D-107, D-108, D-109, D-112, D-113, D-114, D-115, D-116, D-121, D-122, D-124, D-125, D-126, D-127, D-128, D-130, D-131, D-132, D-135, D-136, D-137, D-138, D-140, D-141, D-142, D-143, D-144, D-148, D-149, D-150, D-151, D-152, D-154, D-157, D-158, D-160, D-164, D-165, D-166, D-169, D-171, D-172, D-173, D-174, D-175, D-177, D-178, D-179, D-180, D-181, D-182, D-183, D-184, D-185, D-186, D-188, D-189, D-191, D-193, D-197, D-198, D-200, D-201, D-202, D-203, D-204, D-205, D-206, D-207, D-208, D-209, D-211, D-212, D-213, D-214, D-215, D-216, D-217]
 
 ids_retires:
   - {id: F-013, decision: D-002}
@@ -3373,6 +3380,45 @@ ids_retires:
   - {id: TB-37, decision: D-220}
   - {id: TB-38, decision: D-220}
   - {id: TB-39, decision: D-220}
+  - {id: NFR-X-1, decision: D-220}
+  - {id: NFR-X-2, decision: D-220}
+  - {id: NFR-X-3, decision: D-220}
+  - {id: NFR-X-4, decision: D-220}
+  - {id: NFR-X-5, decision: D-220}
+  - {id: NFR-X-6, decision: D-220}
+  - {id: NFR-X-7, decision: D-220}
+  - {id: NFR-X-8, decision: D-220}
+  - {id: NFR-X-9, decision: D-220}
+  - {id: NFR-X-10, decision: D-220}
+  - {id: NFR-X-11, decision: D-220}
+  - {id: NFR-X-12, decision: D-220}
+  - {id: NFR-X-13, decision: D-220}
+  - {id: NFR-X-14, decision: D-220}
+  - {id: NFR-X-15, decision: D-220}
+  - {id: NFR-X-16, decision: D-220}
+  - {id: NFR-X-17, decision: D-220}
+  - {id: NFR-X-18, decision: D-220}
+  - {id: NFR-X-19, decision: D-220}
+  - {id: NFR-X-20, decision: D-220}
+  - {id: NFR-X-21, decision: D-220}
+  - {id: NFR-X-22, decision: D-220}
+  - {id: NFR-X-23, decision: D-220}
+  - {id: NFR-X-24, decision: D-220}
+  - {id: NFR-X-25, decision: D-220}
+  - {id: NFR-X-26, decision: D-220}
+  - {id: NFR-X-27, decision: D-220}
+  - {id: NFR-X-28, decision: D-220}
+  - {id: NFR-X-29, decision: D-220}
+  - {id: SM-E-02, decision: D-220}
+  - {id: SM-E-03, decision: D-220}
+  - {id: SM-E-04, decision: D-220}
+  - {id: SM-E-08, decision: D-220}
+  - {id: SM-E-09, decision: D-220}
+  - {id: SM-E-10, decision: D-220}
+  - {id: SM-E-12, decision: D-220}
+  - {id: SM-E-14, decision: D-220}
+  - {id: SM-E-16, decision: D-220}
+  - {id: F-019.b, decision: D-242}
 ```
 
 ## Regroupements effectués

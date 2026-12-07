@@ -1,6 +1,6 @@
 # Next docs prompts
 
-2026-12-07 · commit 4011ba0 · fingerprint 4b0981e417e3
+2026-12-07 · commit 4011ba0 · fingerprint 58b0ec36b624
 
 Doc tests: all passed (0 blocking, 5 Major, 13 Minor). The docs are at step 1, Design: five features wait for their redraw since the pivot to an offline game (#44), and the feed still draws the Premium post (#45). Step 4 has two Major findings (#49, #50); steps 5 to 8 start over since D-220.
 
@@ -16,7 +16,7 @@ Doc tests: all passed (0 blocking, 5 Major, 13 Minor). The docs are at step 1, D
 | 8 System design | Not done | L8 to L10, B8 to B10 not reached |
 
 ## Next prompts
-1. **Prompt 8 on #49 and #50** (step 4). Give it: `claude_skills_output/design_and_docs_check_output.md`, findings #49 (class B: which of the 86 old decisions of D-001 to D-219 that assume a server, a login or several phones still apply after D-220, its question 9; D-024's roles against D-225; D-132's stack) and #50 (class A: add `NFR-X-1` to `NFR-X-29` and the nine `SM-E-xx` to `ids_retires` with D-220, and drop SM-E-10 from F-019's question). It produces: decisions that retire or keep the old ones, and a clean `ids_retires`. Open questions: F-009: post of a shared link deleted or out of its audience after login (D-054, #54).
+1. **Redraw F-019, then prompt 9** (step 4 of the design cycle). Draw in `claude_design/`: F-019, the share panel (P-07) without « Copier le lien », where « Partager ailleurs » shares the post's generated image (D-242); P-07 is drawn in `Main.dc.html` and `Search.dc.html`. Then run prompt 9 on it (F-019's flag cleared), update the inventory Claude Doc (P-07 loses « Copier le lien » and « Lien copié. »), and `publish-claude-design`.
 2. **Prompt 5: flow FL-18 « Premier lancement »** (step 5). Give it: P-27 → F-070 → P-03, with R-01 « Nouveau joueur » becoming R-02 « Joueur » (D-225), and what the phone keeps (E-01). It produces: the first flow of the offline game, and any page or feature it lacks. Open questions: F-070: rules of the identifier; F-070: can the player's identifier be a fictional account's?
 3. **Prompt 5: flow FL-19 « Un bot accepte une invitation »** (step 5). Give it: P-11 → F-034 → « Demandé » → the bot's random delay → F-022's notification on P-04 and the new conversation on P-08 (D-221, D-071), with F-034.a's cancel (D-191). It produces: the background job of a bot's answer. Open questions: none in `questions_ouvertes`; the check's lead on what a cancelled request does to the bot's timer (D-191) is for this flow.
 4. **Prompt 5: flow FL-20 « La vie des bots »** (step 5). Give it: D-222 and D-223: bots reply to messages after a delay (F-038, F-041), like and comment the player's posts, send invitations and first messages, publish posts and stories (F-009, F-036, E-12), and stories end 24 h after they are posted (D-079, D-234). It produces: the background jobs that make the network look alive. Open questions: F-009: which posts the feed shows and in what order (D-223).
