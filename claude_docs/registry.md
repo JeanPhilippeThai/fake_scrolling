@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 813, exported 2026-12-07 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 816, exported 2026-12-07 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -1199,7 +1199,6 @@ features:
     etats_ui:
       - flèche grisée aux bornes
       - 'enregistrement : appliqué tout de suite'
-      - 'deux téléphones hors connexion : le serveur garde le changement fait le plus tard (D-111)'
     questions_ouvertes: []
 
   - id: F-061
@@ -1522,9 +1521,9 @@ entites:
   - id: E-14
     nom: Minuteur de couleur
     champs:
-      - compte (D-074) ; deux téléphones ouverts ensemble ne comptent qu'une fois (D-105), sauf une période arrivée plus de 7 jours après sa fin (D-147)
+      - téléphone, pas le compte (D-230)
       - durée du cycle
-      - temps passé appli ouverte dans le cycle en cours (D-075), y compris sans réseau (D-117)
+      - temps passé appli ouverte dans le cycle en cours (D-075)
       - cycles écoulés
       - pourcentage de gris
       - temps restant
