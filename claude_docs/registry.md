@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 701, exported 2026-12-05 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 805, exported 2026-12-07 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -10,61 +10,17 @@ Le registre en vigueur, en blocs YAML lus dans l'ordre comme un seul fichier (im
 ```yaml
 roles:
   - id: R-01
-    nom: Personne non connectée
-    portee: 'aucun compte : session non authentifiée sur l''appareil ; le backend détecte ensuite s''il faut passer à l''inscription'
+    nom: Nouveau joueur
+    portee: 'aucun profil encore sur ce téléphone : premier lancement de l''appli (D-225)'
   - id: R-02
-    nom: Utilisateur connecté
-    portee: son propre compte
+    nom: Joueur
+    portee: son propre profil, gardé sur ce téléphone (D-225)
 
 pages:
-  - id: P-01
-    nom: Connexion (iPhone)
-    plateforme: mobile
-    features: [F-001, F-001.a, F-002, F-003, F-004, F-080]
-  - id: P-01.a
-    nom: 'Compte tiers : chargement (iPhone)'
-    plateforme: mobile
-    features: [F-001]
-  - id: P-01.b
-    nom: 'Compte tiers : erreur (iPhone)'
-    plateforme: mobile
-    features: [F-001]
-  - id: P-01.c
-    nom: Adresse invalide (iPhone)
-    plateforme: mobile
-    features: [F-003]
-  - id: P-01.d
-    nom: Envoi du code (iPhone)
-    plateforme: mobile
-    features: [F-003]
-  - id: P-01.e
-    nom: 'Envoi du code : erreur (iPhone)'
-    plateforme: mobile
-    features: [F-003]
-  - id: P-01.f
-    nom: Trop de demandes de code (iPhone)
-    plateforme: mobile
-    features: [F-003]
-  - id: P-02
-    nom: Code reçu par e-mail
-    plateforme: mobile
-    features: [F-005, F-006, F-007, F-008]
-  - id: P-02.a
-    nom: Code faux
-    plateforme: mobile
-    features: [F-007]
-  - id: P-02.b
-    nom: Code expiré
-    plateforme: mobile
-    features: [F-007, F-008]
-  - id: P-02.c
-    nom: 'Code : attente imposée'
-    plateforme: mobile
-    features: [F-007, F-008]
   - id: P-03
     nom: Accueil — fil
     plateforme: mobile
-    features: [F-009, F-010, F-011, F-012, F-012.a, F-014, F-015.a, F-016, F-016.a, F-017, F-018, F-019, F-020, F-021, F-022, F-024, F-025, F-026, F-073]
+    features: [F-009, F-010, F-011, F-012, F-012.a, F-014, F-016, F-016.a, F-017, F-018, F-019, F-020, F-021, F-022, F-024, F-025, F-026]
   - id: P-03.a
     nom: 'Fil : chargement'
     plateforme: mobile
@@ -73,10 +29,6 @@ pages:
     nom: 'Fil : erreur de chargement'
     plateforme: mobile
     features: [F-009]
-  - id: P-03.c
-    nom: Paiement échoué
-    plateforme: mobile
-    features: [F-015.a]
   - id: P-03.d
     nom: Post publié
     plateforme: mobile
@@ -89,14 +41,10 @@ pages:
     nom: 'Enregistrement : échec'
     plateforme: mobile
     features: [F-018]
-  - id: P-03.g
-    nom: Clé d'accès créée
-    plateforme: mobile
-    features: [F-081]
   - id: P-04
     nom: Accueil — panneau Notifications
     plateforme: mobile
-    features: [F-022, F-024, F-027.a, F-028, F-028.a, F-073]
+    features: [F-022, F-024, F-027.a, F-028, F-028.a]
   - id: P-04.a
     nom: Aucune notification
     plateforme: mobile
@@ -120,7 +68,7 @@ pages:
   - id: P-05
     nom: Panneau Commentaires
     plateforme: mobile
-    features: [F-016.b, F-017, F-024, F-027, F-030, F-073]
+    features: [F-016.b, F-017, F-024, F-027, F-030]
   - id: P-05.a
     nom: 'Commentaires : chargement'
     plateforme: mobile
@@ -140,7 +88,7 @@ pages:
   - id: P-06
     nom: Panneau Enregistrer dans une collection
     plateforme: mobile
-    features: [F-018, F-024, F-027, F-031, F-073]
+    features: [F-018, F-024, F-027, F-031]
   - id: P-06.a
     nom: 'Nouvelle collection : création'
     plateforme: mobile
@@ -152,7 +100,7 @@ pages:
   - id: P-07
     nom: Panneau Partager
     plateforme: mobile
-    features: [F-019.a, F-019.b, F-019.c, F-024, F-027, F-073]
+    features: [F-019.a, F-019.b, F-019.c, F-024, F-027]
   - id: P-07.a
     nom: 'Envoi à un ami : échec'
     plateforme: mobile
@@ -160,7 +108,7 @@ pages:
   - id: P-08
     nom: Messages — liste des discussions
     plateforme: mobile
-    features: [F-024, F-025, F-026, F-026.a, F-033, F-034, F-036, F-037, F-073]
+    features: [F-024, F-025, F-026, F-026.a, F-033, F-034, F-036, F-037]
   - id: P-08.a
     nom: Aucune discussion
     plateforme: mobile
@@ -180,7 +128,7 @@ pages:
   - id: P-09
     nom: Messages — conversation
     plateforme: mobile
-    features: [F-005, F-024, F-036, F-038, F-039, F-040, F-041, F-042, F-073, F-075, F-078]
+    features: [F-005, F-024, F-036, F-038, F-040, F-041, F-042, F-075, F-078]
   - id: P-09.a
     nom: 'Conversation : chargement'
     plateforme: mobile
@@ -204,7 +152,7 @@ pages:
   - id: P-10
     nom: Messages — lecteur de story
     plateforme: mobile
-    features: [F-024, F-036, F-073]
+    features: [F-024, F-036]
   - id: P-10.a
     nom: 'Story : chargement'
     plateforme: mobile
@@ -216,7 +164,7 @@ pages:
   - id: P-11
     nom: Messages — Ajouter un ami
     plateforme: mobile
-    features: [F-005, F-024, F-034, F-034.a, F-043, F-073, F-078]
+    features: [F-005, F-024, F-034, F-034.a, F-043, F-078]
   - id: P-11.a
     nom: 'Recherche de comptes : chargement'
     plateforme: mobile
@@ -240,7 +188,7 @@ pages:
   - id: P-12
     nom: Nouveau post — choix des photos
     plateforme: mobile
-    features: [F-005.a, F-024, F-044, F-045, F-046, F-046.a, F-073]
+    features: [F-005.a, F-024, F-044, F-045, F-046, F-046.a]
   - id: P-12.a
     nom: Galerie vide
     plateforme: mobile
@@ -256,7 +204,7 @@ pages:
   - id: P-13
     nom: Nouveau post — légende
     plateforme: mobile
-    features: [F-005, F-024, F-047, F-048, F-049, F-050, F-051, F-068, F-073]
+    features: [F-005, F-024, F-047, F-048, F-049, F-050, F-051, F-068]
   - id: P-13.a
     nom: Publication en cours
     plateforme: mobile
@@ -272,7 +220,7 @@ pages:
   - id: P-14
     nom: Recherche — suggestions et tendances
     plateforme: mobile
-    features: [F-024, F-025, F-026, F-052, F-053, F-053.a, F-073]
+    features: [F-024, F-025, F-026, F-052, F-053, F-053.a]
   - id: P-14.a
     nom: 'Suggestions : chargement'
     plateforme: mobile
@@ -284,7 +232,7 @@ pages:
   - id: P-15
     nom: Recherche — résultats
     plateforme: mobile
-    features: [F-024, F-025, F-026, F-052, F-054, F-073]
+    features: [F-024, F-025, F-026, F-052, F-054]
   - id: P-15.a
     nom: 'Recherche : chargement'
     plateforme: mobile
@@ -300,11 +248,11 @@ pages:
   - id: P-16
     nom: Recherche — post ouvert
     plateforme: mobile
-    features: [F-005, F-009.a, F-010.a, F-016, F-016.a, F-017, F-018, F-019, F-020, F-021, F-024, F-025, F-026, F-073]
+    features: [F-005, F-009.a, F-010.a, F-016, F-016.a, F-017, F-018, F-019, F-020, F-021, F-024, F-025, F-026]
   - id: P-17
     nom: Profil
     plateforme: mobile
-    features: [F-024, F-025, F-026, F-055, F-056, F-057, F-058, F-059, F-060, F-061, F-062, F-073]
+    features: [F-024, F-025, F-026, F-055, F-056, F-057, F-058, F-059, F-060, F-061, F-062]
   - id: P-17.a
     nom: Aucun post
     plateforme: mobile
@@ -320,7 +268,7 @@ pages:
   - id: P-18
     nom: Profil — panneau Photo de profil
     plateforme: mobile
-    features: [F-024, F-027, F-058, F-073]
+    features: [F-024, F-027, F-058]
   - id: P-18.a
     nom: 'Photo : erreur de fichier'
     plateforme: mobile
@@ -328,7 +276,7 @@ pages:
   - id: P-19
     nom: Modifier le profil
     plateforme: mobile
-    features: [F-005.b, F-024, F-056, F-073]
+    features: [F-005.b, F-024, F-056]
   - id: P-19.a
     nom: 'Profil : enregistrement'
     plateforme: mobile
@@ -340,51 +288,35 @@ pages:
   - id: P-20
     nom: Panneau Options
     plateforme: mobile
-    features: [F-024, F-027.b, F-055, F-073]
+    features: [F-024, F-027.b, F-055]
   - id: P-21
     nom: Mon compte
     plateforme: mobile
-    features: [F-005, F-024, F-057.a, F-063, F-071, F-073, F-076, F-079, F-082]
+    features: [F-005, F-024, F-057.a, F-063, F-079]
   - id: P-21.a
     nom: Suppression échouée
     plateforme: mobile
     features: [F-063]
-  - id: P-21.b
-    nom: 'Déconnexion partout : échec'
-    plateforme: mobile
-    features: [F-076]
-  - id: P-22
-    nom: Premium
-    plateforme: mobile
-    features: [F-002.a, F-005, F-015, F-024, F-065, F-073]
-  - id: P-22.a
-    nom: Paiement échoué
-    plateforme: mobile
-    features: [F-015]
-  - id: P-22.b
-    nom: Paiement annulé
-    plateforme: mobile
-    features: [F-015]
   - id: P-23
     nom: Interface de l'appli
     plateforme: mobile
-    features: [F-002.b, F-005, F-024, F-066, F-067, F-073]
+    features: [F-002.b, F-005, F-024, F-066, F-067]
   - id: P-24
     nom: Nouveau post — panneau Identifier des personnes
     plateforme: mobile
-    features: [F-024, F-027, F-048, F-073]
+    features: [F-024, F-027, F-048]
   - id: P-25
     nom: Nouveau post — panneau Ajouter un lieu
     plateforme: mobile
-    features: [F-024, F-027, F-049, F-073]
+    features: [F-024, F-027, F-049]
   - id: P-26
     nom: Nouveau post — panneau Audience
     plateforme: mobile
-    features: [F-024, F-027, F-050, F-072, F-073]
+    features: [F-024, F-027, F-050, F-072]
   - id: P-27
     nom: Inscription
     plateforme: mobile
-    features: [F-005, F-070]
+    features: [F-070]
   - id: P-27.a
     nom: Création du compte
     plateforme: mobile
@@ -393,26 +325,18 @@ pages:
     nom: 'Création : erreur'
     plateforme: mobile
     features: [F-070]
-  - id: P-27.c
-    nom: Inscription expirée
-    plateforme: mobile
-    features: [F-070]
   - id: P-28
     nom: Nouveau post — panneau Amis proches
     plateforme: mobile
-    features: [F-024, F-027, F-072, F-073]
-  - id: P-29
-    nom: Mise à jour requise
-    plateforme: mobile
-    features: [F-002, F-074]
+    features: [F-024, F-027, F-072]
   - id: P-30
     nom: Messages — post ouvert
     plateforme: mobile
-    features: [F-005, F-016, F-017, F-018, F-019, F-020, F-024, F-073, F-075]
+    features: [F-005, F-016, F-017, F-018, F-019, F-020, F-024, F-075]
   - id: P-31
     nom: Messages — panneau Retirer ou bloquer
     plateforme: mobile
-    features: [F-024, F-027, F-073, F-077, F-078]
+    features: [F-024, F-027, F-077, F-078]
   - id: P-31.a
     nom: 'Retrait ou blocage : erreur'
     plateforme: mobile
@@ -420,7 +344,7 @@ pages:
   - id: P-32
     nom: Comptes bloqués
     plateforme: mobile
-    features: [F-005, F-024, F-073, F-079]
+    features: [F-005, F-024, F-079]
   - id: P-32.a
     nom: 'Comptes bloqués : chargement'
     plateforme: mobile
@@ -437,234 +361,49 @@ pages:
     nom: 'Déblocage : erreur'
     plateforme: mobile
     features: [F-079]
-  - id: P-33
-    nom: Connexion (Android)
-    plateforme: mobile
-    features: [F-001, F-002, F-003, F-004, F-080]
-  - id: P-33.a
-    nom: 'Compte tiers : chargement (Android)'
-    plateforme: mobile
-    features: [F-001]
-  - id: P-33.b
-    nom: 'Compte tiers : erreur (Android)'
-    plateforme: mobile
-    features: [F-001]
-  - id: P-33.c
-    nom: Adresse invalide (Android)
-    plateforme: mobile
-    features: [F-003]
-  - id: P-33.d
-    nom: Envoi du code (Android)
-    plateforme: mobile
-    features: [F-003]
-  - id: P-33.e
-    nom: 'Envoi du code : erreur (Android)'
-    plateforme: mobile
-    features: [F-003]
-  - id: P-33.f
-    nom: Trop de demandes de code (Android)
-    plateforme: mobile
-    features: [F-003]
-  - id: P-34
-    nom: Accueil — panneau Proposition de clé d'accès
-    plateforme: mobile
-    features: [F-024, F-073, F-081]
-  - id: P-34.a
-    nom: Création de la clé
-    plateforme: mobile
-    features: [F-081]
-  - id: P-34.b
-    nom: 'Création de la clé : erreur'
-    plateforme: mobile
-    features: [F-081]
-  - id: P-35
-    nom: Clés d'accès
-    plateforme: mobile
-    features: [F-005, F-024, F-073, F-081, F-082]
-  - id: P-35.a
-    nom: 'Clés d’accès : chargement'
-    plateforme: mobile
-    features: [F-082]
-  - id: P-35.b
-    nom: Aucune clé d'accès
-    plateforme: mobile
-    features: [F-082]
-  - id: P-35.c
-    nom: 'Clés d’accès : erreur'
-    plateforme: mobile
-    features: [F-082]
-  - id: P-35.d
-    nom: 'Retrait de la clé : erreur'
-    plateforme: mobile
-    features: [F-082]
-  - id: P-35.e
-    nom: 'Création de la clé : erreur (Clés d’accès)'
-    plateforme: mobile
-    features: [F-081]
-  - id: P-35.f
-    nom: Clé déjà sur ce téléphone
-    plateforme: mobile
-    features: [F-081]
 ```
 
 ```yaml
 features:
 
-  - id: F-001
-    nom: Se connecter avec un compte tiers
-    description: Bouton qui connecte via un fournisseur externe puis ouvre l'Accueil.
-    pages: [P-01, P-01.a, P-01.b, P-33, P-33.a, P-33.b]
-    plateformes: [mobile]
-    acces: [R-01]
-    variantes:
-      - id: F-001.a
-        pages: [P-01]
-        plateforme: mobile
-        difference: 'Apple au lieu de Google : bouton noir, compte Apple ; sur iPhone seulement (D-202)'
-    entites: [E-02, E-01]
-    operations: [lecture, écriture]
-    etats_ui:
-      - normal
-      - 'chargement : « Connexion avec Google… » dans le bouton'
-      - 'erreur : « La connexion avec Google n’a pas abouti. Réessaie, ou utilise ton adresse e-mail. » au-dessus des boutons'
-      - mêmes états pour Apple (F-001.a), par analogie (D-036)
-      - 'fenêtre du fournisseur fermée par la personne : retour à P-01 ou P-33, sans message (D-209)'
-    questions_ouvertes:
-      - Logos officiels Google et Apple à intégrer
-
   - id: F-002
     nom: Afficher l'icône de l'appli
     description: Carré arrondi avec un F blanc dont la couleur suit le thème choisi sur ce téléphone (D-103).
-    pages: [P-01, P-22, P-23, P-29, P-33]
+    pages: [P-23]
     plateformes: [mobile]
-    acces: [R-01, R-02]
+    acces: [R-02]
     variantes:
-      - id: F-002.a
-        pages: [P-22]
-        plateforme: mobile
-        difference: Petite icône en tête de la page Premium, sans le nom de l'appli
-        acces: [R-02]
       - id: F-002.b
         pages: [P-23]
         plateforme: mobile
         difference: Grand aperçu « nouvelle icône » avec le nom de l'appli dessous
-        acces: [R-02]
     entites: [E-17]
     operations: [lecture]
     etats_ui:
       - thème Noir
       - thème Orange (dégradé)
       - thème Rouge
-    questions_ouvertes: []
-
-  - id: F-003
-    nom: Demander un code par e-mail
-    description: Saisie de l'adresse e-mail puis envoi d'un code à 6 chiffres.
-    pages: [P-01, P-01.c, P-01.d, P-01.e, P-01.f, P-33, P-33.c, P-33.d, P-33.e, P-33.f]
-    plateformes: [mobile]
-    acces: [R-01]
-    variantes: []
-    entites: [E-02]
-    operations: [écriture]
-    etats_ui:
-      - champ vide
-      - champ rempli
-      - bouton désactivé tant que l'adresse est invalide
-      - bouton actif
-      - 'adresse invalide : « Cette adresse e-mail n’est pas valide. » sous le champ, bouton désactivé'
-      - 'envoi : anneau et « Envoi du code… » dans le bouton'
-      - 'erreur : « Le code n’a pas pu être envoyé. Vérifie ta connexion et réessaie. » avec « Réessayer »'
-      - 'trop de demandes (P-01.f) : « Trop de demandes. Réessaie dans 15 min. », avec l''attente réelle, bouton désactivé (D-179)'
     questions_ouvertes:
-      - Envoi réel du mail à confirmer
-      - 'Moment où le message d''adresse invalide apparaît : en tapant, ou en quittant le champ ?'
-
-  - id: F-004
-    nom: Lire la mention sans mot de passe
-    description: Phrase qui explique qu'un code remplace le mot de passe.
-    pages: [P-01, P-33]
-    plateformes: [mobile]
-    acces: [R-01]
-    variantes: []
-    entites: []
-    operations: [lecture]
-    etats_ui:
-      - toujours affichée
-    questions_ouvertes: []
+      - 'Montrer l''icône en tête de P-27, devenu le premier écran de l''appli (D-225) ?'
 
   - id: F-005
     nom: Revenir à l'écran précédent
     description: Flèche retour en haut à gauche ; sur Android, aussi le geste ou le bouton retour du système, sur toute page (D-200).
-    pages: [P-02, P-09, P-11, P-12, P-13, P-16, P-19, P-21, P-22, P-23, P-27, P-30, P-32, P-35]
+    pages: [P-09, P-11, P-12, P-13, P-16, P-19, P-21, P-23, P-30, P-32]
     plateformes: [mobile]
-    acces: [R-01, R-02]
+    acces: [R-02]
     variantes:
       - id: F-005.a
         pages: [P-12]
         plateforme: mobile
-        difference: Croix « Fermer » qui abandonne la création du post et revient à la page d'où elle a été ouverte (D-062) ; ouverte depuis la Recherche (P-14 à P-16), sur P-14 (D-090) ; le serveur efface aussitôt les graines déjà envoyées du brouillon (D-121)
-        acces: [R-02]
+        difference: Croix « Fermer » qui abandonne la création du post et revient à la page d'où elle a été ouverte (D-062) ; ouverte depuis la Recherche (P-14 à P-16), sur P-14 (D-090)
       - id: F-005.b
         pages: [P-19]
         plateforme: mobile
         difference: Lien « Annuler » qui abandonne les saisies du profil
-        acces: [R-02]
     entites: [E-04]
     operations: [lecture, suppression]
     etats_ui: []
-    questions_ouvertes: []
-
-  - id: F-006
-    nom: Lire la consigne du code
-    description: Titre « Entre le code » et rappel du code à 6 chiffres envoyé par e-mail.
-    pages: [P-02]
-    plateformes: [mobile]
-    acces: [R-01]
-    variantes: []
-    entites: [E-02]
-    operations: [lecture]
-    etats_ui:
-      - toujours affichée
-    questions_ouvertes:
-      - L'adresse e-mail n'est pas rappelée
-
-  - id: F-007
-    nom: Se connecter avec le code
-    description: Saisie du code en 6 cases puis bouton « Se connecter ».
-    pages: [P-02, P-02.a, P-02.b, P-02.c]
-    plateformes: [mobile]
-    acces: [R-01]
-    variantes: []
-    entites: [E-02, E-01]
-    operations: [lecture, écriture]
-    etats_ui:
-      - vide
-      - case en cours encadrée
-      - partiel
-      - complet
-      - bouton désactivé sous 6 chiffres
-      - 'code proposé par le téléphone ou collé : les 6 cases remplies d''un coup, bouton actif (D-211)'
-      - bouton actif
-      - 'code faux : « Ce code n’est pas le bon. Vérifie-le et réessaie. », bouton « Se connecter » désactivé'
-      - 'code expiré : « Ce code a expiré. Demande-en un nouveau. », « Se connecter » remplacé par « Renvoyer un code » (F-008)'
-      - 'attente imposée (P-02.c) : après 10 codes faux de suite pour une adresse, « Trop de demandes. Réessaie dans 15 min. », avec l''attente réelle ; ni « Se connecter » ni « Renvoyer un code » ne marchent (D-179)'
-    questions_ouvertes:
-      - 'Remplissage automatique depuis l''e-mail selon le téléphone : le code que le téléphone propose, ou un code collé, remplit les 6 cases (D-211)'
-
-  - id: F-008
-    nom: Renvoyer le code
-    description: Compte à rebours de 30 s puis lien pour renvoyer un code.
-    pages: [P-02, P-02.b, P-02.c]
-    plateformes: [mobile]
-    acces: [R-01]
-    variantes: []
-    entites: [E-02]
-    operations: [lecture, écriture]
-    etats_ui:
-      - décompte 30 → 0
-      - lien visible à 0 s
-      - 'code expiré : bouton « Renvoyer un code » à la place de « Se connecter », sans décompte'
-      - 'trop de demandes (P-02.c) : « Trop de demandes. Réessaie dans 15 min. », avec l''attente réelle, à la place du décompte et du lien (D-179)'
     questions_ouvertes: []
 
   - id: F-009
@@ -687,7 +426,7 @@ features:
       - 'erreur : « Les posts suivants n’ont pas pu être chargés. » avec « Réessayer » (D-032)'
     questions_ouvertes:
       - 'Post du lien partagé supprimé ou hors de son audience après la connexion (D-054)'
-      - 'Quels posts montre le fil (ceux des amis seulement, les siens, ceux en « Tout le monde ») et dans quel ordre ? Le serveur le compose (D-136)'
+      - 'Quels posts montre le fil (ceux des amis seulement, les siens, ceux en « Tout le monde ») et dans quel ordre ? L''appli le compose, avec les posts des comptes fictifs (D-223)'
 
   - id: F-010
     nom: Voir un post en plein écran
@@ -757,28 +496,6 @@ features:
       - figée si l'appareil réduit les animations
     questions_ouvertes: []
 
-  - id: F-015
-    nom: Soutenir le projet
-    description: Offre à 1,99 € en un seul achat dans l'App Store ou Google Play (D-092), proposée à partir de 1 h d'utilisation du compte (E-15, D-093). Un achat du store ne soutient qu'un seul compte (D-187).
-    pages: [P-03, P-22, P-22.a, P-22.b]
-    plateformes: [mobile]
-    acces: [R-02]
-    variantes:
-      - id: F-015.a
-        pages: [P-03, P-03.c]
-        plateforme: mobile
-        difference: 'Post du fil, 1 sur 20 après 1 h ; une fois le soutien donné, il montre « Merci pour ton soutien. » jusqu''au prochain chargement du fil, puis n''est plus proposé (D-094)'
-    entites: [E-16, E-15, E-17]
-    operations: [lecture, écriture]
-    etats_ui:
-      - offre et bouton visibles à partir de 1 h
-      - 'soutenu : « Merci pour ton soutien. » à la place du bouton dès que le store confirme l''achat (D-095) ; sur P-22, l''anneau et l''offre restent (D-094)'
-      - 'paiement échoué : « Le paiement n’a pas abouti. Tu n’as pas été débité. » avec « Réessayer » (P-03 et P-22)'
-      - 'paiement annulé : « Paiement annulé. Tu n’as pas été débité. » et de nouveau « Soutenir le projet » (P-22 ; même état sur F-015.a par analogie, D-036)'
-    questions_ouvertes:
-      - 'Remboursement par le store : le compte redevient-il « non soutenu » ?'
-      - 'Achat en attente (à approuver par un parent, paiement différé) : quel état montrer ?'
-      - 'Second achat fait sur un autre téléphone du compte avant que le serveur ait enregistré le premier (D-115) : remboursé par le store, et comment ?'
 ```
 
 ```yaml
@@ -867,7 +584,7 @@ features:
     questions_ouvertes:
       - 'Peut-on partager un post « Amis proches » ? Agir sur un post suit son audience (D-138)'
       - 'Envoyer à un ami (F-019.a) : amis seulement (ami ou non, E-09)'
-      - Un lien de post ouvert sans connexion mène à la connexion (P-01)
+      - 'Sans réseau, que deviennent « Copier le lien » (F-019.b) et les autres apps de partage (F-019.c) ? Proposé : retirer F-019.b ; garder F-019.c pour partager l''image générée du post.'
       - 'Un post envoyé à un ami (F-019.a) passe-t-il la conversation en non lu chez lui, comme un message (F-041, D-085, SM-E-10) ?'
 
   - id: F-020
@@ -897,7 +614,7 @@ features:
 
   - id: F-022
     nom: Consulter ses notifications
-    description: Cloche avec pastille puis panneau des invitations, des likes, des commentaires et des identifications reçus (D-056, D-061).
+    description: Cloche avec pastille puis panneau des invitations, des likes, des commentaires et des identifications reçus des bots, et des invitations qu'ils acceptent (D-056, D-061, D-221, D-223).
     pages: [P-03, P-04, P-04.a, P-04.b, P-04.c]
     plateformes: [mobile]
     acces: [R-02]
@@ -914,11 +631,12 @@ features:
     questions_ouvertes:
       - Ouvrir le post liké depuis sa miniature
       - 'Accès supposé : seulement les invitations reçues et en attente (statut de la demande, E-09)'
+    design_a_mettre_a_jour: true
 
   - id: F-024
     nom: Voir l'app se griser
-    description: Toute l'interface perd 10 % de couleur par cycle, noir et blanc après 10 cycles, sans message. Seul le temps passé dans l'appli ouverte compte (D-075) ; deux téléphones ouverts en même temps ne comptent qu'une fois (D-105), sauf une période arrivée plus de 7 jours après sa fin (D-147).
-    pages: [P-03, P-04, P-05, P-06, P-07, P-08, P-09, P-10, P-11, P-12, P-13, P-14, P-15, P-16, P-17, P-18, P-19, P-20, P-21, P-22, P-23, P-24, P-25, P-26, P-28, P-30, P-31, P-32, P-34, P-35]
+    description: Toute l'interface perd 10 % de couleur par cycle, noir et blanc après 10 cycles, sans message. Seul le temps passé dans l'appli ouverte compte (D-075), sur ce téléphone (D-230).
+    pages: [P-03, P-04, P-05, P-06, P-07, P-08, P-09, P-10, P-11, P-12, P-13, P-14, P-15, P-16, P-17, P-18, P-19, P-20, P-21, P-23, P-24, P-25, P-26, P-28, P-30, P-31, P-32]
     plateformes: [mobile]
     acces: [R-02]
     variantes: []
@@ -1048,7 +766,7 @@ features:
 
   - id: F-034
     nom: Ajouter un ami
-    description: 'Bouton + des Messages puis « Ajouter » sur un compte trouvé : la demande part et notifie le destinataire (D-070). Aussi depuis « Ajouter un ami » de l''état vide de P-08 (D-035). Sur un compte qui a déjà envoyé une invitation, « Ajouter » l''accepte (D-073).'
+    description: 'Bouton + des Messages puis « Ajouter » sur un compte fictif trouvé : le bot accepte après un délai de quelques secondes à quelques minutes, avec une notification (D-221). Aussi depuis « Ajouter un ami » de l''état vide de P-08 (D-035). Sur un compte qui a déjà envoyé une invitation, « Ajouter » l''accepte (D-073).'
     pages: [P-08, P-11, P-08.a, P-11.c, P-11.d]
     plateformes: [mobile]
     acces: [R-02]
@@ -1113,7 +831,7 @@ features:
 
   - id: F-038
     nom: Lire une conversation
-    description: Bulles vertes à droite, grises à gauche, photos et saisie du contact, en direct (D-084). Texte en charabia (D-083), photos en art généré (D-086).
+    description: Bulles vertes à droite, grises à gauche. Le bot répond en charabia après un délai, « en train d'écrire » pendant qu'il tape (D-222). Texte en charabia (D-083), photos en art généré (D-086).
     pages: [P-09, P-09.a, P-09.b, P-09.d]
     plateformes: [mobile]
     acces: [R-02]
@@ -1121,7 +839,7 @@ features:
     entites: [E-11, E-10, E-01, E-04, E-03]
     operations: [lecture, écriture]
     etats_ui:
-      - contact en train d'écrire (D-084)
+      - bot en train d'écrire (D-222)
       - 'message reçu pendant que P-09 est ouverte : la conversation reste lue (D-085)'
       - 'chargement : anneau centré'
       - 'vide : « Aucun message » · « Écris le premier message à Léa. »'
@@ -1129,19 +847,7 @@ features:
       - 'post reçu (F-019.a) : carte avec la photo ronde, le pseudo et le @ de l''auteur, puis la photo floue du post ; un tap l''ouvre en P-30 (F-075, D-162, D-163)'
       - 'post qui n''est plus disponible : case grise « Ce post n’est plus disponible. » (D-153)'
     questions_ouvertes: []
-
-  - id: F-039
-    nom: Appeler un contact
-    description: Icône téléphone en haut à droite.
-    pages: [P-09]
-    plateformes: [mobile]
-    acces: [R-02]
-    variantes: []
-    entites: [E-10]
-    operations: [lecture]
-    etats_ui: [sans effet]
-    questions_ouvertes:
-      - Appel à concevoir ou à retirer
+    design_a_mettre_a_jour: true
 
   - id: F-040
     nom: Répondre à un message
@@ -1174,7 +880,7 @@ features:
 
   - id: F-042
     nom: Envoyer une photo dans une conversation
-    description: Icône image à droite dans la bulle de saisie. Seule la graine de la photo part, l'image montrée est un art généré (D-086) ; l'envoi met à jour la conversation (D-085).
+    description: Icône image à droite dans la bulle de saisie. La photo devient un art généré sur le téléphone (D-086, D-224) ; l'envoi met à jour la conversation (D-085).
     pages: [P-09, P-09.e]
     plateformes: [mobile]
     acces: [R-02]
@@ -1190,7 +896,7 @@ features:
 
   - id: F-043
     nom: Rechercher un compte par identifiant
-    description: Champ précédé d'un @, jusqu'à 8 comptes dont le @ commence par la saisie. Un compte qui a bloqué le compte connecté n'apparaît pas (D-190).
+    description: Champ précédé d'un @ ; l'appli invente jusqu'à 8 comptes fictifs dont le @ commence par la saisie (D-221).
     pages: [P-11, P-11.a, P-11.b]
     plateformes: [mobile]
     acces: [R-02]
@@ -1204,8 +910,8 @@ features:
       - 'chargement : anneau centré'
       - 'erreur : « La recherche n’a pas abouti. » avec « Réessayer »'
     questions_ouvertes:
-      - Vrai annuaire (20 comptes de démo)
-      - 'Accès supposé : tous les comptes sont trouvables, sauf ceux qui ont bloqué le compte connecté (D-190) ; existe-t-il des comptes privés ?'
+      - 'Le même @ donne-t-il toujours le même compte fictif, et un compte déjà ami revient-il dans les résultats (D-221) ?'
+      - '« Aucun compte trouvé. » : seulement pour une saisie qui ne peut pas être un @ ?'
       - Son propre compte apparaît-il dans les résultats ?
 
   - id: F-044
@@ -1351,7 +1057,7 @@ features:
 
   - id: F-052
     nom: Rechercher des posts
-    description: Le téléphone change la saisie en une graine et n'envoie que la graine ; jusqu'à 18 posts visibles, les plus proches de cette graine, s'affichent (D-088, D-139). Les posts d'un compte qui a bloqué le compte connecté n'y sont jamais (D-190).
+    description: Le téléphone change la saisie en une graine ; jusqu'à 18 posts, les plus proches de cette graine, s'affichent, trouvés et générés sur le téléphone (D-088, D-139, D-224).
     pages: [P-14, P-15, P-15.a, P-15.b, P-15.c]
     plateformes: [mobile]
     acces: [R-02]
@@ -1413,6 +1119,7 @@ features:
       - entrée et sortie en glissant
       - fond assombri
     questions_ouvertes: []
+    design_a_mettre_a_jour: true
 
   - id: F-056
     nom: Modifier son profil
@@ -1491,13 +1198,13 @@ features:
     operations: [écriture]
     etats_ui:
       - flèche grisée aux bornes
-      - 'enregistrement : appliqué tout de suite, renvoyé sans message tant que le serveur ne l''a pas (D-077)'
+      - 'enregistrement : appliqué tout de suite'
       - 'deux téléphones hors connexion : le serveur garde le changement fait le plus tard (D-111)'
     questions_ouvertes: []
 
   - id: F-061
     nom: Réinitialiser les cycles
-    description: Bouton « Réinitialiser » qui rend les couleurs partout. Entre deux téléphones hors connexion, le changement fait le plus tard gagne (D-111).
+    description: Bouton « Réinitialiser » qui rend les couleurs partout.
     pages: [P-17]
     plateformes: [mobile]
     acces: [R-02]
@@ -1505,7 +1212,7 @@ features:
     entites: [E-14]
     operations: [écriture]
     etats_ui:
-      - 'enregistrement : appliqué tout de suite, renvoyé sans message tant que le serveur ne l''a pas (D-077)'
+      - 'enregistrement : appliqué tout de suite'
     questions_ouvertes: []
 
   - id: F-062
@@ -1526,34 +1233,21 @@ features:
       - Ouvrir un de ses posts
 
   - id: F-063
-    nom: Supprimer son compte
-    description: Bouton rouge puis confirmation « Supprimer définitivement » ou « Annuler » ; efface tout le compte, tout de suite et pour de bon (D-101), et libère son @ (D-102). « Supprimer définitivement » demande d'abord le déverrouillage du téléphone (D-176).
+    nom: Effacer ses données
+    description: Bouton rouge puis confirmation ; efface du téléphone le profil, les posts, les amis, les messages et les réglages, puis rouvre P-27 pour une nouvelle partie (D-226). La confirmation demande d'abord le déverrouillage du téléphone (D-176).
     pages: [P-21, P-21.a]
     plateformes: [mobile]
     acces: [R-02]
     variantes: []
-    entites: [E-01, E-02, E-03, E-04, E-05, E-06, E-07, E-08, E-09, E-10, E-11, E-12, E-14, E-15, E-16, E-18]
+    entites: [E-01, E-03, E-04, E-05, E-06, E-07, E-08, E-09, E-10, E-11, E-12, E-14, E-17]
     operations: [suppression]
     etats_ui:
       - confirmation
       - 'déverrouillage du téléphone (Face ID, empreinte ou code du téléphone) annulé ou raté : la confirmation reste ouverte, rien n''est effacé, aucun message (D-176)'
-      - 'compte supprimé : « Compte supprimé » et « Merci d’être passé·e. » 2 s, puis P-01 s''ouvre (D-069)'
+      - 'données effacées : P-27 s''ouvre (D-226)'
       - 'échec : « Ton compte n’a pas pu être supprimé. Rien n’a été effacé. » avec « Réessayer »'
     questions_ouvertes: []
-
-  - id: F-065
-    nom: Voir son temps passé
-    description: Anneau avec le temps passé et les minutes restantes avant 1 h.
-    pages: [P-22]
-    plateformes: [mobile]
-    acces: [R-02]
-    variantes: []
-    entites: [E-15]
-    operations: [lecture]
-    etats_ui:
-      - anneau qui se remplit jusqu'à 1 h
-      - « encore X min » avant 1 h
-    questions_ouvertes: []
+    design_a_mettre_a_jour: true
 
   - id: F-066
     nom: Choisir le thème de l'icône
@@ -1596,34 +1290,22 @@ features:
     questions_ouvertes: []
 
   - id: F-070
-    nom: Créer son compte
-    description: 'À la première connexion, choix du pseudo et de l''identifiant (@), puis ouverture de l''Accueil (D-052). Seulement ces deux champs : photo et description plus tard sur P-19 (D-063). Crée aussi le minuteur, le temps d''utilisation et le soutien du compte (D-114), et sa collection « Favoris » (D-161).'
-    pages: [P-27, P-27.a, P-27.b, P-27.c]
+    nom: Créer son profil
+    description: 'Au premier lancement, choix du pseudo et de l''identifiant (@), gardés sur le téléphone, puis ouverture de l''Accueil (D-225). Seulement ces deux champs : photo et description plus tard sur P-19 (D-063). Crée aussi le minuteur (D-114) et la collection « Favoris » (D-161).'
+    pages: [P-27, P-27.a, P-27.b]
     plateformes: [mobile]
     acces: [R-01]
     variantes: []
-    entites: [E-02, E-01, E-14, E-15, E-16, E-07]
+    entites: [E-01, E-14, E-07]
     operations: [lecture, écriture]
     etats_ui:
       - « Créer mon compte » gris tant qu'un champ est vide
       - 'envoi : champs grisés, anneau et « Création du compte… » dans le bouton (D-064)'
       - 'erreur : « Ton compte n’a pas été créé. Vérifie ta connexion et réessaie. » avec « Réessayer », saisies gardées (D-064)'
-      - 'inscription expirée (P-27.c) : « Ton inscription a expiré. Reconnecte-toi pour la finir. » et le bouton vert « Me reconnecter », qui ouvre P-01 (D-154, D-164)'
     questions_ouvertes:
       - 'Règles de l''identifiant : longueur, caractères permis, message s''il est déjà pris (minuscules seulement, unique, D-145)'
-
-  - id: F-071
-    nom: Se déconnecter
-    description: Bouton « Se déconnecter » sur Mon compte, qui ferme la session de l'appareil et ramène à la Connexion (D-053). Ce qui attend d'être renvoyé au serveur part à la prochaine connexion du compte sur ce téléphone (D-104).
-    pages: [P-21]
-    plateformes: [mobile]
-    acces: [R-02]
-    variantes: []
-    entites: [E-02, E-14]
-    operations: [suppression]
-    etats_ui:
-      - 'sans confirmation : un tap ouvre P-01 (D-065)'
-    questions_ouvertes: []
+      - 'L''identifiant du joueur peut-il être celui d''un compte fictif (D-221) ?'
+    design_a_mettre_a_jour: true
 
   - id: F-072
     nom: Choisir ses amis proches
@@ -1644,32 +1326,6 @@ features:
     questions_ouvertes:
       - 'Liste vide quand on choisit « Amis proches » : P-28 s''ouvre-t-il, ou le choix est-il refusé ?'
 
-  - id: F-073
-    nom: Compter le temps d'utilisation
-    description: 'Tâche de fond sans élément visible : chaque seconde passée appli ouverte et au premier plan s''ajoute au temps d''utilisation du compte, même après les 10 cycles de F-024 (D-093, D-096) ; deux téléphones ouverts en même temps ne comptent qu''une fois (D-105).'
-    pages: [P-03, P-04, P-05, P-06, P-07, P-08, P-09, P-10, P-11, P-12, P-13, P-14, P-15, P-16, P-17, P-18, P-19, P-20, P-21, P-22, P-23, P-24, P-25, P-26, P-28, P-30, P-31, P-32, P-34, P-35]
-    plateformes: [mobile]
-    acces: [R-02]
-    variantes: []
-    entites: [E-15]
-    operations: [lecture, écriture]
-    etats_ui: []
-    questions_ouvertes: []
-
-  - id: F-074
-    nom: Mettre à jour l'appli
-    description: 'Quand la version de l''appli est trop vieille pour le serveur, un message le dit et un bouton ouvre l''appli dans l''App Store ou Google Play ; rien d''autre n''est utilisable (D-141).'
-    pages: [P-29]
-    plateformes: [mobile]
-    acces: [R-01, R-02]
-    variantes: []
-    entites: []
-    operations: []
-    etats_ui:
-      - page affichée à la place de toute autre tant que la version est trop vieille
-      - 'bouton « Mettre à jour » toujours actif (D-142)'
-    questions_ouvertes: []
-
   - id: F-075
     nom: Ouvrir un post reçu
     description: 'Tap sur la carte d''un post reçu dans une conversation (P-09, D-162) : le post s''ouvre seul en plein écran (P-30), avec like, commentaires, enregistrement et partage comme sur P-16 ; la flèche ramène à la conversation (D-163).'
@@ -1686,20 +1342,6 @@ features:
       - 'post plus disponible : case grise, rien à ouvrir (D-153)'
     questions_ouvertes:
       - 'Sur P-30, Commentaires, Enregistrer et Partager ouvrent P-05, P-06 et P-07 comme sur P-16 (D-163) : l''artboard Messages ne les relie pas'
-
-  - id: F-076
-    nom: Déconnecter tous les appareils
-    description: 'Bouton « Déconnecter tous les appareils » sur Mon compte, sous « Se déconnecter » : ferme d''un tap, sans confirmation, toutes les sessions du compte, celle de ce téléphone comprise, et ramène à la Connexion (D-174). Efface aussi toutes les clés d''accès du compte (D-208).'
-    pages: [P-21, P-21.b]
-    plateformes: [mobile]
-    acces: [R-02]
-    variantes: []
-    entites: [E-02, E-14, E-18]
-    operations: [suppression]
-    etats_ui:
-      - 'sans confirmation : un tap ouvre P-01 (D-174)'
-      - 'échec (P-21.b) : « La déconnexion n’a pas abouti. Vérifie ta connexion et réessaie. », le bouton reste actif'
-    questions_ouvertes: []
 
   - id: F-077
     nom: Retirer un ami
@@ -1755,66 +1397,6 @@ features:
       - 'déblocage échoué (P-32.d) : « Le déblocage n’a pas abouti. » avec « Réessayer » sous la ligne'
     questions_ouvertes: []
 
-  - id: F-080
-    nom: Se connecter avec une clé d'accès
-    description: 'Premier bouton de la connexion, vert avec une clé : Face ID, empreinte ou code du téléphone dans la fenêtre du système (non dessinée, D-197), puis l''Accueil (D-201, D-205).'
-    pages: [P-01, P-33]
-    plateformes: [mobile]
-    acces: [R-01]
-    variantes: []
-    entites: [E-02, E-01, E-18]
-    operations: [lecture, écriture]
-    etats_ui:
-      - normal
-      - 'grisé pendant une autre connexion ou un envoi de code (P-01.a, P-01.d, P-33.a, P-33.d)'
-      - 'chargement : « Connexion… » dans le bouton, non dessiné (D-206)'
-      - 'erreur : « La connexion avec la clé d’accès n’a pas abouti. Réessaie, ou utilise ton adresse e-mail. » au-dessus des boutons, non dessiné (D-206)'
-      - 'fenêtre du système fermée par la personne : rien ne s''affiche (D-206)'
-    questions_ouvertes: []
-
-  - id: F-081
-    nom: Créer une clé d'accès
-    description: 'Panneau du bas par-dessus l''Accueil, proposé une seule fois après une connexion ou une inscription faite sans clé sur ce téléphone (D-201, D-205). Elle se crée aussi depuis « Créer une clé d’accès » de la page Clés d''accès (P-35), ouverte depuis Mon compte (D-214, D-215). La clé se crée dans la fenêtre du système (non dessinée, D-197).'
-    pages: [P-34, P-34.a, P-34.b, P-03.g, P-35, P-35.e, P-35.f]
-    plateformes: [mobile]
-    acces: [R-02]
-    variantes: []
-    entites: [E-02, E-01, E-18]
-    operations: [lecture, écriture]
-    etats_ui:
-      - 'normal : clé verte, « Connecte-toi plus vite la prochaine fois », « Plus besoin de code : ton visage, ton empreinte ou le code de ton téléphone suffit. », « Créer une clé d’accès » vert, « Plus tard »'
-      - 'création (P-34.a) : anneau et « Création de la clé… » dans le bouton, « Plus tard » grisé'
-      - 'erreur (P-34.b) : « La clé d’accès n’a pas pu être créée. » avec « Réessayer » et « Plus tard » (D-207)'
-      - 'créée (P-03.g) : le panneau se ferme, toast « Clé d’accès créée. » sur l''Accueil (D-207)'
-      - 'fenêtre du système fermée par la personne : le panneau reste tel quel (D-207)'
-      - '« Plus tard » : le panneau se ferme, sans message ; de même pour le retour d''Android, un tap sur le fond assombri ou la poignée glissée vers le bas, sauf pendant la création (D-212)'
-      - 'depuis P-35, création : anneau et « Création de la clé… » dans le bouton, désactivé ; clé créée : elle s''ajoute en haut de la liste, toast « Clé d’accès créée. » et e-mail « Nouvelle clé d’accès sur ton compte » (D-203, D-215)'
-      - 'depuis P-35, erreur (P-35.e) : « La clé d’accès n’a pas pu être créée. » sous le bouton, qui devient « Réessayer » (D-215)'
-      - 'depuis P-35, le gestionnaire du téléphone a déjà une clé du compte (P-35.f) : « Ce téléphone a déjà une clé d’accès pour ton compte. » sous le bouton, rien n''est créé (D-215)'
-      - 'depuis P-35, fenêtre du système fermée par la personne : la page reste telle quelle (D-215)'
-    questions_ouvertes: []
-
-  - id: F-082
-    nom: Voir et retirer ses clés d'accès
-    description: 'Ligne « Clés d’accès » de Mon compte (P-21), avec leur nombre, qui ouvre la page Clés d''accès (P-35) : chaque clé du compte avec le gestionnaire qui la garde et sa date de création, et « Retirer » sur chacune, après une confirmation. Une clé retirée n''ouvre plus le compte ; les autres clés, Google, Apple et le code par e-mail restent, et le serveur envoie un e-mail d''alerte (D-214, D-215).'
-    pages: [P-21, P-35, P-35.a, P-35.b, P-35.c, P-35.d]
-    plateformes: [mobile]
-    acces: [R-02]
-    variantes: []
-    entites: [E-18, E-01]
-    operations: [lecture, suppression]
-    etats_ui:
-      - 'normal : phrase grise « Chaque clé ouvre ton compte avec ton visage, ton empreinte ou le code du téléphone. Retire celle d’un téléphone perdu : les autres restent. », puis une ligne par clé : clé verte, gestionnaire (« Trousseau iCloud », « Gestionnaire de mots de passe de Google »…), « Créée le 12 novembre 2026 », bouton encadré « Retirer »'
-      - 'chargement (P-35.a) : anneau centré'
-      - 'vide (P-35.b) : « Aucune clé d’accès » · « Avec une clé, ton visage, ton empreinte ou le code du téléphone suffit pour te connecter. », avec « Créer une clé d’accès » (F-081)'
-      - 'erreur (P-35.c) : « La liste n’a pas pu être chargée. » avec « Réessayer »'
-      - 'confirmation : fenêtre « Retirer cette clé ? » · « La clé « <gestionnaire> » n’ouvrira plus ton compte. Tu pourras toujours te connecter avec un code reçu par e-mail. », bouton rouge « Retirer » et « Annuler » (D-215)'
-      - 'clé retirée : la fenêtre se ferme et la ligne disparaît, sans toast ; e-mail « Clé d’accès retirée de ton compte » (D-215)'
-      - 'retrait échoué (P-35.d) : dans la fenêtre, « La clé n’a pas pu être retirée. », le bouton rouge devient « Réessayer »'
-      - 'gestionnaire que l''appli ne reconnaît pas (identifiant nul ou absent de sa liste) : « Autre gestionnaire » sur sa ligne (D-217)'
-    questions_ouvertes:
-      - 'Deux clés du même gestionnaire ont le même nom accessible « Retirer la clé <gestionnaire> » : y ajouter la date de création ?'
-      - 'Une clé retirée reste dans le gestionnaire du téléphone : l''appli lui demande-t-elle de l''oublier ?'
 ```
 
 ```yaml
@@ -1830,24 +1412,7 @@ entites:
       - nombre de posts
       - nombre d'amis
       - nombre de likes reçus
-    utilisee_par: [F-001, F-007, F-017, F-019, F-020, F-022, F-033, F-036, F-037, F-038, F-043, F-048, F-056, F-057, F-058, F-063, F-070, F-072, F-075, F-077, F-078, F-079, F-080, F-081, F-082]
-
-  - id: E-02
-    nom: Connexion
-    champs:
-      - fournisseur (Google, Apple, e-mail)
-      - adresse e-mail
-      - code à 6 chiffres
-      - délai avant renvoi (30 s)
-      - heure d'envoi du code, valide 10 min (D-127) ; seul le dernier code envoyé marche (D-131)
-      - essais faux, 5 au plus (D-127), remis à 0 par un nouveau code (D-131)
-      - session ouverte sur l'appareil (D-053)
-      - jeton d'accès (15 min) et jeton de renouvellement, changé à chaque usage (D-172)
-      - dernière utilisation de la session, fermée après 90 jours (D-173)
-      - téléphones déjà utilisés par le compte, et adresse où l'alerte est envoyée (D-175)
-      - envois de codes et codes faux comptés, attente imposée (D-179)
-      - défi de clé d'accès : tiré au hasard, à usage unique, valable 5 min (D-201)
-    utilisee_par: [F-001, F-003, F-006, F-007, F-008, F-063, F-070, F-071, F-076, F-080, F-081]
+    utilisee_par: [F-017, F-019, F-020, F-022, F-033, F-036, F-037, F-038, F-043, F-048, F-056, F-057, F-058, F-063, F-070, F-072, F-075, F-077, F-078, F-079]
 
   - id: E-03
     nom: Post
@@ -1925,7 +1490,7 @@ entites:
       - dernier message
       - heure
       - lu / non lu, pour chacun des deux amis (D-085)
-    utilisee_par: [F-019, F-028, F-033, F-034, F-037, F-038, F-039, F-041, F-042, F-063, F-077, F-078]
+    utilisee_par: [F-019, F-028, F-033, F-034, F-037, F-038, F-041, F-042, F-063, F-077, F-078]
 
   - id: E-11
     nom: Message
@@ -1964,23 +1529,7 @@ entites:
       - cycles écoulés
       - pourcentage de gris
       - temps restant
-    utilisee_par: [F-024, F-059, F-060, F-061, F-063, F-070, F-071, F-076]
-
-  - id: E-15
-    nom: Temps d'utilisation
-    champs:
-      - compte (D-093)
-      - durée cumulée, appli ouverte et au premier plan sur au moins un téléphone, comptée une fois (D-093, D-105 ; sauf D-147), y compris sans réseau, renvoyée par FL-12 (D-117)
-    utilisee_par: [F-015, F-063, F-065, F-070, F-073]
-
-  - id: E-16
-    nom: Soutien
-    champs:
-      - prix (1,99 €)
-      - compte (D-092)
-      - statut (non soutenu, soutenu)
-      - achat du store, renvoyé à chaque ouverture tant que le serveur ne l'a pas enregistré (D-095), abandonné si le compte est supprimé (D-116) ; un seul enregistré par compte (D-115)
-    utilisee_par: [F-015, F-063, F-070]
+    utilisee_par: [F-024, F-059, F-060, F-061, F-063, F-070]
 
   - id: E-17
     nom: Préférences d'interface
@@ -1988,18 +1537,8 @@ entites:
       - téléphone, pas le compte (D-103)
       - thème d'icône (Noir, Orange, Rouge)
       - carrousels de pause (oui/non)
-    utilisee_par: [F-002, F-012, F-015, F-066, F-067]
+    utilisee_par: [F-002, F-012, F-063, F-066, F-067]
 
-  - id: E-18
-    nom: Clé d'accès
-    champs:
-      - compte
-      - identifiant de la clé, fait par le téléphone
-      - clé publique ; la clé privée reste dans le trousseau du téléphone (D-201)
-      - compteur de signatures
-      - date de création et dernière utilisation
-      - gestionnaire qui la garde, reconnu à son identifiant (AAGUID) (D-214)
-    utilisee_par: [F-063, F-076, F-080, F-081, F-082]
 ```
 
 ```yaml
@@ -3234,6 +2773,78 @@ decisions:
     raison: 'Choix du propriétaire : Sentry marche avec Expo sans autre réglage, a des serveurs en Europe, sait ne pas garder l''adresse IP et il est gratuit à cette taille.'
     impacte: [D-129, D-189]
 
+  - id: D-220
+    sujet: 'Refonte : un jeu hors ligne'
+    choix: 'Fake scrolling devient un jeu vidéo qui imite un réseau social. L''appli n''a aucune fonction en ligne et n''utilise pas le réseau : pas de serveur de notre côté, pas de compte en ligne, pas de rapport de plantage envoyé par l''appli (ceux de l''App Store et de Google Play suffisent), pas de mise à jour imposée. Tout reste sur le téléphone : profil, posts, amis, messages, réglages. Les autres comptes sont des comptes fictifs que l''appli invente, et chaque ami est un bot (D-221 à D-223). Les décisions qui supposent un serveur, une connexion ou plusieurs téléphones ne s''appliquent plus ; la conception système repart de zéro. Retire F-074 et P-29, et tout ce que la conception système d''avant définissait : ses flows (FL), nœuds (N), tables (TB) et flux de données (DF), les composants des contrats de pages (C) et les modèles TLA+.'
+    raison: 'Choix du propriétaire, le 2026-12-07 : l''appli est un jeu, pas un vrai réseau social.'
+    impacte: [D-129, D-133, D-134, D-218, D-219, F-074, P-29]
+
+  - id: D-221
+    sujet: 'Comptes fictifs et ajout d''un ami'
+    choix: 'Remplace D-070 et D-072 pour l''ajout d''un ami. Sur P-11, l''appli invente jusqu''à 8 comptes fictifs dont le @ commence par la saisie (F-043), chacun avec un pseudo, une photo en art généré et des posts. « Ajouter » passe à « Demandé », puis le bot accepte après un délai tiré au hasard, de quelques secondes à quelques minutes : une notification le dit (F-022) et la conversation apparaît dans Messages (D-071). Un tap sur « Demandé » annule toujours la demande (F-034.a). À dessiner : la notification d''une invitation acceptée.'
+    raison: 'Choix du propriétaire : l''ami accepte comme le ferait une vraie personne, sans attente trop longue.'
+    impacte: [F-034, F-034.a, F-043, F-022, E-01, E-08, E-09, P-04, P-11, D-070, D-072]
+
+  - id: D-222
+    sujet: 'Les amis sont des bots qui répondent en charabia'
+    choix: 'Remplace D-084. Chaque ami est un bot de l''appli. Il répond aux messages en charabia, comme tout texte de l''appli (D-083), après un délai ; « en train d''écrire » s''affiche pendant qu''il tape (F-038). Aucune personne réelle n''écrit dans l''appli. Le design ne change pas.'
+    raison: 'Choix du propriétaire : hors ligne, léger, et cohérent avec le charabia déjà dessiné.'
+    impacte: [F-037, F-038, F-041, F-042, D-084]
+
+  - id: D-223
+    sujet: 'Les bots vivent seuls'
+    choix: 'Sans qu''on leur demande, les bots likent et commentent les posts du joueur, en charabia, lui envoient parfois une invitation (F-028) ou un premier message, et publient des posts et des stories. Le fil (F-009), les stories (F-036) et la recherche (F-052) ne montrent que les posts du joueur et ceux des comptes fictifs. Les likes, les commentaires et les invitations des bots arrivent dans le panneau Notifications (F-022).'
+    raison: 'Choix du propriétaire : le jeu doit donner l''impression d''un réseau vivant.'
+    impacte: [F-009, F-016, F-017, F-022, F-028, F-036, F-037, F-052, E-03, E-05, E-06, E-08, E-12]
+
+  - id: D-224
+    sujet: 'Images et vidéos générées dans l''appli'
+    choix: 'Remplace D-119 et précise D-086. Les algorithmes qui dessinent les photos et les vidéos sont dans l''appli : le téléphone choisit l''algorithme de chaque média, le garde avec lui (E-04) et dessine l''art à partir de la graine. Rien ne quitte le téléphone, ni graine ni photo. Les posts et les stories des comptes fictifs sont générés de la même façon, et la recherche de posts (F-052) se fait sur le téléphone.'
+    raison: 'Choix du propriétaire : pas de serveur (D-220).'
+    impacte: [D-086, D-119, D-139, E-04, F-042, F-044, F-046, F-052, F-058]
+
+  - id: D-225
+    sujet: 'Premier lancement : créer son profil, sans connexion'
+    choix: 'Remplace D-052. Il n''y a ni connexion, ni compte en ligne, ni clé d''accès, ni déconnexion. Au premier lancement, P-27 s''ouvre, sans flèche retour : le joueur choisit son pseudo et son identifiant (@), gardés sur le téléphone, puis l''Accueil s''ouvre (F-070). R-01 devient « Nouveau joueur » (pas encore de profil sur ce téléphone) et R-02 « Joueur ». Retire P-01, P-02, P-33, P-34, P-35 et leurs états, P-03.g, P-21.b, P-27.c, F-001, F-001.a, F-003, F-004, F-006, F-007, F-008, F-071, F-076, F-080, F-081, F-082, E-02 et E-18. À dessiner : P-27 comme premier écran, et Mon compte (P-21) sans « Se déconnecter », « Déconnecter tous les appareils » ni « Clés d’accès ».'
+    raison: 'Choix du propriétaire : sans serveur, un profil sur le téléphone suffit.'
+    impacte: [F-070, F-005, P-27, P-21, R-01, R-02, D-052]
+
+  - id: D-226
+    sujet: 'Effacer ses données au lieu de supprimer son compte'
+    choix: 'Remplace D-069, D-101 et D-102. Le bouton rouge de Mon compte (P-21) efface du téléphone le profil, les posts, les amis, les messages et les réglages, après une confirmation et le déverrouillage du téléphone (D-176), puis rouvre P-27 pour une nouvelle partie (F-063). À dessiner : les libellés du bouton, de la confirmation et de l''échec.'
+    raison: 'Choix du propriétaire : sans compte en ligne, il n''y a plus que les données du téléphone à effacer.'
+    impacte: [F-063, P-21, P-21.a, D-069, D-101, D-102]
+
+  - id: D-227
+    sujet: 'Changer de téléphone : la sauvegarde du téléphone'
+    choix: 'Les données de l''appli vont dans la sauvegarde habituelle du téléphone (iCloud sur iPhone, Google sur Android), qui les rend sur un nouveau téléphone ou après une réinstallation. L''appli n''a pas de sauvegarde à elle, ni d''écran pour cela, ni de synchronisation entre deux téléphones. Sans cette sauvegarde, réinstaller commence une nouvelle partie. Le design ne change pas.'
+    raison: 'Choix du propriétaire : rien à construire, aucun serveur à nous.'
+    impacte: [E-01, E-14, D-074]
+
+  - id: D-228
+    sujet: 'Fin du soutien et du temps d''utilisation'
+    choix: 'Remplace D-092, D-093, D-094 et D-187. Rien n''est à acheter dans l''appli, et le temps d''utilisation n''est plus compté : la page Premium, l''offre du fil et l''anneau du temps passé disparaissent. Retire P-22 et ses états, P-03.c, F-015, F-015.a, F-065, F-073, F-002.a, E-15 et E-16. À dessiner : le panneau Options (P-20) sans sa ligne Premium.'
+    raison: 'Choix du propriétaire : plus de page qui demande 1,99 €, plus de limite de temps.'
+    impacte: [F-015, F-065, F-073, F-055, P-20, D-092, D-093, D-094, D-187]
+
+  - id: D-229
+    sujet: 'Appli payante'
+    choix: 'Complète D-228. L''appli se paie une fois, au téléchargement, sur l''App Store et sur Google Play. Rien n''est à acheter ensuite. Le prix reste à fixer (Q-03). Le design ne change pas.'
+    raison: 'Choix du propriétaire.'
+    impacte: [D-228]
+
+  - id: D-230
+    sujet: 'Le grisage reste, sur ce téléphone'
+    choix: 'Le grisage (F-024) et le minuteur de couleur (F-059 à F-061) restent. Le minuteur appartient au téléphone : seul le temps passé dans l''appli ouverte et au premier plan compte (D-075). Les règles entre plusieurs téléphones (D-105, D-111, D-147) ne s''appliquent plus. Le design ne change pas.'
+    raison: 'Choix du propriétaire : le grisage fait partie du jeu ; seuls le compteur de temps et l''anneau de la page Premium partent (D-228).'
+    impacte: [F-024, F-059, F-060, F-061, E-14, D-074, D-105, D-111, D-147]
+
+  - id: D-231
+    sujet: 'Pas d''appel'
+    choix: 'Retire F-039 : la conversation (P-09) n''a plus d''icône téléphone. À dessiner : l''en-tête de P-09.'
+    raison: 'Choix du propriétaire : pas d''appel dans le jeu.'
+    impacte: [F-039, F-038, P-09]
+
 ids_retires:
   - {id: F-013, decision: D-002}
   - {id: F-023, decision: D-017}
@@ -3247,6 +2858,555 @@ ids_retires:
   - {id: F-020.a, decision: D-049}
   - {id: DF-62, decision: D-202}
   - {id: DF-63, decision: D-202}
+  - {id: E-02, decision: D-225}
+  - {id: E-15, decision: D-228}
+  - {id: E-16, decision: D-228}
+  - {id: E-18, decision: D-225}
+  - {id: F-001, decision: D-225}
+  - {id: F-001.a, decision: D-225}
+  - {id: F-002.a, decision: D-228}
+  - {id: F-003, decision: D-225}
+  - {id: F-004, decision: D-225}
+  - {id: F-006, decision: D-225}
+  - {id: F-007, decision: D-225}
+  - {id: F-008, decision: D-225}
+  - {id: F-015, decision: D-228}
+  - {id: F-015.a, decision: D-228}
+  - {id: F-039, decision: D-231}
+  - {id: F-065, decision: D-228}
+  - {id: F-071, decision: D-225}
+  - {id: F-073, decision: D-228}
+  - {id: F-074, decision: D-220}
+  - {id: F-076, decision: D-225}
+  - {id: F-080, decision: D-225}
+  - {id: F-081, decision: D-225}
+  - {id: F-082, decision: D-225}
+  - {id: P-01, decision: D-225}
+  - {id: P-01.a, decision: D-225}
+  - {id: P-01.b, decision: D-225}
+  - {id: P-01.c, decision: D-225}
+  - {id: P-01.d, decision: D-225}
+  - {id: P-01.e, decision: D-225}
+  - {id: P-01.f, decision: D-225}
+  - {id: P-02, decision: D-225}
+  - {id: P-02.a, decision: D-225}
+  - {id: P-02.b, decision: D-225}
+  - {id: P-02.c, decision: D-225}
+  - {id: P-03.c, decision: D-228}
+  - {id: P-03.g, decision: D-225}
+  - {id: P-21.b, decision: D-225}
+  - {id: P-22, decision: D-228}
+  - {id: P-22.a, decision: D-228}
+  - {id: P-22.b, decision: D-228}
+  - {id: P-27.c, decision: D-225}
+  - {id: P-29, decision: D-220}
+  - {id: P-33, decision: D-225}
+  - {id: P-33.a, decision: D-225}
+  - {id: P-33.b, decision: D-225}
+  - {id: P-33.c, decision: D-225}
+  - {id: P-33.d, decision: D-225}
+  - {id: P-33.e, decision: D-225}
+  - {id: P-33.f, decision: D-225}
+  - {id: P-34, decision: D-225}
+  - {id: P-34.a, decision: D-225}
+  - {id: P-34.b, decision: D-225}
+  - {id: P-35, decision: D-225}
+  - {id: P-35.a, decision: D-225}
+  - {id: P-35.b, decision: D-225}
+  - {id: P-35.c, decision: D-225}
+  - {id: P-35.d, decision: D-225}
+  - {id: P-35.e, decision: D-225}
+  - {id: P-35.f, decision: D-225}
+  - {id: C-01-01, decision: D-220}
+  - {id: C-01-02, decision: D-220}
+  - {id: C-01-03, decision: D-220}
+  - {id: C-01-04, decision: D-220}
+  - {id: C-01-05, decision: D-220}
+  - {id: C-01-06, decision: D-220}
+  - {id: C-01-07, decision: D-220}
+  - {id: C-02-01, decision: D-220}
+  - {id: C-02-02, decision: D-220}
+  - {id: C-02-03, decision: D-220}
+  - {id: C-02-04, decision: D-220}
+  - {id: C-02-05, decision: D-220}
+  - {id: C-02-06, decision: D-220}
+  - {id: C-02-07, decision: D-220}
+  - {id: C-03-01, decision: D-220}
+  - {id: C-03-02, decision: D-220}
+  - {id: C-03-03, decision: D-220}
+  - {id: C-03-04, decision: D-220}
+  - {id: C-03-05, decision: D-220}
+  - {id: C-03-06, decision: D-220}
+  - {id: C-03-07, decision: D-220}
+  - {id: C-03-08, decision: D-220}
+  - {id: C-03-09, decision: D-220}
+  - {id: C-03-10, decision: D-220}
+  - {id: C-03-11, decision: D-220}
+  - {id: C-03-12, decision: D-220}
+  - {id: C-03-13, decision: D-220}
+  - {id: C-03-14, decision: D-220}
+  - {id: C-03-15, decision: D-220}
+  - {id: C-03-16, decision: D-220}
+  - {id: C-03-17, decision: D-220}
+  - {id: C-03-18, decision: D-220}
+  - {id: C-03-19, decision: D-220}
+  - {id: C-03-20, decision: D-220}
+  - {id: C-03-21, decision: D-220}
+  - {id: C-03-22, decision: D-220}
+  - {id: C-03-23, decision: D-220}
+  - {id: C-03-24, decision: D-220}
+  - {id: C-03-25, decision: D-220}
+  - {id: C-03-26, decision: D-220}
+  - {id: C-03-27, decision: D-220}
+  - {id: C-03-28, decision: D-220}
+  - {id: C-03-29, decision: D-220}
+  - {id: C-03-30, decision: D-220}
+  - {id: C-04-01, decision: D-220}
+  - {id: C-04-02, decision: D-220}
+  - {id: C-04-03, decision: D-220}
+  - {id: C-04-04, decision: D-220}
+  - {id: C-04-05, decision: D-220}
+  - {id: C-04-06, decision: D-220}
+  - {id: C-04-07, decision: D-220}
+  - {id: C-04-08, decision: D-220}
+  - {id: C-05-01, decision: D-220}
+  - {id: C-05-02, decision: D-220}
+  - {id: C-05-03, decision: D-220}
+  - {id: C-05-04, decision: D-220}
+  - {id: C-05-05, decision: D-220}
+  - {id: C-05-06, decision: D-220}
+  - {id: C-05-07, decision: D-220}
+  - {id: C-06-01, decision: D-220}
+  - {id: C-06-02, decision: D-220}
+  - {id: C-06-03, decision: D-220}
+  - {id: C-06-04, decision: D-220}
+  - {id: C-06-05, decision: D-220}
+  - {id: C-06-06, decision: D-220}
+  - {id: C-07-01, decision: D-220}
+  - {id: C-07-02, decision: D-220}
+  - {id: C-07-03, decision: D-220}
+  - {id: C-07-04, decision: D-220}
+  - {id: C-07-05, decision: D-220}
+  - {id: C-07-06, decision: D-220}
+  - {id: C-08-01, decision: D-220}
+  - {id: C-08-02, decision: D-220}
+  - {id: C-08-03, decision: D-220}
+  - {id: C-08-04, decision: D-220}
+  - {id: C-08-05, decision: D-220}
+  - {id: C-08-06, decision: D-220}
+  - {id: C-08-07, decision: D-220}
+  - {id: C-08-08, decision: D-220}
+  - {id: C-08-09, decision: D-220}
+  - {id: C-08-10, decision: D-220}
+  - {id: C-08-11, decision: D-220}
+  - {id: C-08-12, decision: D-220}
+  - {id: C-08-13, decision: D-220}
+  - {id: C-08-14, decision: D-220}
+  - {id: C-08-15, decision: D-220}
+  - {id: C-08-16, decision: D-220}
+  - {id: C-08-17, decision: D-220}
+  - {id: C-08-18, decision: D-220}
+  - {id: C-09-01, decision: D-220}
+  - {id: C-09-02, decision: D-220}
+  - {id: C-09-03, decision: D-220}
+  - {id: C-09-04, decision: D-220}
+  - {id: C-09-05, decision: D-220}
+  - {id: C-09-06, decision: D-220}
+  - {id: C-09-07, decision: D-220}
+  - {id: C-09-08, decision: D-220}
+  - {id: C-09-09, decision: D-220}
+  - {id: C-09-10, decision: D-220}
+  - {id: C-09-11, decision: D-220}
+  - {id: C-09-12, decision: D-220}
+  - {id: C-09-13, decision: D-220}
+  - {id: C-09-14, decision: D-220}
+  - {id: C-09-15, decision: D-220}
+  - {id: C-09-16, decision: D-220}
+  - {id: C-09-17, decision: D-220}
+  - {id: C-10-01, decision: D-220}
+  - {id: C-10-02, decision: D-220}
+  - {id: C-10-03, decision: D-220}
+  - {id: C-10-04, decision: D-220}
+  - {id: C-10-05, decision: D-220}
+  - {id: C-10-06, decision: D-220}
+  - {id: C-10-07, decision: D-220}
+  - {id: C-10-08, decision: D-220}
+  - {id: C-11-01, decision: D-220}
+  - {id: C-11-02, decision: D-220}
+  - {id: C-11-03, decision: D-220}
+  - {id: C-11-04, decision: D-220}
+  - {id: C-11-05, decision: D-220}
+  - {id: C-11-06, decision: D-220}
+  - {id: C-11-07, decision: D-220}
+  - {id: C-11-08, decision: D-220}
+  - {id: C-11-09, decision: D-220}
+  - {id: C-11-10, decision: D-220}
+  - {id: C-11-11, decision: D-220}
+  - {id: C-12-01, decision: D-220}
+  - {id: C-12-02, decision: D-220}
+  - {id: C-12-03, decision: D-220}
+  - {id: C-12-04, decision: D-220}
+  - {id: C-12-05, decision: D-220}
+  - {id: C-12-06, decision: D-220}
+  - {id: C-12-07, decision: D-220}
+  - {id: C-12-08, decision: D-220}
+  - {id: C-12-09, decision: D-220}
+  - {id: C-12-10, decision: D-220}
+  - {id: C-12-11, decision: D-220}
+  - {id: C-12-12, decision: D-220}
+  - {id: C-12-13, decision: D-220}
+  - {id: C-13-01, decision: D-220}
+  - {id: C-13-02, decision: D-220}
+  - {id: C-13-03, decision: D-220}
+  - {id: C-13-04, decision: D-220}
+  - {id: C-13-05, decision: D-220}
+  - {id: C-13-06, decision: D-220}
+  - {id: C-13-07, decision: D-220}
+  - {id: C-13-08, decision: D-220}
+  - {id: C-13-09, decision: D-220}
+  - {id: C-13-10, decision: D-220}
+  - {id: C-13-11, decision: D-220}
+  - {id: C-13-12, decision: D-220}
+  - {id: C-14-01, decision: D-220}
+  - {id: C-14-02, decision: D-220}
+  - {id: C-14-03, decision: D-220}
+  - {id: C-14-04, decision: D-220}
+  - {id: C-14-05, decision: D-220}
+  - {id: C-14-06, decision: D-220}
+  - {id: C-14-07, decision: D-220}
+  - {id: C-14-08, decision: D-220}
+  - {id: C-14-09, decision: D-220}
+  - {id: C-14-10, decision: D-220}
+  - {id: C-15-01, decision: D-220}
+  - {id: C-15-02, decision: D-220}
+  - {id: C-15-03, decision: D-220}
+  - {id: C-15-04, decision: D-220}
+  - {id: C-15-05, decision: D-220}
+  - {id: C-15-06, decision: D-220}
+  - {id: C-15-07, decision: D-220}
+  - {id: C-15-08, decision: D-220}
+  - {id: C-15-09, decision: D-220}
+  - {id: C-15-10, decision: D-220}
+  - {id: C-16-01, decision: D-220}
+  - {id: C-16-02, decision: D-220}
+  - {id: C-16-03, decision: D-220}
+  - {id: C-16-04, decision: D-220}
+  - {id: C-16-05, decision: D-220}
+  - {id: C-16-06, decision: D-220}
+  - {id: C-16-07, decision: D-220}
+  - {id: C-16-08, decision: D-220}
+  - {id: C-16-09, decision: D-220}
+  - {id: C-16-10, decision: D-220}
+  - {id: C-16-11, decision: D-220}
+  - {id: C-16-12, decision: D-220}
+  - {id: C-16-13, decision: D-220}
+  - {id: C-16-14, decision: D-220}
+  - {id: C-16-15, decision: D-220}
+  - {id: C-16-16, decision: D-220}
+  - {id: C-16-17, decision: D-220}
+  - {id: C-16-18, decision: D-220}
+  - {id: C-16-19, decision: D-220}
+  - {id: C-16-20, decision: D-220}
+  - {id: C-17-01, decision: D-220}
+  - {id: C-17-02, decision: D-220}
+  - {id: C-17-03, decision: D-220}
+  - {id: C-17-04, decision: D-220}
+  - {id: C-17-05, decision: D-220}
+  - {id: C-17-06, decision: D-220}
+  - {id: C-17-07, decision: D-220}
+  - {id: C-17-08, decision: D-220}
+  - {id: C-17-09, decision: D-220}
+  - {id: C-17-10, decision: D-220}
+  - {id: C-17-11, decision: D-220}
+  - {id: C-17-12, decision: D-220}
+  - {id: C-17-13, decision: D-220}
+  - {id: C-17-14, decision: D-220}
+  - {id: C-17-15, decision: D-220}
+  - {id: C-17-16, decision: D-220}
+  - {id: C-17-17, decision: D-220}
+  - {id: C-17-18, decision: D-220}
+  - {id: C-17-19, decision: D-220}
+  - {id: C-17-20, decision: D-220}
+  - {id: C-17-21, decision: D-220}
+  - {id: C-17-22, decision: D-220}
+  - {id: C-18-01, decision: D-220}
+  - {id: C-18-02, decision: D-220}
+  - {id: C-18-03, decision: D-220}
+  - {id: C-18-04, decision: D-220}
+  - {id: C-19-01, decision: D-220}
+  - {id: C-19-02, decision: D-220}
+  - {id: C-19-03, decision: D-220}
+  - {id: C-19-04, decision: D-220}
+  - {id: C-19-05, decision: D-220}
+  - {id: C-19-06, decision: D-220}
+  - {id: C-19-07, decision: D-220}
+  - {id: C-20-01, decision: D-220}
+  - {id: C-20-02, decision: D-220}
+  - {id: C-20-03, decision: D-220}
+  - {id: C-20-04, decision: D-220}
+  - {id: C-20-05, decision: D-220}
+  - {id: C-20-06, decision: D-220}
+  - {id: C-20-07, decision: D-220}
+  - {id: C-21-01, decision: D-220}
+  - {id: C-21-02, decision: D-220}
+  - {id: C-21-03, decision: D-220}
+  - {id: C-21-04, decision: D-220}
+  - {id: C-21-05, decision: D-220}
+  - {id: C-21-06, decision: D-220}
+  - {id: C-21-07, decision: D-220}
+  - {id: C-21-08, decision: D-220}
+  - {id: C-21-09, decision: D-220}
+  - {id: C-21-10, decision: D-220}
+  - {id: C-21-11, decision: D-220}
+  - {id: C-22-01, decision: D-220}
+  - {id: C-22-02, decision: D-220}
+  - {id: C-22-03, decision: D-220}
+  - {id: C-22-04, decision: D-220}
+  - {id: C-22-05, decision: D-220}
+  - {id: C-22-06, decision: D-220}
+  - {id: C-22-07, decision: D-220}
+  - {id: C-22-08, decision: D-220}
+  - {id: C-23-01, decision: D-220}
+  - {id: C-23-02, decision: D-220}
+  - {id: C-23-03, decision: D-220}
+  - {id: C-23-04, decision: D-220}
+  - {id: C-23-05, decision: D-220}
+  - {id: C-23-06, decision: D-220}
+  - {id: C-24-01, decision: D-220}
+  - {id: C-24-02, decision: D-220}
+  - {id: C-24-03, decision: D-220}
+  - {id: C-24-04, decision: D-220}
+  - {id: C-24-05, decision: D-220}
+  - {id: C-24-06, decision: D-220}
+  - {id: C-25-01, decision: D-220}
+  - {id: C-25-02, decision: D-220}
+  - {id: C-25-04, decision: D-220}
+  - {id: C-25-06, decision: D-220}
+  - {id: C-25-07, decision: D-220}
+  - {id: C-26-01, decision: D-220}
+  - {id: C-26-02, decision: D-220}
+  - {id: C-26-03, decision: D-220}
+  - {id: C-26-04, decision: D-220}
+  - {id: C-26-05, decision: D-220}
+  - {id: C-27-01, decision: D-220}
+  - {id: C-27-02, decision: D-220}
+  - {id: C-27-03, decision: D-220}
+  - {id: C-27-04, decision: D-220}
+  - {id: C-27-05, decision: D-220}
+  - {id: C-27-06, decision: D-220}
+  - {id: C-27-07, decision: D-220}
+  - {id: C-28-01, decision: D-220}
+  - {id: C-28-02, decision: D-220}
+  - {id: C-28-03, decision: D-220}
+  - {id: C-28-04, decision: D-220}
+  - {id: C-28-05, decision: D-220}
+  - {id: C-28-06, decision: D-220}
+  - {id: C-28-07, decision: D-220}
+  - {id: C-29-01, decision: D-220}
+  - {id: C-29-02, decision: D-220}
+  - {id: C-29-03, decision: D-220}
+  - {id: C-30-01, decision: D-220}
+  - {id: C-30-02, decision: D-220}
+  - {id: C-30-03, decision: D-220}
+  - {id: C-30-04, decision: D-220}
+  - {id: C-30-05, decision: D-220}
+  - {id: C-30-06, decision: D-220}
+  - {id: C-30-07, decision: D-220}
+  - {id: C-30-08, decision: D-220}
+  - {id: C-30-09, decision: D-220}
+  - {id: C-30-10, decision: D-220}
+  - {id: C-30-11, decision: D-220}
+  - {id: C-31-01, decision: D-220}
+  - {id: C-31-02, decision: D-220}
+  - {id: C-31-03, decision: D-220}
+  - {id: C-31-04, decision: D-220}
+  - {id: C-31-05, decision: D-220}
+  - {id: C-31-06, decision: D-220}
+  - {id: C-31-07, decision: D-220}
+  - {id: C-31-08, decision: D-220}
+  - {id: C-31-09, decision: D-220}
+  - {id: C-32-01, decision: D-220}
+  - {id: C-32-02, decision: D-220}
+  - {id: C-32-03, decision: D-220}
+  - {id: C-32-04, decision: D-220}
+  - {id: C-32-05, decision: D-220}
+  - {id: C-32-06, decision: D-220}
+  - {id: C-33-01, decision: D-220}
+  - {id: C-33-02, decision: D-220}
+  - {id: C-33-03, decision: D-220}
+  - {id: C-33-04, decision: D-220}
+  - {id: C-33-05, decision: D-220}
+  - {id: C-33-06, decision: D-220}
+  - {id: C-34-01, decision: D-220}
+  - {id: C-34-02, decision: D-220}
+  - {id: C-34-03, decision: D-220}
+  - {id: C-34-04, decision: D-220}
+  - {id: C-34-05, decision: D-220}
+  - {id: C-35-01, decision: D-220}
+  - {id: C-35-02, decision: D-220}
+  - {id: C-35-03, decision: D-220}
+  - {id: C-35-04, decision: D-220}
+  - {id: C-35-05, decision: D-220}
+  - {id: C-35-06, decision: D-220}
+  - {id: C-35-07, decision: D-220}
+  - {id: C-35-08, decision: D-220}
+  - {id: C-35-09, decision: D-220}
+  - {id: DF-01, decision: D-220}
+  - {id: DF-02, decision: D-220}
+  - {id: DF-03, decision: D-220}
+  - {id: DF-04, decision: D-220}
+  - {id: DF-05, decision: D-220}
+  - {id: DF-06, decision: D-220}
+  - {id: DF-07, decision: D-220}
+  - {id: DF-08, decision: D-220}
+  - {id: DF-09, decision: D-220}
+  - {id: DF-10, decision: D-220}
+  - {id: DF-11, decision: D-220}
+  - {id: DF-12, decision: D-220}
+  - {id: DF-13, decision: D-220}
+  - {id: DF-14, decision: D-220}
+  - {id: DF-15, decision: D-220}
+  - {id: DF-16, decision: D-220}
+  - {id: DF-17, decision: D-220}
+  - {id: DF-18, decision: D-220}
+  - {id: DF-19, decision: D-220}
+  - {id: DF-20, decision: D-220}
+  - {id: DF-21, decision: D-220}
+  - {id: DF-22, decision: D-220}
+  - {id: DF-23, decision: D-220}
+  - {id: DF-24, decision: D-220}
+  - {id: DF-25, decision: D-220}
+  - {id: DF-26, decision: D-220}
+  - {id: DF-27, decision: D-220}
+  - {id: DF-28, decision: D-220}
+  - {id: DF-29, decision: D-220}
+  - {id: DF-30, decision: D-220}
+  - {id: DF-31, decision: D-220}
+  - {id: DF-32, decision: D-220}
+  - {id: DF-33, decision: D-220}
+  - {id: DF-34, decision: D-220}
+  - {id: DF-35, decision: D-220}
+  - {id: DF-36, decision: D-220}
+  - {id: DF-37, decision: D-220}
+  - {id: DF-38, decision: D-220}
+  - {id: DF-39, decision: D-220}
+  - {id: DF-40, decision: D-220}
+  - {id: DF-41, decision: D-220}
+  - {id: DF-42, decision: D-220}
+  - {id: DF-43, decision: D-220}
+  - {id: DF-44, decision: D-220}
+  - {id: DF-45, decision: D-220}
+  - {id: DF-46, decision: D-220}
+  - {id: DF-47, decision: D-220}
+  - {id: DF-48, decision: D-220}
+  - {id: DF-49, decision: D-220}
+  - {id: DF-50, decision: D-220}
+  - {id: DF-51, decision: D-220}
+  - {id: DF-52, decision: D-220}
+  - {id: DF-53, decision: D-220}
+  - {id: DF-54, decision: D-220}
+  - {id: DF-55, decision: D-220}
+  - {id: DF-56, decision: D-220}
+  - {id: DF-57, decision: D-220}
+  - {id: DF-58, decision: D-220}
+  - {id: DF-59, decision: D-220}
+  - {id: DF-60, decision: D-220}
+  - {id: DF-61, decision: D-220}
+  - {id: DF-64, decision: D-220}
+  - {id: DF-65, decision: D-220}
+  - {id: DF-66, decision: D-220}
+  - {id: DF-67, decision: D-220}
+  - {id: DF-68, decision: D-220}
+  - {id: DF-69, decision: D-220}
+  - {id: DF-70, decision: D-220}
+  - {id: DF-71, decision: D-220}
+  - {id: DF-72, decision: D-220}
+  - {id: DF-73, decision: D-220}
+  - {id: DF-74, decision: D-220}
+  - {id: DF-75, decision: D-220}
+  - {id: DF-76, decision: D-220}
+  - {id: DF-77, decision: D-220}
+  - {id: DF-78, decision: D-220}
+  - {id: DF-79, decision: D-220}
+  - {id: DF-80, decision: D-220}
+  - {id: DF-81, decision: D-220}
+  - {id: DF-82, decision: D-220}
+  - {id: DF-83, decision: D-220}
+  - {id: DF-84, decision: D-220}
+  - {id: DF-85, decision: D-220}
+  - {id: DF-86, decision: D-220}
+  - {id: DF-87, decision: D-220}
+  - {id: DF-88, decision: D-220}
+  - {id: FL-01, decision: D-220}
+  - {id: FL-02, decision: D-220}
+  - {id: FL-03, decision: D-220}
+  - {id: FL-04, decision: D-220}
+  - {id: FL-05, decision: D-220}
+  - {id: FL-06, decision: D-220}
+  - {id: FL-07, decision: D-220}
+  - {id: FL-08, decision: D-220}
+  - {id: FL-09, decision: D-220}
+  - {id: FL-11, decision: D-220}
+  - {id: FL-12, decision: D-220}
+  - {id: FL-13, decision: D-220}
+  - {id: FL-14, decision: D-220}
+  - {id: FL-15, decision: D-220}
+  - {id: FL-16, decision: D-220}
+  - {id: FL-17, decision: D-220}
+  - {id: N-01, decision: D-220}
+  - {id: N-02, decision: D-220}
+  - {id: N-03, decision: D-220}
+  - {id: N-04, decision: D-220}
+  - {id: N-05, decision: D-220}
+  - {id: N-06, decision: D-220}
+  - {id: N-07, decision: D-220}
+  - {id: N-08, decision: D-220}
+  - {id: N-09, decision: D-220}
+  - {id: N-10, decision: D-220}
+  - {id: N-11, decision: D-220}
+  - {id: N-12, decision: D-220}
+  - {id: N-13, decision: D-220}
+  - {id: N-14, decision: D-220}
+  - {id: N-15, decision: D-220}
+  - {id: TB-01, decision: D-220}
+  - {id: TB-02, decision: D-220}
+  - {id: TB-03, decision: D-220}
+  - {id: TB-04, decision: D-220}
+  - {id: TB-05, decision: D-220}
+  - {id: TB-06, decision: D-220}
+  - {id: TB-07, decision: D-220}
+  - {id: TB-08, decision: D-220}
+  - {id: TB-09, decision: D-220}
+  - {id: TB-10, decision: D-220}
+  - {id: TB-11, decision: D-220}
+  - {id: TB-12, decision: D-220}
+  - {id: TB-13, decision: D-220}
+  - {id: TB-14, decision: D-220}
+  - {id: TB-15, decision: D-220}
+  - {id: TB-16, decision: D-220}
+  - {id: TB-17, decision: D-220}
+  - {id: TB-18, decision: D-220}
+  - {id: TB-19, decision: D-220}
+  - {id: TB-20, decision: D-220}
+  - {id: TB-21, decision: D-220}
+  - {id: TB-22, decision: D-220}
+  - {id: TB-23, decision: D-220}
+  - {id: TB-24, decision: D-220}
+  - {id: TB-25, decision: D-220}
+  - {id: TB-26, decision: D-220}
+  - {id: TB-27, decision: D-220}
+  - {id: TB-28, decision: D-220}
+  - {id: TB-29, decision: D-220}
+  - {id: TB-30, decision: D-220}
+  - {id: TB-31, decision: D-220}
+  - {id: TB-32, decision: D-220}
+  - {id: TB-33, decision: D-220}
+  - {id: TB-34, decision: D-220}
+  - {id: TB-35, decision: D-220}
+  - {id: TB-36, decision: D-220}
+  - {id: TB-37, decision: D-220}
+  - {id: TB-38, decision: D-220}
+  - {id: TB-39, decision: D-220}
 ```
 
 ## Regroupements effectués

@@ -44,8 +44,15 @@ jobs:
 
       - name: Check every model
         shell: bash
-        working-directory: docs/system-design
         run: |
+          shopt -s nullglob
+          models=(docs/system-design/*.tla)
+          if [ ${#models[@]} -eq 0 ]; then
+            echo "No TLA+ model in docs/system-design/: nothing to check."
+            echo "No TLA+ model in docs/system-design/." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          cd docs/system-design
           status=0
           for tla in *.tla; do
             model="${tla%.tla}"
