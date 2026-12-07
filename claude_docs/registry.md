@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 817, exported 2026-12-07 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 821, exported 2026-12-07 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -800,15 +800,15 @@ features:
       - 'cercle vert : une story en cours pas encore vue (D-078, D-081)'
       - 'cercle gris : toutes vues'
       - 'sans cercle ni rond dans la rangée : aucune story en cours (D-079)'
-      - '« vue » enregistrée à la fermeture, renvoyée sans message tant que le serveur ne l''a pas (D-078)'
-      - 'fin : 24 h après la publication, une tâche de fond la passe à Finie et l''efface du serveur, images et « vue par » (D-079, D-110, FL-13)'
+      - '« vue » enregistrée à la fermeture (D-078)'
+      - 'fin : 24 h après la publication, la story disparaît du téléphone, images et « vue par » (D-079, D-234)'
+      - 'fin atteinte pendant la lecture sur P-10 : la story est lue jusqu''au bout, puis n''est plus proposée (D-234)'
       - barres de progression
       - 'chargement : anneau blanc centré'
       - 'erreur : « La story n’a pas pu être chargée. » avec « Réessayer »'
     questions_ouvertes:
       - 'Voir sa propre story, et qui l''a vue : « Ta story » ouvre toujours la création (F-026.a)'
       - Ordre des ronds de la rangée de P-08 (non vues d'abord ?)
-      - 'Une story en cours de lecture sur P-10 quand sa fin arrive (FL-13) : la lecture va-t-elle jusqu''au bout ?'
 ```
 
 ```yaml
@@ -2854,6 +2854,12 @@ decisions:
     choix: 'Au lancement, l''appli est en français, anglais, allemand, espagnol et chinois simplifié. Elle prend la langue du téléphone, et l''anglais quand celle-ci n''est pas l''une des cinq ; l''appli n''a pas de réglage de langue. Tout le texte de l''interface est traduit ; le charabia (D-083, D-098, D-118), celui des bots compris (D-222), reste du charabia dans toutes les langues. Les docs et le design restent en français, la langue de référence : les quatre autres langues n''existent que dans les fichiers de traduction du code. Le design ne change pas.'
     raison: 'Choix du propriétaire, le 2026-12-07 : la langue du téléphone ne demande aucun écran de plus, et le charabia n''a rien à traduire.'
     impacte: [D-083, D-098, D-118, D-222]
+
+  - id: D-234
+    sujet: 'Stories : vue et fin sur le téléphone'
+    choix: 'Remplace la part serveur de D-078 et D-110, en suivant D-220. La « vue » d''une story est enregistrée sur le téléphone à la fermeture de P-10 (D-078). 24 h après sa publication (D-079), la story disparaît du téléphone, images et « vue par ». Une story en cours de lecture sur P-10 quand sa fin arrive est lue jusqu''au bout, puis n''est plus proposée. Cela clôt la question ouverte de F-036. Le design ne change pas.'
+    raison: 'Choix du propriétaire : le jeu est hors ligne (D-220) ; le joueur finit de regarder la story tranquillement, sans coupure.'
+    impacte: [F-036, E-12, D-078, D-110]
 
 ids_retires:
   - {id: F-013, decision: D-002}
