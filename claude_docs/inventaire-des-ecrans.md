@@ -1,9 +1,9 @@
-<!-- Source: https://claude.ai/artifact/JrVRgnJKXnwGC28FuPVUwz, tab "Tab 1", rev 219, exported 2026-12-07 -->
+<!-- Source: https://claude.ai/artifact/JrVRgnJKXnwGC28FuPVUwz, tab "Tab 1", rev 222, exported 2026-12-07 -->
 # Fake scrolling — inventaire des écrans
 
 Nov 15, 2026 · @Jp
 
-Le design compte 28 écrans, de P-03 à P-32, plus 37 états de page dessinés à part (D-040, D-041). Ils suivent l'ordre du parcours : Accueil, Messages, Nouveau post, Recherche, Profil. Les panneaux de la création d'un post, ajoutés ensuite, sont à la fin (P-24 à P-26), suivis de la création du profil (P-27), premier écran au premier lancement (D-225), du panneau Amis proches (P-28), du post ouvert depuis Messages (P-30), du panneau Retirer ou bloquer (P-31) et de la page Comptes bloqués (P-32). P-01, P-02, P-22, P-29, P-33, P-34 et P-35 sont retirés (D-220, D-225, D-228).
+Le design compte 29 écrans, de P-03 à P-36, plus 41 états de page dessinés à part (D-040, D-041). Ils suivent l'ordre du parcours : Accueil, Messages, Nouveau post, Recherche, Profil. Les panneaux de la création d'un post, ajoutés ensuite, sont à la fin (P-24 à P-26), suivis de la création du profil (P-27), premier écran au premier lancement (D-225), du panneau Amis proches (P-28), du post ouvert depuis Messages (P-30), du panneau Retirer ou bloquer (P-31), de la page Comptes bloqués (P-32) et de la page Débloquer le jeu (P-36), qui couvre l'appli après 30 min de jeu gratuit (D-253). P-01, P-02, P-22, P-29, P-33, P-34 et P-35 sont retirés (D-220, D-225, D-228).
 
 - **Écran** : toute vue distincte, y compris un panneau qui se superpose à une autre page (notifications, commentaires, options…).
 - **Pas de regroupement** : un même élément présent sur plusieurs pages (menu du bas, grisage) est relisté sur chacune.
@@ -415,9 +415,10 @@ Panneau qui glisse depuis la gauche et couvre la moitié de l'écran du Profil.
 
 | Élément | Description | Données | États visibles |
 | --- | --- | --- | --- |
-| Voir les options | Titre « Options » et deux lignes icône + texte | Aucune | Entrée en glissant depuis la gauche ; le reste de l'écran s'assombrit |
+| Voir les options | Titre « Options » et trois lignes icône + texte | Aucune | Entrée en glissant depuis la gauche ; le reste de l'écran s'assombrit |
 | Gérer son compte | Ligne « Gérer mon compte », ouvre P-21 | Aucune | — |
 | Régler l'interface | Ligne « Interface de l'appli », ouvre P-23 | Aucune | — |
+| Débloquer le jeu | Ligne « Débloquer le jeu complet » avec un cadenas, sous les deux autres ; ouvre P-36 avec sa croix (D-253, D-260) | Déblocage du jeu | Affichée tant que le jeu n'est pas débloqué ; aucun temps restant affiché |
 | Fermer les options | Tap sur la partie assombrie | Aucune | Sortie en glissant vers la gauche |
 | Voir l'app se griser | Toute la page perd 10 % de couleur par cycle | Cycles écoulés | De couleur à noir et blanc |
 
@@ -563,3 +564,24 @@ Les comptes qu'on a bloqués, ouverts depuis « Comptes bloqués » de Mon compt
 | P-32.a | Comptes bloqués : chargement | Anneau centré sous le titre | `Etat-P32-chargement.dc.html` |
 | P-32.b | Aucun compte bloqué | « Aucun compte bloqué » · « Tu peux bloquer un compte depuis une conversation ou depuis « Ajouter un ami ». » | `Etat-P32-vide.dc.html` |
 | P-32.c | Comptes bloqués : erreur | « La liste n’a pas pu être chargée. » avec « Réessayer » | `Etat-P32-erreur.dc.html` |
+
+## P-36 Débloquer le jeu
+
+Page qui couvre toute l'appli, sans menu du bas, pour acheter une fois le jeu complet à 2,99 € (D-253). Elle s'ouvre seule après 30 min de jeu gratuit, sans flèche retour ni croix, ou plus tôt depuis la ligne « Débloquer le jeu complet » du panneau Options (P-20), avec une croix. Jamais grisée (D-259). Dans le design, c'est l'artboard `Debloquer.dc.html`, à droite du Profil ; son réglage « Entrée » montre l'un ou l'autre cas.
+
+| Élément | Description | Données | États visibles |
+| --- | --- | --- | --- |
+| Fermer la page | Croix en haut à droite, ramène au Profil ; sur Android, le geste retour fait de même (D-259) | Aucune | Seulement ouverte depuis P-20 ; à la fin du temps gratuit, pas de croix et le geste retour d'Android quitte l'appli |
+| Lire pourquoi la page s'ouvre | « Tes 30 minutes gratuites sont passées. » au-dessus du titre (D-259) | Temps de jeu gratuit passé | Seulement à la fin du temps gratuit |
+| Lire l'offre | Icône de l'appli, titre « Débloque le jeu complet », « Un seul achat, pour toujours. Rien n’est perdu : tu reprends là où tu en étais. », puis trois points cochés : « Tout le jeu, sans limite de temps », « Rien d’autre à acheter, jamais », « Tes amis, tes posts et tes messages restent là » | Texte fixe | — |
+| Acheter le jeu | Bouton vert « Débloquer pour 2,99 € », puis « Paiement unique, par le store de ton téléphone. » ; ouvre la fenêtre d'achat du store | Déblocage du jeu, selon le store | Achat en cours (P-36.a) ; échec (P-36.b) ; paiement en attente (P-36.c) ; achat annulé dans la fenêtre du store : rien ne change ; réussi : P-36 se ferme et le jeu reprend |
+| Restaurer l'achat | Lien vert « Restaurer l’achat » sous le bouton (F-084) | Déblocage déjà payé avec le même compte du store | « Restauration en cours… » (P-36.a) ; aucun achat (P-36.d) ; échec (P-36.b) ; achat trouvé : P-36 se ferme |
+
+**États dessinés à part**
+
+| État | Nom | Ce qu'il montre | Artboard |
+| --- | --- | --- | --- |
+| P-36.a | Achat en cours | Bouton gris avec un anneau et « Achat en cours… » ; lien « Restaurer l’achat » grisé (pour une restauration : « Restauration en cours… ») | `Etat-P36-achat-en-cours.dc.html` |
+| P-36.b | Achat échoué | « Le store n’a pas répondu. Vérifie ta connexion, puis réessaie. » en rouge au-dessus du bouton, qui devient « Réessayer » | `Etat-P36-achat-echoue.dc.html` |
+| P-36.c | Paiement en attente | À la place du bouton : « Paiement en attente. Le jeu se débloquera dès que le store l’aura confirmé. » | `Etat-P36-paiement-en-attente.dc.html` |
+| P-36.d | Aucun achat à restaurer | « Aucun achat à restaurer avec le compte du store de ce téléphone. » au-dessus du bouton d'achat | `Etat-P36-aucun-achat.dc.html` |

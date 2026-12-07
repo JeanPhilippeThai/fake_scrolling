@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Débloquer le jeu — aucun achat à restaurer</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1F6B4A}a:hover{color:#174F37}
+button:focus-visible,a:focus-visible{outline:2px solid #2F4F9E;outline-offset:2px}
+@keyframes fs-spin{to{transform:rotate(360deg)}}
+.fs-spin{animation:fs-spin 0.9s linear infinite}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; background: #FFFFFF; color: #1C1C1C; font-family: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif; overflow: hidden; position: relative">
+
+  <div style="flex: 1; display: flex; flex-direction: column; gap: 14px; padding: 64px 24px 32px">
+    <div aria-hidden="true" style="width: 72px; height: 72px; border-radius: 18px; background: #111111; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18)">
+      <span style="font-family: 'Bricolage Grotesque', 'Helvetica Neue', Arial, sans-serif; font-weight: 800; font-size: 46px; line-height: 1; color: #FFFFFF; margin-top: -3px">F</span>
+    </div>
+    <p style="margin: 6px 0 0; font-size: 14px; font-weight: 600; color: #5E5E5B">Tes 30 minutes gratuites sont passées.</p>
+    <h1 style="margin: 0; font-family: 'Bricolage Grotesque', 'Helvetica Neue', Arial, sans-serif; font-weight: 800; font-size: 30px; line-height: 1.1; letter-spacing: -0.02em">Débloque le jeu complet</h1>
+    <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #5E5E5B">Un seul achat, pour toujours. Rien n’est perdu : tu reprends là où tu en étais.</p>
+    <ul style="margin: 6px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 15px; line-height: 1.4">
+      <li style="display: flex; align-items: flex-start; gap: 10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F6B4A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Tout le jeu, sans limite de temps</li>
+      <li style="display: flex; align-items: flex-start; gap: 10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F6B4A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Rien d’autre à acheter, jamais</li>
+      <li style="display: flex; align-items: flex-start; gap: 10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F6B4A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Tes amis, tes posts et tes messages restent là</li>
+    </ul>
+    <div style="flex: 1"></div>
+    <p role="status" style="margin: 0; display: flex; align-items: flex-start; gap: 8px; padding: 12px 14px; border-radius: 12px; background: #F5F5F4; font-size: 14px; line-height: 1.45; color: #1C1C1C">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5E5E5B" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 1px"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+      Aucun achat à restaurer avec le compte du store de ce téléphone.
+    </p>
+    <button type="button" style="min-height: 52px; border: 0; border-radius: 12px; background: #1F6B4A; color: #FFFFFF; font: 600 16px 'IBM Plex Sans', sans-serif; cursor: pointer">Débloquer pour 2,99 €</button>
+    <p style="margin: 0; text-align: center; font-size: 12px; line-height: 1.5; color: #5E5E5B">Paiement unique, par le store de ton téléphone.</p>
+    <button type="button" style="align-self: center; min-height: 44px; padding: 0 12px; border: 0; background: transparent; color: #1F6B4A; font: 600 15px 'IBM Plex Sans', sans-serif; cursor: pointer">Restaurer l’achat</button>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

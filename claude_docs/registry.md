@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 927, exported 2026-12-07 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 933, exported 2026-12-07 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -1303,18 +1303,16 @@ features:
     operations: [lecture, écriture]
     etats_ui:
       - 'ligne « Débloquer le jeu complet » de P-20, tant que le jeu n''est pas débloqué ; aucun temps restant affiché'
-      - 'fin du temps gratuit : P-36 s''ouvre par-dessus la page en cours, sans flèche retour ni croix ; rien n''est perdu'
-      - 'ouverte depuis P-20 : P-36 a une croix qui la ferme'
-      - 'achat en cours (P-36.a) : la fenêtre du store est ouverte ou sa réponse attendue'
+      - 'page : icône de l''appli, « Débloque le jeu complet », « Un seul achat, pour toujours. Rien n’est perdu : tu reprends là où tu en étais. », trois points cochés (« Tout le jeu, sans limite de temps », « Rien d’autre à acheter, jamais », « Tes amis, tes posts et tes messages restent là »), bouton vert « Débloquer pour 2,99 € », « Paiement unique, par le store de ton téléphone. » et le lien « Restaurer l’achat » (F-084) ; jamais grisée (D-259)'
+      - 'fin du temps gratuit : P-36 s''ouvre par-dessus la page en cours, sans flèche retour ni croix, avec « Tes 30 minutes gratuites sont passées. » au-dessus du titre ; rien n''est perdu ; sur Android, le geste retour quitte l''appli (D-259)'
+      - 'ouverte depuis P-20 : P-36 a une croix en haut à droite qui la ferme et ramène au Profil, et pas la phrase du temps gratuit ; sur Android, le geste retour fait comme la croix (D-200, D-259)'
+      - 'achat en cours (P-36.a) : la fenêtre du store est ouverte ou sa réponse attendue ; le bouton, gris, montre un anneau et « Achat en cours… »'
       - 'achat annulé dans la fenêtre du store : P-36 reste telle quelle, aucun message'
-      - 'échec (P-36.b) : message avec « Réessayer », par exemple sans réseau'
-      - 'paiement en attente (P-36.c) : le store n''a pas encore confirmé le paiement ; le jeu se débloque dès qu''il le confirme'
+      - 'échec (P-36.b) : « Le store n’a pas répondu. Vérifie ta connexion, puis réessaie. » au-dessus du bouton, qui devient « Réessayer », par exemple sans réseau'
+      - 'paiement en attente (P-36.c) : le store n''a pas encore confirmé le paiement ; à la place du bouton, « Paiement en attente. Le jeu se débloquera dès que le store l’aura confirmé. » ; le jeu se débloque dès qu''il le confirme'
+      - 'partage familial de l''App Store : un déblocage acheté vaut pour la famille, rien à dessiner (D-259)'
       - 'jeu débloqué : P-36 se ferme et la ligne de P-20 disparaît'
-    questions_ouvertes:
-      - 'Les textes de P-36 et de ses états, à écrire en la dessinant.'
-      - 'P-36 se grise-t-elle (F-024) ? Recommandation : non, comme P-27.'
-      - 'Le partage familial de l''App Store vaut-il pour le déblocage ? Recommandation : oui, rien à dessiner.'
-    design_a_mettre_a_jour: true
+    questions_ouvertes: []
 
   - id: F-084
     nom: Restaurer l'achat
@@ -1326,12 +1324,11 @@ features:
     entites: [E-19]
     operations: [lecture, écriture]
     etats_ui:
-      - 'restauration en cours (P-36.a)'
+      - 'restauration en cours (P-36.a) : le bouton, gris, montre un anneau et « Restauration en cours… »'
       - 'achat trouvé : le jeu se débloque et P-36 se ferme'
-      - 'aucun achat (P-36.d) : message sur P-36, qui reste ouverte'
-      - 'échec (P-36.b) : message avec « Réessayer »'
+      - 'aucun achat (P-36.d) : « Aucun achat à restaurer avec le compte du store de ce téléphone. » au-dessus du bouton d''achat ; P-36 reste ouverte'
+      - 'échec (P-36.b) : le même message que pour l''achat, et « Réessayer » relance la restauration'
     questions_ouvertes: []
-    design_a_mettre_a_jour: true
 
 ```
 
@@ -2949,6 +2946,18 @@ decisions:
     choix: 'Règle la première question de F-043 et précise D-221. Sur « Ajouter un ami » (P-11), les mêmes lettres donnent toujours les mêmes comptes fictifs. Ceux à qui le joueur a demandé d''être ami s''affichent « Demandé », ceux qui ont accepté « Ami » : un ami revient donc dans les résultats. Le design ne change pas.'
     raison: 'Choix du propriétaire, le 2026-12-07.'
     impacte: [D-221, F-043, E-01, E-09, P-11]
+
+  - id: D-259
+    sujet: 'P-36 : fin du temps gratuit, grisage, partage familial et geste retour'
+    choix: 'Règle les questions de F-083 et précise D-253 et D-200. Quand P-36 couvre l''appli à la fin du temps gratuit, « Tes 30 minutes gratuites sont passées. » s''affiche au-dessus du titre ; ouverte depuis P-20, P-36 n''a pas cette phrase. P-36 ne se grise jamais (F-024), comme P-27. Un déblocage acheté sur l''App Store vaut pour tout le partage familial : rien à dessiner, « Restaurer l''achat » (F-084) le retrouve. Sur Android, quand P-36 couvre l''appli, le geste ou le bouton retour quitte l''appli, comme sur le fil, et P-36 revient à la prochaine ouverture ; ouverte depuis P-20, il fait comme la croix.'
+    raison: 'Choix du propriétaire, le 2026-12-07 : le joueur sait pourquoi la page s''ouvre, le bouton d''achat reste lisible, une famille ne paie qu''une fois, et le geste retour n''ouvre aucun chemin autour de l''achat.'
+    impacte: [F-083, F-084, F-024, P-36, D-200, D-253]
+
+  - id: D-260
+    sujet: 'Prompt 9 : P-36 et la ligne de P-20 dessinées'
+    choix: 'Le design montre D-253 et D-259. Le panneau Options (P-20, Profile.dc.html) a une troisième ligne, « Débloquer le jeu complet », qui ouvre P-36 avec sa croix. P-36 « Débloquer le jeu » est l''artboard Debloquer.dc.html, à droite du Profil : icône de l''appli, titre « Débloque le jeu complet », trois points cochés, bouton vert « Débloquer pour 2,99 € » et lien « Restaurer l''achat ». Ses états P-36.a à P-36.d sont dessinés à part (Etat-P36-*.dc.html), dans le cas où P-36 couvre l''appli. Aucun nouvel ID. F-083 et F-084 ne portent plus design_a_mettre_a_jour.'
+    raison: 'Le design correspond au registre (prompt 9).'
+    impacte: [F-083, F-084, P-20, P-36, P-36.a, P-36.b, P-36.c, P-36.d]
 
 ids_retires:
   - {id: F-013, decision: D-002}
