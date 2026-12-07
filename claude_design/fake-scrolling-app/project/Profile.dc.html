@@ -167,10 +167,6 @@ button:focus-visible,a:focus-visible{outline:2px solid #2F4F9E;outline-offset:2p
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg>
           Gérer mon compte
         </button>
-        <button type="button" onClick="{{goPremium}}" style="display: flex; flex-direction: row; align-items: center; gap: 10px; width: 100%; min-height: 56px; padding: 0 14px; border: 0; border-bottom: 1px solid #ECECEA; background: transparent; color: #1C1C1C; font: 500 15px/1.3 'IBM Plex Sans', sans-serif; text-align: left; cursor: pointer">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"></path></svg>
-          Premium
-        </button>
         <button type="button" onClick="{{goInterface}}" style="display: flex; flex-direction: row; align-items: center; gap: 10px; width: 100%; min-height: 56px; padding: 0 14px; border: 0; border-bottom: 1px solid #ECECEA; background: transparent; color: #1C1C1C; font: 500 15px/1.3 'IBM Plex Sans', sans-serif; text-align: left; cursor: pointer">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"></rect><path d="M9 7h6M8 17h8"></path></svg>
           Interface de l’appli
@@ -187,9 +183,8 @@ button:focus-visible,a:focus-visible{outline:2px solid #2F4F9E;outline-offset:2p
             <h2 style="margin: 0; font-size: 18px; font-weight: 600">Mon compte</h2>
           </header>
       <div style="flex: 1; display: flex; flex-direction: column; gap: 16px; padding: 20px 16px">
-        <sc-if value="{{notDeleted}}" hint-placeholder-val="{{ true }}">
           <div style="display: flex; flex-direction: column; gap: 4px">
-            <span style="font-size: 13px; color: #5E5E5B">Compte</span>
+            <span style="font-size: 13px; color: #5E5E5B">Identifiant</span>
             <span style="font: 500 16px 'IBM Plex Mono', monospace">@moi.ici</span>
           </div>
           <button type="button" onClick="{{goBlocked}}" style="display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 14px; border-radius: 12px; border: 1px solid #DEDEDA; background: #FFFFFF; color: #1C1C1C; font: 600 16px 'IBM Plex Sans', sans-serif; text-align: left; cursor: pointer">
@@ -198,31 +193,15 @@ button:focus-visible,a:focus-visible{outline:2px solid #2F4F9E;outline-offset:2p
             <span style="font: 500 14px 'IBM Plex Mono', monospace; color: #5E5E5B">{{blockedCount}}</span>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5E5E5B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
           </button>
-          <button type="button" onClick="{{goKeys}}" style="display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 14px; border-radius: 12px; border: 1px solid #DEDEDA; background: #FFFFFF; color: #1C1C1C; font: 600 16px 'IBM Plex Sans', sans-serif; text-align: left; cursor: pointer">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"></circle><path d="M10.8 12.2L20 3M16 7l3 3M13.5 9.5l2 2"></path></svg>
-            <span style="flex: 1">Clés d’accès</span>
-            <span style="font: 500 14px 'IBM Plex Mono', monospace; color: #5E5E5B">{{keysCount}}</span>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5E5E5B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
-          </button>
-          <a href="Login.dc.html" style="display: flex; align-items: center; justify-content: center; min-height: 52px; border-radius: 12px; border: 1px solid #DEDEDA; background: #FFFFFF; color: #1C1C1C; text-decoration: none; font: 600 16px 'IBM Plex Sans', sans-serif">Se déconnecter</a>
-          <a href="Login.dc.html" style="display: flex; align-items: center; justify-content: center; min-height: 52px; border-radius: 12px; border: 1px solid #DEDEDA; background: #FFFFFF; color: #1C1C1C; text-decoration: none; font: 600 16px 'IBM Plex Sans', sans-serif">Déconnecter tous les appareils</a>
-          <button type="button" onClick="{{askDelete}}" style="min-height: 52px; border-radius: 12px; border: 1px solid #B42318; background: #FFFFFF; color: #B42318; font: 600 16px 'IBM Plex Sans', sans-serif; cursor: pointer">Supprimer mon compte</button>
-        </sc-if>
-        <sc-if value="{{deleted}}" hint-placeholder-val="{{ false }}">
-          <div role="status" style="display: flex; flex-direction: column; gap: 10px; padding-top: 40px; text-align: center; align-items: center">
-            <h3 style="margin: 0; font-family: 'Bricolage Grotesque', 'Helvetica Neue', Arial, sans-serif; font-weight: 800; font-size: 26px">Compte supprimé</h3>
-            <p style="margin: 0; font-size: 15px; color: #5E5E5B">Merci d’être passé·e.</p>
-            <button type="button" onClick="{{undoDelete}}" style="min-height: 44px; padding: 0 16px; border: 0; background: transparent; color: #1F6B4A; font: 600 15px 'IBM Plex Sans', sans-serif; text-decoration: underline; cursor: pointer">Recommencer la démo</button>
-            <a href="Login.dc.html" data-fs-after-delete="" aria-hidden="true" style="display: none"></a>
-          </div>
-        </sc-if>
+          <button type="button" onClick="{{askDelete}}" style="min-height: 52px; border-radius: 12px; border: 1px solid #B42318; background: #FFFFFF; color: #B42318; font: 600 16px 'IBM Plex Sans', sans-serif; cursor: pointer">Effacer mes données</button>
+          <a href="Inscription.dc.html" data-fs-after-delete="" aria-hidden="true" tabindex="-1" style="display: none"></a>
       </div>
       <sc-if value="{{confirmOn}}" hint-placeholder-val="{{ false }}">
         <div style="position: absolute; inset: 0; background: rgba(28, 28, 28, 0.5); display: flex; align-items: center; justify-content: center; padding: 24px">
           <div role="alertdialog" aria-modal="true" aria-labelledby="del-title" aria-describedby="del-desc" style="width: 100%; box-sizing: border-box; background: #FFFFFF; border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 12px">
-            <h3 id="del-title" style="margin: 0; font-size: 19px; font-weight: 600">Supprimer ton compte ?</h3>
-            <p id="del-desc" style="margin: 0; font-size: 15px; line-height: 1.5; color: #5E5E5B">Tes posts, tes messages et tes amis seront effacés. C’est définitif.</p>
-            <button type="button" onClick="{{confirmDelete}}" style="min-height: 48px; border: 0; border-radius: 12px; background: #B42318; color: #FFFFFF; font: 600 16px 'IBM Plex Sans', sans-serif; cursor: pointer">Supprimer définitivement</button>
+            <h3 id="del-title" style="margin: 0; font-size: 19px; font-weight: 600">Tout effacer ?</h3>
+            <p id="del-desc" style="margin: 0; font-size: 15px; line-height: 1.5; color: #5E5E5B">Ton profil, tes posts, tes amis, tes messages et tes réglages seront effacés de ce téléphone. Tu recommenceras une nouvelle partie.</p>
+            <button type="button" onClick="{{confirmDelete}}" style="min-height: 48px; border: 0; border-radius: 12px; background: #B42318; color: #FFFFFF; font: 600 16px 'IBM Plex Sans', sans-serif; cursor: pointer">Tout effacer</button>
             <button type="button" onClick="{{cancelDelete}}" style="min-height: 48px; border: 1px solid #DEDEDA; border-radius: 12px; background: #FFFFFF; color: #1C1C1C; font: 600 16px 'IBM Plex Sans', sans-serif; cursor: pointer">Annuler</button>
           </div>
         </div>
@@ -258,120 +237,6 @@ button:focus-visible,a:focus-visible{outline:2px solid #2F4F9E;outline-offset:2p
           <div style="display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 80px 32px 0; text-align: center">
             <h3 style="margin: 0; font-size: 17px; font-weight: 600">Aucun compte bloqué</h3>
             <p style="margin: 0; font-size: 15px; line-height: 1.45; color: #5E5E5B">Tu peux bloquer un compte depuis une conversation ou depuis « Ajouter un ami ».</p>
-          </div>
-        </sc-if>
-      </div>
-    </div>
-  </sc-if>
-
-  <sc-if value="{{onKeys}}" hint-placeholder-val="{{ false }}">
-    <div style="position: absolute; inset: 0; background: #FFFFFF; display: flex; flex-direction: column">
-      <header style="display: flex; align-items: center; gap: 4px; padding: 10px 8px 10px 4px; border-bottom: 1px solid #ECECEA">
-        <button type="button" onClick="{{goAccount}}" aria-label="Retour" style="width: 44px; height: 44px; padding: 0; border: 0; background: transparent; color: #1C1C1C; display: flex; align-items: center; justify-content: center; cursor: pointer">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
-        </button>
-        <h2 style="margin: 0; font-size: 18px; font-weight: 600">Clés d’accès</h2>
-      </header>
-      <div style="flex: 1; min-height: 0; overflow-y: auto; padding-top: 6px; position: relative">
-        <sc-if value="{{keysAny}}" hint-placeholder-val="{{ true }}">
-          <p style="margin: 0; padding: 6px 16px 10px; font-size: 14px; line-height: 1.45; color: #5E5E5B">Chaque clé ouvre ton compte avec ton visage, ton empreinte ou le code du téléphone. Retire celle d’un téléphone perdu : les autres restent.</p>
-        </sc-if>
-        <sc-for list="{{keysList}}" as="k" hint-placeholder-count="2">
-          <div style="display: flex; align-items: center; gap: 12px; min-height: 68px; padding: 8px 16px">
-            <span aria-hidden="true" style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 12px; background: #E6F0EB; color: #1F6B4A; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"></circle><path d="M10.8 12.2L20 3M16 7l3 3M13.5 9.5l2 2"></path></svg></span>
-            <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
-              <span style="font-size: 15px; font-weight: 600; line-height: 1.3">{{k.manager}}</span>
-              <span style="font-size: 14px; color: #5E5E5B">Créée le {{k.date}}</span>
-            </span>
-            <button type="button" onClick="{{k.ask}}" aria-label="Retirer la clé {{k.manager}}" style="min-height: 36px; padding: 0 16px; border-radius: 10px; border: 1px solid #DEDEDA; background: #FFFFFF; color: #1C1C1C; font: 600 14px 'IBM Plex Sans', sans-serif; cursor: pointer">Retirer</button>
-          </div>
-        </sc-for>
-        <sc-if value="{{keysNone}}" hint-placeholder-val="{{ false }}">
-          <div style="display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 80px 32px 0; text-align: center">
-            <h3 style="margin: 0; font-size: 17px; font-weight: 600">Aucune clé d’accès</h3>
-            <p style="margin: 0; font-size: 15px; line-height: 1.45; color: #5E5E5B">Avec une clé, ton visage, ton empreinte ou le code du téléphone suffit pour te connecter.</p>
-          </div>
-        </sc-if>
-        <sc-if value="{{keyToast}}" hint-placeholder-val="{{ false }}">
-          <p role="status" style="position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); margin: 0; width: max-content; max-width: 330px; padding: 10px 16px; border-radius: 999px; background: #1C1C1C; color: #FFFFFF; font-size: 14px; text-align: center; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25)">Clé d’accès créée.</p>
-        </sc-if>
-      </div>
-      <div style="display: flex; flex-direction: column; gap: 10px; padding: 12px 16px 28px; border-top: 1px solid #ECECEA">
-        <sc-if value="{{keyIdle}}" hint-placeholder-val="{{ true }}">
-          <button type="button" onClick="{{createKey}}" style="display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; border: 0; border-radius: 12px; font: 600 16px 'IBM Plex Sans', sans-serif; background: #1F6B4A; color: #FFFFFF; cursor: pointer">Créer une clé d’accès</button>
-        </sc-if>
-        <sc-if value="{{keyCreating}}" hint-placeholder-val="{{ false }}">
-          <button type="button" disabled style="display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; border: 0; border-radius: 12px; font: 600 16px 'IBM Plex Sans', sans-serif; background: #1F6B4A; color: #FFFFFF">
-            <span role="status" aria-label="Création en cours" class="fs-spin" style="width: 18px; height: 18px; box-sizing: border-box; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.4); border-top-color: #FFFFFF"></span>
-            Création de la clé…
-          </button>
-        </sc-if>
-        <sc-if value="{{keyExists}}" hint-placeholder-val="{{ false }}">
-          <p role="status" style="margin: 0; display: flex; align-items: flex-start; gap: 6px; font-size: 14px; line-height: 1.4; color: #5E5E5B">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 1px"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5.5M12 7.5v.1"></path></svg>
-            Ce téléphone a déjà une clé d’accès pour ton compte.
-          </p>
-        </sc-if>
-      </div>
-      <sc-if value="{{keyConfirmOn}}" hint-placeholder-val="{{ false }}">
-        <div style="position: absolute; inset: 0; background: rgba(28, 28, 28, 0.5); display: flex; align-items: center; justify-content: center; padding: 24px">
-          <div role="alertdialog" aria-modal="true" aria-labelledby="key-del-title" aria-describedby="key-del-desc" style="width: 100%; box-sizing: border-box; background: #FFFFFF; border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 12px">
-            <h3 id="key-del-title" style="margin: 0; font-size: 19px; font-weight: 600">Retirer cette clé ?</h3>
-            <p id="key-del-desc" style="margin: 0; font-size: 15px; line-height: 1.5; color: #5E5E5B">La clé « {{keyConfirmName}} » n’ouvrira plus ton compte. Tu pourras toujours te connecter avec un code reçu par e-mail.</p>
-            <button type="button" onClick="{{confirmKey}}" style="min-height: 48px; border: 0; border-radius: 12px; background: #B42318; color: #FFFFFF; font: 600 16px 'IBM Plex Sans', sans-serif; cursor: pointer">Retirer</button>
-            <button type="button" onClick="{{cancelKey}}" style="min-height: 48px; border: 1px solid #DEDEDA; border-radius: 12px; background: #FFFFFF; color: #1C1C1C; font: 600 16px 'IBM Plex Sans', sans-serif; cursor: pointer">Annuler</button>
-          </div>
-        </div>
-      </sc-if>
-    </div>
-  </sc-if>
-
-  <sc-if value="{{onPremium}}" hint-placeholder-val="{{ false }}">
-    <div style="position: absolute; inset: 0; background: #F7F6F3; display: flex; flex-direction: column">
-      <header style="display: flex; align-items: center; padding: 10px 8px 0 4px">
-        <button type="button" onClick="{{backToOptions}}" aria-label="Retour" style="width: 44px; height: 44px; padding: 0; border: 0; background: transparent; color: #1C1C1C; display: flex; align-items: center; justify-content: center; cursor: pointer">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
-        </button>
-      </header>
-      <div style="flex: 1; overflow-y: auto; display: flex; flex-direction: column; align-items: center; padding: 4px 28px 32px">
-        <div aria-hidden="true" style="width: 56px; height: 56px; border-radius: 14px; background: {{iconBg}}; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14)">
-          <span style="font-family: 'Bricolage Grotesque', 'Helvetica Neue', Arial, sans-serif; font-weight: 800; font-size: 36px; line-height: 1; color: #FFFFFF; margin-top: -2px">F</span>
-        </div>
-        <span style="margin-top: 18px; font: 500 12px 'IBM Plex Mono', monospace; letter-spacing: 0.14em; text-transform: uppercase; color: #5E5E5B">Premium</span>
-        <h2 style="margin: 6px 0 0; text-align: center; font-family: 'Bricolage Grotesque', 'Helvetica Neue', Arial, sans-serif; font-weight: 800; font-size: 30px; line-height: 1.1; letter-spacing: -0.02em">Soutenir fake scrolling</h2>
-
-        <div role="img" aria-label="{{usageLabel}} passées dans l’appli, {{usagePct}} % d’une heure" style="position: relative; width: 216px; height: 216px; margin-top: 30px">
-          <svg width="216" height="216" viewBox="0 0 216 216" aria-hidden="true" style="transform: rotate(-90deg)">
-            <circle cx="108" cy="108" r="96" fill="none" stroke="#E6E4DF" stroke-width="6"></circle>
-            <circle cx="108" cy="108" r="96" fill="none" stroke="#1C1C1C" stroke-width="6" stroke-linecap="round" stroke-dasharray="603.19" stroke-dashoffset="{{ringOffset}}" style="transition: stroke-dashoffset 1s ease"></circle>
-          </svg>
-          <div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px">
-            <span style="font-family: 'Bricolage Grotesque', 'Helvetica Neue', Arial, sans-serif; font-weight: 800; font-size: 44px; line-height: 1; letter-spacing: -0.02em">{{usageLabel}}</span>
-            <span style="font-size: 13px; color: #5E5E5B">passées ici</span>
-          </div>
-        </div>
-
-        <sc-if value="{{premiumWaiting}}" hint-placeholder-val="{{ true }}">
-          <p style="margin: 28px 0 0; display: flex; flex-direction: column; align-items: center; text-align: center; font-size: 15px; line-height: 1.55; color: #45453F"><span style="white-space: nowrap">Après une heure dans l’appli,</span><span style="white-space: nowrap">tu pourras soutenir le projet.</span></p>
-          <span style="margin-top: 10px; font: 500 13px 'IBM Plex Mono', monospace; color: #5E5E5B">encore {{minutesLeft}} min</span>
-        </sc-if>
-
-        <sc-if value="{{premiumReady}}" hint-placeholder-val="{{ false }}">
-          <div style="width: 100%; margin-top: 28px; display: flex; flex-direction: column; align-items: center; gap: 6px">
-            <p style="margin: 0; display: flex; flex-direction: column; align-items: center; text-align: center; font-size: 15px; line-height: 1.55; color: #45453F"><span style="white-space: nowrap">Une heure passée ici.</span><span style="white-space: nowrap">Soutiens un projet indépendant.</span></p>
-            <div style="display: flex; align-items: baseline; gap: 6px; margin-top: 14px">
-              <span style="font-family: 'Bricolage Grotesque', 'Helvetica Neue', Arial, sans-serif; font-weight: 800; font-size: 40px; letter-spacing: -0.02em">1,99 €</span>
-            </div>
-            <span style="font-size: 13px; color: #5E5E5B">un seul paiement</span>
-            <sc-if value="{{notSupported}}" hint-placeholder-val="{{ true }}">
-              <button type="button" onClick="{{support}}" style="width: 100%; min-height: 54px; margin-top: 18px; border: 0; border-radius: 999px; background: #1C1C1C; color: #FFFFFF; font: 600 16px 'IBM Plex Sans', sans-serif; cursor: pointer">Soutenir le projet</button>
-            </sc-if>
-            <sc-if value="{{supported}}" hint-placeholder-val="{{ false }}">
-              <p role="status" style="margin: 18px 0 0; display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 600">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>
-                Merci pour ton soutien.
-              </p>
-            </sc-if>
           </div>
         </sc-if>
       </div>
@@ -456,9 +321,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #2F4F9E;outline-offset:2p
 class Component extends DCLogic {
   constructor(...a) {
     super(...a);
-    var sup = false;
-    try { sup = localStorage.getItem('fs-supported') === '1'; } catch (e) {}
-    this.state = { grey: 0, now: Date.now(), theme: this.loadTheme(), page: 'profile', drawerClosing: false, pseudo: { seed: 41, words: 2, emoji: '✨', original: '' }, bio: { seed: 977, words: 6, emoji: '🌿', original: '' }, draftPseudo: '', draftBio: '', fresh: false, confirmDelete: false, deleted: false, supported: sup, iface: { pauses: this.loadPauses() }, pauses: true, bought: false, avatar: 3, avatarUrl: null, sharp: false, sheet: false, unblocked: {}, keys: [{ id: 'icloud', manager: 'Trousseau iCloud', date: '12 novembre 2026' }, { id: 'google', manager: 'Gestionnaire de mots de passe de Google', date: '3 octobre 2026' }], keyAsk: null, keyStep: 'idle', keyToast: false };
+    this.state = { grey: 0, now: Date.now(), theme: this.loadTheme(), page: 'profile', drawerClosing: false, pseudo: { seed: 41, words: 2, emoji: '✨', original: '' }, bio: { seed: 977, words: 6, emoji: '🌿', original: '' }, draftPseudo: '', draftBio: '', fresh: false, confirmDelete: false, iface: { pauses: this.loadPauses() }, pauses: true, avatar: 3, avatarUrl: null, sharp: false, sheet: false, unblocked: {} };
     this.timers = [];
     this.wantsNow = true;
   }
@@ -487,25 +350,8 @@ class Component extends DCLogic {
   }
   cycleMs(c) { return c.cycleMin * 60000 / Math.max(1, c.speed || 1); }
   cyclesDone(c) { return Math.max(0, Math.min(10, Math.floor((Date.now() - c.start) / this.cycleMs(c)))); }
-  trackUsage(c) {
-    var sp = Math.max(1, c.speed || 1);
-    try {
-      if (typeof document !== 'undefined' && document.hidden) return;
-      var now = Date.now();
-      var u = JSON.parse(localStorage.getItem('fs-usage') || '{"ms":0,"last":0}');
-      var dt = now - (u.last || 0);
-      if (dt < 900) return;
-      u.ms = (u.ms || 0) + Math.min(dt, 1500) * sp;
-      u.last = now;
-      localStorage.setItem('fs-usage', JSON.stringify(u));
-    } catch (e) { this.memUsage = (this.memUsage || 0) + 1000 * sp; }
-  }
-  readUsage() {
-    try { return JSON.parse(localStorage.getItem('fs-usage') || '{"ms":0}').ms || 0; } catch (e) { return this.memUsage || 0; }
-  }
   tickClock() {
     var c = this.readClock();
-    this.trackUsage(c);
     var g = this.cyclesDone(c) * 10;
     var up = null;
     if (g !== this.state.grey) { up = { grey: g }; if (g < 100) up.dismissed = false; }
@@ -613,10 +459,6 @@ class Component extends DCLogic {
     var left = Math.max(0, ms - ((s.now - clock.start) % ms));
     var secs = Math.ceil(left / 1000);
     var mmss = Math.floor(secs / 60) + ':' + String(secs % 60).padStart(2, '0');
-    var usageMs = this.readUsage();
-    var usageMin = Math.floor(usageMs / 60000);
-    var usageLabel = usageMin >= 60 ? Math.floor(usageMin / 60) + ' h ' + String(usageMin % 60).padStart(2, '0') : usageMin + ' min';
-    var usagePct = Math.min(100, Math.round(usageMs / 36000));
     var BLOCKED = [
       { handle: '@spam42', name: 'Vrami Kalo', avatar: '#8338EC' },
       { handle: '@nico.z', name: 'Nico Zéra', avatar: '#FB5607' },
@@ -637,12 +479,6 @@ class Component extends DCLogic {
     var setMin = (m) => { this.writeClock(Object.assign({}, this.readClock(), { cycleMin: m })); this.tickClock(); this.forceUpdate(); };
     var NO = { bg: '#DDF3E9', fg: '#1F6B4A' };
     var YES = { bg: '#E3ECFF', fg: '#2F4F9E' };
-    var leaves = [
-      Object.assign({ what: 'Fil, minuteur, pauses', detail: 'générés sur ce téléphone', size: 'rien' }, NO),
-      Object.assign({ what: 'Messages et commentaires', detail: 'seed, nombre de mots, emojis', size: '~30 o' }, YES),
-      Object.assign({ what: 'Photos et vidéos', detail: 'miniature 32×40 floutée, 7 jours', size: '~2 Ko' }, YES),
-      Object.assign({ what: 'Pseudo et bio', detail: 'transformés comme les messages', size: '~50 o' }, YES)
-    ];
     return {
       tiles: tiles,
       cycleLabel: clock.cycleMin + ' min',
@@ -661,10 +497,6 @@ class Component extends DCLogic {
       switchBg: s.pauses ? '#1F6B4A' : '#8A8A86',
       switchJustify: s.pauses ? 'flex-end' : 'flex-start',
       togglePauses: () => this.setState({ pauses: !s.pauses }),
-      bought: s.bought,
-      notBought: !s.bought,
-      buy: () => this.setState({ bought: true }),
-      leaves: leaves,
       pseudoShown: this.shown(s.pseudo, s.fresh, 16),
       bioShown: this.shown(s.bio, s.fresh, 80),
       onEdit: s.page === 'edit',
@@ -697,34 +529,7 @@ class Component extends DCLogic {
       drawerSlide: s.drawerClosing ? 'fs-drawer-out' : 'fs-drawer-in',
       drawerFade: s.drawerClosing ? 'fs-fade-out' : 'fs-fade-in',
       backToOptions: () => this.setState({ page: 'options', drawerClosing: false, confirmDelete: false }),
-      goAccount: () => this.setState({ page: 'account', keyAsk: null, keyStep: s.keyStep === 'creating' ? 'creating' : 'idle', keyToast: false }),
-      goKeys: () => this.setState({ page: 'keys' }),
-      onKeys: s.page === 'keys',
-      keysCount: String(s.keys.length),
-      keysAny: s.keys.length > 0,
-      keysNone: s.keys.length === 0,
-      keysList: s.keys.map((k) => Object.assign({}, k, { ask: () => this.setState({ keyAsk: k.id, keyStep: s.keyStep === 'creating' ? 'creating' : 'idle' }) })),
-      keyConfirmOn: !!s.keyAsk,
-      keyConfirmName: (s.keys.filter((k) => k.id === s.keyAsk)[0] || {}).manager || '',
-      cancelKey: () => this.setState({ keyAsk: null }),
-      confirmKey: () => this.setState((st) => ({ keyAsk: null, keys: st.keys.filter((k) => k.id !== st.keyAsk) })),
-      keyIdle: s.keyStep !== 'creating',
-      keyCreating: s.keyStep === 'creating',
-      keyExists: s.keyStep === 'exists',
-      keyToast: s.keyToast,
-      createKey: () => {
-        if (this.state.keys.some((k) => k.id === 'icloud')) { this.setState({ keyStep: 'exists', keyToast: false }); return; }
-        this.setState({ keyStep: 'creating', keyToast: false });
-        clearTimeout(this.keyTimer);
-        this.keyTimer = setTimeout(() => {
-          var today = new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
-          this.setState((st) => ({ keyStep: 'idle', keyToast: true, keys: [{ id: 'icloud', manager: 'Trousseau iCloud', date: today }].concat(st.keys) }));
-          clearTimeout(this.keyToastTimer);
-          this.keyToastTimer = setTimeout(() => this.setState({ keyToast: false }), 2600);
-          this.timers.push(this.keyToastTimer);
-        }, 1400);
-        this.timers.push(this.keyTimer);
-      },
+      goAccount: () => this.setState({ page: 'account' }),
       goBlocked: () => this.setState({ page: 'blocked' }),
       onBlocked: s.page === 'blocked',
       blockedList: BLOCKED.filter((b) => !s.unblocked[b.handle]).map((b) => Object.assign({}, b, {
@@ -733,39 +538,17 @@ class Component extends DCLogic {
       blockedNone: BLOCKED.every((b) => s.unblocked[b.handle]),
       blockedAny: !BLOCKED.every((b) => s.unblocked[b.handle]),
       blockedCount: String(BLOCKED.filter((b) => !s.unblocked[b.handle]).length),
-      goPremium: () => this.setState({ page: 'premium' }),
       goInterface: () => this.setState({ page: 'interface' }),
       onAccount: s.page === 'account',
-      onPremium: s.page === 'premium',
       onInterface: s.page === 'interface',
       askDelete: () => this.setState({ confirmDelete: true }),
       cancelDelete: () => this.setState({ confirmDelete: false }),
       confirmDelete: () => {
-        this.setState({ confirmDelete: false, deleted: true });
-        clearTimeout(this.leaveTimer);
-        this.leaveTimer = setTimeout(() => {
-          var link = document.querySelector('[data-fs-after-delete]');
-          if (link) link.click();
-        }, 2000);
-        this.timers.push(this.leaveTimer);
-      },
-      undoDelete: () => {
-        clearTimeout(this.leaveTimer);
-        this.setState({ deleted: false });
+        this.setState({ confirmDelete: false });
+        var link = document.querySelector('[data-fs-after-delete]');
+        if (link) link.click();
       },
       confirmOn: s.confirmDelete,
-      deleted: s.deleted,
-      notDeleted: !s.deleted,
-      usageLabel: usageLabel,
-      usagePct: usagePct,
-      usageHint: usageMin >= 60 ? 'Plus d’une heure passée ici.' : 'Encore ' + (60 - usageMin) + ' min avant de pouvoir soutenir le projet.',
-      premiumReady: usageMin >= 60,
-      premiumWaiting: usageMin < 60,
-      minutesLeft: Math.max(1, 60 - usageMin),
-      ringOffset: (603.19 * (1 - usagePct / 100)).toFixed(2),
-      supported: s.supported,
-      notSupported: !s.supported,
-      support: () => { try { localStorage.setItem('fs-supported', '1'); } catch (e) {} this.setState({ supported: true }); },
       themes: THEMES.map((th) => Object.assign({}, th, {
         on: s.theme === th.key,
         ring: s.theme === th.key ? '#1C1C1C' : '#DEDEDA',

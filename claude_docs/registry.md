@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 821, exported 2026-12-07 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 892, exported 2026-12-07 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -33,14 +33,6 @@ pages:
     nom: Post publié
     plateforme: mobile
     features: [F-051]
-  - id: P-03.e
-    nom: Like non enregistré
-    plateforme: mobile
-    features: [F-016]
-  - id: P-03.f
-    nom: 'Enregistrement : échec'
-    plateforme: mobile
-    features: [F-018]
   - id: P-04
     nom: Accueil — panneau Notifications
     plateforme: mobile
@@ -57,14 +49,6 @@ pages:
     nom: 'Notifications : erreur'
     plateforme: mobile
     features: [F-022]
-  - id: P-04.d
-    nom: 'Invitation : réponse en cours'
-    plateforme: mobile
-    features: [F-028]
-  - id: P-04.e
-    nom: 'Invitation : erreur'
-    plateforme: mobile
-    features: [F-028]
   - id: P-05
     nom: Panneau Commentaires
     plateforme: mobile
@@ -77,10 +61,6 @@ pages:
     nom: Aucun commentaire
     plateforme: mobile
     features: [F-017]
-  - id: P-05.c
-    nom: Commentaire non publié
-    plateforme: mobile
-    features: [F-030]
   - id: P-05.d
     nom: 'Commentaires : erreur'
     plateforme: mobile
@@ -89,22 +69,10 @@ pages:
     nom: Panneau Enregistrer dans une collection
     plateforme: mobile
     features: [F-018, F-024, F-027, F-031]
-  - id: P-06.a
-    nom: 'Nouvelle collection : création'
-    plateforme: mobile
-    features: [F-031]
-  - id: P-06.b
-    nom: 'Nouvelle collection : erreur'
-    plateforme: mobile
-    features: [F-031]
   - id: P-07
     nom: Panneau Partager
     plateforme: mobile
     features: [F-019.a, F-019.b, F-019.c, F-024, F-027]
-  - id: P-07.a
-    nom: 'Envoi à un ami : échec'
-    plateforme: mobile
-    features: [F-019.a]
   - id: P-08
     nom: Messages — liste des discussions
     plateforme: mobile
@@ -137,18 +105,10 @@ pages:
     nom: Aucun message
     plateforme: mobile
     features: [F-038]
-  - id: P-09.c
-    nom: Message non envoyé
-    plateforme: mobile
-    features: [F-041]
   - id: P-09.d
     nom: 'Conversation : erreur'
     plateforme: mobile
     features: [F-038]
-  - id: P-09.e
-    nom: Photo non envoyée
-    plateforme: mobile
-    features: [F-042]
   - id: P-10
     nom: Messages — lecteur de story
     plateforme: mobile
@@ -173,18 +133,6 @@ pages:
     nom: 'Recherche de comptes : erreur'
     plateforme: mobile
     features: [F-043]
-  - id: P-11.c
-    nom: 'Demande d’ami : envoi'
-    plateforme: mobile
-    features: [F-034]
-  - id: P-11.d
-    nom: 'Demande d’ami : erreur'
-    plateforme: mobile
-    features: [F-034]
-  - id: P-11.e
-    nom: 'Annulation de la demande : erreur'
-    plateforme: mobile
-    features: [F-034.a]
   - id: P-12
     nom: Nouveau post — choix des photos
     plateforme: mobile
@@ -205,14 +153,6 @@ pages:
     nom: Nouveau post — légende
     plateforme: mobile
     features: [F-005, F-024, F-047, F-048, F-049, F-050, F-051, F-068]
-  - id: P-13.a
-    nom: Publication en cours
-    plateforme: mobile
-    features: [F-051]
-  - id: P-13.b
-    nom: 'Publication : erreur'
-    plateforme: mobile
-    features: [F-051]
   - id: P-13.c
     nom: Transformation avant publication
     plateforme: mobile
@@ -277,14 +217,6 @@ pages:
     nom: Modifier le profil
     plateforme: mobile
     features: [F-005.b, F-024, F-056]
-  - id: P-19.a
-    nom: 'Profil : enregistrement'
-    plateforme: mobile
-    features: [F-056]
-  - id: P-19.b
-    nom: 'Profil : erreur'
-    plateforme: mobile
-    features: [F-056]
   - id: P-20
     nom: Panneau Options
     plateforme: mobile
@@ -294,7 +226,7 @@ pages:
     plateforme: mobile
     features: [F-005, F-024, F-057.a, F-063, F-079]
   - id: P-21.a
-    nom: Suppression échouée
+    nom: Effacement échoué
     plateforme: mobile
     features: [F-063]
   - id: P-23
@@ -314,15 +246,7 @@ pages:
     plateforme: mobile
     features: [F-024, F-027, F-050, F-072]
   - id: P-27
-    nom: Inscription
-    plateforme: mobile
-    features: [F-070]
-  - id: P-27.a
-    nom: Création du compte
-    plateforme: mobile
-    features: [F-070]
-  - id: P-27.b
-    nom: 'Création : erreur'
+    nom: Création du profil
     plateforme: mobile
     features: [F-070]
   - id: P-28
@@ -337,10 +261,6 @@ pages:
     nom: Messages — panneau Retirer ou bloquer
     plateforme: mobile
     features: [F-024, F-027, F-077, F-078]
-  - id: P-31.a
-    nom: 'Retrait ou blocage : erreur'
-    plateforme: mobile
-    features: [F-077, F-078]
   - id: P-32
     nom: Comptes bloqués
     plateforme: mobile
@@ -355,10 +275,6 @@ pages:
     features: [F-079]
   - id: P-32.c
     nom: 'Comptes bloqués : erreur'
-    plateforme: mobile
-    features: [F-079]
-  - id: P-32.d
-    nom: 'Déblocage : erreur'
     plateforme: mobile
     features: [F-079]
 ```
@@ -502,7 +418,7 @@ features:
   - id: F-016
     nom: Liker un contenu
     description: Cœur qui ajoute ou retire un like et met à jour le compteur.
-    pages: [P-03, P-03.e, P-05, P-16, P-30]
+    pages: [P-03, P-05, P-16, P-30]
     plateformes: [mobile]
     acces: [R-02]
     variantes:
@@ -519,8 +435,6 @@ features:
     etats_ui:
       - vide
       - plein (liké)
-      - 'échec : le cœur redevient vide, « Le like n’a pas été enregistré. » en bas du fil pendant 2 s'
-      - 'échec du like d''un commentaire (F-016.b) : le petit cœur redevient gris, « Le like n’a pas été enregistré. » en bas du panneau pendant 2 s (D-043)'
     questions_ouvertes: []
 
   - id: F-017
@@ -542,7 +456,7 @@ features:
   - id: F-018
     nom: Enregistrer un post dans une collection
     description: 'Signet du post puis choix d''une collection, une seule par post ; signet plein : P-06 se rouvre sur la collection choisie, un tap la retire, un tap sur une autre y déplace le post (D-057).'
-    pages: [P-03, P-03.f, P-06, P-16, P-30]
+    pages: [P-03, P-06, P-16, P-30]
     plateformes: [mobile]
     acces: [R-02]
     variantes: []
@@ -553,18 +467,17 @@ features:
       - signet plein
       - collection choisie encadrée « enregistré »
       - message « Enregistré dans … » ou « Retiré de … » en bas du fil pendant 2 s
-      - 'échec : le signet redevient vide, « Le post n’a pas été enregistré. » en bas du fil pendant 2 s'
     questions_ouvertes: []
 
   - id: F-019
     nom: Partager un post
     description: Flèche du post puis panneau de partage.
-    pages: [P-03, P-07, P-07.a, P-16, P-30]
+    pages: [P-03, P-07, P-16, P-30]
     plateformes: [mobile]
     acces: [R-02]
     variantes:
       - id: F-019.a
-        pages: [P-07, P-07.a]
+        pages: [P-07]
         plateforme: mobile
         difference: 'Envoyer à un ami : rangée d''amis en tête du panneau, un tap envoie le post à cet ami'
       - id: F-019.b
@@ -579,7 +492,6 @@ features:
     operations: [lecture, écriture]
     etats_ui:
       - message « Envoyé à … », « Lien copié. » ou « Partagé. » en bas du fil ou du résultat pendant 2 s, sans mention du flou (D-051)
-      - 'envoi à un ami échoué : l’ami cerclé de rouge, « Non envoyé à … » avec « Réessayer », le panneau reste ouvert'
       - 'rangée d''amis (F-019.a) en chargement : anneau centré ; en échec : message sur place avec « Réessayer » (D-043)'
     questions_ouvertes:
       - 'Peut-on partager un post « Amis proches » ? Agir sur un post suit son audience (D-138)'
@@ -625,13 +537,13 @@ features:
       - 'pastille avec le nombre de notifications non vues ; ouvrir P-04 les marque toutes vues et la pastille disparaît (D-106)'
       - sans pastille
       - section Invitations masquée si vide
+      - 'invitation acceptée par un bot : ligne « … a accepté ton invitation » dans « Activité », avec l''ancienneté, sans miniature ; un tap ne fait rien (D-238)'
       - 'vide : « Aucune notification » · « Les invitations, les likes, les commentaires et les identifications reçus s’affichent ici. » (D-066)'
       - 'chargement : anneau centré'
       - 'erreur : « Les notifications n’ont pas pu être chargées. » avec « Réessayer »'
     questions_ouvertes:
       - Ouvrir le post liké depuis sa miniature
       - 'Accès supposé : seulement les invitations reçues et en attente (statut de la demande, E-09)'
-    design_a_mettre_a_jour: true
 
   - id: F-024
     nom: Voir l'app se griser
@@ -699,7 +611,7 @@ features:
   - id: F-028
     nom: Répondre à une invitation d'ami
     description: 'Boutons « Accepter » et « Refuser » sur une invitation du panneau Notifications. Accepter crée une conversation vide entre les deux amis (D-071), sans notifier l''expéditeur (D-072) ; répondre supprime la notification « invitation » (D-070).'
-    pages: [P-04, P-04.d, P-04.e]
+    pages: [P-04]
     plateformes: [mobile]
     acces: [R-02]
     variantes:
@@ -711,15 +623,13 @@ features:
     operations: [écriture, suppression]
     etats_ui:
       - 'Accepter : devient « Ami » en vert'
-      - 'réponse en cours : anneau dans « Accepter », les deux boutons désactivés'
-      - 'erreur : « Ta réponse n’a pas été envoyée. » avec « Réessayer » sous l’invitation'
     questions_ouvertes:
       - 'Accès supposé : seulement les invitations reçues et en attente (statut de la demande, E-09)'
 
   - id: F-030
     nom: Publier un commentaire
     description: Champ « Ajouter un commentaire… » et bouton « Publier ». Le téléphone change le texte en charabia avant l'envoi (D-118).
-    pages: [P-05, P-05.c]
+    pages: [P-05]
     plateformes: [mobile]
     acces: [R-02]
     variantes: []
@@ -728,13 +638,12 @@ features:
     etats_ui:
       - bouton gris si vide
       - texte tapé visible moins d'1 s puis charabia
-      - 'échec : le commentaire reste affiché, marqué « Non publié. » avec « Réessayer » (D-030)'
     questions_ouvertes: []
 
   - id: F-031
     nom: Créer une collection
     description: Ligne « Nouvelle collection » qui crée et enregistre aussitôt.
-    pages: [P-06, P-06.a, P-06.b]
+    pages: [P-06]
     plateformes: [mobile]
     acces: [R-02]
     variantes: []
@@ -743,8 +652,6 @@ features:
     etats_ui:
       - nom automatique « Collection N »
       - message « Enregistré dans Collection N » en bas du fil pendant 2 s
-      - 'création en cours : anneau dans la ligne « Nouvelle collection », désactivée'
-      - 'erreur : « La collection n’a pas été créée. » avec « Réessayer »'
     questions_ouvertes:
       - Saisie du nom de la collection
 
@@ -767,12 +674,12 @@ features:
   - id: F-034
     nom: Ajouter un ami
     description: 'Bouton + des Messages puis « Ajouter » sur un compte fictif trouvé : le bot accepte après un délai de quelques secondes à quelques minutes, avec une notification (D-221). Aussi depuis « Ajouter un ami » de l''état vide de P-08 (D-035). Sur un compte qui a déjà envoyé une invitation, « Ajouter » l''accepte (D-073).'
-    pages: [P-08, P-11, P-08.a, P-11.c, P-11.d]
+    pages: [P-08, P-11, P-08.a]
     plateformes: [mobile]
     acces: [R-02]
     variantes:
       - id: F-034.a
-        pages: [P-11, P-11.e]
+        pages: [P-11]
         plateforme: mobile
         difference: 'Annuler : un tap sur « Demandé » efface la demande et l''invitation du destinataire, sans le prévenir ; le bouton redevient « Ajouter » (D-191)'
     entites: [E-09, E-08, E-10]
@@ -780,10 +687,6 @@ features:
     etats_ui:
       - Ajouter
       - 'devient « Demandé », gris ; un tap l''annule (F-034.a, D-191)'
-      - 'annulation : anneau dans « Demandé », désactivé'
-      - 'annulation échouée (P-11.e) : « La demande n’a pas été annulée. » avec « Réessayer » ; le bouton reste « Demandé » (D-191)'
-      - 'envoi : anneau dans « Ajouter », désactivé'
-      - 'erreur : « La demande n’a pas été envoyée. » avec « Réessayer » ; le bouton redevient « Ajouter »'
       - 'invitation déjà reçue de ce compte : « Ajouter » l''accepte et devient « Ami » (D-073)'
     questions_ouvertes: []
 
@@ -847,7 +750,6 @@ features:
       - 'post reçu (F-019.a) : carte avec la photo ronde, le pseudo et le @ de l''auteur, puis la photo floue du post ; un tap l''ouvre en P-30 (F-075, D-162, D-163)'
       - 'post qui n''est plus disponible : case grise « Ce post n’est plus disponible. » (D-153)'
     questions_ouvertes: []
-    design_a_mettre_a_jour: true
 
   - id: F-040
     nom: Répondre à un message
@@ -867,7 +769,7 @@ features:
   - id: F-041
     nom: Envoyer un message
     description: Champ « Message… » et « Envoyer » dans la bulle. Le téléphone change le texte en charabia avant l'envoi (D-083) ; l'envoi met à jour la conversation (D-085).
-    pages: [P-09, P-09.c]
+    pages: [P-09]
     plateformes: [mobile]
     acces: [R-02]
     variantes: []
@@ -875,13 +777,12 @@ features:
     operations: [écriture]
     etats_ui:
       - texte tapé visible moins d'1 s puis charabia ; seul le charabia part (D-083)
-      - 'échec : le message reste affiché, marqué « Non envoyé. » avec « Réessayer » (D-030)'
     questions_ouvertes: []
 
   - id: F-042
     nom: Envoyer une photo dans une conversation
     description: Icône image à droite dans la bulle de saisie. La photo devient un art généré sur le téléphone (D-086, D-224) ; l'envoi met à jour la conversation (D-085).
-    pages: [P-09, P-09.e]
+    pages: [P-09]
     plateformes: [mobile]
     acces: [R-02]
     variantes: []
@@ -889,7 +790,6 @@ features:
     operations: [écriture]
     etats_ui:
       - visible quand le champ est vide
-      - 'échec : la photo cerclée de rouge, « Non envoyée. » avec « Réessayer »'
     questions_ouvertes:
       - Choix de la photo (la maquette envoie une image de démo)
       - 'Art généré (D-086, D-119) : quelles briques au départ, et comment pour une vidéo ?'
@@ -1040,7 +940,7 @@ features:
   - id: F-051
     nom: Publier le post
     description: Bouton vert « Partager dans le fil » (ouvre l'Accueil) ou « Partager en story » (ouvre Messages). Une fois le post enregistré, la vraie photo et la vraie légende se changent en fondu en art généré et en charabia (D-120).
-    pages: [P-13, P-03.d, P-08.b, P-13.a, P-13.b, P-13.c]
+    pages: [P-13, P-03.d, P-08.b, P-13.c]
     plateformes: [mobile]
     acces: [R-02]
     variantes: []
@@ -1048,9 +948,7 @@ features:
     operations: [lecture, écriture]
     etats_ui:
       - libellé selon la destination choisie
-      - 'envoi : anneau et « Publication… » dans le bouton, jusqu''à ce que le post soit enregistré et l''art prêt (D-120)'
       - 'transformation : la vraie photo et la vraie légende s''effacent en fondu pour l''art généré et le charabia (P-13.c, D-120)'
-      - 'erreur : « Le post n’a pas été publié. Tes photos et ta légende sont gardées. » avec « Réessayer »'
       - 'succès fil : l''Accueil affiche le toast « Post publié. » (D-031)'
       - 'succès story : Messages affiche le toast « Story publiée. » (D-031)'
     questions_ouvertes: []
@@ -1119,12 +1017,11 @@ features:
       - entrée et sortie en glissant
       - fond assombri
     questions_ouvertes: []
-    design_a_mettre_a_jour: true
 
   - id: F-056
     nom: Modifier son profil
     description: Lien « Modifier » puis page avec pseudo (16 max) et description (80 max), envoyés en charabia (D-098).
-    pages: [P-17, P-19, P-19.a, P-19.b]
+    pages: [P-17, P-19]
     plateformes: [mobile]
     acces: [R-02]
     variantes: []
@@ -1135,8 +1032,6 @@ features:
       - compteurs 0/16 et 0/80
       - texte tapé visible moins d'1 s, sur ce téléphone seulement, puis charabia (D-098)
       - 'pseudo vide : l''ancien est gardé, sans message ; description vidable (D-099)'
-      - 'enregistrement : anneau, champs gardés'
-      - 'erreur : « Tes modifications n’ont pas été enregistrées. Vérifie ta connexion et réessaie. » avec « Réessayer »'
     questions_ouvertes: []
 
   - id: F-057
@@ -1241,12 +1136,12 @@ features:
     entites: [E-01, E-03, E-04, E-05, E-06, E-07, E-08, E-09, E-10, E-11, E-12, E-14, E-17]
     operations: [suppression]
     etats_ui:
-      - confirmation
+      - 'bouton rouge « Effacer mes données » (D-237)'
+      - 'confirmation : « Tout effacer ? » · « Ton profil, tes posts, tes amis, tes messages et tes réglages seront effacés de ce téléphone. Tu recommenceras une nouvelle partie. », bouton rouge « Tout effacer » et « Annuler » (D-237)'
       - 'déverrouillage du téléphone (Face ID, empreinte ou code du téléphone) annulé ou raté : la confirmation reste ouverte, rien n''est effacé, aucun message (D-176)'
       - 'données effacées : P-27 s''ouvre (D-226)'
-      - 'échec : « Ton compte n’a pas pu être supprimé. Rien n’a été effacé. » avec « Réessayer »'
+      - 'échec (P-21.a) : « Tes données n’ont pas pu être effacées. Rien n’a été effacé. » avec « Réessayer » (D-237)'
     questions_ouvertes: []
-    design_a_mettre_a_jour: true
 
   - id: F-066
     nom: Choisir le thème de l'icône
@@ -1291,20 +1186,17 @@ features:
   - id: F-070
     nom: Créer son profil
     description: 'Au premier lancement, choix du pseudo et de l''identifiant (@), gardés sur le téléphone, puis ouverture de l''Accueil (D-225). Seulement ces deux champs : photo et description plus tard sur P-19 (D-063). Crée aussi le minuteur (D-114) et la collection « Favoris » (D-161).'
-    pages: [P-27, P-27.a, P-27.b]
+    pages: [P-27]
     plateformes: [mobile]
     acces: [R-01]
     variantes: []
     entites: [E-01, E-14, E-07]
     operations: [lecture, écriture]
     etats_ui:
-      - « Créer mon compte » gris tant qu'un champ est vide
-      - 'envoi : champs grisés, anneau et « Création du compte… » dans le bouton (D-064)'
-      - 'erreur : « Ton compte n’a pas été créé. Vérifie ta connexion et réessaie. » avec « Réessayer », saisies gardées (D-064)'
-    questions_ouvertes:
-      - 'Règles de l''identifiant : longueur, caractères permis, message s''il est déjà pris (minuscules seulement, unique, D-145)'
-      - 'L''identifiant du joueur peut-il être celui d''un compte fictif (D-221) ?'
-    design_a_mettre_a_jour: true
+      - 'titre « Crée ton profil », sans flèche retour (D-225, D-235)'
+      - 'identifiant : 3 à 20 caractères, minuscules, chiffres, point et tiret bas ; une autre touche ne s''écrit pas (D-236)'
+      - '« Commencer » gris tant que le pseudo est vide ou que l''identifiant a moins de 3 caractères, puis ouvre l''Accueil (D-235)'
+    questions_ouvertes: []
 
   - id: F-072
     nom: Choisir ses amis proches
@@ -1345,7 +1237,7 @@ features:
   - id: F-077
     nom: Retirer un ami
     description: '« ⋯ » en haut de la conversation (P-09) ou sur un ami trouvé dans P-11, puis « Retirer de mes amis » dans le panneau P-31 et sa confirmation : l''amitié et la conversation sont effacées chez les deux, sans prévenir l''autre ; likes, commentaires et identifications restent (D-186, D-190).'
-    pages: [P-31, P-31.a]
+    pages: [P-31]
     plateformes: [mobile]
     acces: [R-02]
     variantes: []
@@ -1354,16 +1246,14 @@ features:
     etats_ui:
       - 'panneau : photo, pseudo et @ de l''ami, « Retirer de mes amis », « Bloquer » en rouge, « Annuler »'
       - 'confirmation : « Retirer … de tes amis ? » · « Votre discussion sera effacée pour vous deux. … n’en sera pas prévenu·e. », bouton rouge « Retirer » et « Annuler »'
-      - 'envoi : anneau dans « Retirer », désactivé'
       - 'fait : le panneau se ferme ; depuis P-09, retour à P-08 sans la conversation ; dans P-11, le bouton redevient « Ajouter »'
-      - 'erreur (P-31.a) : « Le retrait n’a pas abouti. Vérifie ta connexion et réessaie. » sous le bouton rouge, la confirmation reste ouverte'
     questions_ouvertes:
       - 'L''autre ami a la conversation ouverte (P-09) au moment du retrait : que voit-il ?'
 
   - id: F-078
     nom: Bloquer un compte
     description: '« ⋯ » en haut de la conversation (P-09) ou sur un compte trouvé dans P-11, puis « Bloquer » dans le panneau P-31 et sa confirmation. Le compte bloqué ne trouve plus la personne, ne peut plus lui demander d''être ami et ne voit plus ses posts ni ses stories ; s''ils étaient amis, l''amitié et la conversation sont effacées ; ses likes et commentaires sur les posts de la personne, les identifications entre eux et les demandes en attente sont effacés ; il n''est pas prévenu (D-186, D-190).'
-    pages: [P-09, P-11, P-31, P-31.a]
+    pages: [P-09, P-11, P-31]
     plateformes: [mobile]
     acces: [R-02]
     variantes: []
@@ -1371,16 +1261,14 @@ features:
     operations: [lecture, écriture, suppression]
     etats_ui:
       - 'confirmation : « Bloquer @… ? » · « Ce compte ne pourra plus te trouver, ni te demander en ami, ni voir tes posts et tes stories. », « Votre amitié et votre discussion seront effacées. » s''ils sont amis, « Il n’en sera pas prévenu. », bouton rouge « Bloquer » et « Annuler »'
-      - 'envoi : anneau dans « Bloquer », désactivé'
       - 'fait : le panneau se ferme ; depuis P-09, retour à P-08 sans la conversation ; dans P-11, le compte montre « Bloqué », gris et désactivé, sans « ⋯ »'
-      - 'erreur (P-31.a) : « Le blocage n’a pas abouti. Vérifie ta connexion et réessaie. » sous le bouton rouge, la confirmation reste ouverte'
     questions_ouvertes:
       - 'Celle qui bloque voit-elle encore les posts « Tout le monde » du compte bloqué dans sa recherche (F-052) ?'
 
   - id: F-079
     nom: Débloquer un compte
     description: 'Ligne « Comptes bloqués » de Mon compte (P-21), qui ouvre la liste des comptes bloqués (P-32) avec « Débloquer » sur chacun ; débloquer, sans confirmation, ne rend pas l''amitié (D-190).'
-    pages: [P-21, P-32, P-32.a, P-32.b, P-32.c, P-32.d]
+    pages: [P-21, P-32, P-32.a, P-32.b, P-32.c]
     plateformes: [mobile]
     acces: [R-02]
     variantes: []
@@ -1392,8 +1280,7 @@ features:
       - 'chargement (P-32.a) : anneau centré'
       - 'vide (P-32.b) : « Aucun compte bloqué » · « Tu peux bloquer un compte depuis une conversation ou depuis « Ajouter un ami ». »'
       - 'erreur (P-32.c) : « La liste n’a pas pu être chargée. » avec « Réessayer »'
-      - 'déblocage : anneau dans « Débloquer », puis la ligne disparaît'
-      - 'déblocage échoué (P-32.d) : « Le déblocage n’a pas abouti. » avec « Réessayer » sous la ligne'
+      - 'déblocage : la ligne disparaît (D-239)'
     questions_ouvertes: []
 
 ```
@@ -1417,7 +1304,7 @@ entites:
     nom: Post
     champs:
       - auteur (pseudo, photo)
-      - type (photo, vidéo, carrousel, pause, inspire-expire, premium)
+      - type (photo, vidéo, carrousel, pause, inspire-expire)
       - légende, en charabia (D-118)
       - nombre de likes
       - nombre de commentaires
@@ -1466,7 +1353,7 @@ entites:
   - id: E-08
     nom: Notification
     champs:
-      - type (like, commentaire, invitation, identification)
+      - type (like, commentaire, invitation, invitation acceptée (D-221, D-238), identification)
       - auteur
       - ancienneté
       - post concerné (miniature)
@@ -2821,7 +2708,7 @@ decisions:
 
   - id: D-228
     sujet: 'Fin du soutien et du temps d''utilisation'
-    choix: 'Remplace D-092, D-093, D-094 et D-187. Rien n''est à acheter dans l''appli, et le temps d''utilisation n''est plus compté : la page Premium, l''offre du fil et l''anneau du temps passé disparaissent. Retire P-22 et ses états, P-03.c, F-015, F-015.a, F-065, F-073, F-002.a, E-15 et E-16. À dessiner : le panneau Options (P-20) sans sa ligne Premium.'
+    choix: 'Remplace D-092, D-093, D-094 et D-187. Rien n''est à acheter dans l''appli, et le temps d''utilisation n''est plus compté : la page Premium, l''offre du fil et l''anneau du temps passé disparaissent. Retire P-22 et ses états, P-03.c, F-015, F-015.a, F-065, F-073, F-002.a, E-15 et E-16. À dessiner : le panneau Options (P-20) sans sa ligne Premium, et le fil (P-03) sans le post Premium.'
     raison: 'Choix du propriétaire : plus de page qui demande 1,99 €, plus de limite de temps.'
     impacte: [F-015, F-065, F-073, F-055, P-20, D-092, D-093, D-094, D-187]
 
@@ -2860,6 +2747,48 @@ decisions:
     choix: 'Remplace la part serveur de D-078 et D-110, en suivant D-220. La « vue » d''une story est enregistrée sur le téléphone à la fermeture de P-10 (D-078). 24 h après sa publication (D-079), la story disparaît du téléphone, images et « vue par ». Une story en cours de lecture sur P-10 quand sa fin arrive est lue jusqu''au bout, puis n''est plus proposée. Cela clôt la question ouverte de F-036. Le design ne change pas.'
     raison: 'Choix du propriétaire : le jeu est hors ligne (D-220) ; le joueur finit de regarder la story tranquillement, sans coupure.'
     impacte: [F-036, E-12, D-078, D-110]
+
+  - id: D-235
+    sujet: 'Premier écran : « Crée ton profil »'
+    choix: 'Précise D-225. P-27 s''appelle « Création du profil » ; son titre dit « Crée ton profil » et son bouton « Commencer », gris tant que le pseudo est vide ou que l''identifiant a moins de 3 caractères (D-236) ; il ouvre l''Accueil (P-03). Le profil se crée sur le téléphone, sans attente ni échec : P-27 n''a ni état d''envoi ni état d''erreur (D-239). Dessiné.'
+    raison: 'Choix du propriétaire : sans compte en ligne, le mot « compte » n''a plus de sens, et le bouton lance la partie.'
+    impacte: [D-225, F-070, P-27]
+
+  - id: D-236
+    sujet: 'Règles de l''identifiant du joueur'
+    choix: 'Règle les deux questions de F-070. L''identifiant (@) compte de 3 à 20 caractères : lettres minuscules, chiffres, point et tiret bas ; une autre touche ne s''écrit pas, une majuscule devient minuscule (D-145). L''appli n''invente jamais de compte fictif avec l''identifiant du joueur (D-221) : il est toujours libre, et P-27 n''a pas de message « déjà pris ». Sous le champ : « 3 à 20 caractères : minuscules, chiffres, point et tiret bas. Tes amis te trouvent avec. » Dessiné.'
+    raison: 'Choix du propriétaire : la règle que le champ appliquait déjà ; deux comptes au même @ troubleraient la recherche.'
+    impacte: [D-145, D-221, F-043, F-070, E-01, P-27]
+
+  - id: D-237
+    sujet: 'Effacer ses données : les libellés'
+    choix: 'Précise D-226. Le bouton rouge de Mon compte (P-21) dit « Effacer mes données ». La confirmation dit « Tout effacer ? » · « Ton profil, tes posts, tes amis, tes messages et tes réglages seront effacés de ce téléphone. Tu recommenceras une nouvelle partie. », avec un bouton rouge « Tout effacer » et « Annuler ». L''échec (P-21.a, « Effacement échoué ») dit « Tes données n’ont pas pu être effacées. Rien n’a été effacé. » avec « Réessayer ». En haut de Mon compte, l''identifiant du joueur porte l''étiquette « Identifiant ». Dessiné.'
+    raison: 'Choix du propriétaire : des mots simples qui disent ce qui part, sans parler de compte.'
+    impacte: [D-226, F-063, P-21, P-21.a]
+
+  - id: D-238
+    sujet: 'Notification d''une invitation acceptée'
+    choix: 'Précise D-221. Quand un bot accepte l''invitation du joueur, une ligne s''ajoute à la section « Activité » du panneau Notifications (P-04) : la photo du bot, « <pseudo> a accepté ton invitation » et l''ancienneté, sans miniature de post. Un tap sur la ligne ne fait rien, comme sur les autres lignes. Dessiné.'
+    raison: 'Choix du propriétaire : la même forme que les autres notifications ; la conversation apparaît dans Messages (D-071).'
+    impacte: [D-221, F-022, E-08, P-04]
+
+  - id: D-239
+    sujet: 'Plus d''échec d''envoi'
+    choix: 'Règle Q-04. Rien ne passe par le réseau (D-220) : un like, un enregistrement, un commentaire, un message, une photo, une invitation ou sa réponse, son annulation, une collection, un envoi à un ami, une publication, une modification du profil, la création du profil, un retrait, un blocage et un déblocage se font tout de suite sur le téléphone, sans anneau d''envoi ni message d''échec. Retire P-03.e, P-03.f, P-04.d, P-04.e, P-05.c, P-06.a, P-06.b, P-07.a, P-09.c, P-09.e, P-11.c, P-11.d, P-11.e, P-13.a, P-13.b, P-19.a, P-19.b, P-27.a, P-27.b, P-31.a et P-32.d. Restent les états de chargement et d''erreur des listes et des images (fil, notifications, commentaires, discussions, conversation, stories, comptes, suggestions, recherche, posts, comptes bloqués), car dessiner l''art prend du temps et peut échouer (D-224), la transformation avant publication (P-13.c) et l''échec de l''effacement (P-21.a, D-237). Dessiné : leurs artboards sont retirés.'
+    raison: 'Choix du propriétaire : sur le téléphone, un envoi ne peut pas échouer ; dessiner ou lire une image, si.'
+    impacte: [F-016, F-018, F-019, F-028, F-030, F-031, F-034, F-034.a, F-041, F-042, F-051, F-056, F-070, F-077, F-078, F-079, P-03, P-04, P-05, P-06, P-07, P-09, P-11, P-13, P-19, P-27, P-31, P-32]
+
+  - id: D-240
+    sujet: 'Restes du design retirés'
+    choix: 'Règle la question 3 du contrôle (constat #7). Le design ne garde plus de code que rien n''ouvre : le lecteur de stories et la recherche par couleur de l''Accueil (Main.dc.html), les listes « leaves » et « usageHint » du Profil (Profile.dc.html), et le compteur de temps d''utilisation de tous les écrans (D-228). Les stories s''ouvrent toujours depuis Messages (P-08, P-10). Rien ne change à l''écran.'
+    raison: 'Choix du propriétaire : le design ne garde que ce qu''on voit.'
+    impacte: [D-228, F-036, F-052, P-03, P-17]
+
+  - id: D-241
+    sujet: 'Prompt 9 : le jeu hors ligne dessiné'
+    choix: 'Le design montre D-221, D-225, D-226, D-228, D-231 et D-235 à D-240 : P-27 en premier écran, sans flèche retour, au début du canvas (Inscription.dc.html) ; P-21 sans « Se déconnecter », « Déconnecter tous les appareils » ni « Clés d’accès », avec « Effacer mes données », qui rouvre P-27 ; P-20 sans « Premium » ; P-09 et ses états sans icône téléphone ; P-03 sans post Premium ; P-04 avec la ligne d''une invitation acceptée. Les écrans et les états retirés par D-220, D-225, D-228 et D-239 ne sont plus dans le design : 43 artboards au lieu de 98. Aucun nouvel ID. F-022, F-038, F-055, F-063 et F-070 ne portent plus design_a_mettre_a_jour ; E-08 gagne le type « invitation acceptée » et E-03 perd le type « premium ».'
+    raison: 'Le design correspond au registre (prompt 9).'
+    impacte: [F-022, F-038, F-055, F-063, F-070, E-03, E-08, P-03, P-04, P-09, P-20, P-21, P-27]
 
 ids_retires:
   - {id: F-013, decision: D-002}
@@ -2909,13 +2838,34 @@ ids_retires:
   - {id: P-02.b, decision: D-225}
   - {id: P-02.c, decision: D-225}
   - {id: P-03.c, decision: D-228}
+  - {id: P-03.e, decision: D-239}
+  - {id: P-03.f, decision: D-239}
+  - {id: P-04.d, decision: D-239}
+  - {id: P-04.e, decision: D-239}
+  - {id: P-05.c, decision: D-239}
+  - {id: P-06.a, decision: D-239}
+  - {id: P-06.b, decision: D-239}
+  - {id: P-07.a, decision: D-239}
+  - {id: P-09.c, decision: D-239}
+  - {id: P-09.e, decision: D-239}
+  - {id: P-11.c, decision: D-239}
+  - {id: P-11.d, decision: D-239}
+  - {id: P-11.e, decision: D-239}
+  - {id: P-13.a, decision: D-239}
+  - {id: P-13.b, decision: D-239}
+  - {id: P-19.a, decision: D-239}
+  - {id: P-19.b, decision: D-239}
   - {id: P-03.g, decision: D-225}
   - {id: P-21.b, decision: D-225}
   - {id: P-22, decision: D-228}
   - {id: P-22.a, decision: D-228}
   - {id: P-22.b, decision: D-228}
+  - {id: P-27.a, decision: D-239}
+  - {id: P-27.b, decision: D-239}
   - {id: P-27.c, decision: D-225}
   - {id: P-29, decision: D-220}
+  - {id: P-31.a, decision: D-239}
+  - {id: P-32.d, decision: D-239}
   - {id: P-33, decision: D-225}
   - {id: P-33.a, decision: D-225}
   - {id: P-33.b, decision: D-225}
