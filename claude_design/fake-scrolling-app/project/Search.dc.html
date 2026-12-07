@@ -356,25 +356,8 @@ class Component extends DCLogic {
   }
   cycleMs(c) { return c.cycleMin * 60000 / Math.max(1, c.speed || 1); }
   cyclesDone(c) { return Math.max(0, Math.min(10, Math.floor((Date.now() - c.start) / this.cycleMs(c)))); }
-  trackUsage(c) {
-    var sp = Math.max(1, c.speed || 1);
-    try {
-      if (typeof document !== 'undefined' && document.hidden) return;
-      var now = Date.now();
-      var u = JSON.parse(localStorage.getItem('fs-usage') || '{"ms":0,"last":0}');
-      var dt = now - (u.last || 0);
-      if (dt < 900) return;
-      u.ms = (u.ms || 0) + Math.min(dt, 1500) * sp;
-      u.last = now;
-      localStorage.setItem('fs-usage', JSON.stringify(u));
-    } catch (e) { this.memUsage = (this.memUsage || 0) + 1000 * sp; }
-  }
-  readUsage() {
-    try { return JSON.parse(localStorage.getItem('fs-usage') || '{"ms":0}').ms || 0; } catch (e) { return this.memUsage || 0; }
-  }
   tickClock() {
     var c = this.readClock();
-    this.trackUsage(c);
     var g = this.cyclesDone(c) * 10;
     if (g !== this.state.grey) this.setState({ grey: g });
   }

@@ -40,7 +40,7 @@ L'appli se paie une fois, au téléchargement (D-229). Son prix n'est pas fixé.
 
 ## Q-04 : les états de chargement et d'erreur, sans réseau
 
-Ouverte le 2026-12-07. À trancher par le propriétaire au prochain tour de design.
+Ouverte le 2026-12-07. Réglée le 2026-12-07 par D-239 : les états d'envoi et d'échec d'envoi sont retirés, les états de chargement et d'erreur des listes et des images restent, et l'échec de l'effacement des données (P-21.a) aussi.
 
 Les états de chargement, d'échec d'envoi et d'erreur de la plupart des pages (par exemple P-04 notifications, P-05 commentaires, P-08 discussions, P-09 conversation, P-11 ajout, P-13 publication, P-15 recherche, P-17 posts, P-19 profil, P-31, P-32) supposaient un serveur. Sans réseau (D-220), un envoi ne peut plus échouer, mais une génération d'image ou de vidéo dans l'appli (D-224) prend du temps et peut échouer, et une lecture sur le téléphone peut aussi échouer. Recommandation : garder les états de chargement et d'erreur des pages qui génèrent ou lisent des images, retirer les états d'échec d'envoi, puis le dire par une décision et retirer leurs IDs.
 

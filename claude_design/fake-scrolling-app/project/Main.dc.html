@@ -15,10 +15,6 @@ a{color:#1F6B4A}a:hover{color:#174F37}
 button:focus-visible,a:focus-visible{outline:2px solid #2F4F9E;outline-offset:2px}
 .fs-noscroll{scrollbar-width:none}
 .fs-noscroll::-webkit-scrollbar{display:none}
-@keyframes fs-story-a{from{width:0}to{width:100%}}
-@keyframes fs-story-b{from{width:0}to{width:100%}}
-.fs-story-a{animation:fs-story-a 5s linear forwards}
-.fs-story-b{animation:fs-story-b 5s linear forwards}
 @keyframes fs-d0{from{transform:translate(0,0) scale(1)}to{transform:translate(60px,-80px) scale(1.2)}}
 @keyframes fs-d1{from{transform:translate(0,0) scale(1)}to{transform:translate(-70px,50px) scale(0.85)}}
 @keyframes fs-d2{from{transform:translate(0,0) rotate(0deg)}to{transform:translate(40px,90px) rotate(30deg)}}
@@ -65,27 +61,6 @@ button:focus-visible,a:focus-visible{outline:2px solid #2F4F9E;outline-offset:2p
                   <sc-if value="{{sl.isText}}" hint-placeholder-val="{{ false }}">
                     <div style="position: absolute; inset: 0; box-sizing: border-box; padding: 90px 32px 230px; display: flex; flex-direction: column; justify-content: center; gap: 16px">
                       <p style="margin: 0; font-family: 'Bricolage Grotesque', 'Helvetica Neue', Arial, sans-serif; font-weight: 800; font-size: 44px; line-height: 1.05; letter-spacing: -0.02em; color: #1C1C1C">{{sl.text}}</p>
-                    </div>
-                  </sc-if>
-                  <sc-if value="{{sl.isPremium}}" hint-placeholder-val="{{ false }}">
-                    <div style="position: absolute; inset: 0; box-sizing: border-box; padding: 60px 32px 190px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background: #F7F6F3">
-                      <div aria-hidden="true" style="width: 60px; height: 60px; border-radius: 15px; background: {{sl.iconBg}}; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14)">
-                        <span style="font-family: 'Bricolage Grotesque', 'Helvetica Neue', Arial, sans-serif; font-weight: 800; font-size: 38px; line-height: 1; color: #FFFFFF; margin-top: -2px">F</span>
-                      </div>
-                      <span style="margin-top: 18px; font: 500 12px 'IBM Plex Mono', monospace; letter-spacing: 0.14em; text-transform: uppercase; color: #5E5E5B">Premium</span>
-                      <p style="margin: 6px 0 0; font-family: 'Bricolage Grotesque', 'Helvetica Neue', Arial, sans-serif; font-weight: 800; font-size: 32px; line-height: 1.1; letter-spacing: -0.02em; color: #1C1C1C">Soutenir fake scrolling</p>
-                      <p style="margin: 18px 0 0; display: flex; flex-direction: column; align-items: center; font-size: 15px; line-height: 1.55; color: #45453F"><span style="white-space: nowrap">Plus d’une heure passée ici.</span><span style="white-space: nowrap">Soutiens un projet indépendant.</span></p>
-                      <span style="margin-top: 18px; font-family: 'Bricolage Grotesque', 'Helvetica Neue', Arial, sans-serif; font-weight: 800; font-size: 38px; letter-spacing: -0.02em; color: #1C1C1C">1,99 €</span>
-                      <span style="font-size: 13px; color: #5E5E5B">un seul paiement</span>
-                      <sc-if value="{{sl.notSupported}}" hint-placeholder-val="{{ true }}">
-                        <button type="button" onClick="{{sl.support}}" style="width: 100%; max-width: 300px; min-height: 54px; margin-top: 20px; border: 0; border-radius: 999px; background: #1C1C1C; color: #FFFFFF; font: 600 16px 'IBM Plex Sans', sans-serif; cursor: pointer">Soutenir le projet</button>
-                      </sc-if>
-                      <sc-if value="{{sl.supported}}" hint-placeholder-val="{{ false }}">
-                        <p role="status" style="margin: 20px 0 0; display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 600; color: #1C1C1C">
-                          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>
-                          Merci pour ton soutien.
-                        </p>
-                      </sc-if>
                     </div>
                   </sc-if>
                   <sc-if value="{{sl.isBreath}}" hint-placeholder-val="{{ false }}">
@@ -195,10 +170,12 @@ button:focus-visible,a:focus-visible{outline:2px solid #2F4F9E;outline-offset:2p
           <div style="display: flex; align-items: center; gap: 10px; padding: 8px 12px 8px 16px">
             <span aria-hidden="true" style="width: 40px; height: 40px; flex-shrink: 0; border-radius: 50%; background: {{l.avatar}}; filter: blur(1.5px)"></span>
             <p style="flex: 1; min-width: 0; margin: 0; font-size: 14px; line-height: 1.35"><strong style="font-weight: 600">{{l.name}}</strong> {{l.text}} <span style="color: #5E5E5B">· {{l.ago}}</span></p>
-            <span role="img" aria-label="Ton post" style="position: relative; width: 40px; height: 40px; flex-shrink: 0; border-radius: 6px; overflow: hidden; background: {{l.bg}}">
-              <span style="position: absolute; left: 6px; top: 8px; width: 22px; height: 22px; border-radius: 50%; background: {{l.c1}}"></span>
-              <span style="position: absolute; left: 18px; top: 18px; width: 20px; height: 16px; border-radius: 4px; background: {{l.c2}}"></span>
-            </span>
+            <sc-if value="{{l.hasPost}}" hint-placeholder-val="{{ true }}">
+              <span role="img" aria-label="Ton post" style="position: relative; width: 40px; height: 40px; flex-shrink: 0; border-radius: 6px; overflow: hidden; background: {{l.bg}}">
+                <span style="position: absolute; left: 6px; top: 8px; width: 22px; height: 22px; border-radius: 50%; background: {{l.c1}}"></span>
+                <span style="position: absolute; left: 18px; top: 18px; width: 20px; height: 16px; border-radius: 4px; background: {{l.c2}}"></span>
+              </span>
+            </sc-if>
           </div>
         </sc-for>
         <span style="height: 8px; flex-shrink: 0"></span>
@@ -314,40 +291,6 @@ button:focus-visible,a:focus-visible{outline:2px solid #2F4F9E;outline-offset:2p
       </div>
     </div>
   </sc-if>
-
-
-  <sc-if value="{{storyOn}}" hint-placeholder-val="{{ false }}">
-    <div role="dialog" aria-modal="true" aria-label="Story de {{story.name}}" style="position: absolute; inset: 0; overflow: hidden; background: {{story.bg}}">
-      <div style="position: absolute; inset: 0; filter: blur(16px)">
-        <sc-for list="{{story.shapes}}" as="s" hint-placeholder-count="3">
-          <span style="position: absolute; left: {{s.x}}%; top: {{s.y}}%; width: {{s.w}}%; height: {{s.h}}%; background: {{s.c}}; border-radius: {{s.r}}"></span>
-        </sc-for>
-      </div>
-      <sc-if value="{{story.hasText}}" hint-placeholder-val="{{ false }}">
-        <p style="position: absolute; left: 24px; right: 24px; top: 44%; margin: 0; text-align: center; font-family: 'Bricolage Grotesque', 'Helvetica Neue', Arial, sans-serif; font-weight: 800; font-size: 30px; line-height: 1.15; color: #FFFFFF; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5)">{{story.text}}</p>
-      </sc-if>
-      <button type="button" onClick="{{storyPrev}}" aria-label="Story précédente" style="position: absolute; left: 0; top: 0; bottom: 0; width: 33%; padding: 0; border: 0; background: transparent; cursor: pointer"></button>
-      <button type="button" onClick="{{storyNext}}" aria-label="Story suivante" style="position: absolute; right: 0; top: 0; bottom: 0; width: 67%; padding: 0; border: 0; background: transparent; cursor: pointer"></button>
-      <div style="position: absolute; top: 0; left: 0; right: 0; display: flex; flex-direction: column; gap: 10px; padding: 12px 6px 24px 12px; background: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0))">
-        <div style="display: flex; gap: 4px; padding-right: 6px">
-          <sc-for list="{{story.segs}}" as="g" hint-placeholder-count="3">
-            <span style="flex: 1; height: 3px; border-radius: 2px; background: rgba(255, 255, 255, 0.4); overflow: hidden">
-              <span class="{{g.cls}}" style="display: block; height: 100%; width: {{g.w}}; background: #FFFFFF"></span>
-            </span>
-          </sc-for>
-        </div>
-        <div style="display: flex; align-items: center; gap: 10px">
-          <span aria-hidden="true" style="width: 32px; height: 32px; flex-shrink: 0; border-radius: 50%; background: {{story.avatar}}; filter: blur(1px)"></span>
-          <span style="font-weight: 600; font-size: 14px; color: #FFFFFF; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6)">{{story.name}}</span>
-          <span style="font-size: 13px; color: #FFFFFF; opacity: 0.85; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6)">{{story.ago}}</span>
-          <span style="flex: 1"></span>
-          <button type="button" onClick="{{closeStory}}" aria-label="Fermer la story" style="width: 44px; height: 44px; padding: 0; border: 0; background: transparent; color: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.6))">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
-          </button>
-        </div>
-      </div>
-    </div>
-  </sc-if>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"carouselShare":{"editor":"range","min":0,"max":100,"step":5,"unit":"%","default":35,"section":"Démo"},"$preview":{"width":390,"height":844}}'>
@@ -356,7 +299,7 @@ class Component extends DCLogic {
     super(...a);
     this.state = {
       grey: 0, count: 8, dismissed: false,
-      page: 0, liked: {}, commentLikes: {}, myComments: {}, commentDraft: '', saved: {}, slides: {}, expanded: {}, burst: null, sheet: null, toast: '', story: null, storySeen: {}, storyFlip: false, notifOpen: false, notifSeen: false, requests: {}, searchOpen: false, query: '', viewIdx: null,
+      page: 0, liked: {}, commentLikes: {}, myComments: {}, commentDraft: '', saved: {}, slides: {}, expanded: {}, burst: null, sheet: null, toast: '', notifOpen: false, notifSeen: false, requests: {},
       collections: ['Favoris']
     };
     this.feed = 'pourtoi';
@@ -365,7 +308,7 @@ class Component extends DCLogic {
     this.timers = [];
   }
   componentDidMount() { this.startClock(); }
-  componentWillUnmount() { clearInterval(this.clockTimer); clearTimeout(this.storyTimer); this.timers.forEach(clearTimeout); }
+  componentWillUnmount() { clearInterval(this.clockTimer); this.timers.forEach(clearTimeout); }
   later(fn, ms) { this.timers.push(setTimeout(fn, ms)); }
   readClock() {
     var d = { start: Date.now(), cycleMin: 2, speed: 1 };
@@ -385,25 +328,8 @@ class Component extends DCLogic {
   }
   cycleMs(c) { return c.cycleMin * 60000 / Math.max(1, c.speed || 1); }
   cyclesDone(c) { return Math.max(0, Math.min(10, Math.floor((Date.now() - c.start) / this.cycleMs(c)))); }
-  trackUsage(c) {
-    var sp = Math.max(1, c.speed || 1);
-    try {
-      if (typeof document !== 'undefined' && document.hidden) return;
-      var now = Date.now();
-      var u = JSON.parse(localStorage.getItem('fs-usage') || '{"ms":0,"last":0}');
-      var dt = now - (u.last || 0);
-      if (dt < 900) return;
-      u.ms = (u.ms || 0) + Math.min(dt, 1500) * sp;
-      u.last = now;
-      localStorage.setItem('fs-usage', JSON.stringify(u));
-    } catch (e) { this.memUsage = (this.memUsage || 0) + 1000 * sp; }
-  }
-  readUsage() {
-    try { return JSON.parse(localStorage.getItem('fs-usage') || '{"ms":0}').ms || 0; } catch (e) { return this.memUsage || 0; }
-  }
   tickClock() {
     var c = this.readClock();
-    this.trackUsage(c);
     var g = this.cyclesDone(c) * 10;
     var up = null;
     if (g !== this.state.grey) { up = { grey: g }; if (g < 100) up.dismissed = false; }
@@ -503,7 +429,7 @@ class Component extends DCLogic {
         });
       }
       slides.push({
-        isShapes: true, isText: false, isBreath: false, isPremium: false,
+        isShapes: true, isText: false, isBreath: false,
         bg: BG[Math.floor(r() * BG.length)],
         shapes: shapes,
         blur: friends ? 22 : 0,
@@ -558,102 +484,6 @@ class Component extends DCLogic {
       }
     }, this.capFields(id, fullCaption));
   }
-  norm(q) {
-    return q.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z ]/g, ' ').trim().replace(/\s+/g, ' ');
-  }
-  colourFor(q) {
-    var C = {
-      rouge: '#E63946', orange: '#FB8500', jaune: '#FFD60A', vert: '#2A9D4B', bleu: '#1D6FE0', violet: '#7B2CBF',
-      rose: '#FF6FAE', marron: '#7F4F24', brun: '#6F4518', noir: '#161616', blanc: '#F7F7F5', gris: '#8D8D8A',
-      turquoise: '#1ABC9C', beige: '#E3D5B8', dore: '#D4A017', or: '#D4A017', argent: '#B8BCC2', indigo: '#3A0CA3',
-      cyan: '#00B4D8', magenta: '#D0008F', kaki: '#8A8A4F', bordeaux: '#7A1E2C', corail: '#FF7F5C', lilas: '#C8A2C8',
-      lavande: '#A79BE0', menthe: '#7DDCB2', peche: '#FFB38A', saumon: '#FA8072', ocre: '#CC7722', olive: '#708238',
-      emeraude: '#1F9D6B', marine: '#14213D', ciel: '#87CEEB', fuchsia: '#E0218A', framboise: '#C72C48', ivoire: '#FFFDE8',
-      creme: '#FFF4D6', sable: '#D8C3A5', chocolat: '#4E2A1E', prune: '#5E2750', vermillon: '#E34234', azur: '#2D8CFF'
-    };
-    var ALIAS = { verte: 'vert', vertes: 'vert', verts: 'vert', bleue: 'bleu', bleues: 'bleu', bleus: 'bleu', violette: 'violet', violettes: 'violet', violets: 'violet',
-      grise: 'gris', grises: 'gris', blanche: 'blanc', blanches: 'blanc', blancs: 'blanc', noire: 'noir', noires: 'noir', noirs: 'noir',
-      brune: 'brun', brunes: 'brun', bruns: 'brun', doree: 'dore', dorees: 'dore', dores: 'dore', argente: 'argent', argentee: 'argent',
-      rouges: 'rouge', jaunes: 'jaune', roses: 'rose', oranges: 'orange', marrons: 'marron', beiges: 'beige', turquoises: 'turquoise',
-      'bleu marine': 'marine', 'bleu ciel': 'ciel', 'vert menthe': 'menthe', 'vert olive': 'olive', 'vert emeraude': 'emeraude', 'rose pale': 'rose', 'bleu azur': 'azur' };
-    var n = this.norm(q);
-    var key = ALIAS[n] || n;
-    return C[key] ? { key: key, hex: C[key] } : null;
-  }
-  mix(hex, to, amt) {
-    var a = parseInt(hex.slice(1), 16), b = parseInt(to.slice(1), 16);
-    var r = Math.round(((a >> 16) & 255) * (1 - amt) + ((b >> 16) & 255) * amt);
-    var g = Math.round(((a >> 8) & 255) * (1 - amt) + ((b >> 8) & 255) * amt);
-    var bl = Math.round((a & 255) * (1 - amt) + (b & 255) * amt);
-    return '#' + ((1 << 24) + (r << 16) + (g << 8) + bl).toString(16).slice(1);
-  }
-  colourPosts(col) {
-    var h = 0; for (var q = 0; q < col.key.length; q++) h = h * 31 + col.key.charCodeAt(q);
-    var r = this.rng(h + 4242);
-    var tones = [col.hex, this.mix(col.hex, '#FFFFFF', 0.35), this.mix(col.hex, '#FFFFFF', 0.65), this.mix(col.hex, '#000000', 0.3), this.mix(col.hex, '#000000', 0.55)];
-    var RAD = ['50%', '12%', '4%', '50% 50% 10% 10%'];
-    var EMO = ['', '✨', '🌿', '🫧', ''];
-    var out = [];
-    for (var i = 0; i < 18; i++) {
-      var shapes = []; var k = 3 + Math.floor(r() * 3);
-      for (var j = 0; j < k; j++) {
-        var w = Math.round(25 + r() * 55); var round = r() < 0.5;
-        var hh = round ? Math.round(w * 0.75) : Math.round(15 + r() * 50);
-        shapes.push({ x: Math.round(r() * (100 - w * 0.6) - w * 0.2), y: Math.round(r() * (100 - hh * 0.6) - hh * 0.2), w: w, h: hh, c: tones[Math.floor(r() * tones.length)], r: round ? '50%' : RAD[1 + Math.floor(r() * 3)] });
-      }
-      var em = EMO[Math.floor(r() * EMO.length)];
-      out.push({
-        bg: tones[1 + Math.floor(r() * 2)],
-        shapes: shapes,
-        author: this.gib(h + i * 13, 2),
-        caption: this.gib(h + i * 29, 3 + Math.floor(r() * 9)) + (em ? ' ' + em : ''),
-        likes: Math.floor(r() * 900),
-        label: 'Post ' + (i + 1)
-      });
-    }
-    return out;
-  }
-  storyFriends() {
-    var PAL = ['#EF476F','#FFD166','#06D6A0','#118AB2','#8338EC','#3A86FF','#FB5607','#2EC4B6'];
-    var out = [];
-    [0, 1, 2, 3, 5, 6].forEach((i) => {
-      var seed = 5000 + i * 131;
-      var name = this.gib(seed, 2);
-      out.push({ id: out.length, seed: seed, name: name, first: name.split(' ')[0], avatar: PAL[i % PAL.length], ago: ['2 h', '5 h', '6 h', '7 h', '9 h', '11 h'][out.length] });
-    });
-    return out;
-  }
-  storyItems(c) {
-    var PAL = ['#EF476F','#FFD166','#06D6A0','#118AB2','#8338EC','#3A86FF','#FB5607','#2EC4B6','#F7AEF8'];
-    var BG = ['#FFE5D9','#E3ECFF','#DDF3E9','#FFF3C4','#F3E3FF'];
-    var EMO = ['', '✨', '🌙', '🌿', ''];
-    var r = this.rng(c.seed + 555);
-    var n = 2 + Math.floor(r() * 2);
-    var items = [];
-    for (var i = 0; i < n; i++) {
-      var shapes = [];
-      for (var j = 0; j < 4; j++) {
-        var w = Math.round(35 + r() * 50);
-        shapes.push({ x: Math.round(r() * 80 - 15), y: Math.round(r() * 85 - 10), w: w, h: Math.round(w * 0.5), c: PAL[Math.floor(r() * PAL.length)], r: '50%' });
-      }
-      var withText = r() < 0.5;
-      var em = EMO[Math.floor(r() * EMO.length)];
-      items.push({ bg: BG[Math.floor(r() * BG.length)], shapes: shapes, hasText: withText, text: withText ? this.gib(c.seed + 600 + i, 1 + Math.floor(r() * 3)) + (em ? ' ' + em : '') : '' });
-    }
-    return items;
-  }
-  showStory(cid, idx) {
-    clearTimeout(this.storyTimer);
-    var c = this.storyFriends()[cid];
-    var items = this.storyItems(c);
-    if (idx >= items.length) { this.closeStory(); return; }
-    this.setState((st) => { var sn = Object.assign({}, st.storySeen); sn[cid] = true; return { story: { cid: cid, idx: Math.max(0, idx) }, storySeen: sn, storyFlip: !st.storyFlip }; });
-    this.storyTimer = setTimeout(() => this.showStory(cid, idx + 1), 5000);
-  }
-  closeStory() {
-    clearTimeout(this.storyTimer);
-    this.setState({ story: null });
-  }
   hash(s) {
     var h = 2166136261;
     for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
@@ -704,32 +534,12 @@ class Component extends DCLogic {
     var p = this.makePost(i, base, friends);
     var set = SETS[k % SETS.length];
     var slides = set.map((t, j) => ({
-      isShapes: false, isText: true, isBreath: false, isPremium: false,
+      isShapes: false, isText: true, isBreath: false,
       text: t, alt: t,
       bg: BGS[(k + j) % BGS.length],
       onTap: () => this.tap(p.id)
     }));
     return this.appPost(p, slides, 'Une pause, maintenant.');
-  }
-  makePremium(i, base, friends) {
-    var p = this.makePost(i, base, friends);
-    var BGS = { noir: '#111111', orange: 'linear-gradient(45deg, #FFC300 0%, #FF7A00 50%, #F2542D 100%)', rouge: '#E11D2E' };
-    var th = 'noir';
-    try { th = localStorage.getItem('fs-theme') || 'noir'; } catch (e) {}
-    var thanked = !!this.state.supportedNow;
-    var slides = [{
-      isShapes: false, isText: false, isBreath: false, isPremium: true,
-      bg: '#F7F6F3', alt: 'Soutenir fake scrolling, 1,99 euro',
-      iconBg: BGS[th] || BGS.noir,
-      supported: thanked, notSupported: !thanked,
-      support: (e) => {
-        if (e && e.stopPropagation) e.stopPropagation();
-        try { localStorage.setItem('fs-supported', '1'); } catch (x) {}
-        this.setState({ supportedNow: true });
-      },
-      onTap: () => this.tap(p.id)
-    }];
-    return this.appPost(p, slides, 'Un projet indépendant, sans pub.');
   }
   makeBreath(i, base, friends) {
     var C = ['#2EC4B6', '#9EE493', '#8FB8FF', '#F7AEF8', '#FFD166'];
@@ -737,7 +547,7 @@ class Component extends DCLogic {
     var p = this.makePost(i, base, friends);
     var k = i % C.length;
     var slides = [{
-      isShapes: false, isText: false, isBreath: true, isPremium: false,
+      isShapes: false, isText: false, isBreath: true,
       c1: C[k], bg: BG[k],
       alt: 'Cercle qui grandit et rétrécit : inspire, expire',
       onTap: () => this.tap(p.id)
@@ -753,16 +563,11 @@ class Component extends DCLogic {
     var rr = this.rng(base + 17);
     var gap = 5 + Math.floor(rr() * 4);
     var since = 0; var pauses = 0;
-    var supportedBefore = false;
-    try { supportedBefore = localStorage.getItem('fs-supported') === '1' && !s.supportedNow; } catch (e) {}
-    var showPremium = this.readUsage() >= 3600000 && !supportedBefore;
     var showPauses = true;
     try { showPauses = localStorage.getItem('fs-pauses') !== '0'; } catch (e) {}
     for (var i = 0; i < s.count; i++) {
       var roll = rr();
-      if (showPremium && i % 20 === 19) {
-        items.push(this.makePremium(i, base, friends));
-      } else if (since >= gap && showPauses) {
+      if (since >= gap && showPauses) {
         items.push(this.makePause(i, pauses, base, friends));
         pauses++; since = 0; gap = 5 + Math.floor(rr() * 4);
       } else {
@@ -824,8 +629,6 @@ class Component extends DCLogic {
         });
       }
     }
-    var col = s.searchOpen ? this.colourFor(s.query) : null;
-    var results = col ? this.colourPosts(col) : [];
     var REQ = [{ h: 'hugo.p', seed: 811 }, { h: 'lina.r', seed: 1203 }, { h: 'zoe.k', seed: 1777 }];
     var NPAL = ['#EF476F','#FFD166','#06D6A0','#118AB2','#8338EC','#3A86FF','#FB5607','#2EC4B6'];
     var NBG = ['#FFE5D9','#E3ECFF','#DDF3E9','#FFF3C4','#F3E3FF'];
@@ -837,19 +640,9 @@ class Component extends DCLogic {
     var AGO = ['2 min', '9 min', '24 min', '1 h', '3 h', 'hier', 'hier'];
     var KINDS = ['identification', 'like', 'commentaire', 'like', 'like', 'commentaire', 'like'];
     var kindText = (kind, k) => kind === 'identification' ? 't’a identifié·e dans son post' : kind === 'commentaire' ? 'a commenté ton post : « ' + this.gib(4000 + k * 13, 3) + ' »' : 'a aimé ton post';
-    var likesList = AGO.map((ago, k) => ({ name: this.gib(3000 + k * 37, 2), text: kindText(KINDS[k], k), ago: ago, avatar: NPAL[(k * 3) % NPAL.length], bg: NBG[k % NBG.length], c1: NPAL[(k + 2) % NPAL.length], c2: NPAL[(k + 5) % NPAL.length] }));
+    var likesList = [{ name: this.gib(2900, 2), text: 'a accepté ton invitation', ago: '1 min', avatar: NPAL[6], hasPost: false, bg: '', c1: '', c2: '' }].concat(AGO.map((ago, k) => ({ name: this.gib(3000 + k * 37, 2), text: kindText(KINDS[k], k), ago: ago, avatar: NPAL[(k * 3) % NPAL.length], hasPost: true, bg: NBG[k % NBG.length], c1: NPAL[(k + 2) % NPAL.length], c2: NPAL[(k + 5) % NPAL.length] })));
     var pendingCount = requests.filter((r) => r.pending).length;
-    var badge = s.notifSeen ? pendingCount : pendingCount + 3;
-    var storyView = null;
-    if (s.story) {
-      var sf = this.storyFriends()[s.story.cid];
-      var its = this.storyItems(sf);
-      var cur = its[Math.min(s.story.idx, its.length - 1)];
-      storyView = Object.assign({}, cur, {
-        name: sf.first, avatar: sf.avatar, ago: sf.ago,
-        segs: its.map((x, k) => ({ cls: k === s.story.idx ? (s.storyFlip ? 'fs-story-a' : 'fs-story-b') : '', w: k < s.story.idx ? '100%' : '0%' }))
-      });
-    }
+    var badge = s.notifSeen ? pendingCount : pendingCount + 4;
     var titles = { save: 'Enregistrer dans une collection', share: 'Partager', comments: 'Commentaires' };
 
     return {
@@ -954,12 +747,6 @@ class Component extends DCLogic {
           return { myComments: mc };
         }), 900);
       },
-      storyFriends: this.storyFriends().map((f) => Object.assign({}, f, { ring: s.storySeen[f.id] ? '#C9C9C6' : '#1F6B4A', open: () => this.showStory(f.id, 0) })),
-      storyOn: !!storyView,
-      story: storyView || { name: '', avatar: '#DEDEDA', ago: '', bg: '#1C1C1C', shapes: [], segs: [], hasText: false, text: '' },
-      storyNext: () => { if (s.story) this.showStory(s.story.cid, s.story.idx + 1); },
-      storyPrev: () => { if (s.story) this.showStory(s.story.cid, Math.max(0, s.story.idx - 1)); },
-      closeStory: () => this.closeStory(),
       notifOpen: s.notifOpen,
       toggleNotif: () => this.setState({ notifOpen: !s.notifOpen, notifSeen: true }),
       closeNotif: () => this.setState({ notifOpen: false }),
@@ -969,19 +756,7 @@ class Component extends DCLogic {
       hasRequests: requests.length > 0,
       requests: requests,
       likesList: likesList,
-      likesBorder: requests.length > 0 ? '1px solid #ECECEA' : '0',
-      searchOn: s.searchOpen,
-      query: s.query,
-      openSearch: () => this.setState({ searchOpen: true, viewIdx: null }),
-      closeSearch: () => this.setState({ searchOpen: false, viewIdx: null }),
-      searchRef: (el) => { if (el && !this.searchFocused) { this.searchFocused = true; try { el.focus(); } catch (e) {} } if (!el) this.searchFocused = false; },
-      onQuery: (e) => this.setState({ query: e.target.value, viewIdx: null }),
-      onSearchSubmit: (e) => { if (e && e.preventDefault) e.preventDefault(); },
-      hasResults: results.length > 0,
-      results: results.map((p, k) => Object.assign({}, p, { open: () => this.setState({ viewIdx: k }) })),
-      viewing: s.viewIdx !== null && !!results[s.viewIdx],
-      view: (s.viewIdx !== null && results[s.viewIdx]) || { shapes: [], bg: '#FFFFFF', author: '', caption: '' },
-      closeView: () => this.setState({ viewIdx: null })
+      likesBorder: requests.length > 0 ? '1px solid #ECECEA' : '0'
     };
   }
 }

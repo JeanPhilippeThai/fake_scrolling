@@ -1,64 +1,18 @@
-<!-- Source: https://claude.ai/artifact/JrVRgnJKXnwGC28FuPVUwz, tab "Tab 1", rev 209, exported 2026-12-02 -->
+<!-- Source: https://claude.ai/artifact/JrVRgnJKXnwGC28FuPVUwz, tab "Tab 1", rev 210, exported 2026-12-07 -->
 # Fake scrolling — inventaire des écrans
 
 Nov 15, 2026 · @Jp
 
-Le design compte 35 écrans, de P-01 à P-35, plus 87 états de page dessinés à part (D-040, D-041). Ils suivent l'ordre du parcours : connexion, Accueil, Messages, Nouveau post, Recherche, Profil. Les panneaux de la création d'un post, ajoutés ensuite, sont à la fin (P-24 à P-26), suivis de l'inscription (P-27), du panneau Amis proches (P-28), de la page « Mise à jour requise » (P-29), du post ouvert depuis Messages (P-30), du panneau Retirer ou bloquer (P-31), de la page Comptes bloqués (P-32), de la connexion sur Android (P-33), du panneau qui propose une clé d'accès (P-34) et de la page Clés d'accès (P-35).
+Le design compte 28 écrans, de P-03 à P-32, plus 37 états de page dessinés à part (D-040, D-041). Ils suivent l'ordre du parcours : Accueil, Messages, Nouveau post, Recherche, Profil. Les panneaux de la création d'un post, ajoutés ensuite, sont à la fin (P-24 à P-26), suivis de la création du profil (P-27), premier écran au premier lancement (D-225), du panneau Amis proches (P-28), du post ouvert depuis Messages (P-30), du panneau Retirer ou bloquer (P-31) et de la page Comptes bloqués (P-32). P-01, P-02, P-22, P-29, P-33, P-34 et P-35 sont retirés (D-220, D-225, D-228).
 
 - **Écran** : toute vue distincte, y compris un panneau qui se superpose à une autre page (notifications, commentaires, options…).
 - **Pas de regroupement** : un même élément présent sur plusieurs pages (menu du bas, grisage) est relisté sur chacune.
 - **Colonnes** : élément (verbe + objet), description en une ligne, données affichées ou modifiées, états visibles. Un état qui n'existe pas dans le design est noté « aucun dessiné ».
 - **« à confirmer »** : comportement déduit, ou propre à la maquette de démo, et non visible dans le design.
 
-**États de page** : un écran dessiné à part qui montre une page dans un état (chargement, vide, erreur, succès). Son ID est celui de sa page plus une lettre (P-01.a). Chaque page liste les siens sous son tableau, avec leur artboard dans le design (D-040).
+**États de page** : un écran dessiné à part qui montre une page dans un état (chargement, vide, erreur, succès). Son ID est celui de sa page plus une lettre (P-03.a). Chaque page liste les siens sous son tableau, avec leur artboard dans le design (D-040).
 
 **Vocabulaire** : « légende » désigne le texte d'un post ; « description » est réservé au profil.
-
-## P-01 Connexion (iPhone)
-
-Premier écran sur iPhone : on se connecte avec une clé d'accès, Google, Apple ou un code envoyé par e-mail (D-201, D-202). Sur Android, c'est P-33.
-
-| Élément | Description | Données | États visibles |
-| --- | --- | --- | --- |
-| Voir le logo de l'appli | Carré arrondi avec un F blanc, puis le nom « fake scrolling » | Thème d'icône choisi dans P-23 (Noir par défaut) | Fond noir, dégradé orange ou rouge selon le thème |
-| Se connecter avec une clé d'accès | Premier bouton, vert avec une clé : Face ID, empreinte ou code du téléphone dans la fenêtre du système (non dessinée, D-197), puis ouvre P-03 (D-205) | Clé d'accès gardée par le téléphone (D-201) | Normal ; grisé pendant une autre connexion ou un envoi de code (P-01.a, P-01.d) ; chargement et erreur comme pour Google, non dessinés (D-206) |
-| Continuer avec Google | Bouton blanc qui connecte et ouvre P-03 | Compte Google, choisi dans une fenêtre du système non dessinée (D-197) ; fenêtre fermée : retour sans message (D-209) | Normal ; chargement (P-01.a) ; erreur (P-01.b) |
-| Continuer avec Apple | Bouton noir qui connecte et ouvre P-03 | Compte Apple, choisi dans une fenêtre du système non dessinée (D-197) ; fenêtre fermée : retour sans message (D-209) | Normal ; chargement et erreur comme pour Google, non dessinés (D-036) |
-| Saisir son adresse e-mail | Champ « Adresse e-mail », exemple toi@exemple.fr | Adresse e-mail (modifiée) | Vide ; rempli ; adresse invalide (P-01.c) |
-| Recevoir un code | Demande l'envoi d'un code et ouvre P-02 | Adresse e-mail saisie (envoi réel du mail : à confirmer) | Désactivé gris tant que l'adresse n'est pas valide ; actif vert ; envoi en cours (P-01.d) ; erreur d'envoi (P-01.e) ; trop de demandes (P-01.f) |
-| Lire la mention sans mot de passe | Phrase sous le bouton : pas de mot de passe, un code par e-mail | Texte fixe | Toujours affichée |
-
-**États dessinés à part**
-
-| État | Nom | Ce qu'il montre | Artboard |
-| --- | --- | --- | --- |
-| P-01.a | Compte tiers : chargement (iPhone) | « Connexion avec Google… » à la place du bouton Google | `Etat-P01-tiers-chargement.dc.html` |
-| P-01.b | Compte tiers : erreur (iPhone) | « La connexion avec Google n’a pas abouti. Réessaie, ou utilise ton adresse e-mail. » | `Etat-P01-tiers-erreur.dc.html` |
-| P-01.c | Adresse invalide (iPhone) | « Cette adresse e-mail n’est pas valide. » sous le champ | `Etat-P01-email-invalide.dc.html` |
-| P-01.d | Envoi du code (iPhone) | « Envoi du code… » à la place de « Recevoir un code » | `Etat-P01-email-envoi.dc.html` |
-| P-01.e | Envoi du code : erreur (iPhone) | « Le code n’a pas pu être envoyé. Vérifie ta connexion et réessaie. » avec « Réessayer » | `Etat-P01-email-erreur.dc.html` |
-| P-01.f | Trop de demandes de code (iPhone) | « Trop de demandes. Réessaie dans 15 min. » sous le champ, « Recevoir un code » gris (D-179) | `Etat-P01-code-limite.dc.html` |
-
-## P-02 Code reçu par e-mail
-
-On saisit le code à 6 chiffres reçu par e-mail pour se connecter.
-
-| Élément | Description | Données | États visibles |
-| --- | --- | --- | --- |
-| Revenir à la connexion | Flèche en haut à gauche vers P-01 | Aucune | — |
-| Lire la consigne | Titre « Entre le code » et phrase sur le code à 6 chiffres envoyé par e-mail | Texte fixe ; l'adresse e-mail n'est pas rappelée | Toujours affichée |
-| Saisir le code à 6 chiffres | Six cases qui se remplissent au fil de la frappe, clavier numérique | Code (modifié), chiffres seulement ; remplissage auto depuis l'e-mail : à confirmer selon le téléphone | Vide ; case en cours encadrée en noir ; partiel ; complet |
-| Se connecter | Valide le code et ouvre P-03 | Code saisi (vérification réelle : à confirmer, la maquette accepte tout code) | Désactivé gris sous 6 chiffres ; actif vert ; code faux (P-02.a) ; code expiré (P-02.b) ; attente imposée (P-02.c) : gris |
-| Attendre pour renvoyer le code | Texte « Renvoyer le code dans 30 s » | Secondes restantes | Décompte de 30 à 0 |
-| Renvoyer le code | Lien affiché à 0 s, vide les cases et relance le décompte | Nouvel envoi du code (à confirmer) | Visible seulement après le décompte ; code expiré (P-02.b) : bouton « Renvoyer un code » à la place de « Se connecter » ; trop de demandes (P-02.c) : ni décompte ni lien |
-
-**États dessinés à part**
-
-| État | Nom | Ce qu'il montre | Artboard |
-| --- | --- | --- | --- |
-| P-02.a | Code faux | « Ce code n’est pas le bon. Vérifie-le et réessaie. » | `Etat-P02-code-faux.dc.html` |
-| P-02.b | Code expiré | « Ce code a expiré. Demande-en un nouveau. » avec « Renvoyer un code » | `Etat-P02-code-expire.dc.html` |
-| P-02.c | Code : attente imposée | « Trop de demandes. Réessaie dans 15 min. » sous les cases, « Se connecter » gris, ni décompte ni lien (D-179) | `Etat-P02-code-attente.dc.html` |
 
 ## P-03 Accueil — fil
 
@@ -74,12 +28,10 @@ Fil plein écran, un post à la fois, avec actions en colonne à droite et cloch
 | Voir la position dans le carrousel | Points centrés juste au-dessus du pseudo, sans fond | Numéro de la photo, nombre total | Point blanc plein = photo affichée ; autres semi-transparents |
 | Lire un carrousel de pause | Post de @fakescrolling tous les 5 à 8 posts : 4 phrases courtes, une par photo | Une des 5 séries de phrases | Fond pastel différent par phrase ; masqué si l'interrupteur de P-23 est désactivé |
 | Suivre un post Inspire / Expire | Cercle qui grandit et rétrécit avec « Inspire » puis « Expire », environ 1 post sur 8 | Cycle de 8 s | Animation continue ; figée si l'appareil réduit les animations |
-| Voir un post Premium | Après 1 h dans l'app, 1 post sur 20 propose de soutenir le projet | Temps passé, icône du thème, prix 1,99 € | Absent avant 1 h ou si déjà soutenu |
-| Soutenir le projet | Bouton noir « Soutenir le projet » du post Premium | Achat 1,99 € (achat unique dans le store, D-092) | Bouton ; puis « Merci pour ton soutien. » ; paiement échoué (P-03.c) |
 | Liker un post par double tap | Double tap sur l'image : grand cœur animé | Like du post (+1) | Animation du cœur ; ne retire jamais le like |
-| Liker ou retirer son like | Cœur blanc dans la colonne de droite | Nombre de likes | Vide blanc ; plein rose quand liké ; échec : redevient vide (P-03.e) |
+| Liker ou retirer son like | Cœur blanc dans la colonne de droite | Nombre de likes | Vide blanc ; plein rose quand liké |
 | Ouvrir les commentaires | Bulle dans la colonne de droite, ouvre P-05 | Nombre de commentaires (+ les miens) | — |
-| Enregistrer un post | Signet dans la colonne de droite, ouvre P-06 | Nombre d'enregistrements | Vide ; plein quand enregistré ; échec : redevient vide (P-03.f) |
+| Enregistrer un post | Signet dans la colonne de droite, ouvre P-06 | Nombre d'enregistrements | Vide ; plein quand enregistré |
 | Partager un post | Flèche dans la colonne de droite, ouvre P-07 | Nombre de partages | — |
 | Voir la photo du publieur | Rond en haut de la colonne de droite | Photo floue du publieur | Non cliquable |
 | Lire le pseudo du publieur | Nom en blanc au-dessus de la légende | Pseudo en charabia | — |
@@ -100,24 +52,21 @@ Fil plein écran, un post à la fois, avec actions en colonne à droite et cloch
 | --- | --- | --- | --- |
 | P-03.a | Fil : chargement | « Chargement des posts suivants… » sous le dernier post chargé | `Etat-P03-fil-chargement.dc.html` |
 | P-03.b | Fil : erreur de chargement | « Les posts suivants n’ont pas pu être chargés. » avec « Réessayer » | `Etat-P03-fil-erreur.dc.html` |
-| P-03.c | Paiement échoué | Post Premium : « Le paiement n’a pas abouti. Tu n’as pas été débité. » avec « Réessayer » | `Etat-P03-premium-echec.dc.html` |
 | P-03.d | Post publié | Toast « Post publié. » sur le post qu’on vient de publier | `Etat-P13-publication-succes.dc.html` |
-| P-03.e | Like non enregistré | Cœur redevenu vide ; « Le like n’a pas été enregistré. » en bas du fil | `Etat-P03-like-echec.dc.html` |
-| P-03.f | Enregistrement : échec | Signet redevenu vide ; « Le post n’a pas été enregistré. » en bas du fil | `Etat-P03-enregistrement-echec.dc.html` |
-| P-03.g | Clé d'accès créée | Toast « Clé d’accès créée. » sur l'Accueil, après « Créer une clé d’accès » dans P-34 (D-207) | `Etat-P34-cle-creee.dc.html` |
 
 ## P-04 Accueil — panneau Notifications
 
-Panneau centré sous la cloche, par-dessus le fil : invitations d'amis puis activité : likes, commentaires et identifications reçus (D-056, D-061).
+Panneau centré sous la cloche, par-dessus le fil : invitations d'amis puis activité : likes, commentaires et identifications reçus, et invitations acceptées par un bot (D-056, D-061, D-238).
 
 | Élément | Description | Données | États visibles |
 | --- | --- | --- | --- |
 | Fermer les notifications | Tap sur la partie assombrie autour du panneau | Aucune | — |
 | Faire défiler les notifications | Liste qui défile, sans barre de défilement | Aucune | — |
 | Voir les invitations d'amis | Section « Invitations » : photo floue, pseudo, @ | 3 demandes en démo (hors démo : vraies demandes reçues et en attente, D-044) | Section masquée quand toutes sont refusées |
-| Accepter une invitation | Bouton vert « Accepter » | Statut de la demande | Devient « Ami » en vert ; réponse en cours (P-04.d) ; erreur (P-04.e) |
+| Accepter une invitation | Bouton vert « Accepter » | Statut de la demande | Devient « Ami » en vert |
 | Refuser une invitation | Bouton « Refuser » | Statut de la demande | La ligne disparaît |
 | Voir l'activité reçue | Section « Activité » : photo floue, « X a aimé ton post », « X a commenté ton post : « … » » ou « X t’a identifié·e dans son post », puis l'ancienneté (« · 9 min ») et la miniature du post | 7 notifications en démo (4 likes, 2 commentaires, 1 identification), pseudo, ancienneté | Chargement (P-04.b) ; erreur (P-04.c) ; panneau vide : « Aucune notification » (P-04.a) |
+| Voir qu'un bot a accepté son invitation | Première ligne de « Activité » : photo floue, « X a accepté ton invitation » et l'ancienneté (« · 1 min »), sans miniature (D-238) | Pseudo du bot, ancienneté ; 1 en démo | Un tap ne fait rien |
 | Voir le post liké | Miniature carrée à droite de chaque like | Aperçu du post | Non cliquable (ouverture du post : à confirmer) |
 | Voir l'app se griser | Toute la page perd 10 % de couleur par cycle | Cycles écoulés | De couleur à noir et blanc |
 
@@ -128,8 +77,6 @@ Panneau centré sous la cloche, par-dessus le fil : invitations d'amis puis acti
 | P-04.a | Aucune notification | « Aucune notification » · « Les invitations, les likes, les commentaires et les identifications reçus s’affichent ici. » (D-066) | `Etat-P04-notifications-vide.dc.html` |
 | P-04.b | Notifications : chargement | Panneau avec indicateur de chargement | `Etat-P04-notifications-chargement.dc.html` |
 | P-04.c | Notifications : erreur | « Les notifications n’ont pas pu être chargées. » avec « Réessayer » | `Etat-P04-notifications-erreur.dc.html` |
-| P-04.d | Invitation : réponse en cours | Indicateur dans « Accepter », les deux boutons désactivés | `Etat-P04-invitation-envoi.dc.html` |
-| P-04.e | Invitation : erreur | « Ta réponse n’a pas été envoyée. » avec « Réessayer » sous l’invitation | `Etat-P04-invitation-erreur.dc.html` |
 
 ## P-05 Panneau Commentaires
 
@@ -139,9 +86,9 @@ Panneau qui monte du bas sur un post du fil (P-03) ou un résultat de recherche 
 | --- | --- | --- | --- |
 | Fermer les commentaires | Croix en haut à droite ou tap sur le fond assombri | Aucune | — |
 | Lire les commentaires | Liste : photo floue, pseudo · ancienneté, texte | 6 commentaires en démo + les miens en tête ; texte en charabia + émojis | Chargement (P-05.a) ; vide (P-05.b) ; erreur (P-05.d) |
-| Liker un commentaire | Petit cœur à droite de chaque commentaire, compteur dessous | Nombre de likes du commentaire | Vide gris ; plein rouge quand liké (+1) ; échec : redevient gris, « Le like n’a pas été enregistré. » en bas du panneau pendant 2 s (D-043, non dessiné) |
+| Liker un commentaire | Petit cœur à droite de chaque commentaire, compteur dessous | Nombre de likes du commentaire | Vide gris ; plein rouge quand liké (+1) |
 | Écrire un commentaire | Champ « Ajouter un commentaire… » en bas, avec sa photo | Texte (150 caractères max) | Vide ; rempli |
-| Publier un commentaire | Bouton « Publier » à droite du champ | Nouveau commentaire signé moi.ici · à l'instant ; compteur du post +1 | Gris si champ vide ; texte tapé visible moins d'1 s puis charabia (émojis gardés) ; échec : « Non publié. » (P-05.c) |
+| Publier un commentaire | Bouton « Publier » à droite du champ | Nouveau commentaire signé moi.ici · à l'instant ; compteur du post +1 | Gris si champ vide ; texte tapé visible moins d'1 s puis charabia (émojis gardés) |
 | Voir l'app se griser | Toute la page perd 10 % de couleur par cycle | Cycles écoulés | De couleur à noir et blanc |
 
 **États dessinés à part**
@@ -150,7 +97,6 @@ Panneau qui monte du bas sur un post du fil (P-03) ou un résultat de recherche 
 | --- | --- | --- | --- |
 | P-05.a | Commentaires : chargement | Panneau sans commentaires, indicateur de chargement | `Etat-P05-commentaires-chargement.dc.html` |
 | P-05.b | Aucun commentaire | « Aucun commentaire » · « Écris le premier. » | `Etat-P05-commentaires-vide.dc.html` |
-| P-05.c | Commentaire non publié | Mon commentaire marqué « Non publié. » avec « Réessayer » | `Etat-P05-commentaire-echec.dc.html` |
 | P-05.d | Commentaires : erreur | « Les commentaires n’ont pas pu être chargés. » avec « Réessayer » | `Etat-P05-commentaires-erreur.dc.html` |
 
 ## P-06 Panneau Enregistrer dans une collection
@@ -162,15 +108,8 @@ Panneau qui monte du bas sur un post du fil (P-03) ou un résultat de recherche 
 | Fermer le panneau | Croix ou tap sur le fond assombri | Aucune | — |
 | Enregistrer dans une collection | Ligne par collection avec pastille de couleur et nom | 1 collection au départ : Favoris, créée avec le compte (D-161) | Collection choisie encadrée en vert avec « enregistré » ; le panneau se ferme |
 | Retirer d'une collection | Tap sur la collection déjà choisie | Enregistrement du post | Message « Retiré de … » |
-| Créer une collection | Ligne en pointillé « Nouvelle collection » | Nouvelle collection nommée automatiquement « Collection 4 »… (saisie du nom : à confirmer) | Le post y est enregistré aussitôt ; création en cours (P-06.a) ; erreur (P-06.b) |
+| Créer une collection | Ligne en pointillé « Nouvelle collection » | Nouvelle collection nommée automatiquement « Collection 4 »… (saisie du nom : à confirmer) | Le post y est enregistré aussitôt |
 | Voir l'app se griser | Toute la page perd 10 % de couleur par cycle | Cycles écoulés | De couleur à noir et blanc |
-
-**États dessinés à part**
-
-| État | Nom | Ce qu'il montre | Artboard |
-| --- | --- | --- | --- |
-| P-06.a | Nouvelle collection : création | Indicateur dans la ligne « Nouvelle collection », désactivée | `Etat-P06-collection-envoi.dc.html` |
-| P-06.b | Nouvelle collection : erreur | « La collection n’a pas été créée. » avec « Réessayer » | `Etat-P06-collection-erreur.dc.html` |
 
 ## P-07 Panneau Partager
 
@@ -179,16 +118,10 @@ Panneau qui monte du bas sur un post du fil (P-03) ou un résultat de recherche 
 | Élément | Description | Données | États visibles |
 | --- | --- | --- | --- |
 | Fermer le panneau | Croix ou tap sur le fond assombri | Aucune | — |
-| Envoyer à un ami | Rangée d'amis en tête du panneau ; un tap envoie le post à cet ami | Post envoyé en message (reçu dans la conversation de l'ami, D-044) ; message « Envoyé à … » sur P-03 ou P-16 | Chargement de la rangée : anneau centré ; erreur : message sur place avec « Réessayer » (D-043, non dessinés) ; échec de l'envoi : « Non envoyé à … » (P-07.a) |
+| Envoyer à un ami | Rangée d'amis en tête du panneau ; un tap envoie le post à cet ami | Post envoyé en message (reçu dans la conversation de l'ami, D-044) ; message « Envoyé à … » sur P-03 ou P-16 | Chargement de la rangée : anneau centré ; erreur : message sur place avec « Réessayer » (D-043, non dessinés) |
 | Copier le lien | Ligne qui copie le lien du post | Lien du post, copié dans le presse-papiers (D-044) | Message « Lien copié. » sur P-03 et P-16 (D-051) |
 | Partager ailleurs | Ligne vers d'autres apps | Post, via la feuille de partage du téléphone (D-044) | Message « Partagé. » sur P-03 et P-16 (D-051) |
 | Voir l'app se griser | Toute la page perd 10 % de couleur par cycle | Cycles écoulés | De couleur à noir et blanc |
-
-**États dessinés à part**
-
-| État | Nom | Ce qu'il montre | Artboard |
-| --- | --- | --- | --- |
-| P-07.a | Envoi à un ami : échec | Ami cerclé de rouge, « Non envoyé à … » avec « Réessayer » ; le panneau reste ouvert | `Etat-P07-envoi-ami-echec.dc.html` |
 
 ## P-08 Messages — liste des discussions
 
@@ -229,8 +162,7 @@ Fil de discussion avec un ami ; le menu du bas est masqué.
 | Revenir aux discussions | Flèche en haut à gauche, ouvre P-08 | Aucune | — |
 | Voir la story du contact | Tap sur sa photo cerclée en haut, ouvre P-10 | Story du contact | Cercle vert ou gris ; sans cercle si pas de story |
 | Lire le nom du contact | Pseudo et @ en haut | Pseudo en charabia, @ en clair | — |
-| Appeler le contact | Icône téléphone en haut à droite | Aucune | Sans effet dans la maquette (appel : à confirmer) |
-| Ouvrir les options du contact | Bouton « ⋯ » en haut à droite, après le téléphone ; ouvre le panneau P-31 (D-190) | Aucune | — |
+| Ouvrir les options du contact | Bouton « ⋯ » en haut à droite ; ouvre le panneau P-31 (D-190) | Aucune | — |
 | Lire les messages | Bulles vertes (moi) à droite, grises (contact) à gauche, repère « Aujourd'hui » | Messages en charabia + émojis | Chargement (P-09.a) ; vide (P-09.b) ; erreur (P-09.d) |
 | Voir une photo envoyée ou reçue | Image dans le fil de messages | Photo floutée | — |
 | Voir un post reçu | Carte : photo ronde, pseudo et @ de l'auteur, puis photo floue du post ; un tap ouvre P-30 (D-162, D-163) | Post envoyé par l'ami (F-019.a) | Post plus disponible : case grise « Ce post n’est plus disponible. », rien à ouvrir (D-153) |
@@ -238,8 +170,8 @@ Fil de discussion avec un ami ; le menu du bas est masqué.
 | Voir le message cité | Bandeau « Réponse à … » au-dessus du champ, puis petite bulle au-dessus du message envoyé | Extrait du message cité | — |
 | Annuler la réponse | Croix dans le bandeau « Réponse à … » | Message cité | Bandeau disparaît |
 | Écrire un message | Champ « Message… » en bas | Texte saisi | Vide ; rempli |
-| Envoyer un message | « Envoyer » apparaît dans la bulle dès qu'on tape | Nouveau message | Texte tapé visible moins d'1 s puis charabia (émojis gardés) ; échec : « Non envoyé. » (P-09.c) |
-| Envoyer une photo | Icône image tout à droite dans la bulle, visible quand le champ est vide | Photo floutée (choix de la photo : à confirmer, la maquette envoie une image de démo) | Masquée quand on tape ; échec : « Non envoyée. » (P-09.e) |
+| Envoyer un message | « Envoyer » apparaît dans la bulle dès qu'on tape | Nouveau message | Texte tapé visible moins d'1 s puis charabia (émojis gardés) |
+| Envoyer une photo | Icône image tout à droite dans la bulle, visible quand le champ est vide | Photo floutée (choix de la photo : à confirmer, la maquette envoie une image de démo) | Masquée quand on tape |
 | Voir que le contact écrit | Bulle grise à trois points | Saisie du contact | Réponse automatique de démo (vraies réponses : à confirmer) |
 | Voir l'app se griser | Toute la page perd 10 % de couleur par cycle | Cycles écoulés | De couleur à noir et blanc |
 
@@ -249,9 +181,7 @@ Fil de discussion avec un ami ; le menu du bas est masqué.
 | --- | --- | --- | --- |
 | P-09.a | Conversation : chargement | Conversation sans messages, indicateur de chargement | `Etat-P09-conversation-chargement.dc.html` |
 | P-09.b | Aucun message | « Aucun message » · « Écris le premier message à Léa. » | `Etat-P09-conversation-vide.dc.html` |
-| P-09.c | Message non envoyé | Mon dernier message marqué « Non envoyé. » avec « Réessayer » | `Etat-P09-message-echec.dc.html` |
 | P-09.d | Conversation : erreur | « Les messages n’ont pas pu être chargés. » avec « Réessayer » | `Etat-P09-conversation-erreur.dc.html` |
-| P-09.e | Photo non envoyée | Ma dernière photo cerclée de rouge, « Non envoyée. » avec « Réessayer » | `Etat-P09-photo-echec.dc.html` |
 
 ## P-10 Messages — lecteur de story
 
@@ -283,7 +213,7 @@ On cherche un compte par son @ et on lui envoie une demande d'ami ; on peut auss
 | Revenir à la liste | Flèche en haut à gauche, ouvre P-08 | Aucune | — |
 | Saisir un identifiant | Champ précédé d'un @, prêt à taper | Identifiant (minuscules, sans espace) | Vide ; rempli |
 | Voir les comptes trouvés | Lignes : photo floue, @, pseudo | Jusqu'à 8 comptes dont le @ commence par la saisie (annuaire de 20 comptes en démo ; vrai annuaire : à confirmer) | Rien tant que le champ est vide ; liste de résultats ; recherche en cours (P-11.a) ; erreur (P-11.b) |
-| Envoyer une demande d'ami | Bouton vert « Ajouter » | Demande d'ami | Devient « Demandé », gris ; un tap sur « Demandé » annule la demande et le bouton redevient « Ajouter » (D-191) ; envoi en cours (P-11.c) ; erreur (P-11.d) ; annulation échouée (P-11.e) |
+| Envoyer une demande d'ami | Bouton vert « Ajouter » | Demande d'ami | Devient « Demandé », gris ; un tap sur « Demandé » annule la demande et le bouton redevient « Ajouter » (D-191) |
 | Voir qu'un compte est déjà ami | Bouton « Ami » gris et désactivé | Lien d'amitié existant | — |
 | Voir qu'un compte est bloqué | Bouton « Bloqué » gris et désactivé, sans « ⋯ » ; on débloque depuis P-32 (D-190) | Blocage décidé par soi | — |
 | Ouvrir les options d'un compte | Bouton « ⋯ » à droite de chaque compte non bloqué ; ouvre le panneau P-31 (D-190) | Aucune | — |
@@ -296,9 +226,6 @@ On cherche un compte par son @ et on lui envoie une demande d'ami ; on peut auss
 | --- | --- | --- | --- |
 | P-11.a | Recherche de comptes : chargement | Identifiant saisi, indicateur de recherche en cours | `Etat-P11-comptes-chargement.dc.html` |
 | P-11.b | Recherche de comptes : erreur | « La recherche n’a pas abouti. » avec « Réessayer » | `Etat-P11-comptes-erreur.dc.html` |
-| P-11.c | Demande d’ami : envoi | Indicateur dans « Ajouter », désactivé | `Etat-P11-ajout-envoi.dc.html` |
-| P-11.d | Demande d’ami : erreur | « La demande n’a pas été envoyée. » avec « Réessayer » ; le bouton redevient « Ajouter » | `Etat-P11-ajout-erreur.dc.html` |
-| P-11.e | Annulation de la demande : erreur | Sous le compte : « La demande n’a pas été annulée. » avec « Réessayer » ; le bouton reste « Demandé » (D-191) | `Etat-P11-annulation-erreur.dc.html` |
 
 ## P-12 Nouveau post — choix des photos
 
@@ -337,15 +264,13 @@ Deuxième étape : légende, destination (fil ou story), options, puis publicati
 | Identifier des personnes | Ligne avec chevron, ouvre P-24 | Personnes identifiées | Vide ; @ de la personne ; « N personnes » |
 | Ajouter un lieu | Ligne avec chevron, ouvre P-25 | Lieu | Vide ; nom du lieu choisi |
 | Choisir l'audience | Ligne « Audience » avec la valeur à droite, ouvre P-26 | Tout le monde, Amis ou Amis proches | Valeur choisie affichée |
-| Partager le post | Bouton vert « Partager dans le fil » (ouvre P-03) ou « Partager en story » (ouvre P-08) | Post publié : légende en charabia (D-118), photos en art généré (D-086, D-119) | Libellé selon la destination ; envoi en cours (P-13.a) ; fondu vers l'art généré et le charabia (P-13.c, D-120) ; erreur (P-13.b), sans fondu ; succès : toast sur l'Accueil (P-03.d) ou dans Messages (P-08.b) |
+| Partager le post | Bouton vert « Partager dans le fil » (ouvre P-03) ou « Partager en story » (ouvre P-08) | Post publié : légende en charabia (D-118), photos en art généré (D-086, D-119) | Libellé selon la destination ; « Publication… » et fondu vers l'art généré et le charabia (P-13.c, D-120) ; succès : toast sur l'Accueil (P-03.d) ou dans Messages (P-08.b) |
 | Voir l'app se griser | Toute la page perd 10 % de couleur par cycle | Cycles écoulés | De couleur à noir et blanc |
 
 **États dessinés à part**
 
 | État | Nom | Ce qu'il montre | Artboard |
 | --- | --- | --- | --- |
-| P-13.a | Publication en cours | « Publication… » à la place du bouton de partage | `Etat-P13-publication-envoi.dc.html` |
-| P-13.b | Publication : erreur | « Le post n’a pas été publié. Tes photos et ta légende sont gardées. » avec « Réessayer » | `Etat-P13-publication-erreur.dc.html` |
 | P-13.c | Transformation avant publication | Une fois le post enregistré, la vraie photo et la vraie légende s’effacent en fondu pour l’art généré et le charabia (émojis gardés), puis le toast de succès (D-120) | `Etat-P13-transformation.dc.html` |
 
 ## P-14 Recherche — suggestions et tendances
@@ -482,15 +407,8 @@ Page plein écran pour changer son pseudo et sa description (pas le @).
 | Annuler la modification | Lien « Annuler » en haut à gauche, revient à P-17 | Saisies abandonnées | — |
 | Saisir son pseudo | Champ « Pseudo », compteur « 0/16 » dessous | Pseudo (16 caractères max) | Prérempli avec le charabia du pseudo actuel (D-098) ; frappe bloquée à 16 |
 | Saisir sa description | Champ « Description » sur 3 lignes, compteur « 0/80 » dessous | Description (80 caractères max) | Préremplie avec le charabia (D-098) ; frappe bloquée à 80 |
-| Enregistrer le profil | Lien vert « Enregistrer » en haut à droite, revient à P-17 | Pseudo et description | Pseudo vide : l'ancien est gardé ; description vidable (D-099) ; enregistrement (P-19.a) ; erreur (P-19.b) |
+| Enregistrer le profil | Lien vert « Enregistrer » en haut à droite, revient à P-17 | Pseudo et description | Pseudo vide : l'ancien est gardé ; description vidable (D-099) |
 | Voir l'app se griser | Toute la page perd 10 % de couleur par cycle | Cycles écoulés | De couleur à noir et blanc |
-
-**États dessinés à part**
-
-| État | Nom | Ce qu'il montre | Artboard |
-| --- | --- | --- | --- |
-| P-19.a | Profil : enregistrement | Indicateur d’enregistrement à la place de « Enregistrer » | `Etat-P19-profil-envoi.dc.html` |
-| P-19.b | Profil : erreur | « Tes modifications n’ont pas été enregistrées. Vérifie ta connexion et réessaie. » avec « Réessayer » | `Etat-P19-profil-erreur.dc.html` |
 
 ## P-20 Panneau Options
 
@@ -498,58 +416,31 @@ Panneau qui glisse depuis la gauche et couvre la moitié de l'écran du Profil.
 
 | Élément | Description | Données | États visibles |
 | --- | --- | --- | --- |
-| Voir les options | Titre « Options » et trois lignes icône + texte | Aucune | Entrée en glissant depuis la gauche ; le reste de l'écran s'assombrit |
+| Voir les options | Titre « Options » et deux lignes icône + texte | Aucune | Entrée en glissant depuis la gauche ; le reste de l'écran s'assombrit |
 | Gérer son compte | Ligne « Gérer mon compte », ouvre P-21 | Aucune | — |
-| Ouvrir Premium | Ligne « Premium », ouvre P-22 | Aucune | — |
 | Régler l'interface | Ligne « Interface de l'appli », ouvre P-23 | Aucune | — |
 | Fermer les options | Tap sur la partie assombrie | Aucune | Sortie en glissant vers la gauche |
 | Voir l'app se griser | Toute la page perd 10 % de couleur par cycle | Cycles écoulés | De couleur à noir et blanc |
 
 ## P-21 Mon compte
 
-La page ouvre la liste des comptes bloqués et celle des clés d'accès, et permet de se déconnecter, sur ce téléphone ou sur tous, ou de supprimer son compte.
+La page ouvre la liste des comptes bloqués et permet d'effacer ses données de ce téléphone pour commencer une nouvelle partie (D-226, D-237).
 
 | Élément | Description | Données | États visibles |
 | --- | --- | --- | --- |
 | Revenir aux options | Flèche en haut à gauche, rouvre le panneau Options (P-20) | Aucune | — |
-| Voir son identifiant | « Compte » puis @moi.ici | @ en clair | — |
+| Voir son identifiant | « Identifiant » puis @moi.ici (D-237) | @ en clair | — |
 | Voir ses comptes bloqués | Ligne encadrée « Comptes bloqués » sous l'identifiant, avec leur nombre et une flèche ; ouvre P-32 (D-190) | Nombre de comptes bloqués | — |
-| Voir ses clés d'accès | Ligne encadrée « Clés d’accès » sous « Comptes bloqués », avec une clé, leur nombre et une flèche ; ouvre P-35 (D-214, D-215) | Nombre de clés d'accès du compte | — |
-| Se déconnecter | Bouton encadré gris « Se déconnecter », au-dessus de « Supprimer mon compte » ; ouvre P-01 sans confirmation (D-065) | Session de l'appareil fermée (D-053) | — |
-| Déconnecter tous les appareils | Bouton encadré gris « Déconnecter tous les appareils », sous « Se déconnecter » ; ouvre P-01 sans confirmation (D-174) | Toutes les sessions du compte fermées, sur tous les téléphones (D-174), et toutes ses clés d'accès effacées (D-208) | Échec (P-21.b) |
-| Supprimer son compte | Bouton rouge encadré « Supprimer mon compte » | Aucune | Ouvre une confirmation |
-| Confirmer la suppression | Fenêtre « Supprimer ton compte ? » : posts, messages et amis effacés, définitif ; bouton rouge « Supprimer définitivement », qui demande d'abord le déverrouillage du téléphone (D-176) | Compte, posts, messages, amis ; session de l'appareil fermée (D-053) ; effacés tout de suite et pour de bon, partout (D-101) | Puis état « Compte supprimé » + « Merci d'être passé·e. », 2 s, puis P-01 s'ouvre (D-069) ; échec (P-21.a) |
-| Annuler la suppression | Bouton « Annuler » dans la fenêtre | Aucune | La fenêtre se ferme |
-| Recommencer la démo | Lien souligné après la suppression | Compte rétabli | Propre à la maquette, hors registre (décision D-020) ; touché dans les 2 s, il annule l'ouverture de P-01 |
+| Effacer ses données | Bouton rouge encadré « Effacer mes données » (D-237) | Aucune | Ouvre une confirmation |
+| Confirmer l'effacement | Fenêtre « Tout effacer ? » · « Ton profil, tes posts, tes amis, tes messages et tes réglages seront effacés de ce téléphone. Tu recommenceras une nouvelle partie. » ; bouton rouge « Tout effacer », qui demande d'abord le déverrouillage du téléphone (D-176, D-237) | Profil, posts, amis, messages et réglages, effacés du téléphone (D-226) | Puis P-27 s'ouvre pour une nouvelle partie (D-226) ; échec (P-21.a) |
+| Annuler l'effacement | Bouton « Annuler » dans la fenêtre | Aucune | La fenêtre se ferme |
 | Voir l'app se griser | Toute la page perd 10 % de couleur par cycle | Cycles écoulés | De couleur à noir et blanc |
 
 **États dessinés à part**
 
 | État | Nom | Ce qu'il montre | Artboard |
 | --- | --- | --- | --- |
-| P-21.a | Suppression échouée | Dans la fenêtre de confirmation : « Ton compte n’a pas pu être supprimé. Rien n’a été effacé. » avec « Réessayer » | `Etat-P21-suppression-echec.dc.html` |
-| P-21.b | Déconnexion partout : échec | Sous « Déconnecter tous les appareils » : « La déconnexion n’a pas abouti. Vérifie ta connexion et réessaie. » (D-174) | `Etat-P21-deconnexion-echec.dc.html` |
-
-## P-22 Premium
-
-Temps passé dans l'app et, après une heure, offre de soutien à 1,99 €.
-
-| Élément | Description | Données | États visibles |
-| --- | --- | --- | --- |
-| Revenir aux options | Flèche en haut à gauche, rouvre le panneau Options (P-20) | Aucune | — |
-| Voir l'en-tête Premium | Icône F, « PREMIUM », titre « Soutenir fake scrolling » | Thème d'icône choisi | Couleur selon le thème |
-| Voir son temps passé | Grand anneau avec « 23 min » et « passées ici » | Temps passé sur tous les écrans | Anneau qui se remplit jusqu'à 1 h |
-| Lire le temps restant | Deux lignes « Après une heure dans l'appli, / tu pourras soutenir le projet. » + « encore 37 min » | Minutes restantes avant 1 h | Avant 1 h seulement |
-| Voir l'offre | Deux lignes « Une heure passée ici. / Soutiens un projet indépendant. », « 1,99 € », « un seul paiement » | Prix | À partir de 1 h |
-| Soutenir le projet | Bouton noir arrondi « Soutenir le projet » | Achat 1,99 €, partagé avec le post Premium de P-03 (achat unique dans le store, D-092) | Puis « Merci pour ton soutien. » ; paiement échoué (P-22.a) ; paiement annulé (P-22.b) |
-| Voir l'app se griser | Toute la page perd 10 % de couleur par cycle | Cycles écoulés | De couleur à noir et blanc |
-
-**États dessinés à part**
-
-| État | Nom | Ce qu'il montre | Artboard |
-| --- | --- | --- | --- |
-| P-22.a | Paiement échoué | « Le paiement n’a pas abouti. Tu n’as pas été débité. » avec « Réessayer » | `Etat-P22-paiement-echec.dc.html` |
-| P-22.b | Paiement annulé | « Paiement annulé. Tu n’as pas été débité. » et de nouveau « Soutenir le projet » | `Etat-P22-paiement-annule.dc.html` |
+| P-21.a | Effacement échoué | Dans la fenêtre de confirmation : « Tes données n’ont pas pu être effacées. Rien n’a été effacé. » avec « Réessayer » (D-237) | `Etat-P21-suppression-echec.dc.html` |
 
 ## P-23 Interface de l'appli
 
@@ -559,7 +450,7 @@ Choix du thème de l'icône, puis un interrupteur pour le fil.
 | --- | --- | --- | --- |
 | Revenir aux options | Flèche en haut à gauche, rouvre le panneau Options (P-20) | Aucune | — |
 | Voir la nouvelle icône | Grand carré arrondi avec un F blanc, « fake scrolling » dessous | Thème choisi | Noir ; dégradé orange ; rouge |
-| Choisir un thème | Trois cases Noir, Orange, Rouge avec mini-icône | Thème, gardé sur le téléphone (D-103) et repris par P-01 et P-22 (changement réel de l'icône du téléphone : à confirmer) | Case choisie cerclée de noir |
+| Choisir un thème | Trois cases Noir, Orange, Rouge avec mini-icône | Thème, gardé sur le téléphone (D-103) (changement réel de l'icône du téléphone : à confirmer) | Case choisie cerclée de noir |
 | Activer les carrousels de pause | Interrupteur « Carrousels de pause », « Toutes les 5 à 8 publications. » | Réglage oui/non, gardé sur le téléphone (D-103) | Vert = actif ; gris = inactif : les carrousels de pause disparaissent du fil |
 | Voir l'app se griser | Toute la page perd 10 % de couleur par cycle | Cycles écoulés | De couleur à noir et blanc |
 
@@ -597,26 +488,17 @@ Panneau qui monte du bas sur P-13 : qui peut voir le post.
 | Modifier la liste d'amis proches | Lien vert « Modifier la liste » sous les trois choix, avec le nombre d'amis proches à droite ; ouvre P-28 (D-060) | Liste d'amis proches | « Aucun ami proche », « 1 ami proche » ou « N amis proches » |
 | Voir l'app se griser | Toute la page perd 10 % de couleur par cycle | Cycles écoulés | De couleur à noir et blanc |
 
-## P-27 Inscription
+## P-27 Création du profil
 
-À la première connexion, après P-01 ou P-02, si aucun compte n'existe : on choisit son pseudo et son identifiant (D-052, D-063). Jamais grisée (D-052). Dans la maquette, P-27 est un artboard à part : P-02 mène toujours à P-03.
+Premier écran au premier lancement, quand ce téléphone n'a pas encore de profil : on choisit son pseudo et son identifiant, gardés sur le téléphone, puis l'Accueil s'ouvre (D-225, D-063). Pas de flèche retour. Jamais grisée (D-052). Dans le design, c'est l'artboard `Inscription.dc.html`, au début du canvas.
 
 | Élément | Description | Données | États visibles |
 | --- | --- | --- | --- |
-| Revenir à la connexion | Flèche en haut à gauche, ouvre P-01 sans créer de compte | Aucune | — |
-| Lire l'invitation | Titre « Crée ton compte » et phrase « Choisis comment les autres te verront. » | Aucune | — |
+| Lire l'invitation | Titre « Crée ton profil » et phrase « Choisis comment les autres te verront. » (D-235) | Aucune | — |
 | Saisir son pseudo | Champ « Pseudo » | Pseudo, 16 caractères au plus | Vide ; rempli |
-| Saisir son identifiant | Champ « Identifiant » précédé d'un @, avec « Minuscules, sans espace. Tes amis te trouvent avec. » | Identifiant (lettres minuscules, chiffres, point et tiret bas en démo ; longueur et message s'il est pris : à confirmer ; minuscules seulement, unique (D-145)) | Vide ; rempli |
-| Créer son compte | Bouton vert « Créer mon compte », ouvre P-03 | Compte : pseudo et identifiant | Gris tant qu'un champ est vide ; envoi (P-27.a) ; erreur (P-27.b) ; inscription expirée (P-27.c) |
+| Saisir son identifiant | Champ « Identifiant » précédé d'un @, avec « 3 à 20 caractères : minuscules, chiffres, point et tiret bas. Tes amis te trouvent avec. » (D-236) | Identifiant : 3 à 20 caractères, lettres minuscules, chiffres, point et tiret bas ; une autre touche ne s'écrit pas ; jamais celui d'un compte fictif, donc toujours libre (D-145, D-236) | Vide ; rempli |
+| Commencer la partie | Bouton vert « Commencer », ouvre P-03 (D-235) | Profil : pseudo et identifiant, gardés sur le téléphone (D-225) | Gris tant que le pseudo est vide ou que l'identifiant a moins de 3 caractères |
 | Lire la suite | « Photo et description : plus tard, depuis ton profil. » (D-063) | Aucune | — |
-
-**États dessinés à part**
-
-| État | Nom | Ce qu'il montre | Artboard |
-| --- | --- | --- | --- |
-| P-27.a | Création du compte | Champs grisés, anneau et « Création du compte… » dans le bouton (D-064) | `Etat-P27-inscription-envoi.dc.html` |
-| P-27.b | Création : erreur | « Ton compte n’a pas été créé. Vérifie ta connexion et réessaie. » avec « Réessayer », saisies gardées (D-064) | `Etat-P27-inscription-erreur.dc.html` |
-| P-27.c | Inscription expirée | « Ton inscription a expiré. Reconnecte-toi pour la finir. » et le bouton vert « Me reconnecter », qui ouvre P-01 (D-154, D-164) | `Etat-P27-inscription-expiree.dc.html` |
 
 ## P-28 Nouveau post — panneau Amis proches
 
@@ -630,16 +512,6 @@ Panneau qui monte du bas sur P-13, ouvert par « Modifier la liste » de P-26 : 
 | Choisir un ami proche | Ligne avec photo floue, pseudo, @ et case ronde à cocher | Amis proches (8 amis en démo, 3 cochés au départ, gardés d'une visite à l'autre) | Case vide ; cochée en vert ; second tap décoche ; chargement : anneau centré ; erreur : message sur place avec « Réessayer » (F-072, D-067, non dessinés) |
 | Lire l'absence de résultat | Texte « Aucun ami trouvé. » | Aucune | Affiché si rien ne correspond |
 | Voir l'app se griser | Toute la page perd 10 % de couleur par cycle | Cycles écoulés | De couleur à noir et blanc |
-
-## P-29 Mise à jour requise
-
-Page affichée à la place de toute autre quand la version de l'appli est trop vieille pour le serveur (D-141, D-142). Jamais grisée, comme P-01 (D-009). Dans la maquette, P-29 est un artboard à part, `MiseAJour.dc.html` : aucune page n'y mène.
-
-| Élément | Description | Données | États visibles |
-| --- | --- | --- | --- |
-| Voir le logo | Carré arrondi avec un « F » blanc, de la couleur du thème choisi, comme sur P-01 | Thème de l'icône | Noir, orange ou rouge |
-| Lire le message | Titre « Mise à jour requise » et phrase « Cette version de l’appli est trop ancienne. Mets-la à jour pour continuer : ton compte et tes envois en attente sont gardés. » (D-142) | Aucune | — |
-| Mettre à jour l'appli | Bouton vert « Mettre à jour » en bas de page, ouvre l'appli dans l'App Store ou Google Play (F-074 ; sans effet dans la maquette) | Aucune | Toujours actif (D-142) |
 
 ## P-30 Messages — post ouvert
 
@@ -668,16 +540,10 @@ Panneau du bas ouvert par « ⋯ » en haut d'une conversation (P-09) ou sur un 
 | Retirer de mes amis | Ligne encadrée grise avec une icône, ouvre la confirmation du retrait | Aucune | Seulement pour un ami |
 | Bloquer | Ligne encadrée rouge avec une icône, ouvre la confirmation du blocage | Aucune | Toujours |
 | Fermer le panneau | Bouton « Annuler » en bas, ou un tap sur le fond assombri | Aucune | — |
-| Confirmer le retrait | Fenêtre « Retirer … de tes amis ? » · « Votre discussion sera effacée pour vous deux. … n’en sera pas prévenu·e. », bouton rouge « Retirer » | Amitié, conversation et messages effacés chez les deux (D-186) | Envoi : anneau dans le bouton ; puis retour à P-08 depuis P-09, ou « Ajouter » dans P-11 ; échec (P-31.a) |
-| Confirmer le blocage | Fenêtre « Bloquer @… ? » · « Ce compte ne pourra plus te trouver, ni te demander en ami, ni voir tes posts et tes stories. », l'amitié et la discussion effacées s'ils sont amis, « Il n’en sera pas prévenu. », bouton rouge « Bloquer » | Blocage ; amitié, conversation, likes, commentaires, identifications et demandes entre eux effacés (D-186, D-190) | Envoi : anneau dans le bouton ; puis retour à P-08 depuis P-09, ou « Bloqué » dans P-11 ; échec (P-31.a) |
+| Confirmer le retrait | Fenêtre « Retirer … de tes amis ? » · « Votre discussion sera effacée pour vous deux. … n’en sera pas prévenu·e. », bouton rouge « Retirer » | Amitié, conversation et messages effacés chez les deux (D-186) | Retour à P-08 depuis P-09, ou « Ajouter » dans P-11 |
+| Confirmer le blocage | Fenêtre « Bloquer @… ? » · « Ce compte ne pourra plus te trouver, ni te demander en ami, ni voir tes posts et tes stories. », l'amitié et la discussion effacées s'ils sont amis, « Il n’en sera pas prévenu. », bouton rouge « Bloquer » | Blocage ; amitié, conversation, likes, commentaires, identifications et demandes entre eux effacés (D-186, D-190) | Retour à P-08 depuis P-09, ou « Bloqué » dans P-11 |
 | Annuler dans la fenêtre | Bouton « Annuler » sous le bouton rouge | Aucune | La fenêtre et le panneau se ferment |
 | Voir l'app se griser | Toute la page perd 10 % de couleur par cycle | Cycles écoulés | De couleur à noir et blanc |
-
-**États dessinés à part**
-
-| État | Nom | Ce qu'il montre | Artboard |
-| --- | --- | --- | --- |
-| P-31.a | Retrait ou blocage : erreur | Dans la fenêtre, sous le bouton rouge : « Le blocage n’a pas abouti. Vérifie ta connexion et réessaie. » (« Le retrait n’a pas abouti. … » pour un retrait) ; la fenêtre reste ouverte | `Etat-P31-action-erreur.dc.html` |
 
 ## P-32 Comptes bloqués
 
@@ -688,7 +554,7 @@ Les comptes qu'on a bloqués, ouverts depuis « Comptes bloqués » de Mon compt
 | Revenir à Mon compte | Flèche en haut à gauche, ouvre P-21 | Aucune | — |
 | Lire ce que fait un blocage | Phrase grise en haut : « Ils ne peuvent pas te trouver, te demander en ami ni voir tes posts et tes stories. Ils ne savent pas que tu les as bloqués. » | Texte fixe | Affichée s'il y a au moins un compte |
 | Voir les comptes bloqués | Lignes : photo floue, @, pseudo | Comptes bloqués par soi | Chargement (P-32.a) ; aucun (P-32.b) ; erreur (P-32.c) |
-| Débloquer un compte | Bouton encadré gris « Débloquer » sur chaque ligne, sans confirmation | Blocage retiré ; l'amitié ne revient pas | Envoi : anneau dans le bouton, puis la ligne disparaît ; échec (P-32.d) |
+| Débloquer un compte | Bouton encadré gris « Débloquer » sur chaque ligne, sans confirmation | Blocage retiré ; l'amitié ne revient pas | La ligne disparaît (D-239) |
 | Voir l'app se griser | Toute la page perd 10 % de couleur par cycle | Cycles écoulés | De couleur à noir et blanc |
 
 **États dessinés à part**
@@ -698,72 +564,3 @@ Les comptes qu'on a bloqués, ouverts depuis « Comptes bloqués » de Mon compt
 | P-32.a | Comptes bloqués : chargement | Anneau centré sous le titre | `Etat-P32-chargement.dc.html` |
 | P-32.b | Aucun compte bloqué | « Aucun compte bloqué » · « Tu peux bloquer un compte depuis une conversation ou depuis « Ajouter un ami ». » | `Etat-P32-vide.dc.html` |
 | P-32.c | Comptes bloqués : erreur | « La liste n’a pas pu être chargée. » avec « Réessayer » | `Etat-P32-erreur.dc.html` |
-| P-32.d | Déblocage : erreur | Sous la ligne : « Le déblocage n’a pas abouti. » avec « Réessayer » | `Etat-P32-deblocage-erreur.dc.html` |
-
-## P-33 Connexion (Android)
-
-Premier écran sur Android : P-01 sans « Continuer avec Apple » (D-202). Mêmes textes et même ordre ; ses états dessinés à part sont ceux de P-01, sans Apple.
-
-| Élément | Description | Données | États visibles |
-| --- | --- | --- | --- |
-| Voir le logo de l'appli | Carré arrondi avec un F blanc, puis le nom « fake scrolling » | Thème d'icône choisi dans P-23 (Noir par défaut) | Fond noir, dégradé orange ou rouge selon le thème |
-| Se connecter avec une clé d'accès | Premier bouton, vert avec une clé : empreinte, visage ou code du téléphone dans la fenêtre du système (non dessinée, D-197), puis ouvre P-03 (D-205) | Clé d'accès gardée par le téléphone (D-201) | Normal ; grisé pendant une autre connexion ou un envoi de code (P-33.a, P-33.d) ; chargement et erreur comme pour Google, non dessinés (D-206) |
-| Continuer avec Google | Bouton blanc qui connecte et ouvre P-03 | Compte Google, choisi dans une fenêtre du système non dessinée (D-197) ; fenêtre fermée : retour sans message (D-209) | Normal ; chargement (P-33.a) ; erreur (P-33.b) |
-| Saisir son adresse e-mail | Champ « Adresse e-mail », exemple toi@exemple.fr | Adresse e-mail (modifiée) | Vide ; rempli ; adresse invalide (P-33.c) |
-| Recevoir un code | Demande l'envoi d'un code et ouvre P-02 | Adresse e-mail saisie (envoi réel du mail : à confirmer) | Désactivé gris tant que l'adresse n'est pas valide ; actif vert ; envoi en cours (P-33.d) ; erreur d'envoi (P-33.e) ; trop de demandes (P-33.f) |
-| Lire la mention sans mot de passe | Phrase sous le bouton : pas de mot de passe, un code par e-mail | Texte fixe | Toujours affichée |
-
-**États dessinés à part**
-
-| État | Nom | Ce qu'il montre | Artboard |
-| --- | --- | --- | --- |
-| P-33.a | Compte tiers : chargement (Android) | « Connexion avec Google… » à la place du bouton Google | `Etat-P33-tiers-chargement.dc.html` |
-| P-33.b | Compte tiers : erreur (Android) | « La connexion avec Google n’a pas abouti. Réessaie, ou utilise ton adresse e-mail. » | `Etat-P33-tiers-erreur.dc.html` |
-| P-33.c | Adresse invalide (Android) | « Cette adresse e-mail n’est pas valide. » sous le champ | `Etat-P33-email-invalide.dc.html` |
-| P-33.d | Envoi du code (Android) | « Envoi du code… » à la place de « Recevoir un code » | `Etat-P33-email-envoi.dc.html` |
-| P-33.e | Envoi du code : erreur (Android) | « Le code n’a pas pu être envoyé. Vérifie ta connexion et réessaie. » avec « Réessayer » | `Etat-P33-email-erreur.dc.html` |
-| P-33.f | Trop de demandes de code (Android) | « Trop de demandes. Réessaie dans 15 min. » sous le champ, « Recevoir un code » gris (D-179) | `Etat-P33-code-limite.dc.html` |
-
-## P-34 Accueil — panneau Proposition de clé d'accès
-
-Panneau qui monte du bas sur l'Accueil (P-03), proposé une seule fois après une connexion ou une inscription faite sans clé sur ce téléphone ; le même sur iPhone et sur Android (D-201, D-205). Dans la maquette, il s'ouvre après Google ou Apple sur P-01, « Se connecter » sur P-02 et « Créer mon compte » sur P-27, dans l'artboard `CleAcces.dc.html`.
-
-| Élément | Description | Données | États visibles |
-| --- | --- | --- | --- |
-| Voir l'Accueil derrière | Le fil assombri sous le panneau | Fil du jour | — |
-| Lire la proposition | Clé verte, « Connecte-toi plus vite la prochaine fois » · « Plus besoin de code : ton visage, ton empreinte ou le code de ton téléphone suffit. » | Texte fixe | Toujours affichée |
-| Créer une clé d'accès | Bouton vert, ouvre la fenêtre du système (non dessinée, D-197) qui crée la clé | Clé d'accès du compte, gardée par le téléphone (D-201) | Création (P-34.a) ; erreur (P-34.b) ; créée : le panneau se ferme, toast sur l'Accueil (P-03.g) ; fenêtre fermée par la personne : le panneau reste tel quel (D-207) |
-| Remettre à plus tard | Bouton texte « Plus tard », sous le bouton vert | Aucune ; la proposition ne revient qu'à la prochaine connexion sans clé sur un téléphone (D-201) | Grisé pendant la création (P-34.a) ; ferme le panneau sans message ; le retour d'Android, un tap sur le fond assombri ou la poignée glissée vers le bas font de même, sauf pendant la création (D-212) |
-| Voir l'app se griser | Le panneau et l'Accueil derrière perdent 10 % de couleur par cycle | Cycles écoulés | De couleur à noir et blanc |
-
-**États dessinés à part**
-
-| État | Nom | Ce qu'il montre | Artboard |
-| --- | --- | --- | --- |
-| P-34.a | Création de la clé | Anneau et « Création de la clé… » dans le bouton, « Plus tard » grisé | `Etat-P34-creation-envoi.dc.html` |
-| P-34.b | Création de la clé : erreur | « La clé d’accès n’a pas pu être créée. » avec « Réessayer » et « Plus tard » | `Etat-P34-creation-erreur.dc.html` |
-
-## P-35 Clés d'accès
-
-Les clés d'accès du compte, ouvertes depuis « Clés d’accès » de Mon compte (P-21), avec « Retirer » sur chacune et « Créer une clé d’accès » en bas (D-214, D-215) ; pas de menu du bas. La même page sur iPhone et sur Android : l'exemple montre une clé de chaque gestionnaire. Dans la maquette, la page est dans l'artboard `Profile.dc.html`.
-
-| Élément | Description | Données | États visibles |
-| --- | --- | --- | --- |
-| Revenir à Mon compte | Flèche en haut à gauche, ouvre P-21 | Aucune | — |
-| Lire ce que fait une clé | Phrase grise en haut : « Chaque clé ouvre ton compte avec ton visage, ton empreinte ou le code du téléphone. Retire celle d’un téléphone perdu : les autres restent. » | Texte fixe | Affichée s'il y a au moins une clé |
-| Voir ses clés | Lignes : clé verte, gestionnaire qui la garde (« Trousseau iCloud », « Gestionnaire de mots de passe de Google »), « Créée le 12 novembre 2026 » | Clés d'accès du compte : gestionnaire, date de création | Chargement (P-35.a) ; aucune (P-35.b) ; erreur (P-35.c) |
-| Retirer une clé | Bouton encadré gris « Retirer » sur chaque ligne ; ouvre une confirmation | Aucune | Ouvre une confirmation |
-| Confirmer le retrait | Fenêtre « Retirer cette clé ? » : « La clé « Trousseau iCloud » n’ouvrira plus ton compte. Tu pourras toujours te connecter avec un code reçu par e-mail. » ; bouton rouge « Retirer » et « Annuler » | Clé effacée ; e-mail « Clé d’accès retirée de ton compte » (D-215) | La fenêtre se ferme et la ligne disparaît, sans toast ; échec (P-35.d) |
-| Créer une clé d'accès | Bouton vert en bas de la page, ouvre la fenêtre du système (non dessinée, D-197) | Nouvelle clé du compte, gardée par le téléphone ; e-mail « Nouvelle clé d’accès sur ton compte » (D-203) | Création : anneau et « Création de la clé… » dans le bouton ; créée : la clé s'ajoute en haut de la liste, toast « Clé d’accès créée. » ; erreur (P-35.e) ; clé déjà sur ce téléphone (P-35.f) ; fenêtre fermée par la personne : rien ne change (D-215) |
-| Voir l'app se griser | Toute la page perd 10 % de couleur par cycle | Cycles écoulés | De couleur à noir et blanc |
-
-**États dessinés à part**
-
-| État | Nom | Ce qu'il montre | Artboard |
-| --- | --- | --- | --- |
-| P-35.a | Clés d’accès : chargement | Anneau centré sous le titre | `Etat-P35-chargement.dc.html` |
-| P-35.b | Aucune clé d'accès | « Aucune clé d’accès » · « Avec une clé, ton visage, ton empreinte ou le code du téléphone suffit pour te connecter. », avec « Créer une clé d’accès » | `Etat-P35-vide.dc.html` |
-| P-35.c | Clés d’accès : erreur | « La liste n’a pas pu être chargée. » avec « Réessayer » | `Etat-P35-erreur.dc.html` |
-| P-35.d | Retrait de la clé : erreur | Dans la fenêtre de confirmation : « La clé n’a pas pu être retirée. », le bouton rouge devient « Réessayer » | `Etat-P35-retrait-erreur.dc.html` |
-| P-35.e | Création de la clé : erreur (Clés d’accès) | Sous le bouton : « La clé d’accès n’a pas pu être créée. », le bouton devient « Réessayer » | `Etat-P35-creation-erreur.dc.html` |
-| P-35.f | Clé déjà sur ce téléphone | Sous le bouton : « Ce téléphone a déjà une clé d’accès pour ton compte. » | `Etat-P35-cle-existante.dc.html` |
