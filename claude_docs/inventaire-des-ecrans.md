@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/JrVRgnJKXnwGC28FuPVUwz, tab "Tab 1", rev 223, exported 2026-12-07 -->
+<!-- Source: https://claude.ai/artifact/JrVRgnJKXnwGC28FuPVUwz, tab "Tab 1", rev 224, exported 2026-12-07 -->
 # Fake scrolling — inventaire des écrans
 
 Nov 15, 2026 · @Jp
@@ -216,7 +216,7 @@ On cherche un compte par son @ et on lui envoie une demande d'ami ; on peut auss
 | Voir qu'un compte est déjà ami | Bouton « Ami » gris et désactivé | Lien d'amitié existant | — |
 | Voir qu'un compte est bloqué | Bouton « Bloqué » gris et désactivé, sans « ⋯ » ; on débloque depuis P-32 (D-190) | Blocage décidé par soi | — |
 | Ouvrir les options d'un compte | Bouton « ⋯ » à droite de chaque compte non bloqué ; ouvre le panneau P-31 (D-190) | Aucune | — |
-| Lire l'absence de résultat | Texte « Aucun compte trouvé. » | Aucune | Affiché si rien ne correspond |
+| Lire l'absence de résultat | Texte « Aucun compte trouvé. » | Aucune | Affiché seulement si la saisie ne peut pas être un identifiant (D-266) ; le compte du joueur n'est jamais dans les résultats |
 | Voir l'app se griser | Toute la page perd 10 % de couleur par cycle | Cycles écoulés | De couleur à noir et blanc |
 
 **États dessinés à part**

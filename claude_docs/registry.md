@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 935, exported 2026-12-07 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 949, exported 2026-12-07 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -546,7 +546,7 @@ features:
       - 'pastille avec le nombre de notifications non vues ; ouvrir P-04 les marque toutes vues et la pastille disparaît (D-106)'
       - sans pastille
       - section Invitations masquée si vide
-      - 'invitation acceptée par un bot : ligne « … a accepté ton invitation » dans « Activité », avec l''ancienneté, sans miniature ; un tap ne fait rien (D-238) ; appli fermée, elle est là à la prochaine ouverture, datée du moment où le bot a accepté (D-255)'
+      - 'invitation acceptée par un bot : ligne « … a accepté ton invitation » dans « Activité », avec l''ancienneté, sans miniature ; un tap ne fait rien (D-238) ; appli fermée, elle est là à la prochaine ouverture, datée du moment où le bot a accepté (D-255) ; appli ouverte, elle arrive aussitôt et la pastille s''allume (D-265)'
       - 'vide : « Aucune notification » · « Les invitations, les likes, les commentaires et les identifications reçus s’affichent ici. » (D-066)'
       - 'chargement : anneau centré'
       - 'erreur : « Les notifications n’ont pas pu être chargées. » avec « Réessayer »'
@@ -682,7 +682,7 @@ features:
 
   - id: F-034
     nom: Ajouter un ami
-    description: 'Bouton + des Messages puis « Ajouter » sur un compte fictif trouvé : le bot accepte après un délai de quelques secondes à quelques minutes, avec une notification (D-221), même appli fermée (D-255). Aussi depuis « Ajouter un ami » de l''état vide de P-08 (D-035). Sur un compte qui a déjà envoyé une invitation, « Ajouter » l''accepte (D-073).'
+    description: 'Bouton + des Messages puis « Ajouter » sur un compte fictif trouvé : le bot accepte après un délai tiré au hasard entre 5 secondes et 5 minutes, avec une notification (D-221, D-264), même appli fermée (D-255) ; appli ouverte, cela se voit aussitôt (D-265). Aussi depuis « Ajouter un ami » de l''état vide de P-08 (D-035). Sur un compte qui a déjà envoyé une invitation, « Ajouter » l''accepte (D-073).'
     pages: [P-08, P-11, P-08.a]
     plateformes: [mobile]
     acces: [R-02]
@@ -690,7 +690,7 @@ features:
       - id: F-034.a
         pages: [P-11]
         plateforme: mobile
-        difference: 'Annuler : un tap sur « Demandé » efface la demande et l''invitation du destinataire, sans le prévenir ; le bouton redevient « Ajouter » (D-191). Le bot n''accepte jamais une demande annulée ; un nouvel « Ajouter » tire un nouveau délai (D-256)'
+        difference: 'Annuler : un tap sur « Demandé » efface la demande, sans prévenir le bot ; le bouton redevient « Ajouter » (D-191). Le bot n''accepte jamais une demande annulée ; un nouvel « Ajouter » tire un nouveau délai (D-256, D-264)'
     entites: [E-09, E-08, E-10]
     operations: [lecture, écriture, suppression]
     etats_ui:
@@ -735,11 +735,12 @@ features:
     operations: [lecture, écriture]
     etats_ui:
       - 'non lu : gras et point bleu'
-      - 'nouvel ami : conversation vide en haut de la liste, sans gras ni point bleu (D-071, D-257)'
+      - 'nouvel ami : conversation vide en haut de la liste, sans gras ni point bleu, avec « Nouvel ami » et l''heure de l''acceptation à la place du dernier message (D-071, D-257, D-263)'
       - lu
       - 'vide : « Aucune discussion » · « Ajoute un ami pour commencer à discuter. » avec « Ajouter un ami » (F-034, D-035)'
       - 'chargement : anneau centré'
       - 'erreur : « Les discussions n’ont pas pu être chargées. » avec « Réessayer »'
+    design_a_mettre_a_jour: true
     questions_ouvertes: []
 
   - id: F-038
@@ -806,7 +807,7 @@ features:
 
   - id: F-043
     nom: Rechercher un compte par identifiant
-    description: Champ précédé d'un @ ; l'appli invente jusqu'à 8 comptes fictifs dont le @ commence par la saisie (D-221). La même saisie donne toujours les mêmes comptes (D-258).
+    description: Champ précédé d'un @ ; l'appli invente jusqu'à 8 comptes fictifs dont le @ commence par la saisie (D-221). La même saisie donne toujours les mêmes comptes (D-258) ; le compte du joueur n'y est jamais (D-266).
     pages: [P-11, P-11.a, P-11.b]
     plateformes: [mobile]
     acces: [R-02]
@@ -815,13 +816,11 @@ features:
     operations: [lecture]
     etats_ui:
       - rien tant que vide
-      - résultats avec le statut de chaque compte (Ajouter, Demandé, Ami, Bloqué) ; une invitation reçue s'affiche « Ajouter » (D-073) ; un compte bloqué s'affiche « Bloqué », gris et désactivé, sans « ⋯ » (D-190)
-      - « Aucun compte trouvé. »
+      - résultats avec le statut de chaque compte (Ajouter, Demandé, Ami, Bloqué) ; « Demandé » passe à « Ami » dès que le bot accepte (D-265) ; une invitation reçue s'affiche « Ajouter » (D-073) ; un compte bloqué s'affiche « Bloqué », gris et désactivé, sans « ⋯ » (D-190)
+      - '« Aucun compte trouvé. » : seulement si la saisie ne peut pas être un identifiant (D-266)'
       - 'chargement : anneau centré'
       - 'erreur : « La recherche n’a pas abouti. » avec « Réessayer »'
-    questions_ouvertes:
-      - '« Aucun compte trouvé. » : seulement pour une saisie qui ne peut pas être un @ ?'
-      - Son propre compte apparaît-il dans les résultats ?
+    questions_ouvertes: []
 
   - id: F-044
     nom: Choisir les photos d'un post
@@ -2970,6 +2969,30 @@ decisions:
     raison: 'Choix du propriétaire, le 2026-12-07 : D-086 et D-224 avaient déjà tranché.'
     impacte: [F-010, P-03, D-086, D-224]
 
+  - id: D-263
+    sujet: 'La ligne d''un nouvel ami dans Messages'
+    choix: 'Règle la question 11 du contrôle (constat #66) et précise D-257. Tant que la conversation d''un nouvel ami (E-10) n''a aucun message, sa ligne de P-08 montre « Nouvel ami » à la place du dernier message, puis l''heure où le bot a accepté (D-255) : « Nouvel ami · 14:32 ». Dès le premier message, envoyé ou reçu, la ligne montre ce message (D-085). « Nouvel ami » est un texte de l''appli, dans la langue du téléphone (D-233), pas du charabia. À dessiner : une ligne « Nouvel ami » dans la liste de P-08 ; F-037 porte design_a_mettre_a_jour: true jusque-là.'
+    raison: 'Choix du propriétaire, le 2026-12-07 : le joueur reconnaît tout de suite l''ami qui vient d''accepter.'
+    impacte: [F-037, E-10, P-08, D-257, FL-19]
+
+  - id: D-264
+    sujet: 'Le délai avant qu''un bot accepte une invitation'
+    choix: 'Précise D-221, D-255 et D-256. À chaque « Ajouter » (F-034), le téléphone tire au hasard un délai entre 5 secondes et 5 minutes. Le bot accepte quand il est écoulé, que l''appli soit ouverte, en arrière-plan ou fermée (D-255). Une demande annulée (F-034.a) perd son délai ; un nouvel « Ajouter » en tire un autre (D-256). Le design ne change pas.'
+    raison: 'Choix du propriétaire, le 2026-12-07 : souvent assez vite pour que le joueur le voie en jouant, parfois plus tard, comme une vraie personne.'
+    impacte: [F-034, F-034.a, FL-19]
+
+  - id: D-265
+    sujet: 'Un bot qui accepte pendant que l''appli est ouverte'
+    choix: 'Précise D-221 et D-257. Si l''appli est ouverte quand un bot accepte, tout change aussitôt, sans geste du joueur : sur P-11, son bouton passe de « Demandé » à « Ami » (F-043) ; la pastille de la cloche s''allume ou augmente, et la ligne « … a accepté ton invitation » s''ajoute à P-04 s''il est ouvert (F-022, D-238) ; la conversation vide apparaît en haut de P-08 (F-037, D-263). Un tap sur « Demandé » ne vise donc jamais une demande déjà acceptée. Le design ne change pas.'
+    raison: 'Choix du propriétaire, le 2026-12-07 : comme sur un vrai réseau, le nouvel ami arrive sous les yeux du joueur.'
+    impacte: [F-022, F-034, F-037, F-043, P-04, P-08, P-11, FL-19]
+
+  - id: D-266
+    sujet: 'Les résultats de « Ajouter un ami »'
+    choix: 'Règle les deux questions de F-043 et précise D-236 et D-258. Le compte du joueur n''apparaît jamais dans les résultats de P-11 : on ne peut pas s''ajouter soi-même. « Aucun compte trouvé. » ne s''affiche que si la saisie ne peut pas être le début d''un identifiant : un caractère qu''un identifiant n''a jamais (D-236), par exemple une espace, un accent ou un émoji, ou plus de 20 caractères ; une majuscule compte comme sa minuscule (D-145). Sinon, l''appli invente toujours des comptes dont le @ commence par la saisie (D-221). Le design ne change pas.'
+    raison: 'Choix du propriétaire, le 2026-12-07 : le message déjà dessiné garde un sens, et le joueur ne tombe jamais sur son propre compte.'
+    impacte: [F-043, P-11, FL-19]
+
 ids_retires:
   - {id: F-013, decision: D-002}
   - {id: F-023, decision: D-017}
@@ -3397,6 +3420,9 @@ ids_retires:
   - {id: C-35-07, decision: D-220}
   - {id: C-35-08, decision: D-220}
   - {id: C-35-09, decision: D-220}
+```
+
+```yaml
   - {id: DF-01, decision: D-220}
   - {id: DF-02, decision: D-220}
   - {id: DF-03, decision: D-220}
