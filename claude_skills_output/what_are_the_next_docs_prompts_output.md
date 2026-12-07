@@ -1,6 +1,6 @@
 # Next docs prompts
 
-2026-12-07 · commit 4011ba0 · fingerprint 30adf8046f39
+2026-12-07 · commit 4011ba0 · fingerprint 4a752eae5cb3
 
 Doc tests: all passed (0 blocking, 5 Major, 13 Minor). The docs are at step 1, Design: five features wait for their redraw since the pivot to an offline game (#44), and the feed still draws the Premium post (#45). Step 4 has two Major findings (#49, #50); steps 5 to 8 start over since D-220.
 
