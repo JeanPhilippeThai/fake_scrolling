@@ -1,6 +1,6 @@
 # Next docs prompts
 
-2026-12-07 · commit d3a13e4 · fingerprint 97b98a659049
+2026-12-07 · commit d3a13e4 · fingerprint 4847172c4554
 
 The docs are not clean: fix them before running the next prompts.
 
@@ -10,4 +10,3 @@ The docs are not clean: fix them before running the next prompts.
 | test-design-and-docs-conformity | `claude_skills_output/design_and_docs_check_output.md` | Failed: Not ready, 3 blocking findings (#58, #59, #60) |
 
 ## Fix first
-1. **#60 L3-11** (P-03, P-16, F-019, F-019.b, D-242, D-244): the inventory's confirmation messages on P-03 and P-16 still list « lien copié », removed by D-242 and D-244. In the inventory Claude Doc, remove « lien copié, » from both rows. Then import and promote.

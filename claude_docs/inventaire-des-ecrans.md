@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/JrVRgnJKXnwGC28FuPVUwz, tab "Tab 1", rev 217, exported 2026-12-07 -->
+<!-- Source: https://claude.ai/artifact/JrVRgnJKXnwGC28FuPVUwz, tab "Tab 1", rev 219, exported 2026-12-07 -->
 # Fake scrolling — inventaire des écrans
 
 Nov 15, 2026 · @Jp
@@ -38,7 +38,7 @@ Fil plein écran, un post à la fois, avec actions en colonne à droite et cloch
 | Lire la légende | Texte blanc en bas, sans fond | Légende en charabia + émojis | Tronquée au-delà d'environ 80 caractères |
 | Déplier ou replier la légende | Lien « plus » ou « moins » à la fin du texte | Légende complète | Repliée ; dépliée |
 | Ouvrir les notifications | Cloche blanche en haut à droite, ouvre P-04 | Nombre de nouveautés | Pastille rouge avec chiffre ; sans pastille quand tout est vu |
-| Lire une confirmation | Message noir en bas après une action | Texte de l'action (enregistré, lien copié, partagé, envoyé à un ami) | Visible 2 s puis disparaît |
+| Lire une confirmation | Message noir en bas après une action | Texte de l'action (enregistré, partagé, envoyé à un ami) | Visible 2 s puis disparaît |
 | Voir l'app se griser | Toute la page perd 10 % de couleur par cycle | Cycles écoulés, durée réglée dans P-17 | De couleur à noir et blanc après 10 cycles ; aucun message |
 | Ouvrir l'Accueil | Icône maison du menu du bas | Aucune | Active (verte) sur cette page |
 | Ouvrir Messages | Icône bulle du menu du bas, ouvre P-08 | Aucune | Inactive (grise) |
@@ -338,7 +338,7 @@ Les 18 résultats en plein écran, un post à la fois à partir de celui qu'on a
 | Lire le pseudo du publieur | Nom en blanc au-dessus de la légende | Pseudo en charabia | — |
 | Lire la légende | Texte blanc en bas, sans fond | Légende en charabia + émojis | Tronquée au-delà d'environ 80 caractères (D-049) |
 | Déplier ou replier la légende | Lien « plus » ou « moins » à la fin du texte | Légende complète | Repliée ; dépliée |
-| Lire une confirmation | Message noir en bas, au-dessus du menu, après une action | Texte de l'action (enregistré, retiré, lien copié, partagé, envoyé à un ami) | Visible 2 s puis disparaît |
+| Lire une confirmation | Message noir en bas, au-dessus du menu, après une action | Texte de l'action (enregistré, retiré, partagé, envoyé à un ami) | Visible 2 s puis disparaît |
 | Voir l'app se griser | Toute la page perd 10 % de couleur par cycle | Cycles écoulés | De couleur à noir et blanc |
 | Ouvrir l'Accueil | Icône maison du menu du bas, ouvre P-03 | Aucune | Inactive (grise) |
 | Ouvrir Messages | Icône bulle du menu du bas, ouvre P-08 | Aucune | Inactive (grise) |
