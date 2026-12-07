@@ -43,3 +43,9 @@ L'appli se paie une fois, au téléchargement (D-229). Son prix n'est pas fixé.
 Ouverte le 2026-12-07. À trancher par le propriétaire au prochain tour de design.
 
 Les états de chargement, d'échec d'envoi et d'erreur de la plupart des pages (par exemple P-04 notifications, P-05 commentaires, P-08 discussions, P-09 conversation, P-11 ajout, P-13 publication, P-15 recherche, P-17 posts, P-19 profil, P-31, P-32) supposaient un serveur. Sans réseau (D-220), un envoi ne peut plus échouer, mais une génération d'image ou de vidéo dans l'appli (D-224) prend du temps et peut échouer, et une lecture sur le téléphone peut aussi échouer. Recommandation : garder les états de chargement et d'erreur des pages qui génèrent ou lisent des images, retirer les états d'échec d'envoi, puis le dire par une décision et retirer leurs IDs.
+
+## Q-05 : l'allure du charabia en chinois
+
+Ouverte le 2026-12-07. À trancher par le propriétaire avant de construire le charabia.
+
+Le charabia reste du charabia dans toutes les langues (D-233). Il est fait de syllabes en lettres latines (« vralo mizé »). Pour un joueur dont le téléphone est en chinois, la question est de savoir s'il reste en lettres latines ou s'il prend des caractères chinois. Recommandation : le même charabia en lettres latines partout, comme le reste du jeu, qui est le même pour tous.

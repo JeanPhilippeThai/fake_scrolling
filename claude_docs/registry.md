@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 816, exported 2026-12-07 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 817, exported 2026-12-07 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -2848,6 +2848,12 @@ decisions:
     choix: 'Remplace D-123 et la part serveur de D-100 et D-120, en suivant D-224. La graine et l''algorithme d''un média (E-04) restent sur le téléphone, qui choisit l''algorithme. L''art d''une photo choisie ou prise (F-044, F-046) se prépare en arrière-plan sur le téléphone. Une nouvelle photo de profil (F-058) s''applique tout de suite, sans rien envoyer. La graine d''une recherche (E-13) reste sur le téléphone. Plus de tâche qui efface après 24 h les graines rattachées à rien. Le design ne change pas.'
     raison: 'Choix du propriétaire : le jeu est hors ligne (D-220), rien ne quitte le téléphone (D-224).'
     impacte: [E-04, E-13, F-044, F-046, F-058, D-100, D-120, D-123]
+
+  - id: D-233
+    sujet: 'Cinq langues au lancement'
+    choix: 'Au lancement, l''appli est en français, anglais, allemand, espagnol et chinois simplifié. Elle prend la langue du téléphone, et l''anglais quand celle-ci n''est pas l''une des cinq ; l''appli n''a pas de réglage de langue. Tout le texte de l''interface est traduit ; le charabia (D-083, D-098, D-118), celui des bots compris (D-222), reste du charabia dans toutes les langues. Les docs et le design restent en français, la langue de référence : les quatre autres langues n''existent que dans les fichiers de traduction du code. Le design ne change pas.'
+    raison: 'Choix du propriétaire, le 2026-12-07 : la langue du téléphone ne demande aucun écran de plus, et le charabia n''a rien à traduire.'
+    impacte: [D-083, D-098, D-118, D-222]
 
 ids_retires:
   - {id: F-013, decision: D-002}
