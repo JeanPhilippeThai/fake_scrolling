@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/JrVRgnJKXnwGC28FuPVUwz, tab "Tab 1", rev 215, exported 2026-12-07 -->
+<!-- Source: https://claude.ai/artifact/JrVRgnJKXnwGC28FuPVUwz, tab "Tab 1", rev 217, exported 2026-12-07 -->
 # Fake scrolling — inventaire des écrans
 
 Nov 15, 2026 · @Jp
@@ -330,9 +330,9 @@ Les 18 résultats en plein écran, un post à la fois à partir de celui qu'on a
 | Passer au résultat suivant ou précédent | Glisser vers le haut ou le bas, molette, flèches du clavier ; un post entier à la fois | Position parmi les 18 résultats | En cours de glisser ; retour en place si glisser trop court ; résistance au premier et au dernier résultat ; pas de posts suivants à charger (D-049) |
 | Voir le post | Image plein écran aux couleurs de la palette | Formes du post | Couleur ou grisage selon les cycles |
 | Liker un post par double tap | Double tap sur l'image : grand cœur animé | Like du post (+1) | Animation du cœur, sans animation si l'appareil réduit les animations ; ne retire jamais le like |
-| Liker ou retirer son like | Cœur blanc dans la colonne de droite | Nombre de likes | Vide blanc ; plein rose quand liké ; échec : comme P-03.e, non dessiné ici (D-046) |
+| Liker ou retirer son like | Cœur blanc dans la colonne de droite | Nombre de likes | Vide blanc ; plein rose quand liké |
 | Ouvrir les commentaires | Bulle dans la colonne de droite, ouvre P-05 (D-050) | Nombre de commentaires (+ les miens) | — |
-| Enregistrer un post | Signet dans la colonne de droite, ouvre P-06 (D-050) | Nombre d'enregistrements | Vide ; plein quand enregistré ; échec : comme P-03.f, non dessiné ici (D-046) |
+| Enregistrer un post | Signet dans la colonne de droite, ouvre P-06 (D-050) | Nombre d'enregistrements | Vide ; plein quand enregistré |
 | Partager un post | Flèche dans la colonne de droite, ouvre P-07 (D-050) | Nombre de partages | — |
 | Voir la photo du publieur | Rond en haut de la colonne de droite | Photo floue du publieur | Non cliquable |
 | Lire le pseudo du publieur | Nom en blanc au-dessus de la légende | Pseudo en charabia | — |
