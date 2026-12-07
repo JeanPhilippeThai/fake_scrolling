@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 913, exported 2026-12-07 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 918, exported 2026-12-07 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -220,7 +220,7 @@ pages:
   - id: P-20
     nom: Panneau Options
     plateforme: mobile
-    features: [F-024, F-027.b, F-055]
+    features: [F-024, F-027.b, F-055, F-083]
   - id: P-21
     nom: Mon compte
     plateforme: mobile
@@ -277,6 +277,26 @@ pages:
     nom: 'Comptes bloqués : erreur'
     plateforme: mobile
     features: [F-079]
+  - id: P-36
+    nom: Débloquer le jeu
+    plateforme: mobile
+    features: [F-083, F-084]
+  - id: P-36.a
+    nom: Achat en cours
+    plateforme: mobile
+    features: [F-083, F-084]
+  - id: P-36.b
+    nom: Achat échoué
+    plateforme: mobile
+    features: [F-083, F-084]
+  - id: P-36.c
+    nom: Paiement en attente
+    plateforme: mobile
+    features: [F-083]
+  - id: P-36.d
+    nom: Aucun achat à restaurer
+    plateforme: mobile
+    features: [F-084]
 ```
 
 ```yaml
@@ -1273,6 +1293,47 @@ features:
       - 'déblocage : la ligne disparaît (D-239)'
     questions_ouvertes: []
 
+  - id: F-083
+    nom: Débloquer le jeu complet
+    description: 'Après 30 min de jeu gratuit, P-36 couvre l''appli ; avant, la ligne « Débloquer le jeu complet » du panneau Options (P-20) l''ouvre. Un seul achat, à 2,99 €, sur l''App Store ou Google Play, débloque tout le jeu pour toujours (D-253).'
+    pages: [P-20, P-36, P-36.a, P-36.b, P-36.c]
+    plateformes: [mobile]
+    acces: [R-02]
+    variantes: []
+    entites: [E-19]
+    operations: [lecture, écriture]
+    etats_ui:
+      - 'ligne « Débloquer le jeu complet » de P-20, tant que le jeu n''est pas débloqué ; aucun temps restant affiché'
+      - 'fin du temps gratuit : P-36 s''ouvre par-dessus la page en cours, sans flèche retour ni croix ; rien n''est perdu'
+      - 'ouverte depuis P-20 : P-36 a une croix qui la ferme'
+      - 'achat en cours (P-36.a) : la fenêtre du store est ouverte ou sa réponse attendue'
+      - 'achat annulé dans la fenêtre du store : P-36 reste telle quelle, aucun message'
+      - 'échec (P-36.b) : message avec « Réessayer », par exemple sans réseau'
+      - 'paiement en attente (P-36.c) : le store n''a pas encore confirmé le paiement ; le jeu se débloque dès qu''il le confirme'
+      - 'jeu débloqué : P-36 se ferme et la ligne de P-20 disparaît'
+    questions_ouvertes:
+      - 'Les textes de P-36 et de ses états, à écrire en la dessinant.'
+      - 'P-36 se grise-t-elle (F-024) ? Recommandation : non, comme P-27.'
+      - 'Le partage familial de l''App Store vaut-il pour le déblocage ? Recommandation : oui, rien à dessiner.'
+    design_a_mettre_a_jour: true
+
+  - id: F-084
+    nom: Restaurer l'achat
+    description: 'Lien « Restaurer l''achat » de P-36 : redemande au store un déblocage déjà payé avec le même compte App Store ou Google Play, par exemple sur un nouveau téléphone ou après une réinstallation (D-253).'
+    pages: [P-36, P-36.a, P-36.b, P-36.d]
+    plateformes: [mobile]
+    acces: [R-02]
+    variantes: []
+    entites: [E-19]
+    operations: [lecture, écriture]
+    etats_ui:
+      - 'restauration en cours (P-36.a)'
+      - 'achat trouvé : le jeu se débloque et P-36 se ferme'
+      - 'aucun achat (P-36.d) : message sur P-36, qui reste ouverte'
+      - 'échec (P-36.b) : message avec « Réessayer »'
+    questions_ouvertes: []
+    design_a_mettre_a_jour: true
+
 ```
 
 ```yaml
@@ -1413,6 +1474,14 @@ entites:
       - thème d'icône (Noir, Orange, Rouge)
       - carrousels de pause (oui/non)
     utilisee_par: [F-002, F-012, F-063, F-066, F-067]
+
+  - id: E-19
+    nom: Déblocage du jeu
+    champs:
+      - téléphone, gardé à part des données du jeu (D-253)
+      - temps de jeu gratuit passé, appli ouverte et au premier plan (D-075)
+      - débloqué (oui/non), selon le store
+    utilisee_par: [F-083, F-084]
 
 ```
 
@@ -2845,6 +2914,12 @@ decisions:
     choix: 'Précise D-135 pour P-27. Le pseudo et l''identifiant tapés sur P-27 restent en mémoire tant que l''appli est seulement en arrière-plan, et se perdent si elle est fermée : rien n''est gardé sur le téléphone avant « Commencer » (F-070), et P-27 revient alors vide. Le design ne change pas.'
     raison: 'Choix du propriétaire, le 2026-12-07 : la même règle que le brouillon d''un post.'
     impacte: [F-070, P-27, D-135]
+
+  - id: D-253
+    sujet: 'Gratuit au téléchargement, un achat pour tout débloquer'
+    choix: 'Remplace D-229, précise D-228 et D-220. L''appli se télécharge gratuitement. Le joueur joue 30 min sans payer, comptées comme le minuteur de couleur : seul le temps où l''appli est ouverte et au premier plan compte (D-075). Ensuite, la nouvelle page P-36 « Débloquer le jeu » couvre l''appli : rien n''est perdu, et le jeu reprend dès l''achat. L''achat est unique, à 2,99 € (le palier équivalent dans les autres pays), sur l''App Store et Google Play, et débloque tout le jeu pour toujours ; rien d''autre n''est à acheter (F-083). Avant la fin du temps gratuit, la ligne « Débloquer le jeu complet » du panneau Options (P-20) ouvre P-36 ; aucun temps restant n''est affiché. « Restaurer l''achat » sur P-36 rend un déblocage déjà payé (F-084). Le temps gratuit passé et le déblocage (E-19) sont gardés à part des données du jeu : « Effacer mes données » (F-063) ne rend pas de temps gratuit et ne retire pas le déblocage. Sur iPhone, le temps passé survit à une réinstallation ; sur Android, une réinstallation rend les 30 min. L''achat et sa restauration passent par le store du téléphone, qui utilise le réseau : c''est la seule exception à D-220, et l''appli n''a toujours aucun serveur. Règle Q-03. À dessiner : P-36 et ses états, et la ligne de P-20.'
+    raison: 'Choix du propriétaire, le 2026-12-07 : le joueur essaie avant de payer, ce qui lève le frein du prix d''une appli payante (Q-02).'
+    impacte: [D-220, D-228, D-229, F-055, F-063, F-083, F-084, P-20, P-36, E-19]
 
 ids_retires:
   - {id: F-013, decision: D-002}
