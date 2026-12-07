@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 909, exported 2026-12-07 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 913, exported 2026-12-07 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -299,8 +299,7 @@ features:
       - thème Noir
       - thème Orange (dégradé)
       - thème Rouge
-    questions_ouvertes:
-      - 'Montrer l''icône en tête de P-27, devenu le premier écran de l''appli (D-225) ?'
+    questions_ouvertes: []
 
   - id: F-005
     nom: Revenir à l'écran précédent
@@ -1176,7 +1175,7 @@ features:
 
   - id: F-070
     nom: Créer son profil
-    description: 'Au premier lancement, choix du pseudo et de l''identifiant (@), gardés sur le téléphone, puis ouverture de l''Accueil (D-225). Seulement ces deux champs : photo et description plus tard sur P-19 (D-063). Crée aussi le minuteur (D-114) et la collection « Favoris » (D-161).'
+    description: 'Au premier lancement, choix du pseudo et de l''identifiant (@), gardés sur le téléphone, le pseudo en charabia (D-249), puis ouverture de l''Accueil (D-225). Seulement ces deux champs : photo et description plus tard sur P-19 (D-063). Crée aussi le minuteur (D-114) et la collection « Favoris » (D-161).'
     pages: [P-27]
     plateformes: [mobile]
     acces: [R-01]
@@ -2816,6 +2815,36 @@ decisions:
     choix: 'Règle la question de F-019 sur un post envoyé à un ami, et précise D-222 et D-223 pour toutes les réactions des bots. Un bot réagit ou non, sans qu''on puisse le prévoir : à un post envoyé (F-019.a), à un message, à un post ou à une story du joueur. Quand il réagit, sa réaction varie : un like ou non, un texte en charabia court ou long, avec ou sans emoji, avec ou sans point d''exclamation. Les délais et les fréquences sont donnés par le flux « La vie des bots ».'
     raison: 'Choix du propriétaire, le 2026-12-07 : un réseau vivant ne réagit jamais deux fois de la même façon.'
     impacte: [F-019, F-019.a, F-038, F-041, D-222, D-223]
+
+  - id: D-248
+    sujet: 'Premier lancement : le fil déjà plein'
+    choix: 'Précise D-223 pour le premier lancement (FL-18). Juste après « Commencer » (F-070), le fil (F-009) montre déjà des posts de comptes fictifs que le joueur ne connaît pas encore, comme un vrai réseau le premier jour ; le téléphone les invente (D-221, D-224). Le joueur n''a aucun ami au départ : il en ajoute sur P-11 (D-221). P-03 n''a pas d''état vide. Quels posts le fil montre ensuite, et dans quel ordre, reste la question de F-009. Le design ne change pas.'
+    raison: 'Choix du propriétaire, le 2026-12-07 : le jeu paraît vivant dès la première seconde, sans écran de plus.'
+    impacte: [F-009, F-070, P-03, E-03, D-223]
+
+  - id: D-249
+    sujet: 'Le pseudo du premier écran devient du charabia'
+    choix: 'Précise D-098 pour F-070. Le pseudo tapé sur P-27 devient du charabia, émojis gardés, dès « Commencer », comme quand on le modifie (F-056) : E-01 ne garde que le charabia, et le joueur voit son pseudo en charabia partout. L''identifiant (@) reste en clair (D-236). Le design ne change pas.'
+    raison: 'Choix du propriétaire, le 2026-12-07 : une seule règle pour le pseudo, du premier écran au profil.'
+    impacte: [F-070, F-056, E-01, P-27, D-098]
+
+  - id: D-250
+    sujet: 'Geste retour d''Android sur P-27'
+    choix: 'Précise D-200. Sur P-27, qui n''a pas de flèche retour (D-225), le geste ou le bouton retour d''Android quitte l''appli, comme sur le fil. Aucun profil n''est créé : à la prochaine ouverture, P-27 revient. Le design ne change pas.'
+    raison: 'Choix du propriétaire, le 2026-12-07 : le geste fait ce qu''on attend sur Android, sans ouvrir de chemin que l''appli n''a pas.'
+    impacte: [F-005, F-070, P-27, D-200]
+
+  - id: D-251
+    sujet: 'Pas d''icône sur P-27'
+    choix: 'Règle la question de F-002. P-27 reste tel qu''il est dessiné : titre, deux champs et « Commencer », sans l''icône de l''appli. Le design ne change pas.'
+    raison: 'Choix du propriétaire, le 2026-12-07 : le joueur a déjà vu l''icône sur l''écran d''accueil du téléphone, et le chemin jusqu''au fil reste le plus court (D-063).'
+    impacte: [F-002, P-27]
+
+  - id: D-252
+    sujet: 'P-27 : ce qui est tapé avant « Commencer »'
+    choix: 'Précise D-135 pour P-27. Le pseudo et l''identifiant tapés sur P-27 restent en mémoire tant que l''appli est seulement en arrière-plan, et se perdent si elle est fermée : rien n''est gardé sur le téléphone avant « Commencer » (F-070), et P-27 revient alors vide. Le design ne change pas.'
+    raison: 'Choix du propriétaire, le 2026-12-07 : la même règle que le brouillon d''un post.'
+    impacte: [F-070, P-27, D-135]
 
 ids_retires:
   - {id: F-013, decision: D-002}
