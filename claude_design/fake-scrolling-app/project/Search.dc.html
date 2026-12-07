@@ -209,10 +209,6 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #2F4F
                 </sc-for>
               </div>
             </div>
-            <button type="button" onClick="{{copyLink}}" style="display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 14px; border-radius: 14px; border: 1px solid #DEDEDA; background: #FFFFFF; color: #1C1C1C; font: 500 16px 'IBM Plex Sans', sans-serif; text-align: left; cursor: pointer">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"></path><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg>
-              Copier le lien
-            </button>
             <button type="button" onClick="{{shareElsewhere}}" style="display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 14px; border-radius: 14px; border: 1px solid #DEDEDA; background: #FFFFFF; color: #1C1C1C; font: 500 16px 'IBM Plex Sans', sans-serif; text-align: left; cursor: pointer">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5"></path><path d="M5 14v5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5"></path></svg>
               Partager ailleurs
@@ -590,7 +586,6 @@ class Component extends DCLogic {
         var first = this.gib(5000 + i * 131, 2).split(' ')[0];
         return { first: first, avatar: PALS[i], send: () => { this.setState({ sheet: null }); this.showToast('Envoyé à ' + first + '.'); } };
       }),
-      copyLink: () => { this.setState({ sheet: null }); this.showToast('Lien copié.'); },
       shareElsewhere: () => { this.setState({ sheet: null }); this.showToast('Partagé.'); },
       commentList: commentList,
       commentDraft: s.commentDraft,
