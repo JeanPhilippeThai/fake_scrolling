@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 487, exported 2026-12-07 -->
+<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 489, exported 2026-12-07 -->
 # Conception système – Fake scrolling
 
 Nov 24, 2026 · @Jp
@@ -52,3 +52,57 @@ Fin du flow : P-03, en R-02, avec un profil sur le téléphone, aucun ami, la co
 Restent ouverts, dans les `questions_ouvertes` des features :
 
 - F-009 : quels posts le fil montre après le premier lancement, et dans quel ordre (D-223), pour le flow « La vie des bots ».
+
+## FL-19 Un bot accepte une invitation
+
+Le Joueur (R-02) cherche un compte fictif sur P-11 et lui envoie une demande d'ami (F-034). Le bot l'accepte après un délai tiré au hasard, même appli fermée, et devient son ami : une notification sur P-04 (F-022) et une conversation vide en haut de P-08 (F-037). Tout se passe sur le téléphone, sans réseau (D-220). Mobile seulement. Décisions : D-035, D-071, D-073, D-106, D-190, D-191, D-221, D-224, D-226, D-233, D-236, D-238, D-253, D-255, D-256, D-257, D-258, D-259, D-263, D-264, D-265, D-266.
+
+### Entrées
+
+- Le bouton + de P-08 (F-034), ou « Ajouter un ami » de l'état vide P-08.a (D-035) → P-11.
+- Une fois la demande envoyée, la suite ne demande pas d'être sur P-11 : le délai court sur toute page, appli en arrière-plan ou fermée (D-255).
+
+### Séquence
+
+| Étape | Page | Feature | Entités lues | Entités écrites |
+| --- | --- | --- | --- | --- |
+| 1. Ouverture de « Ajouter un ami » | P-08 ou P-08.a → P-11 | F-034 | — | — |
+| 2. Saisie du début d'un @ | P-11 → P-11.a → P-11 | F-043 | E-09 (statut de chaque compte trouvé) ; E-01 et E-04 (pseudo et photo en art généré des comptes fictifs, les mêmes pour les mêmes lettres, D-221, D-258) | — |
+| 3. « Ajouter » | P-11 | F-034 | E-09 | E-09 (statut « demandé », avec le moment de la demande et le délai tiré entre 5 s et 5 min, D-264) ; le bouton devient « Demandé » |
+| 4. Délai écoulé : le bot accepte | Aucune : la page en cours, ou appli en arrière-plan ou fermée | F-034 | E-09 | E-09 (statut « ami ») ; E-10 (conversation vide, datée de l'acceptation, D-071, D-255) ; E-08 (notification « invitation acceptée », non vue, datée de l'acceptation, D-238) |
+| 5. Le joueur le voit | P-03 (pastille de la cloche), P-04, P-08, P-11 | F-022, F-037, F-043 | E-08 (F-022) ; E-10 (F-037) ; E-09 (F-043) | E-08 (vue, à l'ouverture de P-04, D-106) |
+
+Suite simple : P-08 → F-034 → P-11 → F-043 → « Ajouter » (F-034) → « Demandé » → délai (D-264) → le bot accepte → pastille de la cloche (P-03), ligne « … a accepté ton invitation » (P-04, F-022), « Nouvel ami » en haut de P-08 (F-037, D-263), « Ami » sur P-11 (F-043). Un tap sur la conversation l'ouvre en P-09.b « Aucun message » (D-071). Les entités suivent les `operations` des features : F-034 lit, écrit et supprime ; F-043 lit ; F-022 et F-037 lisent et écrivent.
+
+Le travail de fond de ce flow est l'acceptation par le bot. Pour chaque demande en attente, le téléphone garde le moment où le bot accepte : celui de la demande plus le délai. Appli ouverte, il accepte à ce moment-là, et tout change aussitôt (D-265). Appli en arrière-plan ou fermée, rien ne tourne : au retour au premier plan ou à la prochaine ouverture, le téléphone accepte d'un coup toutes les demandes dont le moment est passé, chacune datée de son propre moment (D-255). Aucune notification du système (D-255).
+
+### Points de décision et erreurs
+
+| Où | Cas | Suite |
+| --- | --- | --- |
+| P-11 | Champ vide | Aucun résultat (F-043) |
+| P-11 | La saisie ne peut pas être un identifiant : un caractère qu'un @ n'a jamais, ou plus de 20 caractères (D-236) | « Aucun compte trouvé. » (D-266) ; on reste sur P-11 |
+| P-11 | La saisie est le début du @ du joueur | Son compte n'est jamais dans les résultats ; les autres comptes s'affichent (D-236, D-266) |
+| P-11.a | Dessiner l'art des comptes trouvés prend du temps (D-224) | Anneau, puis les résultats (F-043) |
+| P-11.b | Dessiner l'art échoue (D-224) | « La recherche n’a pas abouti. » avec « Réessayer » (F-043) |
+| P-11 | Compte « Demandé » : un tap sur le bouton | La demande est oubliée : le bot ne l'accepte jamais, le bouton redevient « Ajouter » (F-034.a, D-191, D-256) ; un nouvel « Ajouter » revient à l'étape 3, avec un nouveau délai (D-264) |
+| P-11 | Compte « Ami » | Bouton gris et désactivé : rien à faire (F-043, D-258) |
+| P-11 | Compte « Bloqué » | Bouton gris et désactivé, sans « ⋯ » : pas de demande possible (F-043, D-190) |
+| P-11 | Le compte a déjà envoyé une invitation au joueur (E-09 « en attente ») | « Ajouter » l'accepte tout de suite, sans délai : « Ami », conversation vide créée, notification « invitation » supprimée, et pas de notification « invitation acceptée » (D-073) |
+| P-11, « ⋯ » puis P-31 | Le joueur bloque un compte « Demandé » (F-078) | La demande est effacée (D-190) : le bot ne l'accepte jamais |
+| Délai écoulé | Appli ouverte | Tout change aussitôt : « Ami » sur P-11, pastille de la cloche, ligne en haut de « Activité » si P-04 est ouvert, conversation en haut de P-08 (D-265) |
+| Délai écoulé | Appli en arrière-plan ou fermée | Au retour, la notification et la conversation sont là, datées de l'acceptation (D-255) |
+| Délai écoulé | Plusieurs bots acceptent pendant que l'appli est fermée | Une notification et une conversation par bot, chacune à son heure ; la plus récente en haut de P-08 (D-257) |
+| Délai écoulé | P-36 couvre l'appli, le temps gratuit fini (F-083) | Le délai court quand même (D-255) ; rien n'est perdu, et l'ami est là au déblocage (D-253, D-259) |
+| P-21 | « Effacer mes données » (F-063) avec des demandes en attente | Elles sont effacées avec le reste : aucun bot ne les accepte (D-226) |
+| P-08 | La conversation du nouvel ami n'a encore aucun message | Ligne « Nouvel ami · 14:32 », l'heure de l'acceptation, sans gras ni point bleu (D-257, D-263) ; un tap ouvre P-09.b (D-071) |
+| P-04 | Tap sur la ligne « … a accepté ton invitation » | Rien (D-238) |
+
+Fin du flow : le bot est l'ami du joueur (E-09 « ami ») : « Ami » sur P-11, une notification sur P-04, une conversation vide en haut de P-08. Ce que le bot fait ensuite (premier message, réponses, stories que voient ses amis) est le flow « La vie des bots ».
+
+### Manques du registre
+
+- Aucune feature ne porte l'acceptation par le bot (étape 4) : F-034 la décrit. C'est un travail de fond, sans page, dont la forme (rattrapage au retour au premier plan) revient à la conception système.
+- E-09 n'a pas de champ pour le moment où le bot accepte (la demande plus son délai, D-264) : à ajouter avec le diagramme d'états de E-09 (étape 6).
+- Le nombre d'amis du profil (E-01) grandit d'un à l'acceptation, mais F-034 ne liste pas E-01 : compté à partir de E-09 ou gardé dans E-01, à voir avec le diagramme d'états de E-09 (étape 6).
+- La ligne « Nouvel ami » de P-08 n'est pas dessinée (D-263) : F-037 porte `design_a_mettre_a_jour`.
