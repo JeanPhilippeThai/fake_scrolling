@@ -16,6 +16,8 @@ Pour mettre des versions de test sur de vrais téléphones, il faut un compte Ap
 
 Ouverte le 2026-12-06. Revue le 2026-12-07 après le passage au jeu hors ligne (D-220, D-228, D-229). À trancher par le propriétaire avant de payer un salaire avec l'appli.
 
+Mise à jour le 2026-12-07 : D-253 remplace D-229. L'appli se télécharge gratuitement, et le seul revenu est un achat unique à 2,99 € pour débloquer le jeu après 30 min de jeu gratuit. Les calculs ci-dessous à 2,99 € restent valables par achat ; la piste « téléchargement gratuit, puis un seul achat » est prise.
+
 Le soutien à 1,99 € a disparu (D-228). Le seul revenu est désormais l'achat de l'appli au téléchargement, une fois par personne (D-229), à un prix encore à fixer (Q-03). Sans serveur (D-220), il n'y a plus de coût d'hébergement : l'estimation d'avant (environ 130 € par mois pour Google Cloud) tombe, et celle des e-mails des codes et de Sentry aussi.
 
 Coûts restants estimés (ordres de grandeur, décembre 2026, à vérifier) :
@@ -39,7 +41,7 @@ Avis de Claude, le 2026-12-07 : comme projet personnel, le modèle tient, car le
 
 ## Q-03 : le prix de l'appli
 
-Ouverte le 2026-12-07. À trancher par le propriétaire avant la première version publique.
+Ouverte le 2026-12-07. Réglée le 2026-12-07 par D-253 : l'appli se télécharge gratuitement, le joueur joue 30 min sans payer, puis un seul achat à 2,99 € débloque tout le jeu.
 
 L'appli se paie une fois, au téléchargement (D-229). Son prix n'est pas fixé. Les stores imposent des paliers de prix (par exemple 0,99 €, 1,99 €, 2,99 €, 3,99 € ou 4,99 €). Une appli payante se télécharge bien moins qu'une appli gratuite. Q-02 donne ce qu'il reste par vente. Le prix ne change pas le design.
 
