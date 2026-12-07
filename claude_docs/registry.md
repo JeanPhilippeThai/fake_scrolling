@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 933, exported 2026-12-07 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 935, exported 2026-12-07 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -378,8 +378,7 @@ features:
     etats_ui:
       - en couleur
       - grisé selon les cycles
-    questions_ouvertes:
-      - Vrais médias à la place des formes générées
+    questions_ouvertes: []
 
   - id: F-011
     nom: Regarder une vidéo
@@ -2958,6 +2957,18 @@ decisions:
     choix: 'Le design montre D-253 et D-259. Le panneau Options (P-20, Profile.dc.html) a une troisième ligne, « Débloquer le jeu complet », qui ouvre P-36 avec sa croix. P-36 « Débloquer le jeu » est l''artboard Debloquer.dc.html, à droite du Profil : icône de l''appli, titre « Débloque le jeu complet », trois points cochés, bouton vert « Débloquer pour 2,99 € » et lien « Restaurer l''achat ». Ses états P-36.a à P-36.d sont dessinés à part (Etat-P36-*.dc.html), dans le cas où P-36 couvre l''appli. Aucun nouvel ID. F-083 et F-084 ne portent plus design_a_mettre_a_jour.'
     raison: 'Le design correspond au registre (prompt 9).'
     impacte: [F-083, F-084, P-20, P-36, P-36.a, P-36.b, P-36.c, P-36.d]
+
+  - id: D-261
+    sujet: 'Le temps gratuit et P-27'
+    choix: 'Précise D-253 et D-259. P-27 n''est jamais couverte par P-36, et le temps passé sur P-27 ne compte pas dans les 30 min gratuites (E-19), comme elle n''est pas grisée (F-024) : F-083 reste pour le Joueur (R-02). Un joueur dont le temps gratuit est déjà passé sans achat peut arriver sur P-27, par exemple après une réinstallation sur iPhone (D-253) : il crée son profil, et au toucher de « Commencer » P-36 couvre P-03 aussitôt, avec « Tes 30 minutes gratuites sont passées. » (D-259). Après « Effacer mes données » (F-063), le temps gratuit qui restait reprend à P-03. Le design ne change pas.'
+    raison: 'Choix du propriétaire, le 2026-12-07 : P-27 reste le chemin le plus court vers le jeu (D-063), et le joueur garde sa nouvelle partie.'
+    impacte: [D-253, D-259, F-063, F-070, F-083, E-19, P-27, P-36, FL-18]
+
+  - id: D-262
+    sujet: 'F-010 : vrais médias ou art généré'
+    choix: 'Règle la question de F-010 par D-086 et D-224 : un post montre toujours l''art généré à partir de sa photo ou de sa vidéo, jamais le vrai média. La question est retirée. Le design ne change pas.'
+    raison: 'Choix du propriétaire, le 2026-12-07 : D-086 et D-224 avaient déjà tranché.'
+    impacte: [F-010, P-03, D-086, D-224]
 
 ids_retires:
   - {id: F-013, decision: D-002}

@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/JrVRgnJKXnwGC28FuPVUwz, tab "Tab 1", rev 222, exported 2026-12-07 -->
+<!-- Source: https://claude.ai/artifact/JrVRgnJKXnwGC28FuPVUwz, tab "Tab 1", rev 223, exported 2026-12-07 -->
 # Fake scrolling — inventaire des écrans
 
 Nov 15, 2026 · @Jp
@@ -21,7 +21,7 @@ Fil plein écran, un post à la fois, avec actions en colonne à droite et cloch
 | Élément | Description | Données | États visibles |
 | --- | --- | --- | --- |
 | Passer au post suivant ou précédent | Glisser vers le haut ou le bas, molette, flèches du clavier ; un post entier à la fois | Position dans le fil ; 8 posts de plus chargés près de la fin | En cours de glisser ; retour en place si glisser trop court ; chargement des posts suivants (P-03.a) ; erreur de chargement (P-03.b) |
-| Voir un post photo | Image plein écran de formes colorées | Image du post (formes générées en démo ; vrais médias : à confirmer) | Couleur ou grisage selon les cycles |
+| Voir un post photo | Image plein écran de formes colorées | Image du post (art généré à partir de la photo, jamais le vrai média (D-086, D-224, D-262)) | Couleur ou grisage selon les cycles |
 | Voir un post vidéo | Formes animées en boucle, environ 30 % des posts simples | Durée de 8 à 20 s | Lecture en boucle ; aucune pause dessinée |
 | Suivre la lecture d'une vidéo | Fine ligne blanche collée au menu, avec un point au bout | Progression de la vidéo | Se remplit puis repart ; on ne peut pas la faire glisser |
 | Faire défiler un carrousel | Glisser à gauche ou à droite entre 3 à 5 photos ou vidéos mêlées (D-167), environ 35 % des posts | Photo affichée | Une photo ou une vidéo à la fois ; une vidéo ne joue, en boucle avec sa ligne de progression, que quand elle est affichée, et repart du début quand on revient sur elle (D-170) |
