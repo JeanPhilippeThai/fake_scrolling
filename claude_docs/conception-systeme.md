@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 489, exported 2026-12-07 -->
+<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 492, exported 2026-12-08 -->
 # Conception système – Fake scrolling
 
 Nov 24, 2026 · @Jp
@@ -95,7 +95,7 @@ Le travail de fond de ce flow est l'acceptation par le bot. Pour chaque demande 
 | Délai écoulé | Plusieurs bots acceptent pendant que l'appli est fermée | Une notification et une conversation par bot, chacune à son heure ; la plus récente en haut de P-08 (D-257) |
 | Délai écoulé | P-36 couvre l'appli, le temps gratuit fini (F-083) | Le délai court quand même (D-255) ; rien n'est perdu, et l'ami est là au déblocage (D-253, D-259) |
 | P-21 | « Effacer mes données » (F-063) avec des demandes en attente | Elles sont effacées avec le reste : aucun bot ne les accepte (D-226) |
-| P-08 | La conversation du nouvel ami n'a encore aucun message | Ligne « Nouvel ami · 14:32 », l'heure de l'acceptation, sans gras ni point bleu (D-257, D-263) ; un tap ouvre P-09.b (D-071) |
+| P-08 | La conversation du nouvel ami n'a encore aucun message | Ligne « Nouvel ami · 1 min », le temps écoulé depuis l'acceptation (D-267), sans gras ni point bleu (D-257, D-263) ; un tap ouvre P-09.b (D-071) |
 | P-04 | Tap sur la ligne « … a accepté ton invitation » | Rien (D-238) |
 
 Fin du flow : le bot est l'ami du joueur (E-09 « ami ») : « Ami » sur P-11, une notification sur P-04, une conversation vide en haut de P-08. Ce que le bot fait ensuite (premier message, réponses, stories que voient ses amis) est le flow « La vie des bots ».
@@ -105,4 +105,4 @@ Fin du flow : le bot est l'ami du joueur (E-09 « ami ») : « Ami » sur P-11, 
 - Aucune feature ne porte l'acceptation par le bot (étape 4) : F-034 la décrit. C'est un travail de fond, sans page, dont la forme (rattrapage au retour au premier plan) revient à la conception système.
 - E-09 n'a pas de champ pour le moment où le bot accepte (la demande plus son délai, D-264) : à ajouter avec le diagramme d'états de E-09 (étape 6).
 - Le nombre d'amis du profil (E-01) grandit d'un à l'acceptation, mais F-034 ne liste pas E-01 : compté à partir de E-09 ou gardé dans E-01, à voir avec le diagramme d'états de E-09 (étape 6).
-- La ligne « Nouvel ami » de P-08 n'est pas dessinée (D-263) : F-037 porte `design_a_mettre_a_jour`.
+- La ligne « Nouvel ami » de P-08 est dessinée (D-263, D-268).

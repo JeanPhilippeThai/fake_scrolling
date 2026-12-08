@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 949, exported 2026-12-07 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 953, exported 2026-12-08 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -735,12 +735,11 @@ features:
     operations: [lecture, écriture]
     etats_ui:
       - 'non lu : gras et point bleu'
-      - 'nouvel ami : conversation vide en haut de la liste, sans gras ni point bleu, avec « Nouvel ami » et l''heure de l''acceptation à la place du dernier message (D-071, D-257, D-263)'
+      - 'nouvel ami : conversation vide en haut de la liste, sans gras ni point bleu, avec « Nouvel ami » et le temps écoulé depuis l''acceptation à la place du dernier message (D-071, D-257, D-263, D-267)'
       - lu
       - 'vide : « Aucune discussion » · « Ajoute un ami pour commencer à discuter. » avec « Ajouter un ami » (F-034, D-035)'
       - 'chargement : anneau centré'
       - 'erreur : « Les discussions n’ont pas pu être chargées. » avec « Réessayer »'
-    design_a_mettre_a_jour: true
     questions_ouvertes: []
 
   - id: F-038
@@ -2992,6 +2991,18 @@ decisions:
     choix: 'Règle les deux questions de F-043 et précise D-236 et D-258. Le compte du joueur n''apparaît jamais dans les résultats de P-11 : on ne peut pas s''ajouter soi-même. « Aucun compte trouvé. » ne s''affiche que si la saisie ne peut pas être le début d''un identifiant : un caractère qu''un identifiant n''a jamais (D-236), par exemple une espace, un accent ou un émoji, ou plus de 20 caractères ; une majuscule compte comme sa minuscule (D-145). Sinon, l''appli invente toujours des comptes dont le @ commence par la saisie (D-221). Le design ne change pas.'
     raison: 'Choix du propriétaire, le 2026-12-07 : le message déjà dessiné garde un sens, et le joueur ne tombe jamais sur son propre compte.'
     impacte: [F-043, P-11, FL-19]
+
+  - id: D-267
+    sujet: 'Le temps de la ligne « Nouvel ami »'
+    choix: 'Précise D-263. La ligne d''un nouvel ami dans P-08 montre le temps écoulé depuis que le bot a accepté, comme les autres lignes montrent celui de leur dernier message : « Nouvel ami · 1 min », puis « 5 min », « 1 h », « hier ». Le reste de D-263 ne change pas.'
+    raison: 'Choix du propriétaire, le 2026-12-08 : toutes les lignes de la liste se lisent de la même façon.'
+    impacte: [D-263, F-037, P-08, FL-19]
+
+  - id: D-268
+    sujet: 'Prompt 9 : la ligne « Nouvel ami » de P-08 dessinée'
+    choix: 'Le design montre D-257, D-263 et D-267. Dans Chat.dc.html, la liste de P-08 commence par la conversation vide d''un nouvel ami : caractères normaux, sans point bleu, « Nouvel ami · 1 min » à la place du dernier message. Un tap l''ouvre sur « Aucun message » · « Écris le premier message à … » (P-09.b, D-071) ; dès le premier message, la ligne montre ce message (D-085). Aucun nouvel ID. F-037 ne porte plus design_a_mettre_a_jour.'
+    raison: 'Le design correspond au registre (prompt 9).'
+    impacte: [F-037, P-08, P-09.b]
 
 ids_retires:
   - {id: F-013, decision: D-002}
