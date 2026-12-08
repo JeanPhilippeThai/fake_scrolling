@@ -1,9 +1,9 @@
-<!-- Source: https://claude.ai/artifact/JrVRgnJKXnwGC28FuPVUwz, tab "Tab 1", rev 229, exported 2026-12-08 -->
+<!-- Source: https://claude.ai/artifact/JrVRgnJKXnwGC28FuPVUwz, tab "Tab 1", rev 236, exported 2026-12-08 -->
 # Fake scrolling — inventaire des écrans
 
 Nov 15, 2026 · @Jp
 
-Le design compte 29 écrans, de P-03 à P-36, plus 41 états de page dessinés à part (D-040, D-041). Ils suivent l'ordre du parcours : Accueil, Messages, Nouveau post, Recherche, Profil. Les panneaux de la création d'un post, ajoutés ensuite, sont à la fin (P-24 à P-26), suivis de la création du profil (P-27), premier écran au premier lancement (D-225), du panneau Amis proches (P-28), du post ouvert depuis Messages (P-30), du panneau Retirer ou bloquer (P-31), de la page Comptes bloqués (P-32) et de la page Débloquer le jeu (P-36), qui couvre l'appli après 30 min de jeu gratuit (D-253). P-01, P-02, P-22, P-29, P-33, P-34 et P-35 sont retirés (D-220, D-225, D-228).
+Le design compte 30 écrans, de P-03 à P-37, plus 41 états de page dessinés à part (D-040, D-041). Ils suivent l'ordre du parcours : Accueil, Messages, Nouveau post, Recherche, Profil. Les panneaux de la création d'un post, ajoutés ensuite, sont à la fin (P-24 à P-26), suivis de la création du profil (P-27), premier écran au premier lancement (D-225), du panneau Amis proches (P-28), du post ouvert depuis Messages (P-30), du panneau Retirer ou bloquer (P-31), de la page Comptes bloqués (P-32) et de la page Débloquer le jeu (P-36), qui couvre l'appli après 30 min de jeu gratuit (D-253), et du panneau Vue par (P-37), ouvert depuis sa propre story (D-282). P-01, P-02, P-22, P-29, P-33, P-34 et P-35 sont retirés (D-220, D-225, D-228).
 
 - **Écran** : toute vue distincte, y compris un panneau qui se superpose à une autre page (notifications, commentaires, options…).
 - **Pas de regroupement** : un même élément présent sur plusieurs pages (menu du bas, grisage) est relisté sur chacune.
@@ -130,7 +130,8 @@ Titre, loupe et + en haut, rangée de stories, puis la liste des discussions.
 | --- | --- | --- | --- |
 | Rechercher une discussion | Petite loupe en haut à droite, ouvre un champ « Rechercher » sous le titre | Texte saisi ; filtre par prénom ou @ | Champ masqué ; affiché ; liste filtrée ; liste vide sans message si rien ne correspond |
 | Ajouter un ami | Bouton + en haut à droite, ouvre P-11 | Aucune | — |
-| Ajouter à sa story | Premier rond « Ta story » avec un + vert, ouvre P-12 avec Story présélectionnée | Destination de publication : Story | — |
+| Ajouter à sa story | Premier rond « Ta story » : son petit + vert, ou le rond entier quand le joueur n'a aucune story en cours, ouvre P-12 avec Story présélectionnée | Destination de publication : Story | Sans story en cours : rond sans cercle, tout le rond ouvre P-12 ; avec une story en cours : seul le petit + ouvre P-12 (D-282) |
+| Revoir sa story | Tap sur la photo cerclée de « Ta story », tant que le joueur a une story en cours ; ouvre P-10 | Sa story ; en démo, une story publiée il y a 1 h, ou celle partagée depuis la création | Cercle vert = pas encore revue ; gris = revue ; une nouvelle story le remet au vert (D-282, D-284) |
 | Voir la story d'un ami depuis la rangée | Rond cerclé avec le prénom dessous, ouvre P-10 | 6 amis avec une story en démo | Cercle vert = non vue ; gris = vue |
 | Faire défiler les stories | Glisser la rangée de gauche à droite | Aucune | — |
 | Voir la story d'un ami depuis la liste | Tap sur la photo cerclée d'une discussion, ouvre P-10 | Story de l'ami | Cercle vert ou gris ; photo sans cercle si pas de story |
@@ -148,7 +149,7 @@ Titre, loupe et + en haut, rangée de stories, puis la liste des discussions.
 | État | Nom | Ce qu'il montre | Artboard |
 | --- | --- | --- | --- |
 | P-08.a | Aucune discussion | « Aucune discussion » · « Ajoute un ami pour commencer à discuter. » avec « Ajouter un ami » | `Etat-P08-discussions-vide.dc.html` |
-| P-08.b | Story publiée | Toast « Story publiée. » sur la liste des discussions | `Etat-P13-story-succes.dc.html` |
+| P-08.b | Story publiée | Toast « Story publiée. » sur la liste des discussions ; « Ta story » porte un cercle vert et son petit + | `Etat-P13-story-succes.dc.html` |
 | P-08.c | Discussions : chargement | Liste sans discussions, indicateur de chargement | `Etat-P08-discussions-chargement.dc.html` |
 | P-08.d | Discussions : erreur | « Les discussions n’ont pas pu être chargées. » avec « Réessayer » | `Etat-P08-discussions-erreur.dc.html` |
 
@@ -184,7 +185,7 @@ Fil de discussion avec un ami ; le menu du bas est masqué.
 
 ## P-10 Messages — lecteur de story
 
-Story d'un ami en plein écran, image par image.
+Story d'un ami, ou sa propre story, en plein écran, image par image.
 
 | Élément | Description | Données | États visibles |
 | --- | --- | --- | --- |
@@ -192,8 +193,9 @@ Story d'un ami en plein écran, image par image.
 | Suivre la progression | Barres fines en haut, une par image | 2 ou 3 images, 5 s chacune | Barre en cours qui se remplit ; passées pleines ; à venir vides |
 | Passer à l'image suivante | Tap sur les deux tiers droits de l'écran | Image affichée | Ferme la story après la dernière |
 | Revenir à l'image précédente | Tap sur le tiers gauche de l'écran | Image affichée | Reste sur la première |
-| Voir l'auteur de la story | Photo, prénom et ancienneté en haut | Prénom en charabia, « 2 h »… | — |
+| Voir l'auteur de la story | Photo, prénom et ancienneté en haut ; « Ta story » pour la sienne | Prénom en charabia, « 2 h »… | — |
 | Fermer la story | Croix en haut à droite, ou fin automatique | Story marquée vue | Cercle gris ensuite dans P-08 et P-09 |
+| Voir qui a vu sa story | Seulement sur sa propre story : « Vue par » et le nombre en bas à gauche, avec un œil ; un tap met la story en pause et ouvre P-37 | Amis qui ont vu cette story-là (5 en démo) ; le joueur ne compte jamais (D-282, D-284) | « Pas encore vue », rien à toucher, tant qu'aucun ami ne l'a vue ; le nombre grandit à mesure que ses amis la voient (D-271, D-272) |
 | Voir l'app se griser | Toute la page perd 10 % de couleur par cycle | Cycles écoulés | De couleur à noir et blanc |
 
 **États dessinés à part**
@@ -585,3 +587,14 @@ Page qui couvre toute l'appli, sans menu du bas, pour acheter une fois le jeu co
 | P-36.b | Achat échoué | « Le store n’a pas répondu. Vérifie ta connexion, puis réessaie. » en rouge au-dessus du bouton, qui devient « Réessayer » | `Etat-P36-achat-echoue.dc.html` |
 | P-36.c | Paiement en attente | À la place du bouton : « Paiement en attente. Le jeu se débloquera dès que le store l’aura confirmé. » | `Etat-P36-paiement-en-attente.dc.html` |
 | P-36.d | Aucun achat à restaurer | « Aucun achat à restaurer avec le compte du store de ce téléphone. » au-dessus du bouton d'achat | `Etat-P36-aucun-achat.dc.html` |
+
+## P-37 Messages — panneau Vue par
+
+Panneau du bas ouvert par « Vue par » en bas de sa propre story (P-10) : les amis qui ont vu cette story (D-282, D-284). La story est en pause tant qu'il est ouvert. Dans la maquette, il s'ouvre par-dessus la story, dans l'artboard `Chat.dc.html`.
+
+| Élément | Description | Données | États visibles |
+| --- | --- | --- | --- |
+| Lire le nombre de vues | Titre « Vue par » et le nombre | Nombre d'amis qui ont vu cette story | — |
+| Voir qui a vu sa story | Une ligne par ami : photo floue et pseudo, le dernier venu en haut | Amis qui ont vu cette story (5 en démo), pseudo en charabia | Un ami retiré ou bloqué quitte la liste, et le nombre baisse d'un (D-284) |
+| Fermer le panneau | Croix en haut à droite, ou un tap sur le fond assombri | Aucune | L'image en cours de la story repart |
+| Voir l'app se griser | Toute la page perd 10 % de couleur par cycle | Cycles écoulés | De couleur à noir et blanc |

@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 991, exported 2026-12-08 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 999, exported 2026-12-08 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -297,6 +297,10 @@ pages:
     nom: Aucun achat à restaurer
     plateforme: mobile
     features: [F-084]
+  - id: P-37
+    nom: Messages — panneau Vue par
+    plateforme: mobile
+    features: [F-024, F-027, F-036]
 ```
 
 ```yaml
@@ -556,7 +560,7 @@ features:
   - id: F-024
     nom: Voir l'app se griser
     description: Toute l'interface perd 10 % de couleur par cycle, noir et blanc après 10 cycles, sans message. Seul le temps passé dans l'appli ouverte compte (D-075), sur ce téléphone (D-230), et jamais pendant que P-36 est ouverte (D-278).
-    pages: [P-03, P-04, P-05, P-06, P-07, P-08, P-09, P-10, P-11, P-12, P-13, P-14, P-15, P-16, P-17, P-18, P-19, P-20, P-21, P-23, P-24, P-25, P-26, P-28, P-30, P-31, P-32]
+    pages: [P-03, P-04, P-05, P-06, P-07, P-08, P-09, P-10, P-11, P-12, P-13, P-14, P-15, P-16, P-17, P-18, P-19, P-20, P-21, P-23, P-24, P-25, P-26, P-28, P-30, P-31, P-32, P-37]
     plateformes: [mobile]
     acces: [R-02]
     variantes: []
@@ -594,13 +598,12 @@ features:
     entites: []
     operations: [lecture]
     etats_ui: []
-    design_a_mettre_a_jour: true
     questions_ouvertes: []
 
   - id: F-027
     nom: Fermer un panneau
     description: Croix, « OK » ou tap sur le fond assombri autour du panneau.
-    pages: [P-04, P-05, P-06, P-07, P-18, P-20, P-24, P-25, P-26, P-28, P-31]
+    pages: [P-04, P-05, P-06, P-07, P-18, P-20, P-24, P-25, P-26, P-28, P-31, P-37]
     plateformes: [mobile]
     acces: [R-02]
     variantes:
@@ -702,7 +705,7 @@ features:
   - id: F-036
     nom: Voir une story
     description: Story plein écran, 2 ou 3 images de 5 s, tap à droite ou à gauche, croix pour fermer. Les stories en cours d'un ami s'enchaînent, de la plus ancienne à la plus récente (D-081) ; seuls ses amis la voient (D-080). Le joueur revoit aussi les siennes, avec les amis qui les ont vues (D-282).
-    pages: [P-08, P-09, P-10, P-10.a, P-10.b]
+    pages: [P-08, P-09, P-10, P-10.a, P-10.b, P-37]
     plateformes: [mobile]
     acces: [R-02]
     variantes: []
@@ -716,11 +719,11 @@ features:
       - 'fin : 24 h après la publication, la story disparaît du téléphone, images et « vue par » (D-079, D-234)'
       - 'fin atteinte pendant la lecture sur P-10 : la story est lue jusqu''au bout, puis n''est plus proposée (D-234)'
       - 'ordre de la rangée : après « Ta story », les amis qui ont une story pas encore vue, puis les autres ; dans chaque groupe, la publication la plus récente d''abord ; refait à chaque arrivée sur P-08, jamais sous les yeux du joueur (D-283)'
-      - '« Ta story » avec une story en cours : un cercle ; un tap lit ses stories sur P-10 avec « Vue par » et le nombre d''amis qui les ont vues, puis la liste de ces amis ; le + ouvre la création (D-282)'
+      - '« Ta story » avec une story en cours : un cercle, vert, puis gris une fois revue ; un tap lit ses stories sur P-10 avec en bas « Vue par » et le nombre d''amis qui ont vu celle-ci, ou « Pas encore vue » tant qu''aucun ne l''a vue ; un tap sur « Vue par » ouvre P-37, la liste de ces amis ; le + ouvre la création (D-282, D-284)'
+      - 'ami retiré ou bloqué : il quitte aussitôt la liste « Vue par » et le nombre baisse d''un (D-284)'
       - barres de progression
       - 'chargement : anneau blanc centré'
       - 'erreur : « La story n’a pas pu être chargée. » avec « Réessayer »'
-    design_a_mettre_a_jour: true
     questions_ouvertes: []
 ```
 
@@ -3098,6 +3101,18 @@ decisions:
     choix: 'Règle la question de F-036. Dans la rangée de P-08, après « Ta story », viennent d''abord les amis qui ont une story pas encore vue (cercle vert), puis ceux dont toutes les stories sont vues (cercle gris) ; dans chaque groupe, l''ami qui a publié le plus récemment vient d''abord. L''ordre est refait à chaque arrivée sur P-08, jamais sous les yeux du joueur : un rond qui passe au gris reste à sa place jusque-là, et un rond qui reçoit une nouvelle story repasse au vert sans bouger. Pendant que P-08 est ouverte, un ami qui n''avait pas de rond et publie une story prend la première place (D-272). Le design ne change pas.'
     raison: 'Choix du propriétaire, le 2026-12-08 : les stories pas encore vues sont celles que le joueur cherche, et rien ne bouge sous son doigt.'
     impacte: [F-036, P-08, FL-22]
+
+  - id: D-284
+    sujet: 'Sa propre story : cercle revu, aucune vue, plusieurs stories, ami retiré'
+    choix: 'Précise D-282. Une fois que le joueur a revu sa story, le cercle de « Ta story » passe au gris, comme celui d''un ami (D-078) ; une nouvelle story le remet au vert. Tant qu''aucun ami ne l''a vue, P-10 montre en bas « Pas encore vue », sans rien à toucher, à la place de « Vue par » ; au premier ami qui la voit, il devient « Vue par 1 ». « Vue par » compte chaque story à part : pendant la lecture d''une story, le nombre et la liste (P-37) sont ceux des amis qui ont vu celle-ci. Un ami retiré (F-077) ou bloqué (F-078) quitte aussitôt la liste, et le nombre baisse d''un.'
+    raison: 'Choix du propriétaire, le 2026-12-08 : sa story se lit comme celle d''un ami, et la liste ne montre que ses amis du moment.'
+    impacte: [D-282, F-036, P-08, P-10, P-37, FL-22]
+
+  - id: D-285
+    sujet: 'Prompt 9 : sa propre story dessinée'
+    choix: 'Le design montre D-282 et D-284. Dans Chat.dc.html, tant que le joueur a une story en cours, le rond « Ta story » de P-08 porte un cercle, vert puis gris une fois revue, et garde le petit + qui ouvre la création avec Story présélectionnée (F-026.a) ; sans story en cours, le rond entier l''ouvre. Un tap sur la photo lit sa story sur P-10, avec « Ta story » et son ancienneté en haut, et en bas « Vue par » et le nombre d''amis, ou « Pas encore vue ». Un tap sur « Vue par » met la story en pause et ouvre le nouveau panneau P-37 « Vue par » : le nombre en titre, puis la photo et le pseudo de chaque ami, le dernier venu en haut ; la croix ou un tap sur le fond le ferme, et l''image en cours repart. La maquette montre une story publiée il y a 1 h et vue par 5 amis ; une story partagée depuis la création part de « Pas encore vue », et ses vues arrivent une à une. P-08.b montre aussi le petit + de « Ta story ». Nouvel ID : P-37. F-026 et F-036 ne portent plus design_a_mettre_a_jour.'
+    raison: 'Le design correspond au registre (prompt 9).'
+    impacte: [F-026, F-036, P-08, P-08.b, P-10, P-37]
 ```
 
 ```yaml
