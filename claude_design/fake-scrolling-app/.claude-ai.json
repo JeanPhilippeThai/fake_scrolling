@@ -1,10 +1,10 @@
 {
  "url": "https://claude.ai/artifact/9fxJvdH8dPEDrrLKNWerJT",
  "format": 2,
- "synced": "2026-12-08T08:22:14+00:00",
+ "synced": "2026-12-08T11:03:52+00:00",
  "files": {
-  "project/Chat.dc.html": "ae06c13e5ce506fee3277fa4c3524fbb8a2a9d0d9eb4c530aa965ce52d990af7",
-  "project/Compose.dc.html": "0daab5a939b0c53c63b99d9efb07dc4f0067e219eeec81c46295c185a85ad0e0",
+  "project/Chat.dc.html": "889ac30ac55d79e6b00eee07c9def98f046d91d1c56638803d1ddc538fd324e9",
+  "project/Compose.dc.html": "b530a6c1c0e50093839ce41c13ea17b08fc43ca49bbfd4773349eced0914aa21",
   "project/Debloquer.dc.html": "8139e5b40c0723fa42f44da65d52e0508da90362e59abe336a20f3dd2c99b9d1",
   "project/Etat-P03-fil-chargement.dc.html": "dbbfa22739633c288a921566d220d8d84512debbab58c05e69ba048e29405bee",
   "project/Etat-P03-fil-erreur.dc.html": "9d91346390ad587603f67f22b37fb3672e75b92f64902a539048d05e0b2917f6",
@@ -28,7 +28,7 @@
   "project/Etat-P12-galerie-acces-refuse.dc.html": "d8b4a409ef2b09108300e4ce0f5339f69772653bf39aede7098162175a5554aa",
   "project/Etat-P12-galerie-vide.dc.html": "b6e18c9e6c0c50fb6df6c0ce65b1dc67c0ca9e82adf286329e9046486bf40cb3",
   "project/Etat-P13-publication-succes.dc.html": "32f2378506e4557ab6f63d0f9069662ee5aa05fe809426c2bf97ce18100e6bbb",
-  "project/Etat-P13-story-succes.dc.html": "c3e98b96678e441b9efa75af0f2e0089c9786adca3bc174de2a0d8cca408a5bd",
+  "project/Etat-P13-story-succes.dc.html": "4783ac65033e2886a07e0aed04bb8b700335c3f7f0951d3e67c7052b0b18a3d5",
   "project/Etat-P13-transformation.dc.html": "632cb24539adfe31174cd3b31173bb3cca3150f6efdf7d7610835f2490f9a86d",
   "project/Etat-P14-suggestions-chargement.dc.html": "e28cb8e6d7d0b28850ff77816dd8973500e0fdd456d7483b9fa90fe1a59c8526",
   "project/Etat-P14-suggestions-erreur.dc.html": "6d9fac9a66979e3d6341aedc129805ad7ec45fa0c71efc15a41a4c5d383944b5",
@@ -55,7 +55,9 @@
  },
  "round": {
   "project/Chat.dc.html": "changed",
+  "project/Compose.dc.html": "changed",
   "project/Debloquer.dc.html": "added",
+  "project/Etat-P13-story-succes.dc.html": "changed",
   "project/Etat-P36-achat-echoue.dc.html": "added",
   "project/Etat-P36-achat-en-cours.dc.html": "added",
   "project/Etat-P36-aucun-achat.dc.html": "added",
