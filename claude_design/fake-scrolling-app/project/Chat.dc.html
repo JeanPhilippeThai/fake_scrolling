@@ -42,15 +42,32 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #2F4F
       </sc-if>
     </header>
           <div role="list" aria-label="Stories de tes amis" style="display: flex; gap: 10px; overflow-x: auto; padding: 4px 16px 12px; scrollbar-width: none">
-      <a href="Compose.dc.html" onClick="{{markStory}}" role="listitem" aria-label="Ajouter à ta story" style="display: flex; flex-direction: column; align-items: center; gap: 3px; width: 62px; flex-shrink: 0; text-decoration: none">
-        <span style="position: relative; width: 58px; height: 58px; box-sizing: border-box; padding: 4.5px; display: flex">
-          <span style="width: 100%; height: 100%; border-radius: 50%; overflow: hidden; background: radial-gradient(circle at 30% 30%, #9EE493, #2EC4B6 55%, #118AB2); filter: blur(1.5px); display: block"></span>
-          <span aria-hidden="true" style="position: absolute; right: 1px; bottom: 1px; width: 20px; height: 20px; border-radius: 50%; background: #1F6B4A; border: 2px solid #FFFFFF; color: #FFFFFF; display: flex; align-items: center; justify-content: center">
-            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>
+      <sc-if value="{{myOn}}" hint-placeholder-val="{{ true }}">
+        <div role="listitem" style="display: flex; flex-direction: column; align-items: center; gap: 3px; width: 62px; flex-shrink: 0">
+          <span style="position: relative; width: 58px; height: 58px; display: flex">
+            <button type="button" onClick="{{openMyStory}}" aria-label="Voir ta story" style="width: 58px; height: 58px; box-sizing: border-box; padding: 2px; border-radius: 50%; border: 2.5px solid {{myRing}}; background: #FFFFFF; display: flex; cursor: pointer">
+              <span style="width: 100%; height: 100%; border-radius: 50%; overflow: hidden; background: radial-gradient(circle at 30% 30%, #9EE493, #2EC4B6 55%, #118AB2); filter: blur(1.5px); display: block"></span>
+            </button>
+            <a href="Compose.dc.html" onClick="{{markStory}}" aria-label="Ajouter à ta story" style="position: absolute; right: -2px; bottom: -2px; width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; text-decoration: none">
+              <span aria-hidden="true" style="width: 20px; height: 20px; box-sizing: content-box; border-radius: 50%; background: #1F6B4A; border: 2px solid #FFFFFF; color: #FFFFFF; display: flex; align-items: center; justify-content: center">
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>
+              </span>
+            </a>
           </span>
-        </span>
-        <span style="font-size: 11px; font-weight: 500; color: #1C1C1C; white-space: nowrap">Ta story</span>
-      </a>
+          <span style="font-size: 11px; font-weight: 500; color: #1C1C1C; white-space: nowrap">Ta story</span>
+        </div>
+      </sc-if>
+      <sc-if value="{{myOff}}" hint-placeholder-val="{{ false }}">
+        <a href="Compose.dc.html" onClick="{{markStory}}" role="listitem" aria-label="Ajouter à ta story" style="display: flex; flex-direction: column; align-items: center; gap: 3px; width: 62px; flex-shrink: 0; text-decoration: none">
+          <span style="position: relative; width: 58px; height: 58px; box-sizing: border-box; padding: 4.5px; display: flex">
+            <span style="width: 100%; height: 100%; border-radius: 50%; overflow: hidden; background: radial-gradient(circle at 30% 30%, #9EE493, #2EC4B6 55%, #118AB2); filter: blur(1.5px); display: block"></span>
+            <span aria-hidden="true" style="position: absolute; right: 1px; bottom: 1px; width: 20px; height: 20px; border-radius: 50%; background: #1F6B4A; border: 2px solid #FFFFFF; color: #FFFFFF; display: flex; align-items: center; justify-content: center">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>
+            </span>
+          </span>
+          <span style="font-size: 11px; font-weight: 500; color: #1C1C1C; white-space: nowrap">Ta story</span>
+        </a>
+      </sc-if>
       <sc-for list="{{storyRow}}" as="f" hint-placeholder-count="5">
         <button type="button" role="listitem" onClick="{{f.open}}" aria-label="Voir la story de {{f.first}}" style="display: flex; flex-direction: column; align-items: center; gap: 3px; width: 62px; flex-shrink: 0; padding: 0; border: 0; background: transparent; cursor: pointer">
           <span style="width: 58px; height: 58px; box-sizing: border-box; padding: 2px; border-radius: 50%; border: 2.5px solid {{f.ring}}; background: #FFFFFF; display: flex">
@@ -370,7 +387,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #2F4F
   </sc-if>
 
   <sc-if value="{{storyOn}}" hint-placeholder-val="{{ false }}">
-    <div role="dialog" aria-modal="true" aria-label="Story de {{story.name}}" style="position: absolute; inset: 0; overflow: hidden; background: {{story.bg}}">
+    <div role="dialog" aria-modal="true" aria-label="{{story.label}}" style="position: absolute; inset: 0; overflow: hidden; background: {{story.bg}}">
       <div style="position: absolute; inset: 0; filter: blur(16px)">
         <sc-for list="{{story.shapes}}" as="s" hint-placeholder-count="3">
           <span style="position: absolute; left: {{s.x}}%; top: {{s.y}}%; width: {{s.w}}%; height: {{s.h}}%; background: {{s.c}}; border-radius: {{s.r}}"></span>
@@ -385,7 +402,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #2F4F
         <div style="display: flex; gap: 4px; padding-right: 6px">
           <sc-for list="{{story.segs}}" as="g" hint-placeholder-count="3">
             <span style="flex: 1; height: 3px; border-radius: 2px; background: rgba(255, 255, 255, 0.4); overflow: hidden">
-              <span class="{{g.cls}}" style="display: block; height: 100%; width: {{g.w}}; background: #FFFFFF"></span>
+              <span class="{{g.cls}}" style="display: block; height: 100%; width: {{g.w}}; background: #FFFFFF; animation-play-state: {{g.play}}"></span>
             </span>
           </sc-for>
         </div>
@@ -399,6 +416,46 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #2F4F
           </button>
         </div>
       </div>
+      <sc-if value="{{story.mine}}" hint-placeholder-val="{{ false }}">
+        <div style="position: absolute; left: 0; right: 0; bottom: 0; display: flex; padding: 40px 12px 20px; background: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.4)); pointer-events: none">
+          <sc-if value="{{story.seen}}" hint-placeholder-val="{{ true }}">
+            <button type="button" onClick="{{openViewers}}" aria-label="Vue par {{story.views}}, voir qui l’a vue" style="pointer-events: auto; min-height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 6px; border: 0; background: transparent; color: #FFFFFF; font: 600 15px 'IBM Plex Sans', sans-serif; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6); filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.4)); cursor: pointer">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+              Vue par {{story.views}}
+            </button>
+          </sc-if>
+          <sc-if value="{{story.unseen}}" hint-placeholder-val="{{ false }}">
+            <span style="min-height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 6px; color: #FFFFFF; font: 500 15px 'IBM Plex Sans', sans-serif; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6)">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+              Pas encore vue
+            </span>
+          </sc-if>
+        </div>
+      </sc-if>
+      <sc-if value="{{viewersOn}}" hint-placeholder-val="{{ false }}">
+        <div style="position: absolute; inset: 0; z-index: 5">
+          <button type="button" onClick="{{closeViewers}}" aria-label="Fermer" style="position: absolute; inset: 0; width: 100%; border: 0; padding: 0; background: rgba(28, 28, 28, 0.5); cursor: pointer"></button>
+          <div role="dialog" aria-modal="true" aria-labelledby="viewers-title" style="position: absolute; left: 0; right: 0; bottom: 0; max-height: 62%; box-sizing: border-box; display: flex; flex-direction: column; padding: 10px 16px 24px; border-radius: 24px 24px 0 0; background: #FFFFFF; color: #1C1C1C">
+            <span aria-hidden="true" style="align-self: center; width: 40px; height: 4px; border-radius: 999px; background: #DEDEDA"></span>
+            <div style="display: flex; align-items: center; justify-content: space-between; padding: 8px 0 6px">
+              <h2 id="viewers-title" style="margin: 0; font-size: 17px; font-weight: 600">Vue par {{story.views}}</h2>
+              <button type="button" onClick="{{closeViewers}}" aria-label="Fermer la liste" style="width: 44px; height: 44px; margin-right: -10px; padding: 0; border: 0; background: transparent; color: #1C1C1C; display: flex; align-items: center; justify-content: center; cursor: pointer">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+              </button>
+            </div>
+            <ul aria-label="Amis qui ont vu ta story" style="margin: 0; padding: 0; list-style: none; overflow-y: auto; display: flex; flex-direction: column">
+              <sc-for list="{{viewers}}" as="v" hint-placeholder-count="4">
+                <li style="display: flex; align-items: center; gap: 12px; min-height: 60px">
+                  <span aria-hidden="true" style="position: relative; width: 44px; height: 44px; flex-shrink: 0; border-radius: 50%; overflow: hidden; background: {{v.avatar}}; display: block">
+                    <span style="position: absolute; inset: 0; background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.65), transparent 60%); filter: blur(3px)"></span>
+                  </span>
+                  <span style="font-size: 16px; font-weight: 500">{{v.name}}</span>
+                </li>
+              </sc-for>
+            </ul>
+          </div>
+        </div>
+      </sc-if>
     </div>
   </sc-if>
 </div>
@@ -409,7 +466,23 @@ class Component extends DCLogic {
     super(...a);
     this.timers = [];
     this.listEl = null;
-    this.state = { grey: 0, convSearch: false, convQuery: '', story: null, storySeen: {}, storyFlip: false, addOpen: false, addQuery: '', requested: {}, swipe: null, replyTo: null, open: null, draft: '', typing: false, threads: {}, read: {}, postView: null, postLiked: {}, act: null, blocked: {}, gone: {} };
+    this.state = { grey: 0, convSearch: false, convQuery: '', story: null, storySeen: {}, storyFlip: false, addOpen: false, addQuery: '', requested: {}, swipe: null, replyTo: null, open: null, draft: '', typing: false, threads: {}, read: {}, postView: null, postLiked: {}, act: null, blocked: {}, gone: {}, viewers: false };
+    // The player's story in progress (D-282): the one shared from Compose, or a demo story posted 1 h ago.
+    var mine = this.readMyStory();
+    this.myAt = mine !== null ? mine : Date.now() - 62 * 60000;
+  }
+  readMyStory() {
+    try { var v = JSON.parse(localStorage.getItem('fs-my-story') || 'null'); if (v && v.at) return v.at; } catch (e) {}
+    return null;
+  }
+  me() { return { id: 'me', seed: 7300, first: 'Ta story', avatar: 'radial-gradient(circle at 30% 30%, #9EE493, #2EC4B6 55%, #118AB2)' }; }
+  myOn() { return Date.now() - this.myAt < 24 * 3600000; }
+  // Friends who watched the player's story, seconds after it was posted; the player never counts (D-271, D-282).
+  myViewers() {
+    var V = [{ cid: 2, after: 8 }, { cid: 0, after: 25 }, { cid: 5, after: 70 }, { cid: 1, after: 200 }, { cid: 6, after: 600 }];
+    var now = Date.now(); var gone = this.state.gone;
+    this.wantsNow = this.myOn() && V.some((v) => this.myAt + v.after * 1000 > now);
+    return V.filter((v) => !gone[v.cid] && this.myAt + v.after * 1000 <= now).reverse();
   }
   componentDidUpdate() { if (this.listEl) this.listEl.scrollTop = this.listEl.scrollHeight; }
   componentDidMount() { this.startClock(); }
@@ -568,10 +641,10 @@ class Component extends DCLogic {
   }
   showStory(cid, idx) {
     clearTimeout(this.storyTimer);
-    var c = this.convos()[cid];
+    var c = cid === 'me' ? this.me() : this.convos()[cid];
     var items = this.storyItems(c);
     if (idx >= items.length) { this.closeStory(); return; }
-    this.setState((st) => { var sn = Object.assign({}, st.storySeen); sn[cid] = true; return { story: { cid: cid, idx: Math.max(0, idx) }, storySeen: sn, storyFlip: !st.storyFlip }; });
+    this.setState((st) => { var sn = Object.assign({}, st.storySeen); sn[cid] = cid === 'me' ? this.myAt : true; return { story: { cid: cid, idx: Math.max(0, idx) }, storySeen: sn, storyFlip: !st.storyFlip }; });
     this.storyTimer = setTimeout(() => this.showStory(cid, idx + 1), 5000);
   }
   openAct(who) { this.setState({ act: { who: who, kind: null } }); }
@@ -593,7 +666,7 @@ class Component extends DCLogic {
   }
   closeStory() {
     clearTimeout(this.storyTimer);
-    this.setState({ story: null });
+    this.setState({ story: null, viewers: false });
   }
   renderVals() {
     var s = this.state;
@@ -616,13 +689,19 @@ class Component extends DCLogic {
     });
     var active = s.open === null ? convos[0] : convos[s.open];
     var storyView = null;
+    var seenBy = this.myViewers().map((v) => ({ name: list[v.cid].name, avatar: list[v.cid].avatar }));
     if (s.story) {
-      var sc = list[s.story.cid];
+      var mine = s.story.cid === 'me';
+      var sc = mine ? this.me() : list[s.story.cid];
       var its = this.storyItems(sc);
       var cur = its[Math.min(s.story.idx, its.length - 1)];
+      var mins = Math.floor((Date.now() - this.myAt) / 60000);
       storyView = Object.assign({}, cur, {
-        name: sc.first, avatar: sc.avatar, ago: ({0: '2 h', 1: '5 h', 2: '6 h', 3: '7 h', 5: '9 h', 6: '11 h'})[sc.id] || '3 h',
-        segs: its.map((x, k) => ({ cls: k === s.story.idx ? (s.storyFlip ? 'fs-story-a' : 'fs-story-b') : '', w: k < s.story.idx ? '100%' : '0%' }))
+        name: sc.first, avatar: sc.avatar,
+        label: mine ? 'Ta story' : 'Story de ' + sc.first,
+        ago: mine ? (mins < 1 ? 'à l’instant' : mins < 60 ? mins + ' min' : Math.floor(mins / 60) + ' h') : ({0: '2 h', 1: '5 h', 2: '6 h', 3: '7 h', 5: '9 h', 6: '11 h'})[sc.id] || '3 h',
+        mine: mine, views: seenBy.length, seen: mine && seenBy.length > 0, unseen: mine && seenBy.length === 0,
+        segs: its.map((x, k) => ({ cls: k === s.story.idx ? (s.storyFlip ? 'fs-story-a' : 'fs-story-b') : '', w: k < s.story.idx ? '100%' : '0%', play: s.viewers ? 'paused' : 'running' }))
       });
     }
     var thread = s.open === null ? [] : this.thread(active);
@@ -756,7 +835,15 @@ class Component extends DCLogic {
       postOn: !!postView,
       post: postView,
       closePost: () => this.setState({ postView: null }),
-      story: storyView || { name: '', avatar: '#DEDEDA', ago: '', bg: '#1C1C1C', shapes: [], segs: [], hasText: false, text: '' },
+      story: storyView || { name: '', label: '', avatar: '#DEDEDA', ago: '', bg: '#1C1C1C', shapes: [], segs: [], hasText: false, text: '', mine: false, views: 0, seen: false, unseen: false },
+      viewersOn: !!storyView && s.viewers,
+      viewers: seenBy,
+      openViewers: () => { clearTimeout(this.storyTimer); this.setState({ viewers: true }); },
+      closeViewers: () => { this.setState({ viewers: false }); if (s.story) this.showStory(s.story.cid, s.story.idx); },
+      myOn: this.myOn(),
+      myOff: !this.myOn(),
+      myRing: s.storySeen.me === this.myAt ? '#C9C9C6' : '#1F6B4A',
+      openMyStory: () => this.showStory('me', 0),
       storyNext: () => { if (s.story) this.showStory(s.story.cid, s.story.idx + 1); },
       storyPrev: () => { if (s.story) this.showStory(s.story.cid, Math.max(0, s.story.idx - 1)); },
       closeStory: () => this.closeStory(),

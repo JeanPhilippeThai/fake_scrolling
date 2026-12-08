@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 506, exported 2026-12-08 -->
+<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 507, exported 2026-12-08 -->
 # Conception système – Fake scrolling
 
 Nov 24, 2026 · @Jp
@@ -266,7 +266,7 @@ Le travail de fond de ce flow est la fin des stories. Le téléphone garde pour 
 | P-10.b | Dessiner l'art d'une story échoue (D-224) | « La story n’a pas pu être chargée. » avec « Réessayer » ; elle reste non vue (D-078). Une story finie ne mène jamais là : son rond est déjà parti (D-281) |
 | P-08 | Le joueur n'a aucune story en cours | « Ta story » sans cercle : le rond ouvre la création avec Story présélectionnée (F-026.a, D-282) |
 | P-08 | Le joueur a une story en cours | « Ta story » porte un cercle ; un tap relit ses stories sur P-10 avec « Vue par » ; le + ouvre la création (D-282) |
-| P-10 | Le joueur revoit sa story | Il ne compte pas dans « Vue par » ; le nombre grandit à mesure que ses amis la regardent, aussitôt si l'appli est ouverte (D-271, D-272, D-282) |
+| P-10 | Le joueur revoit sa story | Il ne compte pas dans « Vue par » ; le nombre grandit à mesure que ses amis la regardent, aussitôt si l'appli est ouverte (D-271, D-272, D-282) ; « Pas encore vue » tant qu'aucun ami ne l'a vue, et chaque story a son propre « Vue par » (D-284) |
 | P-08 | La story du joueur atteint sa fin | Le cercle de « Ta story » s'en va, avec la liste de ceux qui l'ont vue (D-234, D-282) |
 | P-08 | Le joueur arrive sur Messages | Les ronds se rangent : les amis avec une story pas encore vue d'abord, puis les autres ; dans chaque groupe, la publication la plus récente d'abord (D-283) |
 | P-08 ouverte | Un rond passe au gris, ou un ami qui a déjà un rond publie une nouvelle story | Rien ne bouge ; le rond repasse au vert à sa place. Un ami sans rond qui publie prend la première place (D-283) |
@@ -281,6 +281,6 @@ Fin du flow : la story n'existe plus sur le téléphone : ni rond, ni cercle, ni
 ### Manques du registre
 
 - Aucune feature ne porte la fin d'une story (étape 4) : F-036 la décrit. C'est un travail de fond, sans page, dont la forme revient à la conception système.
-- Le cercle de « Ta story », la lecture de sa propre story avec « Vue par » et la liste des amis qui l'ont vue ne sont pas dessinés (D-282) : F-026 et F-036 portent design\_a\_mettre\_a\_jour. Leurs IDs (un état de P-10, et une page ou un panneau pour la liste) viennent avec le dessin (prompt 9).
+- Le cercle de « Ta story », la lecture de sa propre story avec « Vue par » et la liste des amis qui l'ont vue (P-37) sont dessinés (D-284, D-285).
 - E-12 n'a pas d'états (en cours, finie) : à poser avec son diagramme d'états (étape 6).
 - Réglé : voir sa propre story et qui l'a vue (D-282), et l'ordre des ronds de la rangée (D-283), les deux questions de F-036.
