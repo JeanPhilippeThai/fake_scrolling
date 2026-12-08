@@ -122,7 +122,7 @@ REL_DIRECTION = {
     "node_role": 0, "data_flow_source": 0, "data_flow_target": 0, "data_flow_entity": 0,
     "data_flow_feature": 0, "data_flow_flow": 0, "contract_role": 0, "component_page": 0,
     "component_feature": 0, "component_table": 0, "component_data_flow": 0,
-    "component_condition": 0, "flow_page": 0, "flow_feature": 0, "flow_entity": 0, "flow_role": 0,
+    "component_condition": 0, "component_visible_role": 0, "flow_page": 0, "flow_feature": 0, "flow_entity": 0, "flow_role": 0,
     "flow_decision": 0, "flow_flow": 0, "flow_cites": 0,
 }
 
@@ -733,6 +733,9 @@ class Builder:
                 for cond in as_list(c.get(key)):
                     self.row("component_conditions", cid, mode, text(cond))
                     self.ref(s, cid, "component_condition", ids_in(cond), path)
+                    if mode == "visible":
+                        # The roles a visible_si names are the only ones that see the component (L10-07).
+                        self.ref(s, cid, "component_visible_role", [x for x in ids_in(cond) if kind_of(x) == "role"], path)
         for n, line in enumerate(lines, 1):
             if "MANQUANT" in line:
                 self.row("missing", path, n, line.strip())
