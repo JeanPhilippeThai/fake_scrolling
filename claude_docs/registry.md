@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 982, exported 2026-12-08 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 991, exported 2026-12-08 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -590,10 +590,11 @@ features:
       - id: F-026.a
         pages: [P-08]
         plateforme: mobile
-        difference: 'Depuis le rond « Ta story » : la création s''ouvre avec Story présélectionnée'
+        difference: 'Depuis le + du rond « Ta story », ou depuis le rond entier quand le joueur n''a aucune story en cours : la création s''ouvre avec Story présélectionnée (D-282)'
     entites: []
     operations: [lecture]
     etats_ui: []
+    design_a_mettre_a_jour: true
     questions_ouvertes: []
 
   - id: F-027
@@ -700,7 +701,7 @@ features:
 
   - id: F-036
     nom: Voir une story
-    description: Story plein écran, 2 ou 3 images de 5 s, tap à droite ou à gauche, croix pour fermer. Les stories en cours d'un ami s'enchaînent, de la plus ancienne à la plus récente (D-081) ; seuls ses amis la voient (D-080).
+    description: Story plein écran, 2 ou 3 images de 5 s, tap à droite ou à gauche, croix pour fermer. Les stories en cours d'un ami s'enchaînent, de la plus ancienne à la plus récente (D-081) ; seuls ses amis la voient (D-080). Le joueur revoit aussi les siennes, avec les amis qui les ont vues (D-282).
     pages: [P-08, P-09, P-10, P-10.a, P-10.b]
     plateformes: [mobile]
     acces: [R-02]
@@ -710,16 +711,17 @@ features:
     etats_ui:
       - 'cercle vert : une story en cours pas encore vue (D-078, D-081)'
       - 'cercle gris : toutes vues'
-      - 'sans cercle ni rond dans la rangée : aucune story en cours (D-079)'
+      - 'sans cercle ni rond dans la rangée : aucune story en cours (D-079) ; à la fin de la dernière story d''un ami, son rond part aussitôt, même page ouverte (D-281)'
       - '« vue » enregistrée à la fermeture (D-078)'
       - 'fin : 24 h après la publication, la story disparaît du téléphone, images et « vue par » (D-079, D-234)'
       - 'fin atteinte pendant la lecture sur P-10 : la story est lue jusqu''au bout, puis n''est plus proposée (D-234)'
+      - 'ordre de la rangée : après « Ta story », les amis qui ont une story pas encore vue, puis les autres ; dans chaque groupe, la publication la plus récente d''abord ; refait à chaque arrivée sur P-08, jamais sous les yeux du joueur (D-283)'
+      - '« Ta story » avec une story en cours : un cercle ; un tap lit ses stories sur P-10 avec « Vue par » et le nombre d''amis qui les ont vues, puis la liste de ces amis ; le + ouvre la création (D-282)'
       - barres de progression
       - 'chargement : anneau blanc centré'
       - 'erreur : « La story n’a pas pu être chargée. » avec « Réessayer »'
-    questions_ouvertes:
-      - 'Voir sa propre story, et qui l''a vue : « Ta story » ouvre toujours la création (F-026.a)'
-      - Ordre des ronds de la rangée de P-08 (non vues d'abord ?)
+    design_a_mettre_a_jour: true
+    questions_ouvertes: []
 ```
 
 ```yaml
@@ -1436,7 +1438,7 @@ entites:
       - images
       - texte, en charabia (D-118)
       - ancienneté
-      - vue par (comptes qui l'ont vue, D-078)
+      - vue par (comptes qui l'ont vue, D-078 ; le joueur voit qui a vu les siennes, D-282)
       - fin, 24 h après la publication (D-079)
       - audience (D-059)
       - personnes identifiées
@@ -3079,6 +3081,26 @@ decisions:
     raison: 'Choix du propriétaire, le 2026-12-08 : un joueur qui a payé n''a rien à refaire, et le jeu ne reste pas débloqué pour qui s''est fait rembourser.'
     impacte: [F-083, F-084, E-19, P-36, P-36.c, D-253, FL-21]
 
+  - id: D-281
+    sujet: 'Fin d''une story pendant que l''appli est ouverte'
+    choix: 'Précise D-079 et D-234, et remplace la dernière phrase de D-079 (« Ouverte juste après sa fin, elle montre P-10.b ; son cercle disparaît au chargement suivant »). Quand une story atteint sa fin, 24 h après sa publication, elle disparaît aussitôt, sans geste du joueur, même si P-08 ou P-09 est ouverte. Si c''était la dernière story en cours de son auteur, son rond quitte la rangée de P-08, et le cercle autour de sa photo disparaît dans la liste de P-08 et en haut de P-09 ; sinon son rond reste, vert tant qu''une des stories qui restent n''est pas vue (D-081). Un rond touché mène donc toujours à une story en cours. Seule exception, celle de D-234 : la story en cours de lecture sur P-10 est lue jusqu''au bout, puis n''est plus proposée. Appli en arrière-plan ou fermée, les stories finies sont parties au retour (D-272). La règle vaut aussi pour les stories du joueur (D-282). Le design ne change pas.'
+    raison: 'Choix du propriétaire, le 2026-12-08 : le reste de la vie des bots se voit aussitôt (D-265, D-272), et le joueur ne touche jamais un rond qui ne mène à rien.'
+    impacte: [F-036, E-12, P-08, P-09, P-10, D-079, D-234, FL-22]
+
+  - id: D-282
+    sujet: 'Revoir sa story, et qui l''a vue'
+    choix: 'Règle la question de F-036. Tant que le joueur a une story en cours, le rond « Ta story » de P-08 porte un cercle. Un tap sur sa photo lit ses stories en cours sur P-10, de la plus ancienne à la plus récente, comme celles d''un ami (D-081), avec en bas « Vue par » et le nombre d''amis qui les ont vues ; un tap dessus montre ces amis, avec leur photo et leur pseudo. Le nombre grandit à mesure que ses amis les regardent (D-271), aussitôt si l''appli est ouverte (D-272). Le joueur qui revoit sa story ne compte pas dans « Vue par ». Le petit + ouvre toujours la création avec Story présélectionnée (F-026.a) ; sans story en cours, le rond entier l''ouvre, comme aujourd''hui. À sa fin, sa story disparaît avec sa liste « Vue par » (D-234, D-281). À dessiner : le cercle de « Ta story », la lecture de sa story avec « Vue par », et la liste des amis qui l''ont vue. F-026 et F-036 portent design_a_mettre_a_jour: true jusqu''à ce que le prompt 9 constate que le design correspond.'
+    raison: 'Choix du propriétaire, le 2026-12-08 : les bots regardent déjà ses stories (D-271) ; le joueur le voit enfin, et la fin de sa story se voit.'
+    impacte: [F-026, F-026.a, F-036, E-12, P-08, P-10, FL-22]
+
+  - id: D-283
+    sujet: 'Ordre des ronds de la rangée des stories'
+    choix: 'Règle la question de F-036. Dans la rangée de P-08, après « Ta story », viennent d''abord les amis qui ont une story pas encore vue (cercle vert), puis ceux dont toutes les stories sont vues (cercle gris) ; dans chaque groupe, l''ami qui a publié le plus récemment vient d''abord. L''ordre est refait à chaque arrivée sur P-08, jamais sous les yeux du joueur : un rond qui passe au gris reste à sa place jusque-là, et un rond qui reçoit une nouvelle story repasse au vert sans bouger. Pendant que P-08 est ouverte, un ami qui n''avait pas de rond et publie une story prend la première place (D-272). Le design ne change pas.'
+    raison: 'Choix du propriétaire, le 2026-12-08 : les stories pas encore vues sont celles que le joueur cherche, et rien ne bouge sous son doigt.'
+    impacte: [F-036, P-08, FL-22]
+```
+
+```yaml
 ids_retires:
   - {id: F-013, decision: D-002}
   - {id: F-023, decision: D-017}
@@ -3322,9 +3344,6 @@ ids_retires:
   - {id: C-13-10, decision: D-220}
   - {id: C-13-11, decision: D-220}
   - {id: C-13-12, decision: D-220}
-```
-
-```yaml
   - {id: C-14-01, decision: D-220}
   - {id: C-14-02, decision: D-220}
   - {id: C-14-03, decision: D-220}
