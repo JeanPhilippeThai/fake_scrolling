@@ -1,9 +1,9 @@
 {
  "url": "https://claude.ai/artifact/9fxJvdH8dPEDrrLKNWerJT",
  "format": 2,
- "synced": "2026-12-07T19:52:52+00:00",
+ "synced": "2026-12-08T08:22:14+00:00",
  "files": {
-  "project/Chat.dc.html": "28dd328c70602df998f3dd99cb4ef4d79c1493204644732855df4c6138d4cef7",
+  "project/Chat.dc.html": "ae06c13e5ce506fee3277fa4c3524fbb8a2a9d0d9eb4c530aa965ce52d990af7",
   "project/Compose.dc.html": "0daab5a939b0c53c63b99d9efb07dc4f0067e219eeec81c46295c185a85ad0e0",
   "project/Debloquer.dc.html": "8139e5b40c0723fa42f44da65d52e0508da90362e59abe336a20f3dd2c99b9d1",
   "project/Etat-P03-fil-chargement.dc.html": "dbbfa22739633c288a921566d220d8d84512debbab58c05e69ba048e29405bee",
@@ -54,6 +54,7 @@
   "project/canvas.json": "13ba011925b4988219aa277ad0348d1ec0dd64af49494ede061000fad900d43a"
  },
  "round": {
+  "project/Chat.dc.html": "changed",
   "project/Debloquer.dc.html": "added",
   "project/Etat-P36-achat-echoue.dc.html": "added",
   "project/Etat-P36-achat-en-cours.dc.html": "added",

@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/JrVRgnJKXnwGC28FuPVUwz, tab "Tab 1", rev 224, exported 2026-12-07 -->
+<!-- Source: https://claude.ai/artifact/JrVRgnJKXnwGC28FuPVUwz, tab "Tab 1", rev 227, exported 2026-12-08 -->
 # Fake scrolling — inventaire des écrans
 
 Nov 15, 2026 · @Jp
@@ -135,7 +135,7 @@ Titre, loupe et + en haut, rangée de stories, puis la liste des discussions.
 | Faire défiler les stories | Glisser la rangée de gauche à droite | Aucune | — |
 | Voir la story d'un ami depuis la liste | Tap sur la photo cerclée d'une discussion, ouvre P-10 | Story de l'ami | Cercle vert ou gris ; photo sans cercle si pas de story |
 | Ouvrir une discussion | Tap sur le nom ou l'aperçu, ouvre P-09 | Discussion ; passe en lu | — |
-| Lire l'aperçu d'une discussion | Pseudo, dernier message (« Toi : », « Photo ») · heure | 8 discussions en démo, texte en charabia | Non lu : gras et point bleu ; lu : normal ; vide (P-08.a) ; chargement (P-08.c) ; erreur (P-08.d) |
+| Lire l'aperçu d'une discussion | Pseudo, dernier message (« Toi : », « Photo ») · heure ; « Nouvel ami » · heure tant que la conversation d'un nouvel ami n'a aucun message | 9 discussions en démo, dont un nouvel ami en tête, texte en charabia | Non lu : gras et point bleu ; nouvel ami : « Nouvel ami · 1 min », normal, sans point bleu, un tap ouvre « Aucun message » (D-257, D-263, D-267) ; lu : normal ; vide (P-08.a) ; chargement (P-08.c) ; erreur (P-08.d) |
 | Voir l'app se griser | Toute la page perd 10 % de couleur par cycle | Cycles écoulés | De couleur à noir et blanc |
 | Ouvrir l'Accueil | Icône maison du menu du bas, ouvre P-03 | Aucune | Inactive (grise) |
 | Ouvrir Messages | Icône bulle du menu du bas | Aucune | Active (verte) sur cette page |
