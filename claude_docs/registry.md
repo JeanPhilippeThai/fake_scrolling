@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 953, exported 2026-12-08 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 968, exported 2026-12-08 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -343,7 +343,7 @@ features:
 
   - id: F-009
     nom: Faire défiler le fil
-    description: Un post plein écran à la fois, par glisser, molette ou clavier ; 8 posts chargés près de la fin.
+    description: 'Un post plein écran à la fois, par glisser, molette ou clavier ; 8 posts chargés près de la fin. Les posts des amis, du joueur et de comptes fictifs, du plus récent au plus ancien ; le fil ne finit jamais (D-269) ; jamais ceux d''un compte bloqué (D-276).'
     pages: [P-03, P-03.a, P-03.b, P-16]
     plateformes: [mobile]
     acces: [R-02]
@@ -359,8 +359,7 @@ features:
       - retour en place si glisser trop court
       - 'chargement : anneau et « Chargement des posts suivants… » en bas du fil'
       - 'erreur : « Les posts suivants n’ont pas pu être chargés. » avec « Réessayer » (D-032)'
-    questions_ouvertes:
-      - 'Quels posts montre le fil (ceux des amis seulement, les siens, ceux en « Tout le monde ») et dans quel ordre ? L''appli le compose, avec les posts des comptes fictifs (D-223)'
+    questions_ouvertes: []
 
   - id: F-010
     nom: Voir un post en plein écran
@@ -535,7 +534,7 @@ features:
 
   - id: F-022
     nom: Consulter ses notifications
-    description: Cloche avec pastille puis panneau des invitations, des likes, des commentaires et des identifications reçus des bots, et des invitations qu'ils acceptent (D-056, D-061, D-221, D-223).
+    description: Cloche avec pastille puis panneau des invitations, des likes, des commentaires et des identifications reçus des bots, et des invitations qu'ils acceptent (D-056, D-061, D-221, D-223) ; leur rythme est celui de D-271 et D-273.
     pages: [P-03, P-04, P-04.a, P-04.b, P-04.c]
     plateformes: [mobile]
     acces: [R-02]
@@ -546,12 +545,12 @@ features:
       - 'pastille avec le nombre de notifications non vues ; ouvrir P-04 les marque toutes vues et la pastille disparaît (D-106)'
       - sans pastille
       - section Invitations masquée si vide
+      - 'miniature du post d''un like, d''un commentaire ou d''une identification : un tap ne fait rien (D-274)'
       - 'invitation acceptée par un bot : ligne « … a accepté ton invitation » dans « Activité », avec l''ancienneté, sans miniature ; un tap ne fait rien (D-238) ; appli fermée, elle est là à la prochaine ouverture, datée du moment où le bot a accepté (D-255) ; appli ouverte, elle arrive aussitôt et la pastille s''allume (D-265)'
       - 'vide : « Aucune notification » · « Les invitations, les likes, les commentaires et les identifications reçus s’affichent ici. » (D-066)'
       - 'chargement : anneau centré'
       - 'erreur : « Les notifications n’ont pas pu être chargées. » avec « Réessayer »'
     questions_ouvertes:
-      - Ouvrir le post liké depuis sa miniature
       - 'Accès supposé : seulement les invitations reçues et en attente (statut de la demande, E-09)'
 
   - id: F-024
@@ -744,7 +743,7 @@ features:
 
   - id: F-038
     nom: Lire une conversation
-    description: Bulles vertes à droite, grises à gauche. Le bot répond en charabia après un délai, « en train d'écrire » pendant qu'il tape (D-222). Texte en charabia (D-083), photos en art généré (D-086).
+    description: Bulles vertes à droite, grises à gauche. Le bot répond en charabia après un délai, « en train d'écrire » pendant qu'il tape (D-222, D-270, D-277). Texte en charabia (D-083), photos en art généré (D-086).
     pages: [P-09, P-09.a, P-09.b, P-09.d]
     plateformes: [mobile]
     acces: [R-02]
@@ -3004,6 +3003,60 @@ decisions:
     raison: 'Le design correspond au registre (prompt 9).'
     impacte: [F-037, P-08, P-09.b]
 
+  - id: D-269
+    sujet: 'Le fil : quels posts, dans quel ordre'
+    choix: 'Règle la question de F-009 et précise D-223 et D-248. Le fil (P-03) mêle les posts des amis du joueur, les siens et ceux de comptes fictifs qu''il ne connaît pas encore, du plus récent au plus ancien. Il ne finit jamais : près de la fin, le téléphone invente les 8 posts suivants, plus anciens, de comptes fictifs (D-221, D-224, D-275). Les carrousels de pause et les posts Inspire / Expire gardent leur rythme. Le design ne change pas.'
+    raison: 'Choix du propriétaire, le 2026-12-08 : comme sur un vrai réseau, le neuf est en haut et le fil ne s''arrête jamais.'
+    impacte: [F-009, P-03, P-03.a, P-03.b, FL-20]
+
+  - id: D-270
+    sujet: 'Les réponses d''un ami'
+    choix: 'Précise D-222 et D-247. Quand le joueur envoie à un ami un message (F-041), une photo (F-042) ou un post (F-019.a), le bot répond environ 3 fois sur 4, de 5 s à 2 min plus tard ; sinon il ne répond pas. « En train d''écrire » s''affiche quelques secondes avant sa réponse (F-038). La réponse change à chaque fois : un message en charabia court ou long, avec ou sans émoji (D-247). Le design ne change pas.'
+    raison: 'Choix du propriétaire, le 2026-12-08 : l''ami répond vite, mais pas toujours, comme une vraie personne.'
+    impacte: [F-019, F-038, F-041, F-042, P-09, FL-20]
+
+  - id: D-271
+    sujet: 'Les réactions à ce que publie le joueur'
+    choix: 'Précise D-223 et D-247. Un post du joueur (F-051) reçoit en tout de 5 à 20 likes et de 0 à 3 commentaires en charabia, un like au plus par compte, la plupart dans la première heure, puis de moins en moins jusqu''au lendemain. Seuls les comptes qui peuvent le voir réagissent (D-088) : les comptes fictifs pour « Tout le monde », ses amis pour « Amis », ses amis proches pour « Amis proches ». Chaque like ou commentaire ajoute une notification (F-022) et compte dans le post (E-03) et dans les likes reçus du profil (E-01). Une story du joueur est regardée par les amis qui peuvent la voir (D-080) ; environ 1 sur 5 lui envoie un court message en charabia dans leur conversation. Un commentaire du joueur sur le post d''un compte fictif reçoit le like de son auteur environ 1 fois sur 3, sans notification. Le design ne change pas.'
+    raison: 'Choix du propriétaire, le 2026-12-08 : un post attire quelques réactions, puis le calme revient.'
+    impacte: [F-016, F-022, F-030, F-036, F-051, E-01, E-03, E-05, E-06, E-08, E-12, FL-20]
+
+  - id: D-272
+    sujet: 'Les bots vivent aussi appli fermée'
+    choix: 'Étend D-255 à toute la vie des bots. Leurs réponses, likes, commentaires, invitations, messages, posts et stories arrivent à l''heure réelle, que l''appli soit ouverte, en arrière-plan, fermée ou couverte par P-36 (D-253). Appli ouverte, ils s''affichent aussitôt, comme une invitation acceptée (D-265). Au retour au premier plan ou à la prochaine ouverture, tout ce qui devait arriver est là, chacun daté de son propre moment. Aucune notification du système. Le minuteur de couleur et le temps gratuit ne comptent toujours que le temps où l''appli est ouverte et au premier plan (D-075, D-253). Le design ne change pas.'
+    raison: 'Choix du propriétaire, le 2026-12-08 : la vie continue quand on pose le téléphone, comme sur un vrai réseau.'
+    impacte: [D-255, F-009, F-022, F-036, F-037, F-038, FL-20]
+
+  - id: D-273
+    sujet: 'Ce que les bots font d''eux-mêmes'
+    choix: 'Précise D-223. Environ une ou deux fois par jour, un compte fictif que le joueur ne connaît pas lui envoie une invitation (E-09 « en attente »), qui attend dans P-04 (F-028) ; jamais plus de 3 n''attendent à la fois. Environ 1 fois sur 2, un nouvel ami envoie un court premier message dans les 10 min qui suivent l''amitié (D-071) ; ensuite, environ une fois par jour en tout, un ami commence une discussion. Chaque ami publie environ un post et une story par jour, à des heures au hasard ; les posts des comptes fictifs qui ne sont pas ses amis remplissent le reste du fil (D-269). Environ une fois par semaine, un ami identifie le joueur dans un de ses posts (D-061). Le design ne change pas.'
+    raison: 'Choix du propriétaire, le 2026-12-08 : le réseau paraît vivant sans jamais déborder le joueur.'
+    impacte: [F-009, F-022, F-028, F-036, F-037, F-038, P-04, P-08, FL-20]
+
+  - id: D-274
+    sujet: 'La miniature d''une notification'
+    choix: 'Règle la question de F-022. Dans P-04, un tap sur la miniature du post d''un like, d''un commentaire ou d''une identification ne fait rien, comme sur le reste de la ligne (D-238). Le design ne change pas.'
+    raison: 'Choix du propriétaire, le 2026-12-08 : rien de plus à dessiner.'
+    impacte: [F-022, P-04]
+
+  - id: D-275
+    sujet: 'La vie des bots : un travail de fond, avec les features du joueur'
+    choix: 'Règle le manque de FL-18 : aucune feature n''écrivait les posts que le fil montre. La vie des bots (FL-20) n''a ni page ni feature à elle. Chaque geste d''un bot est celui d''un joueur, fait par le téléphone avec la même feature : publier un post ou une story (F-051), liker (F-016), commenter (F-030), identifier (F-048), inviter (F-034), écrire un message (F-041) ; les features qui le montrent le lisent (F-009, F-022, F-036, F-037, F-038). Un bot qui accepte une invitation reste décrit par F-034 (FL-19). Les comptes fictifs se déduisent de leur @, les mêmes pour les mêmes lettres (D-258) : rien ne les écrit. La forme du travail de fond (rattrapage au retour, D-272) revient à la conception système.'
+    raison: 'Choix du propriétaire, le 2026-12-08 : le joueur ne voit les bots qu''à travers ces features ; une feature sans page ne se dessinerait ni ne se testerait.'
+    impacte: [F-009, F-016, F-022, F-030, F-034, F-036, F-041, F-048, F-051, FL-18, FL-20]
+
+  - id: D-276
+    sujet: 'Les posts d''un compte bloqué'
+    choix: 'Règle la question de F-009 et complète D-190 pour le joueur. Dès que le joueur bloque un compte (F-078), ses posts et ses stories n''apparaissent plus chez lui : ni dans le fil (F-009), ni dans la recherche de posts (F-052), ni dans la rangée de stories (F-036). Sur « Ajouter un ami » (P-11), le compte reste visible avec « Bloqué », gris et désactivé (D-190). Le design ne change pas.'
+    raison: 'Choix du propriétaire, le 2026-12-08 : un compte bloqué disparaît, comme s''il n''existait plus.'
+    impacte: [F-009, F-036, F-052, F-078, FL-20]
+
+  - id: D-277
+    sujet: 'Plusieurs messages de suite'
+    choix: 'Règle la question de F-038 et précise D-270. Un message, une photo ou un post envoyé à un ami avant qu''il ait répondu repousse sa réponse : le bot attend le dernier envoi, puis répond une seule fois, ou pas du tout, comme le dit D-270 ; son délai part de ce dernier envoi. Le design ne change pas.'
+    raison: 'Choix du propriétaire, le 2026-12-08 : l''ami répond comme une personne, une fois qu''on a fini d''écrire.'
+    impacte: [F-019, F-038, F-041, F-042, FL-20]
+
 ids_retires:
   - {id: F-013, decision: D-002}
   - {id: F-023, decision: D-017}
@@ -3247,6 +3300,9 @@ ids_retires:
   - {id: C-13-10, decision: D-220}
   - {id: C-13-11, decision: D-220}
   - {id: C-13-12, decision: D-220}
+```
+
+```yaml
   - {id: C-14-01, decision: D-220}
   - {id: C-14-02, decision: D-220}
   - {id: C-14-03, decision: D-220}
@@ -3431,9 +3487,6 @@ ids_retires:
   - {id: C-35-07, decision: D-220}
   - {id: C-35-08, decision: D-220}
   - {id: C-35-09, decision: D-220}
-```
-
-```yaml
   - {id: DF-01, decision: D-220}
   - {id: DF-02, decision: D-220}
   - {id: DF-03, decision: D-220}
