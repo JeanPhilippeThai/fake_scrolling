@@ -542,15 +542,27 @@ WHERE t.entity GLOB 'E-[0-9]*'
 ORDER BY 1, 2;
 
 -- check: L10-07
--- title: Every role that can open the page may use the feature of each of its components (acces)
+-- title: Every role that can see a component may use its feature (acces): the roles its visible_si names, else every role that can open the page
 -- how: Query
 -- severity: Blocking
 -- needs: registry, page_contract
-SELECT c.id, c.page, c.feature, a.target AS role, 'the page is open to this role, the feature is not' AS problem
-FROM components c
-JOIN refs a ON a.scope = 'canonical' AND a.rel = 'contract_role' AND a.source = c.page
+-- A visible_si that names roles shows the component to those of the page's roles only.
+WITH seen AS (
+  SELECT c.id AS component, a.target AS role, 'the page is open to this role, the feature is not' AS problem
+  FROM components c
+  JOIN refs a ON a.scope = 'canonical' AND a.rel = 'contract_role' AND a.source = c.page
+  WHERE NOT EXISTS (SELECT 1 FROM refs v WHERE v.scope = 'canonical' AND v.rel = 'component_visible_role' AND v.source = c.id)
+  UNION
+  SELECT c.id, v.target, 'its visible_si shows it to this role, the feature is not open to it'
+  FROM components c
+  JOIN refs v ON v.scope = 'canonical' AND v.rel = 'component_visible_role' AND v.source = c.id
+  JOIN refs a ON a.scope = 'canonical' AND a.rel = 'contract_role' AND a.source = c.page AND a.target = v.target
+)
+SELECT c.id, c.page, c.feature, s.role, s.problem
+FROM seen s
+JOIN components c ON c.id = s.component
 WHERE NOT EXISTS (
-  SELECT 1 FROM refs r WHERE r.scope = 'canonical' AND r.target = a.target
+  SELECT 1 FROM refs r WHERE r.scope = 'canonical' AND r.target = s.role
     AND ((r.rel = 'variant_role' AND r.source = c.feature)
       OR (r.rel = 'feature_role' AND r.source = c.feature)
       OR (r.rel = 'feature_role' AND instr(c.feature, '.') > 0 AND r.source = substr(c.feature, 1, instr(c.feature, '.') - 1)
