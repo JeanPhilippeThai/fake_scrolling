@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 968, exported 2026-12-08 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 982, exported 2026-12-08 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -555,7 +555,7 @@ features:
 
   - id: F-024
     nom: Voir l'app se griser
-    description: Toute l'interface perd 10 % de couleur par cycle, noir et blanc après 10 cycles, sans message. Seul le temps passé dans l'appli ouverte compte (D-075), sur ce téléphone (D-230).
+    description: Toute l'interface perd 10 % de couleur par cycle, noir et blanc après 10 cycles, sans message. Seul le temps passé dans l'appli ouverte compte (D-075), sur ce téléphone (D-230), et jamais pendant que P-36 est ouverte (D-278).
     pages: [P-03, P-04, P-05, P-06, P-07, P-08, P-09, P-10, P-11, P-12, P-13, P-14, P-15, P-16, P-17, P-18, P-19, P-20, P-21, P-23, P-24, P-25, P-26, P-28, P-30, P-31, P-32]
     plateformes: [mobile]
     acces: [R-02]
@@ -1201,6 +1201,7 @@ features:
       - 'titre « Crée ton profil », sans flèche retour (D-225, D-235)'
       - 'identifiant : 3 à 20 caractères, minuscules, chiffres, point et tiret bas ; une autre touche ne s''écrit pas (D-236)'
       - '« Commencer » gris tant que le pseudo est vide ou que l''identifiant a moins de 3 caractères, puis ouvre l''Accueil (D-235)'
+      - 'temps gratuit déjà passé sans achat : P-36 couvre l''Accueil dès « Commencer » (D-261)'
     questions_ouvertes: []
 
   - id: F-072
@@ -1290,7 +1291,7 @@ features:
 
   - id: F-083
     nom: Débloquer le jeu complet
-    description: 'Après 30 min de jeu gratuit, P-36 couvre l''appli ; avant, la ligne « Débloquer le jeu complet » du panneau Options (P-20) l''ouvre. Un seul achat, à 2,99 €, sur l''App Store ou Google Play, débloque tout le jeu pour toujours (D-253).'
+    description: 'Après 30 min de jeu gratuit, jamais comptées sur P-27 (D-261), P-36 couvre l''appli ; avant, la ligne « Débloquer le jeu complet » du panneau Options (P-20) l''ouvre. Un seul achat, à 2,99 €, sur l''App Store ou Google Play, débloque tout le jeu pour toujours (D-253).'
     pages: [P-20, P-36, P-36.a, P-36.b, P-36.c]
     plateformes: [mobile]
     acces: [R-02]
@@ -1302,12 +1303,15 @@ features:
       - 'page : icône de l''appli, « Débloque le jeu complet », « Un seul achat, pour toujours. Rien n’est perdu : tu reprends là où tu en étais. », trois points cochés (« Tout le jeu, sans limite de temps », « Rien d’autre à acheter, jamais », « Tes amis, tes posts et tes messages restent là »), bouton vert « Débloquer pour 2,99 € », « Paiement unique, par le store de ton téléphone. » et le lien « Restaurer l’achat » (F-084) ; jamais grisée (D-259)'
       - 'fin du temps gratuit : P-36 s''ouvre par-dessus la page en cours, sans flèche retour ni croix, avec « Tes 30 minutes gratuites sont passées. » au-dessus du titre ; rien n''est perdu ; sur Android, le geste retour quitte l''appli (D-259)'
       - 'ouverte depuis P-20 : P-36 a une croix en haut à droite qui la ferme et ramène au Profil, et pas la phrase du temps gratuit ; sur Android, le geste retour fait comme la croix (D-200, D-259)'
+      - 'temps gratuit fini pendant que P-36 est ouverte depuis P-20 : la page ne se ferme pas, la croix disparaît et « Tes 30 minutes gratuites sont passées. » s''affiche au-dessus du titre ; sur Android, le geste retour quitte alors l''appli (D-279)'
+      - 'minuteur de couleur arrêté tant que P-36 est ouverte, qu''elle couvre l''appli ou ait été ouverte depuis P-20 : après l''achat, l''appli est aussi grise qu''avant (D-278)'
       - 'achat en cours (P-36.a) : la fenêtre du store est ouverte ou sa réponse attendue ; le bouton, gris, montre un anneau et « Achat en cours… »'
       - 'achat annulé dans la fenêtre du store : P-36 reste telle quelle, aucun message'
       - 'échec (P-36.b) : « Le store n’a pas répondu. Vérifie ta connexion, puis réessaie. » au-dessus du bouton, qui devient « Réessayer », par exemple sans réseau'
       - 'paiement en attente (P-36.c) : le store n''a pas encore confirmé le paiement ; à la place du bouton, « Paiement en attente. Le jeu se débloquera dès que le store l’aura confirmé. » ; le jeu se débloque dès qu''il le confirme'
       - 'partage familial de l''App Store : un déblocage acheté vaut pour la famille, rien à dessiner (D-259)'
       - 'jeu débloqué : P-36 se ferme et la ligne de P-20 disparaît'
+      - 'à chaque ouverture, l''appli demande au store, sans rien afficher, si le jeu est acheté : un achat trouvé le débloque sans P-36, un achat remboursé le reverrouille ; sans réponse du store, le dernier état connu reste (D-280)'
     questions_ouvertes: []
 
   - id: F-084
@@ -1471,8 +1475,8 @@ entites:
     nom: Déblocage du jeu
     champs:
       - téléphone, gardé à part des données du jeu (D-253)
-      - temps de jeu gratuit passé, appli ouverte et au premier plan (D-075)
-      - débloqué (oui/non), selon le store
+      - temps de jeu gratuit passé, appli ouverte et au premier plan (D-075), jamais sur P-27 (D-261)
+      - débloqué (oui/non), selon le store, redemandé à chaque ouverture ; sans réponse, le dernier état connu (D-280)
     utilisee_par: [F-083, F-084]
 
 ```
@@ -3056,6 +3060,24 @@ decisions:
     choix: 'Règle la question de F-038 et précise D-270. Un message, une photo ou un post envoyé à un ami avant qu''il ait répondu repousse sa réponse : le bot attend le dernier envoi, puis répond une seule fois, ou pas du tout, comme le dit D-270 ; son délai part de ce dernier envoi. Le design ne change pas.'
     raison: 'Choix du propriétaire, le 2026-12-08 : l''ami répond comme une personne, une fois qu''on a fini d''écrire.'
     impacte: [F-019, F-038, F-041, F-042, FL-20]
+
+  - id: D-278
+    sujet: 'Le minuteur de couleur sur P-36'
+    choix: 'Précise D-075 et D-259. Tant que P-36 est ouverte, qu''elle couvre l''appli à la fin du temps gratuit ou que le joueur l''ait ouverte depuis P-20, le minuteur de couleur (E-14) s''arrête, comme sur P-27 : ses cycles n''avancent pas. Après l''achat, l''appli est aussi grise qu''au moment où P-36 s''est ouverte. Le design ne change pas.'
+    raison: 'Choix du propriétaire, le 2026-12-08 : le joueur ne fait pas défiler, il n''y a rien à griser ; il lit une offre, que P-36 se soit ouverte d''elle-même ou depuis P-20.'
+    impacte: [F-024, F-083, E-14, P-20, P-36, FL-21]
+
+  - id: D-279
+    sujet: 'Fin du temps gratuit pendant que P-36 est ouverte depuis P-20'
+    choix: 'Précise D-259. Le temps passé sur P-36 ouverte depuis P-20 compte dans le temps gratuit (D-253). S''il finit pendant qu''elle est ouverte, P-36 ne se ferme pas et devient celle de la fin du temps gratuit : la croix disparaît, « Tes 30 minutes gratuites sont passées. » s''affiche au-dessus du titre, et sur Android le geste retour quitte l''appli. Il ne reste qu''à acheter ou à restaurer l''achat. Le design ne change pas.'
+    raison: 'Choix du propriétaire, le 2026-12-08 : la page reste la même, et la fin du temps gratuit n''ouvre aucun chemin autour de l''achat.'
+    impacte: [F-083, P-20, P-36, D-259, FL-21]
+
+  - id: D-280
+    sujet: 'Le déblocage suit le store, à chaque ouverture'
+    choix: 'Précise D-253 et D-259. À chaque ouverture, l''appli demande au store, sans rien afficher, si le jeu est acheté avec le compte App Store ou Google Play du téléphone, partage familial compris. Un achat trouvé débloque le jeu sans P-36 ni geste du joueur, par exemple sur un nouveau téléphone ou après une réinstallation ; un paiement en attente (P-36.c) que le store a confirmé depuis aussi. Un achat remboursé reverrouille le jeu : si le temps gratuit est passé, P-36 couvre l''appli comme à sa fin, rien du jeu n''est perdu, et un nouvel achat le débloque. Sans réponse du store, par exemple sans réseau, le téléphone garde le dernier état connu (E-19) : le jeu reste jouable hors ligne (D-220). « Restaurer l''achat » (F-084) reste pour demander tout de suite. Le design ne change pas.'
+    raison: 'Choix du propriétaire, le 2026-12-08 : un joueur qui a payé n''a rien à refaire, et le jeu ne reste pas débloqué pour qui s''est fait rembourser.'
+    impacte: [F-083, F-084, E-19, P-36, P-36.c, D-253, FL-21]
 
 ids_retires:
   - {id: F-013, decision: D-002}

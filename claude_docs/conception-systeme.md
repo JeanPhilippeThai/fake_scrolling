@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 500, exported 2026-12-08 -->
+<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 504, exported 2026-12-08 -->
 # Conception système – Fake scrolling
 
 Nov 24, 2026 · @Jp
@@ -41,7 +41,7 @@ Suite simple : ouverture sans profil → P-27 → F-070 → P-03.a → P-03. Le 
 | « Commencer » | Création du profil | Tout de suite sur le téléphone, sans attente ni échec : P-27 n'a ni état d'envoi ni état d'erreur (D-235, D-239) |
 | P-03.a | Le fil ne charge pas : dessiner l'art peut échouer (D-224, D-239) | P-03.b : « Réessayer » (F-009) |
 | P-27 | Le temps gratuit (E-19) est déjà passé en partie ou en entier : après « Effacer mes données », ou une réinstallation sur iPhone (D-253) | P-27 n'est jamais couverte par P-36, et le temps passé sur elle ne compte pas : le joueur crée son profil comme les autres (D-261) |
-| « Commencer » | Les 30 min gratuites sont déjà passées et le jeu n'est pas débloqué (E-19) | P-36 couvre P-03 aussitôt, sans flèche retour ni croix, avec « Tes 30 minutes gratuites sont passées. » (F-083, D-259, D-261) ; la suite est celle du flow « Fin du temps gratuit ». S'il reste du temps gratuit, il reprend à P-03 |
+| « Commencer » | Les 30 min gratuites sont déjà passées et le jeu n'est pas débloqué (E-19) | P-36 couvre P-03 aussitôt, sans flèche retour ni croix, avec « Tes 30 minutes gratuites sont passées. » (F-083, D-259, D-261) ; la suite est le flow FL-21 « Fin du temps gratuit ». S'il reste du temps gratuit, il reprend à P-03 |
 
 Fin du flow : P-03, en R-02, avec un profil sur le téléphone, aucun ami, la collection « Favoris » vide et le minuteur à zéro.
 
@@ -171,3 +171,62 @@ Fin du flow : aucune. La vie des bots dure tant qu'un profil est sur le téléph
 - Le moment tiré pour chaque geste attendu d'un bot (réponse, réaction, invitation, message, publication) n'a pas de champ : à ajouter avec les diagrammes d'états (étape 6), comme le moment d'acceptation de FL-19.
 - Le nombre de likes reçus du profil (E-01) grandit à chaque like d'un bot (D-271), mais F-016 ne liste pas E-01 : compté à partir de E-06 ou gardé dans E-01, à voir à l'étape 6.
 - « Vue par » d'une story du joueur (E-12) est écrit par les bots qui la regardent (D-271) ; le joueur ne le voit pas encore : question ouverte de F-036, pour le flow « Fin d'une story ».
+
+## FL-21 Fin du temps gratuit
+
+Le Joueur (R-02) a joué 30 min sans payer : P-36 couvre la page en cours, et le jeu reprend là où il en était dès qu'il l'achète (F-083) ou restaure un achat déjà payé (F-084). L'achat passe par le store du téléphone, seule partie de l'appli qui utilise le réseau (D-253). Mobile seulement. Décisions : D-075, D-135, D-220, D-226, D-253, D-255, D-259, D-261, D-272, D-278, D-279, D-280.
+
+### Entrées
+
+- Le temps de jeu gratuit (E-19) atteint 30 min, appli ouverte et au premier plan, sur n'importe quelle page sauf P-27, et le jeu n'est pas débloqué (D-253, D-261).
+- « Commencer » sur P-27 alors que le temps gratuit est déjà passé, après « Effacer mes données » (F-063) ou une réinstallation sur iPhone : la suite de FL-18 (D-261).
+- Une ouverture de l'appli avec le temps gratuit passé et le jeu pas débloqué, par exemple après le geste retour d'Android sur P-36 : P-36 couvre P-03 (D-259).
+- Un achat remboursé, que l'appli apprend du store à l'ouverture (D-280).
+- Avant la fin du temps gratuit, la ligne « Débloquer le jeu complet » de P-20 ouvre P-36 avec sa croix (F-083) : hors de ce flow, sauf si le temps gratuit finit pendant qu'elle est ouverte (D-279).
+
+### Séquence
+
+| Étape | Page | Feature | Entités lues | Entités écrites |
+| --- | --- | --- | --- | --- |
+| 1. Le temps gratuit se compte | Toute page sauf P-27 | F-083 | E-19 | E-19 (temps de jeu gratuit passé, appli ouverte et au premier plan, D-075, D-253, D-261) |
+| 2. 30 min atteintes, jeu pas débloqué | P-36 par-dessus la page en cours | F-083 | E-19 | — |
+| 3. « Débloquer pour 2,99 € » | P-36 → P-36.a | F-083 | E-19 | — |
+| 4. Le store confirme l'achat | P-36.a → la page en cours | F-083 | — | E-19 (débloqué : oui) |
+| 3 bis. « Restaurer l'achat » | P-36 → P-36.a | F-084 | E-19 | — |
+| 4 bis. Le store trouve l'achat | P-36.a → la page en cours | F-084 | — | E-19 (débloqué : oui) |
+| 5. À chaque ouverture, la question au store | Aucune | F-083 | E-19 | E-19 (débloqué, selon la réponse du store ; sans réponse, rien ne change, D-280) |
+
+Suite simple : 30 min de jeu gratuit (E-19) → P-36 couvre la page en cours, avec « Tes 30 minutes gratuites sont passées. », sans flèche retour ni croix (D-259) → « Débloquer pour 2,99 € » (F-083) → P-36.a, la fenêtre du store → achat confirmé → P-36 se ferme, la page en cours revient telle qu'elle était, et la ligne de P-20 disparaît. Ou « Restaurer l'achat » (F-084) → P-36.a → achat trouvé → la même fin. Les entités suivent les `operations` des features : F-083 et F-084 lisent et écrivent E-19.
+
+Le travail de fond de ce flow est le compte du temps gratuit. Appli ouverte et au premier plan, sur toute page sauf P-27, le téléphone ajoute le temps passé à E-19 ; appli en arrière-plan ou fermée, rien ne compte (D-075, D-253, D-261). Quand le compte atteint 30 min sans déblocage, P-36 couvre aussitôt la page en cours. Le second travail est la question au store, sans rien afficher, à chaque ouverture (D-280). Tant que P-36 est ouverte, même depuis P-20, le minuteur de couleur s'arrête (D-278), mais les bots continuent et le délai d'une invitation court (D-255, D-272). Aucune notification du système.
+
+### Points de décision et erreurs
+
+| Où | Cas | Suite |
+| --- | --- | --- |
+| P-36 | Geste ou bouton retour d'Android | L'appli se ferme ; à la prochaine ouverture, P-36 couvre P-03 (D-259) |
+| P-36.a | Achat annulé dans la fenêtre du store | P-36 reste telle quelle, aucun message (F-083) |
+| P-36.b | Le store ne répond pas à l'achat, par exemple sans réseau | « Le store n’a pas répondu. Vérifie ta connexion, puis réessaie. » ; le bouton devient « Réessayer » (F-083) |
+| P-36.c | Le store n'a pas encore confirmé le paiement | « Paiement en attente. » à la place du bouton ; le jeu se débloque dès que le store le confirme, appli ouverte, ou à la prochaine ouverture (F-083, D-280) |
+| P-36.d | « Restaurer l'achat » : aucun achat avec le compte du store de ce téléphone | « Aucun achat à restaurer avec le compte du store de ce téléphone. » ; P-36 reste ouverte (F-084) |
+| P-36.b | La restauration n'aboutit pas | Le même message que pour l'achat ; « Réessayer » relance la restauration (F-084) |
+| P-36 ouverte depuis P-20 | Le temps gratuit finit pendant qu'elle est ouverte | Elle ne se ferme pas : la croix disparaît et « Tes 30 minutes gratuites sont passées. » s'affiche ; sur Android, le geste retour quitte l'appli (D-279) |
+| P-27 | Le temps gratuit est déjà passé | P-27 n'est jamais couverte ; P-36 couvre P-03 dès « Commencer » (D-261, FL-18) |
+| Page en cours | Le joueur écrivait un post, un message ou un commentaire | P-36 la couvre sans rien effacer, et elle revient telle quelle au déblocage. Si l'appli est fermée entre-temps, ce qui n'était gardé qu'en mémoire, comme le brouillon d'un post, se perd (D-135) |
+| Appli en arrière-plan ou fermée | Le temps passe | Le temps gratuit ne compte pas (D-075, D-253) |
+| P-36 couvre l'appli | Le minuteur de couleur | Arrêté, comme sur P-36 ouverte depuis P-20 : après l'achat, l'appli est aussi grise qu'à l'ouverture de P-36 (D-278) |
+| P-36 couvre l'appli | Les bots, et les invitations du joueur | Ils continuent ; tout est là au déblocage (D-255, D-272) |
+| Ouverture | Le store trouve un achat : nouveau téléphone, réinstallation, partage familial | Le jeu se débloque sans P-36 ni geste du joueur (D-259, D-280) |
+| Ouverture | Le store dit l'achat remboursé | Le jeu se reverrouille : si le temps gratuit est passé, P-36 couvre P-03 ; rien du jeu n'est perdu, et un nouvel achat le débloque (D-280) |
+| Ouverture | Le store ne répond pas, par exemple sans réseau | Le dernier état connu reste : un jeu débloqué reste jouable hors ligne (D-220, D-280) |
+| P-21 | « Effacer mes données » (F-063) | Le temps gratuit passé et le déblocage restent ; la nouvelle partie part de FL-18 (D-226, D-253) |
+| Réinstallation | Le temps gratuit et le déblocage | Sur iPhone, le temps passé reste ; sur Android, les 30 min reviennent (D-253). Le déblocage revient par le store à l'ouverture (D-280) |
+
+Fin du flow : le jeu est débloqué (E-19 « débloqué : oui ») : P-36 est fermée, la page en cours revient telle qu'elle était, la ligne de P-20 a disparu, et P-36 ne s'ouvre plus d'elle-même. Sans achat, le flow ne finit pas : P-36 revient à chaque ouverture.
+
+### Manques du registre
+
+- Aucune feature ne porte le compte du temps gratuit (étape 1) ni la question au store à chaque ouverture (étape 5) : F-083 les décrit. Ce sont des travaux de fond, sans page, dont la forme revient à la conception système.
+- E-19 n'a pas de champ pour un paiement en attente (P-36.c) : le store le garde et le redit à chaque ouverture (D-280). À confirmer avec le diagramme d'états de E-19 (étape 6).
+- Le minuteur de couleur s'arrête quand P-36 est ouverte (D-278), mais E-14 n'a pas de champ pour « arrêté » : déjà relevé pour FL-18, pour le diagramme d'états de E-14 (étape 6).
+- Réglé : F-083, E-19 et F-070 disent maintenant que le temps passé sur P-27 ne compte pas, et que P-36 peut couvrir l'Accueil dès « Commencer » (D-261).
