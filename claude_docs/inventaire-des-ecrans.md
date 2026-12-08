@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/JrVRgnJKXnwGC28FuPVUwz, tab "Tab 1", rev 227, exported 2026-12-08 -->
+<!-- Source: https://claude.ai/artifact/JrVRgnJKXnwGC28FuPVUwz, tab "Tab 1", rev 229, exported 2026-12-08 -->
 # Fake scrolling — inventaire des écrans
 
 Nov 15, 2026 · @Jp
@@ -67,7 +67,7 @@ Panneau centré sous la cloche, par-dessus le fil : invitations d'amis puis acti
 | Refuser une invitation | Bouton « Refuser » | Statut de la demande | La ligne disparaît |
 | Voir l'activité reçue | Section « Activité » : photo floue, « X a aimé ton post », « X a commenté ton post : « … » » ou « X t’a identifié·e dans son post », puis l'ancienneté (« · 9 min ») et la miniature du post | 7 notifications en démo (4 likes, 2 commentaires, 1 identification), pseudo, ancienneté | Chargement (P-04.b) ; erreur (P-04.c) ; panneau vide : « Aucune notification » (P-04.a) |
 | Voir qu'un bot a accepté son invitation | Première ligne de « Activité » : photo floue, « X a accepté ton invitation » et l'ancienneté (« · 1 min »), sans miniature (D-238) | Pseudo du bot, ancienneté ; 1 en démo | Un tap ne fait rien |
-| Voir le post liké | Miniature carrée à droite de chaque like | Aperçu du post | Non cliquable (ouverture du post : à confirmer) |
+| Voir le post liké | Miniature carrée à droite de chaque like | Aperçu du post | Non cliquable : un tap ne fait rien (D-274) |
 | Voir l'app se griser | Toute la page perd 10 % de couleur par cycle | Cycles écoulés | De couleur à noir et blanc |
 
 **États dessinés à part**
@@ -171,7 +171,7 @@ Fil de discussion avec un ami ; le menu du bas est masqué.
 | Écrire un message | Champ « Message… » en bas | Texte saisi | Vide ; rempli |
 | Envoyer un message | « Envoyer » apparaît dans la bulle dès qu'on tape | Nouveau message | Texte tapé visible moins d'1 s puis charabia (émojis gardés) |
 | Envoyer une photo | Icône image tout à droite dans la bulle, visible quand le champ est vide | Photo floutée (choix de la photo : à confirmer, la maquette envoie une image de démo) | Masquée quand on tape |
-| Voir que le contact écrit | Bulle grise à trois points | Saisie du contact | Réponse automatique de démo (vraies réponses : à confirmer) |
+| Voir que le contact écrit | Bulle grise à trois points | Saisie du contact | Quelques secondes avant la réponse du bot, qui répond environ 3 fois sur 4 (D-222, D-270) |
 | Voir l'app se griser | Toute la page perd 10 % de couleur par cycle | Cycles écoulés | De couleur à noir et blanc |
 
 **États dessinés à part**
