@@ -188,7 +188,15 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #2F4F
     </header>
 
     <div ref="{{listRef}}" style="flex: 1; min-height: 0; overflow-y: auto; padding: 16px 14px; display: flex; flex-direction: column; gap: 6px; background: #FFFFFF">
-      <p style="margin: 0 0 8px; text-align: center; font-size: 12px; color: #5E5E5B">Aujourd’hui</p>
+      <sc-if value="{{threadEmpty}}" hint-placeholder-val="{{ false }}">
+        <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 0 18px; text-align: center">
+          <h2 style="margin: 0; font-size: 17px; font-weight: 600">Aucun message</h2>
+          <p style="margin: 0; font-size: 14px; line-height: 1.45; color: #5E5E5B">Écris le premier message à {{active.first}}.</p>
+        </div>
+      </sc-if>
+      <sc-if value="{{threadFilled}}" hint-placeholder-val="{{ true }}">
+        <p style="margin: 0 0 8px; text-align: center; font-size: 12px; color: #5E5E5B">Aujourd’hui</p>
+      </sc-if>
       <sc-for list="{{msgs}}" as="m" hint-placeholder-count="5">
         <div onPointerDown="{{m.down}}" onPointerMove="{{m.move}}" onPointerUp="{{m.up}}" onPointerCancel="{{m.up}}" style="position: relative; touch-action: pan-y; user-select: none">
           <span aria-hidden="true" style="position: absolute; left: 2px; top: 50%; margin-top: -12px; opacity: {{m.hint}}; color: #5E5E5B">
@@ -478,11 +486,15 @@ class Component extends DCLogic {
       var name = this.gib(seed, 2);
       out.push({ id: i, seed: seed, name: name, first: name.split(' ')[0], handle: HANDLES[i], avatar: PAL[i % PAL.length], time: TIMES[i], emoji: EMO[i], unread: i < 3, story: [0, 1, 2, 3, 5, 6].indexOf(i) !== -1 });
     }
+    // A bot that has just accepted the player's invitation: empty conversation, top of the list (D-257, D-263).
+    var nf = this.gib(this.hash('camille.d'), 2);
+    out.push({ id: 8, seed: 6200, name: nf, first: nf.split(' ')[0], handle: '@camille.d', avatar: '#F7AEF8', time: '1 min', emoji: '', unread: false, story: false, isNew: true });
     return out;
   }
   thread(c) {
     var t = this.state.threads[c.id];
     if (t) return t;
+    if (c.isNew) return [];
     var r = this.rng(c.seed + 7);
     var EMO = ['😂', '🌿', '✨', '🫶', '🙃', '', '', ''];
     var msgs = []; var n = 6 + Math.floor(r() * 4);
@@ -591,7 +603,7 @@ class Component extends DCLogic {
       var last = t[t.length - 1];
       var unread = c.unread && !s.read[c.id];
       return Object.assign({}, c, {
-        preview: (last.me ? 'Toi : ' : '') + this.label(last),
+        preview: !last ? 'Nouvel ami' : (last.me ? 'Toi : ' : '') + this.label(last),
         unread: unread,
         weight: unread ? 600 : 400,
         previewColor: unread ? '#1C1C1C' : '#5E5E5B',
@@ -738,6 +750,8 @@ class Component extends DCLogic {
       convos: convos,
       active: active,
       msgs: msgs,
+      threadEmpty: s.open !== null && msgs.length === 0 && !s.typing,
+      threadFilled: !(s.open !== null && msgs.length === 0 && !s.typing),
       storyOn: !!storyView,
       postOn: !!postView,
       post: postView,
@@ -751,7 +765,7 @@ class Component extends DCLogic {
       toggleConvSearch: () => { this.convFocused = false; this.setState({ convSearch: !s.convSearch, convQuery: '' }); },
       convSearchRef: (el) => { if (el && !this.convFocused) { this.convFocused = true; try { el.focus(); } catch (x) {} } },
       onConvQuery: (e) => this.setState({ convQuery: e.target.value }),
-      convosShown: convos.filter((x) => { var q = s.convQuery.trim().toLowerCase(); if (s.gone[x.id]) return false; return !q || x.name.toLowerCase().indexOf(q) !== -1 || x.handle.indexOf(q.replace(/^@/, '')) !== -1; }),
+      convosShown: convos.filter((x) => x.isNew).concat(convos.filter((x) => !x.isNew)).filter((x) => { var q = s.convQuery.trim().toLowerCase(); if (s.gone[x.id]) return false; return !q || x.name.toLowerCase().indexOf(q) !== -1 || x.handle.indexOf(q.replace(/^@/, '')) !== -1; }),
       markStory: () => { try { localStorage.setItem('fs-compose-dest', 'story'); } catch (e) {} },
       storyRow: convos.filter((x) => x.hasStory && !s.gone[x.id]).map((x) => Object.assign({}, x, { open: x.openStory })),
       typing: s.typing,
