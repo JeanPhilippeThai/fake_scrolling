@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/JrVRgnJKXnwGC28FuPVUwz, tab "Tab 1", rev 247, exported 2026-12-09 -->
+<!-- Source: https://claude.ai/artifact/JrVRgnJKXnwGC28FuPVUwz, tab "Tab 1", rev 251, exported 2026-12-09 -->
 # Fake scrolling — inventaire des écrans
 
 Nov 15, 2026 · @Jp
@@ -262,7 +262,7 @@ Deuxième étape : légende, destination (fil ou story), options, puis publicati
 | --- | --- | --- | --- |
 | Revenir aux photos | Flèche en haut à gauche, ouvre P-12 | Photos choisies conservées | — |
 | Voir la miniature du post | Petit carré à gauche du champ | Première photo choisie | Pastille avec le nombre de photos si carrousel |
-| Écrire une légende | Champ « Écris une légende… » | Légende (pas de limite de longueur affichée) | Vide ; rempli |
+| Écrire une légende | Champ « Écris une légende… » | Légende, 500 caractères au plus, sans compteur (D-294) | Vide ; rempli |
 | Choisir où publier | Choix « Publier dans » : Fil d'actualité ou Story | Destination du post | Fil d'actualité par défaut ; Story présélectionnée si l'on vient de « Ta story » (P-08) |
 | Identifier des personnes | Ligne avec chevron, ouvre P-24 | Personnes identifiées | Vide ; @ de la personne ; « N personnes » |
 | Ajouter un lieu | Ligne avec chevron, ouvre P-25 | Lieu | Vide ; nom du lieu choisi |
@@ -466,7 +466,7 @@ Panneau qui monte du bas sur P-13 pour identifier des amis dans le post.
 | --- | --- | --- | --- |
 | Fermer le panneau | Lien « OK » en haut à droite ou tap sur le fond assombri | Aucune | — |
 | Rechercher un ami | Champ « Rechercher », filtre par pseudo ou @ | Texte saisi | Vide ; liste filtrée |
-| Identifier un ami | Ligne avec photo floue, pseudo, @ et case ronde à cocher | Personnes identifiées (8 amis en démo ; vraie liste d'amis : à confirmer) | Case vide ; cochée en vert ; second tap décoche ; chargement de la liste : anneau centré ; erreur : message sur place avec « Réessayer » (D-043, non dessinés) |
+| Identifier un ami | Ligne avec photo floue, pseudo, @ et case ronde à cocher | Personnes identifiées (tous ses amis, D-293) | Case vide ; cochée en vert ; second tap décoche ; chargement de la liste : anneau centré ; erreur : message sur place avec « Réessayer » (D-043, non dessinés) |
 | Lire l'absence de résultat | Texte « Aucun ami trouvé. » | Aucune | Affiché si rien ne correspond |
 | Voir l'app se griser | Toute la page perd 10 % de couleur par cycle | Cycles écoulés | De couleur à noir et blanc |
 
@@ -614,5 +614,5 @@ Panneau du bas ouvert par « Récents » de P-12 : les albums de la galerie du t
 | Élément | Description | Données | États visibles |
 | --- | --- | --- | --- |
 | Fermer le panneau | Lien « OK » en haut à droite ou tap sur le fond assombri, rouvre P-12 | Aucune | — |
-| Choisir un album | Titre « Albums » et une ligne par album : vignette, nom, nombre de photos et vidéos, case ronde | Albums de la galerie du téléphone, ceux que le téléphone donne (D-254) ; 4 en démo : Récents, Favoris, Vidéos, Captures d'écran | Album choisi coché en vert ; un tap en choisit un et ferme le panneau ; son nom remplace « Récents » sur P-12 (D-295) |
+| Choisir un album | Titre « Albums » et une ligne par album : vignette, nom, nombre de photos et vidéos, case ronde | Albums de la galerie du téléphone qui ont au moins une photo ou une vidéo, ceux que le téléphone donne (D-254, D-300) ; 4 en démo : Récents, Favoris, Vidéos, Captures d'écran | Album choisi coché en vert ; un tap en choisit un et ferme le panneau ; son nom remplace « Récents » sur P-12 (D-295) ; ni chargement ni erreur : la liste s'affiche aussitôt (D-300) |
 | Voir l'app se griser | Toute la page perd 10 % de couleur par cycle | Cycles écoulés | De couleur à noir et blanc |

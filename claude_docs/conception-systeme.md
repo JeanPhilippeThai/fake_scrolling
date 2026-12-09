@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 539, exported 2026-12-09 -->
+<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 542, exported 2026-12-09 -->
 # Conception système – Fake scrolling
 
 Nov 24, 2026 · @Jp
@@ -350,7 +350,7 @@ Fin du flow : il ne finit pas, il tourne tant que le joueur joue. Un tour finit 
 
 ## FL-24 Publier un post
 
-Le Joueur (R-02) choisit des photos ou des vidéos sur P-12, ou en prend une, écrit sa légende et règle ses options sur P-13, puis publie dans le fil ou en story (F-051). Le post arrive aussitôt en haut de l'Accueil (P-03.d) et dans ses posts du Profil (F-062), ou la story dans Messages (P-08.b). Tout se passe sur le téléphone, sans réseau (D-220) ; la vraie photo et la vraie légende ne quittent jamais le brouillon (D-118, D-224). Mobile seulement. Décisions : D-031, D-034, D-035, D-043, D-045, D-059, D-060, D-062, D-067, D-068, D-075, D-079, D-080, D-081, D-088, D-090, D-118, D-120, D-135, D-146, D-157, D-165, D-167, D-169, D-197, D-199, D-200, D-224, D-232, D-239, D-253, D-254, D-269, D-271, D-282, D-287, D-288, D-291, D-292, D-293, D-294, D-295, D-296.
+Le Joueur (R-02) choisit des photos ou des vidéos sur P-12, ou en prend une, écrit sa légende et règle ses options sur P-13, puis publie dans le fil ou en story (F-051). Le post arrive aussitôt en haut de l'Accueil (P-03.d) et dans ses posts du Profil (F-062), ou la story dans Messages (P-08.b). Tout se passe sur le téléphone, sans réseau (D-220) ; la vraie photo et la vraie légende ne quittent jamais le brouillon (D-118, D-224). Mobile seulement. Décisions : D-031, D-034, D-035, D-043, D-045, D-059, D-060, D-062, D-067, D-068, D-075, D-079, D-080, D-081, D-088, D-090, D-118, D-120, D-135, D-146, D-157, D-165, D-167, D-169, D-197, D-199, D-200, D-224, D-232, D-239, D-253, D-254, D-269, D-271, D-282, D-287, D-288, D-291, D-292, D-293, D-294, D-295, D-296, D-300.
 
 ### Entrées
 
@@ -376,7 +376,7 @@ Le Joueur (R-02) choisit des photos ou des vidéos sur P-12, ou en prend une, é
 | 11. « Partager dans le fil » ou « Partager en story » | P-13 → P-13.c | F-051 | E-04 (l'art de chaque média) | E-03 (post : médias, légende en charabia, audience, personnes identifiées, lieu) ou E-12 (story : images, texte en charabia, audience, personnes identifiées, lieu, fin 24 h après, D-079) |
 | 12. Arrivée | P-03.d ou P-08.b | F-051, F-009, F-036 | E-03 (F-009) ; E-12 et E-09 (F-036) | — |
 
-Suite simple : + (F-026) → P-12 → une photo (F-044) → « Suivant » → P-13 → légende (F-047) → « Partager dans le fil » (F-051) → P-13.c : la vraie photo et la vraie légende s'effacent en fondu pour l'art généré et le charabia → P-03.d : le post en haut du fil, avec « Post publié. » (D-031). Pour une story : « Ta story » (F-026.a) → … → « Partager en story » → P-08.b, « Story publiée. », et « Ta story » porte un cercle (D-282). Les entités suivent les `operations` des features : F-044 et F-049 lisent, écrivent et suppriment ; F-046, F-047, F-050 et F-068 écrivent ; F-045 lit ; F-048, F-051 et F-072 lisent et écrivent.
+Suite simple : + (F-026) → P-12 → une photo (F-044) → « Suivant » → P-13 → légende (F-047) → « Partager dans le fil » (F-051) → P-13.c : la vraie photo et la vraie légende s'effacent en fondu pour l'art généré et le charabia → P-03.d : le post en haut du fil, avec « Post publié. » (D-031). Pour une story : « Ta story » (F-026.a) → … → « Partager en story » → P-08.b, « Story publiée. », et « Ta story » porte un cercle (D-282). Les entités suivent les `operations` des features : F-044 et F-049 lisent, écrivent et suppriment ; F-046, F-047 et F-068 écrivent ; F-045 lit ; F-048, F-050, F-051 et F-072 lisent et écrivent.
 
 Le travail de fond de ce flow est la préparation de l'art. Dès qu'une photo ou une vidéo est choisie ou prise, le téléphone en tire la graine, choisit l'algorithme et dessine l'art en arrière-plan, pendant que le joueur écrit (D-224, D-232). La publication n'attend rien et ne peut pas échouer (D-239, D-291). Aucune notification du système.
 
@@ -392,6 +392,7 @@ Le travail de fond de ce flow est la préparation de l'art. Dès qu'une photo ou
 | P-12 | Vidéo de plus d'1 min | Pas choisie ; « Vidéo trop longue (1 min max). » pendant 2,5 s (D-169) |
 | P-12 | Sélection multiple : 10 déjà choisies | Une onzième ne se choisit pas ; photos et vidéos se mêlent (F-044, D-167) |
 | P-12 | Album choisi | La grille ne montre que ses photos et ses vidéos ; la sélection reste (D-295) |
+| P-38 | Un album du téléphone n'a ni photo ni vidéo | Il n'est pas dans la liste ; la liste s'affiche aussitôt, sans chargement ni erreur (D-300) |
 | P-12 | Croix « Fermer », ou geste retour d'Android | Brouillon abandonné, sans confirmation, et ses médias effacés (F-005.a, D-045, D-200) ; retour à la page d'où la création a été ouverte (D-062), ou à P-14 depuis la Recherche (D-090) |
 | P-13 | Flèche retour, ou geste retour d'Android | P-12, avec la sélection, la légende et les options gardées (F-005, D-200) |
 | P-13 | La légende atteint 500 caractères | La saisie s'arrête, sans message (D-294) |
