@@ -107,6 +107,7 @@ CONTRACT_FILE_RE = re.compile(r"(DF-\d{2,})[-.]")
 ROUTE_RE = re.compile(r"(?<![\w-])(P-[WDM]?\d{2,})-[a-z][a-z0-9]*(?:-[a-z0-9]+)*(?![\w-])")
 COMPONENT_RE = re.compile(r"(?<![\w-])C-[WDM]?\d{2,}-\d{2,}(?![\w-])")
 TEST_NAME_RE = re.compile(r"""["'`]((?:BR|AC|NFR)-(?:\d{3,}|X)-\d+)\s*:\s*([^"'`]*)""")
+BOUNDARY_TEST_RE = re.compile(r"""["'`](DF-\d{2,})\s*:\s*([^"'`]*)""")
 CODE_SKIP_DIRS = {"node_modules", "dist", "build", "coverage", "vendor", "__pycache__"}
 CODE_MAX_BYTES = 2_000_000
 # The link from a flow to each kind of ID its section cites.
@@ -792,6 +793,8 @@ class Builder:
                     if is_test:
                         for m in TEST_NAME_RE.finditer(line):
                             name("test_name", m.group(1), path, n, f"{m.group(1)}: {m.group(2).strip()}", feature)
+                        for m in BOUNDARY_TEST_RE.finditer(line):
+                            name("boundary_test", m.group(1), path, n, f"{m.group(1)}: {m.group(2).strip()}", feature)
                         continue
                     if shell:
                         for m in ROUTE_RE.finditer(line):
