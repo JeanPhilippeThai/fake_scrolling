@@ -1,9 +1,9 @@
-<!-- Source: https://claude.ai/artifact/JrVRgnJKXnwGC28FuPVUwz, tab "Tab 1", rev 238, exported 2026-12-09 -->
+<!-- Source: https://claude.ai/artifact/JrVRgnJKXnwGC28FuPVUwz, tab "Tab 1", rev 247, exported 2026-12-09 -->
 # Fake scrolling — inventaire des écrans
 
 Nov 15, 2026 · @Jp
 
-Le design compte 30 écrans, de P-03 à P-37, plus 41 états de page dessinés à part (D-040, D-041). Ils suivent l'ordre du parcours : Accueil, Messages, Nouveau post, Recherche, Profil. Les panneaux de la création d'un post, ajoutés ensuite, sont à la fin (P-24 à P-26), suivis de la création du profil (P-27), premier écran au premier lancement (D-225), du panneau Amis proches (P-28), du post ouvert depuis Messages (P-30), du panneau Retirer ou bloquer (P-31), de la page Comptes bloqués (P-32) et de la page Débloquer le jeu (P-36), qui couvre l'appli après 30 min de jeu gratuit (D-253), et du panneau Vue par (P-37), ouvert depuis sa propre story (D-282). P-01, P-02, P-22, P-29, P-33, P-34 et P-35 sont retirés (D-220, D-225, D-228).
+Le design compte 31 écrans, de P-03 à P-38, plus 44 états de page dessinés à part (D-040, D-041). Ils suivent l'ordre du parcours : Accueil, Messages, Nouveau post, Recherche, Profil. Les panneaux de la création d'un post, ajoutés ensuite, sont à la fin (P-24 à P-26), suivis de la création du profil (P-27), premier écran au premier lancement (D-225), du panneau Amis proches (P-28), du post ouvert depuis Messages (P-30), du panneau Retirer ou bloquer (P-31), de la page Comptes bloqués (P-32) et de la page Débloquer le jeu (P-36), qui couvre l'appli après 30 min de jeu gratuit (D-253), du panneau Vue par (P-37), ouvert depuis sa propre story (D-282), et du panneau Albums (P-38), ouvert par « Récents » de P-12 (D-295). P-01, P-02, P-22, P-29, P-33, P-34 et P-35 sont retirés (D-220, D-225, D-228).
 
 - **Écran** : toute vue distincte, y compris un panneau qui se superpose à une autre page (notifications, commentaires, options…).
 - **Pas de regroupement** : un même élément présent sur plusieurs pages (menu du bas, grisage) est relisté sur chacune.
@@ -237,9 +237,9 @@ Première étape de publication : aperçu carré en haut, galerie en dessous ; l
 | Fermer la création | Croix en haut à gauche, revient à la page d'où la création a été ouverte (D-062) ; depuis la Recherche, la maquette rouvre P-14 | Brouillon abandonné, sans confirmation ni sauvegarde (D-045) | — |
 | Voir l'aperçu de la photo ou de la vidéo | Grand carré sous le titre | Photo ou vidéo affichée | Une vidéo joue en boucle, sans son, avec sa durée en bas à gauche et une fine ligne de progression (D-168) |
 | Voir sa position dans la sélection | Pastille « 2/4 » sur l'aperçu | Rang de la photo, nombre choisi | Visible seulement en sélection multiple |
-| Choisir un album | Bouton « Récents » avec chevron | Album (liste des albums : à confirmer) | Sans effet dans la maquette |
+| Choisir un album | Bouton « Récents » avec chevron, ouvre P-38 | Album choisi parmi ceux de la galerie du téléphone (D-254, D-295) | « Récents » par défaut ; puis le nom de l'album choisi, et la grille ne montre que ses photos et ses vidéos ; la sélection reste (D-295, D-298) |
 | Activer la sélection multiple | Rond à deux carrés à droite de « Récents » | Mode simple ou multiple | Fond noir quand actif ; repasse à une seule photo quand on désactive |
-| Ouvrir l'appareil photo | Rond avec appareil photo | Aucune (prise de photo : à confirmer) | Sans effet dans la maquette |
+| Ouvrir l'appareil photo | Rond avec appareil photo | La photo prise devient la photo du post ou de la story (D-296) | Ouvre l'appareil photo du téléphone, une fenêtre du système non dessinée (D-197, D-296) ; accès refusé : bandeau gris entre les boutons et la grille, qui reste tant que P-12 est ouverte (P-12.d ; sur Android P-12.e, D-298) |
 | Choisir une photo ou une vidéo | Tap dans la grille de 4 colonnes | Les photos et vidéos de la galerie du téléphone (D-254 ; la demande d'accès est une fenêtre du système, D-197) ; l'art de la photo se prépare en arrière-plan sur le téléphone dès le choix (D-224, D-232) | Photo affichée voilée de blanc ; en multiple : numéro de 1 à 10, second tap retire ; vidéo : sa durée en bas à droite de la vignette (D-165) ; en multiple, photos et vidéos mêlées (D-167) ; vidéo de plus d'1 min voilée de blanc, un tap montre « Vidéo trop longue (1 min max). » sans la choisir (D-169) ; galerie vide (P-12.a) ; accès refusé (P-12.b ; sur Android P-12.c, D-199) |
 | Passer à la légende | Lien « Suivant » en haut à droite, ouvre P-13 | Photos choisies | Toujours actif (au moins une photo choisie) |
 | Voir l'app se griser | Toute la page perd 10 % de couleur par cycle | Cycles écoulés | De couleur à noir et blanc |
@@ -251,6 +251,8 @@ Première étape de publication : aperçu carré en haut, galerie en dessous ; l
 | P-12.a | Galerie vide | « Aucune photo » · « Ta galerie est vide. Prends une photo pour créer un post. » avec « Ouvrir l’appareil photo » | `Etat-P12-galerie-vide.dc.html` |
 | P-12.b | Accès aux photos refusé (iPhone) | « Accès aux photos refusé » avec « Ouvrir les réglages » du téléphone | `Etat-P12-galerie-acces-refuse.dc.html` |
 | P-12.c | Accès aux photos refusé (Android) | Sur Android : « Accès aux photos refusé » · « …dans les paramètres du téléphone. » avec « Ouvrir les paramètres » (D-199) | `Etat-P12-galerie-acces-refuse-android.dc.html` |
+| P-12.d | Accès à l'appareil photo refusé (iPhone) | Aperçu, boutons et grille gardés ; entre les boutons et la grille, bandeau gris « Accès à l’appareil photo refusé » · « Pour prendre une photo, autorise fake scrolling à utiliser l’appareil photo dans les réglages du téléphone. » avec « Ouvrir les réglages » (D-296, D-298) | `Etat-P12-appareil-photo-refuse.dc.html` |
+| P-12.e | Accès à l'appareil photo refusé (Android) | Comme P-12.d, avec « …dans les paramètres du téléphone. » et « Ouvrir les paramètres » (D-199) | `Etat-P12-appareil-photo-refuse-android.dc.html` |
 
 ## P-13 Nouveau post — légende
 
@@ -486,9 +488,15 @@ Panneau qui monte du bas sur P-13 : qui peut voir le post.
 | Élément | Description | Données | États visibles |
 | --- | --- | --- | --- |
 | Fermer le panneau | Lien « OK » en haut à droite ou tap sur le fond assombri | Aucune | — |
-| Choisir l'audience | Titre « Qui peut voir ce post ? » et trois lignes : Tout le monde, Amis, Amis proches, chacune avec une phrase | Audience du post | Choix coché en vert ; le panneau se ferme |
+| Choisir l'audience | Titre « Qui peut voir ce post ? » et trois lignes : Tout le monde, Amis, Amis proches, chacune avec une phrase | Audience du post | Choix coché en vert ; le panneau se ferme ; tant que la liste d'amis proches est vide, « Amis proches » est grisé, sa phrase gardée, et ne se coche pas (P-26.a, D-292) |
 | Modifier la liste d'amis proches | Lien vert « Modifier la liste » sous les trois choix, avec le nombre d'amis proches à droite ; ouvre P-28 (D-060) | Liste d'amis proches | « Aucun ami proche », « 1 ami proche » ou « N amis proches » |
 | Voir l'app se griser | Toute la page perd 10 % de couleur par cycle | Cycles écoulés | De couleur à noir et blanc |
+
+**États dessinés à part**
+
+| État | Nom | Ce qu'il montre | Artboard |
+| --- | --- | --- | --- |
+| P-26.a | Amis proches grisé (aucun ami proche) | « Amis » choisi ; « Amis proches », sa phrase et sa case en gris, sans pouvoir se cocher ; « Aucun ami proche » à droite de « Modifier la liste », qui reste vert (D-292, D-298) | `Etat-P26-amis-proches-vide.dc.html` |
 
 ## P-27 Création du profil
 
@@ -508,7 +516,7 @@ Panneau qui monte du bas sur P-13, ouvert par « Modifier la liste » de P-26 : 
 
 | Élément | Description | Données | États visibles |
 | --- | --- | --- | --- |
-| Fermer le panneau | Lien « OK » en haut à droite ou tap sur le fond assombri, rouvre P-26 | Aucune | — |
+| Fermer le panneau | Lien « OK » en haut à droite ou tap sur le fond assombri, rouvre P-26 ; si la liste est vide alors que « Amis proches » est choisi, l'audience repasse à « Amis » (D-292) | Aucune | — |
 | Lire l'explication | « Coche les amis qui voient ce que tu publies pour « Amis proches ». » | Aucune | — |
 | Rechercher un ami | Champ « Rechercher », filtre par pseudo ou @ | Texte saisi | Vide ; liste filtrée |
 | Choisir un ami proche | Ligne avec photo floue, pseudo, @ et case ronde à cocher | Amis proches (8 amis en démo, 3 cochés au départ, gardés d'une visite à l'autre) | Case vide ; cochée en vert ; second tap décoche ; chargement : anneau centré ; erreur : message sur place avec « Réessayer » (F-072, D-067, non dessinés) |
@@ -597,4 +605,14 @@ Panneau du bas ouvert par « Vue par » en bas de sa propre story (P-10) : les a
 | Lire le nombre de vues | Titre « Vue par » et le nombre | Nombre d'amis qui ont vu cette story | — |
 | Voir qui a vu sa story | Une ligne par ami : photo floue et pseudo, le dernier venu en haut | Amis qui ont vu cette story (5 en démo), pseudo en charabia | Un ami retiré ou bloqué quitte la liste, et le nombre baisse d'un (D-284) ; chargement de la liste : anneau centré ; erreur : message sur place avec « Réessayer » (D-290, non dessinés) |
 | Fermer le panneau | Croix en haut à droite, ou un tap sur le fond assombri | Aucune | L'image en cours de la story repart |
+| Voir l'app se griser | Toute la page perd 10 % de couleur par cycle | Cycles écoulés | De couleur à noir et blanc |
+
+## P-38 Nouveau post — panneau Albums
+
+Panneau du bas ouvert par « Récents » de P-12 : les albums de la galerie du téléphone (D-295, D-298). Dans la maquette, il s'ouvre par-dessus P-12, dans l'artboard `Compose.dc.html`.
+
+| Élément | Description | Données | États visibles |
+| --- | --- | --- | --- |
+| Fermer le panneau | Lien « OK » en haut à droite ou tap sur le fond assombri, rouvre P-12 | Aucune | — |
+| Choisir un album | Titre « Albums » et une ligne par album : vignette, nom, nombre de photos et vidéos, case ronde | Albums de la galerie du téléphone, ceux que le téléphone donne (D-254) ; 4 en démo : Récents, Favoris, Vidéos, Captures d'écran | Album choisi coché en vert ; un tap en choisit un et ferme le panneau ; son nom remplace « Récents » sur P-12 (D-295) |
 | Voir l'app se griser | Toute la page perd 10 % de couleur par cycle | Cycles écoulés | De couleur à noir et blanc |

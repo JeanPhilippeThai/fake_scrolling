@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 528, exported 2026-12-09 -->
+<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 533, exported 2026-12-09 -->
 # Conception système – Fake scrolling
 
 Nov 24, 2026 · @Jp
@@ -362,7 +362,7 @@ Le Joueur (R-02) choisit des photos ou des vidéos sur P-12, ou en prend une, é
 | --- | --- | --- | --- | --- |
 | 1. Ouverture de la création | P-03, P-08, P-14 à P-17 → P-12 | F-026, F-026.a | — | — |
 | 2. Accès à la galerie | P-12 ; P-12.a, P-12.b ou P-12.c | F-044 | La galerie du téléphone (D-254) | — |
-| 3. Choix d'un album | P-12 | F-045 | La galerie du téléphone (D-295) | — |
+| 3. Choix d'un album | P-12 → P-38 → P-12 | F-045 | La galerie du téléphone (D-295) | — |
 | 4. Choix des photos et des vidéos | P-12 | F-044 | — | E-04 (graine, algorithme, durée d'une vidéo, rang ; l'art se prépare en arrière-plan, D-224, D-232) ; une photo retirée de la sélection efface son média |
 | 4 bis. Prise d'une photo | P-12 ou P-12.a → appareil photo du téléphone → P-12 | F-046, F-046.a | — | E-04 (la photo prise, D-296) |
 | 5. « Suivant » | P-12 → P-13 | F-044 | — | — |
@@ -386,7 +386,7 @@ Le travail de fond de ce flow est la préparation de l'art. Dès qu'une photo ou
 | P-12 | Première ouverture | Le téléphone demande l'accès aux photos par sa propre fenêtre (D-197) ; accepté, la grille montre la galerie (D-254) |
 | P-12.b, P-12.c | Accès aux photos refusé | Message avec un bouton qui ouvre les réglages du téléphone ; « paramètres » sur Android (D-034, D-199) |
 | P-12.a | Galerie vide | « Ouvrir l'appareil photo » (F-046.a) : seule une photo prise mène à P-13 |
-| P-12 | Accès à l'appareil photo refusé | « Accès à l'appareil photo refusé » avec un bouton vers les réglages du téléphone, à dessiner (D-296) |
+| P-12.d, P-12.e | Accès à l'appareil photo refusé | « Accès à l'appareil photo refusé » avec un bouton vers les réglages du téléphone, dans un bandeau entre les boutons et la grille ; « paramètres » sur Android ; les photos restent choisissables (D-296, D-298) |
 | Appareil photo du téléphone | Le joueur annule | Retour à P-12, rien ne change (D-296) |
 | P-12 | Vidéo de plus d'1 min | Pas choisie ; « Vidéo trop longue (1 min max). » pendant 2,5 s (D-169) |
 | P-12 | Sélection multiple : 10 déjà choisies | Une onzième ne se choisit pas ; photos et vidéos se mêlent (F-044, D-167) |
@@ -397,7 +397,7 @@ Le travail de fond de ce flow est la préparation de l'art. Dès qu'une photo ou
 | P-24 | Le joueur n'a aucun ami, ou la recherche ne trouve rien | « Aucun ami trouvé. » (D-293) |
 | P-24, P-28 | Dessiner les photos des amis prend du temps ou échoue (D-224) | Anneau centré, puis message sur place avec « Réessayer » (D-043, D-067) |
 | P-25 | Le lieu atteint 60 caractères | La saisie s'arrête ; « Retirer le lieu » l'enlève (D-157) |
-| P-26 | La liste d'amis proches est vide | « Amis proches » est grisé ; « Modifier la liste » ouvre P-28 (D-292) |
+| P-26.a | La liste d'amis proches est vide | « Amis proches » est grisé ; « Modifier la liste » ouvre P-28 (D-292) |
 | P-28 | Le joueur décoche tous ses amis proches alors que « Amis proches » est choisi | À la fermeture de P-28, l'audience repasse à « Amis » (D-292) |
 | P-13 | Story avec l'audience « Tout le monde » ou « Amis » | Tous les amis du joueur la voient ; « Amis proches », seulement ceux de la liste (D-080) |
 | « Partager » | L'art n'est pas encore prêt | Le post est déjà enregistré ; P-13.c fait le fondu dès que l'art est prêt (D-291) |
@@ -417,5 +417,5 @@ Fin du flow : le post est en haut du fil (P-03.d) et dans ses posts du Profil (F
 - Le brouillon (sélection, légende lisible, destination, personnes, lieu, audience) n'est dans aucune entité : il reste en mémoire (D-135). F-047, F-048, F-049, F-050 et F-068 listent E-03 et E-12 en écriture, mais seul F-051 les écrit, à la publication : à revoir avec les diagrammes d'états de E-03 et E-12 (étape 6).
 - Le nombre de posts du profil (E-01) grandit à chaque post publié, mais F-051 ne liste pas E-01 : compté à partir de E-03 ou gardé dans E-01, à voir à l'étape 6, comme le nombre d'amis (FL-19).
 - E-03 n'a pas de champ pour le moment de sa publication, dont le fil (D-269), les réactions des bots (D-271) et ses posts du Profil (F-062) ont besoin : à ajouter à l'étape 6.
-- À dessiner : la liste des albums de P-12 (D-295), l'état accès à l'appareil photo refusé (D-296) et la ligne « Amis proches » grisée de P-26 (D-292). F-045, F-046, F-050 et F-072 portent `design_a_mettre_a_jour`.
+- Dessinés (D-298) : la liste des albums (P-38, D-295), l'accès à l'appareil photo refusé (P-12.d, P-12.e, D-296) et « Amis proches » grisé (P-26.a, D-292) ; F-045, F-046, F-050 et F-072 ne portent plus `design_a_mettre_a_jour`.
 - Réglé : les questions de F-045 (D-295), F-046 (D-296), F-047 (D-294), F-048 (D-293) et F-072 (D-292).

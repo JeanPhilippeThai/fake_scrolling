@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1027, exported 2026-12-09 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1041, exported 2026-12-09 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -149,6 +149,14 @@ pages:
     nom: Accès aux photos refusé (Android)
     plateforme: mobile
     features: [F-044]
+  - id: P-12.d
+    nom: Accès à l'appareil photo refusé (iPhone)
+    plateforme: mobile
+    features: [F-046]
+  - id: P-12.e
+    nom: Accès à l'appareil photo refusé (Android)
+    plateforme: mobile
+    features: [F-046]
   - id: P-13
     nom: Nouveau post — légende
     plateforme: mobile
@@ -245,6 +253,10 @@ pages:
     nom: Nouveau post — panneau Audience
     plateforme: mobile
     features: [F-024, F-027, F-050, F-072]
+  - id: P-26.a
+    nom: Amis proches grisé (aucun ami proche)
+    plateforme: mobile
+    features: [F-050, F-072]
   - id: P-27
     nom: Création du profil
     plateforme: mobile
@@ -301,6 +313,10 @@ pages:
     nom: Messages — panneau Vue par
     plateforme: mobile
     features: [F-024, F-027, F-036]
+  - id: P-38
+    nom: Nouveau post — panneau Albums
+    plateforme: mobile
+    features: [F-024, F-027, F-045]
 ```
 
 ```yaml
@@ -560,7 +576,7 @@ features:
   - id: F-024
     nom: Voir l'app se griser
     description: Toute l'interface perd 10 % de couleur par cycle, noir et blanc après 10 cycles, sans message. Seul le temps passé dans l'appli ouverte compte (D-075), sur ce téléphone (D-230), et jamais pendant que P-36 est ouverte (D-278). Après 4 h d'affilée sans jouer, les couleurs reviennent d'elles-mêmes (D-288).
-    pages: [P-03, P-04, P-05, P-06, P-07, P-08, P-09, P-10, P-11, P-12, P-13, P-14, P-15, P-16, P-17, P-18, P-19, P-20, P-21, P-23, P-24, P-25, P-26, P-28, P-30, P-31, P-32, P-37]
+    pages: [P-03, P-04, P-05, P-06, P-07, P-08, P-09, P-10, P-11, P-12, P-13, P-14, P-15, P-16, P-17, P-18, P-19, P-20, P-21, P-23, P-24, P-25, P-26, P-28, P-30, P-31, P-32, P-37, P-38]
     plateformes: [mobile]
     acces: [R-02]
     variantes: []
@@ -603,7 +619,7 @@ features:
   - id: F-027
     nom: Fermer un panneau
     description: Croix, « OK » ou tap sur le fond assombri autour du panneau.
-    pages: [P-04, P-05, P-06, P-07, P-18, P-20, P-24, P-25, P-26, P-28, P-31, P-37]
+    pages: [P-04, P-05, P-06, P-07, P-18, P-20, P-24, P-25, P-26, P-28, P-31, P-37, P-38]
     plateformes: [mobile]
     acces: [R-02]
     variantes:
@@ -851,7 +867,7 @@ features:
   - id: F-045
     nom: Choisir un album
     description: 'Bouton « Récents » avec chevron : ouvre la liste des albums de la galerie du téléphone ; un album choisi ne montre que ses photos et ses vidéos, et son nom remplace « Récents » (D-295).'
-    pages: [P-12]
+    pages: [P-12, P-38]
     plateformes: [mobile]
     acces: [R-02]
     variantes: []
@@ -860,14 +876,13 @@ features:
     etats_ui:
       - « Récents » par défaut
       - nom de l'album choisi
-      - liste des albums ouverte
-    design_a_mettre_a_jour: true
+      - 'liste des albums ouverte : panneau P-38 qui monte du bas, chaque album avec sa vignette, son nom et son nombre de photos et vidéos, l''album choisi coché en vert ; un tap le choisit et ferme le panneau (D-298)'
     questions_ouvertes: []
 
   - id: F-046
     nom: Prendre une photo
     description: 'Bouton appareil photo au-dessus de la grille : la photo prise devient la photo du post ou de la story (D-068). Son art se prépare aussitôt en arrière-plan sur le téléphone (D-120, D-224). Ouvre l''appareil photo du téléphone, une fenêtre du système (D-296).'
-    pages: [P-12]
+    pages: [P-12, P-12.d, P-12.e]
     plateformes: [mobile]
     acces: [R-02]
     variantes:
@@ -880,8 +895,7 @@ features:
     etats_ui:
       - sans effet
       - 'galerie vide : bouton « Ouvrir l''appareil photo » (F-046.a)'
-      - 'accès à l''appareil photo refusé : « Accès à l''appareil photo refusé » avec un bouton qui ouvre les réglages du téléphone (D-296)'
-    design_a_mettre_a_jour: true
+      - 'accès à l''appareil photo refusé (P-12.d ; sur Android P-12.e) : bandeau gris entre les boutons et la grille, « Accès à l''appareil photo refusé » avec « Ouvrir les réglages » du téléphone (« Ouvrir les paramètres » sur Android, D-199) ; les photos restent choisissables, et le bandeau reste tant que P-12 est ouverte (D-296, D-298)'
     questions_ouvertes: []
 
   - id: F-047
@@ -938,7 +952,7 @@ features:
   - id: F-050
     nom: Choisir l'audience
     description: 'Ligne « Audience » qui ouvre un panneau : Tout le monde, Amis ou Amis proches, avec une phrase par choix, pour un post ou une story (D-059). Sous « Amis proches », « Modifier la liste » ouvre P-28 (F-072, D-060).'
-    pages: [P-13, P-26]
+    pages: [P-13, P-26, P-26.a]
     plateformes: [mobile]
     acces: [R-02]
     variantes: []
@@ -947,8 +961,7 @@ features:
     etats_ui:
       - choix coché
       - valeur affichée sur la ligne
-      - '« Amis proches » grisé tant que la liste d''amis proches est vide (D-292)'
-    design_a_mettre_a_jour: true
+      - '« Amis proches » grisé, sa phrase gardée, et ne se coche pas tant que la liste d''amis proches est vide (P-26.a, D-292, D-298)'
     questions_ouvertes: []
 
   - id: F-051
@@ -1217,7 +1230,7 @@ features:
   - id: F-072
     nom: Choisir ses amis proches
     description: 'Lien « Modifier la liste » sous « Amis proches » du panneau Audience : panneau de ses amis avec recherche et cases rondes à cocher, comme P-24 (D-060).'
-    pages: [P-26, P-28]
+    pages: [P-26, P-26.a, P-28]
     plateformes: [mobile]
     acces: [R-02]
     variantes: []
@@ -1231,7 +1244,6 @@ features:
       - 'échec du chargement : message sur place avec « Réessayer » (D-067)'
       - 'sur P-26 : nombre d''amis proches à droite de « Modifier la liste » (« Aucun ami proche », « 1 ami proche », « N amis proches »)'
       - 'liste vidée alors que « Amis proches » est choisi : l''audience repasse à « Amis » à la fermeture de P-28 (D-292)'
-    design_a_mettre_a_jour: true
     questions_ouvertes: []
 
   - id: F-075
@@ -3193,6 +3205,12 @@ decisions:
     choix: 'Précise D-146 et D-284. Quand le joueur décoche un ami de sa liste d''amis proches (F-072) pendant qu''une de ses stories « Amis proches » est en cours, cet ami ne la voit plus (D-146) ; s''il l''avait déjà vue, il reste dans « Vue par » (P-37) et le nombre ne baisse pas. Seuls un ami retiré (F-077) ou bloqué (F-078) quittent la liste (D-284). Le design ne change pas.'
     raison: 'Choix du propriétaire, le 2026-12-09 : « Vue par » dit qui a vu la story ; cet ami l''a vue et reste un ami.'
     impacte: [F-036, F-072, E-12, P-37, D-146, D-284, FL-22]
+
+  - id: D-298
+    sujet: 'Prompt 9 : albums, appareil photo refusé et « Amis proches » grisé dessinés'
+    choix: 'Le design montre D-292, D-295 et D-296. Dans Compose.dc.html, un tap sur « Récents » de P-12 ouvre le nouveau panneau P-38 « Albums », qui monte du bas comme les panneaux de P-13 : chaque album du téléphone avec sa vignette, son nom et son nombre de photos et vidéos, l''album choisi coché en vert ; un tap en choisit un et ferme le panneau ; son nom remplace « Récents », la grille ne montre que ses photos et ses vidéos, et la sélection reste. La maquette montre 4 albums : Récents, Favoris, Vidéos et Captures d''écran. Accès à l''appareil photo refusé : P-12 garde l''aperçu, les boutons et la grille ; entre les boutons et la grille, un bandeau gris « Accès à l''appareil photo refusé » · « Pour prendre une photo, autorise fake scrolling à utiliser l''appareil photo dans les réglages du téléphone. » avec le bouton vert « Ouvrir les réglages ». Les photos restent choisissables, et le bandeau reste tant que le joueur est sur P-12. États P-12.d (iPhone) et P-12.e (Android : « paramètres » et « Ouvrir les paramètres », D-199). Sur P-26, tant que la liste d''amis proches est vide, « Amis proches » et sa phrase sont gris, sa case est grisée et ne se coche pas ; la phrase ne change pas. État P-26.a, avec « Amis » choisi et « Aucun ami proche » à droite de « Modifier la liste ». Dans la maquette, fermer P-28 avec une liste vide alors que « Amis proches » est choisi repasse l''audience à « Amis ». Nouveaux IDs : P-12.d, P-12.e, P-26.a et P-38. F-045, F-046, F-050 et F-072 ne portent plus design_a_mettre_a_jour.'
+    raison: 'Choix du propriétaire, le 2026-12-09 : le bandeau laisse la galerie utilisable, le panneau suit les autres panneaux de la création, et « Aucun ami proche » dit déjà pourquoi le choix est grisé. Le design correspond au registre (prompt 9).'
+    impacte: [F-045, F-046, F-050, F-072, P-12, P-12.d, P-12.e, P-26, P-26.a, P-38, FL-24]
 ```
 
 ```yaml

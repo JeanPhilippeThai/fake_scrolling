@@ -49,8 +49,8 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid #2
     </div>
 
     <div style="display: flex; align-items: center; gap: 6px; padding: 6px 10px 6px 14px">
-      <button type="button" style="display: flex; align-items: center; gap: 4px; min-height: 44px; padding: 0; border: 0; background: transparent; color: #1C1C1C; font: 600 16px 'IBM Plex Sans', sans-serif; cursor: pointer">
-        Récents
+      <button type="button" onClick="{{openAlbums}}" aria-haspopup="dialog" aria-expanded="{{albumsOpen}}" style="display: flex; align-items: center; gap: 4px; min-height: 44px; padding: 0; border: 0; background: transparent; color: #1C1C1C; font: 600 16px 'IBM Plex Sans', sans-serif; cursor: pointer">
+        {{albumName}}
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
       </button>
       <span style="flex: 1"></span>
@@ -88,6 +88,33 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid #2
 
     <sc-if value="{{tooLongMsg}}" hint-placeholder-val="{{ false }}">
       <p role="status" style="position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%); margin: 0; padding: 10px 16px; border-radius: 999px; background: #1C1C1C; color: #FFFFFF; font: 500 14px 'IBM Plex Sans', sans-serif; white-space: nowrap; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2)">Vidéo trop longue (1 min max).</p>
+    </sc-if>
+
+    <sc-if value="{{albumsOpen}}" hint-placeholder-val="{{ false }}">
+      <button type="button" onClick="{{closeAlbums}}" aria-label="Fermer" style="position: absolute; inset: 0; width: 100%; padding: 0; border: 0; background: rgba(28, 28, 28, 0.45); cursor: pointer"></button>
+      <div role="dialog" aria-modal="true" aria-labelledby="albums-title" style="position: absolute; left: 0; right: 0; bottom: 0; max-height: 78%; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px; padding: 10px 16px 24px; border-radius: 24px 24px 0 0; background: #FFFFFF">
+        <span aria-hidden="true" style="align-self: center; width: 40px; height: 4px; border-radius: 999px; background: #DEDEDA"></span>
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+          <h2 id="albums-title" style="margin: 0; font-size: 18px; font-weight: 600">Albums</h2>
+          <button type="button" onClick="{{closeAlbums}}" style="min-height: 44px; padding: 0 4px; border: 0; background: transparent; color: #1F6B4A; font: 600 16px 'IBM Plex Sans', sans-serif; cursor: pointer">OK</button>
+        </div>
+        <div role="radiogroup" aria-labelledby="albums-title" style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column">
+          <sc-for list="{{albums}}" as="al" hint-placeholder-count="4">
+            <button type="button" role="radio" aria-checked="{{al.on}}" onClick="{{al.pick}}" style="display: flex; align-items: center; gap: 12px; min-height: 68px; padding: 6px 2px; border: 0; border-bottom: 1px solid #ECECEA; background: transparent; color: #1C1C1C; text-align: left; cursor: pointer">
+              <span aria-hidden="true" style="position: relative; width: 52px; height: 52px; flex-shrink: 0; border-radius: 8px; overflow: hidden; background: {{al.coverBg}}">
+                <sc-for list="{{al.coverShapes}}" as="s" hint-placeholder-count="3">
+                  <span style="position: absolute; left: {{s.x}}%; top: {{s.y}}%; width: {{s.w}}%; height: {{s.h}}%; background: {{s.c}}; border-radius: {{s.r}}"></span>
+                </sc-for>
+              </span>
+              <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+                <span style="font-weight: 600; font-size: 16px">{{al.name}}</span>
+                <span style="font-size: 13px; color: #5E5E5B">{{al.count}}</span>
+              </span>
+              <span aria-hidden="true" style="width: 24px; height: 24px; flex-shrink: 0; box-sizing: border-box; border-radius: 50%; border: 2px solid {{al.ring}}; background: {{al.fill}}; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg></span>
+            </button>
+          </sc-for>
+        </div>
+      </div>
     </sc-if>
   </sc-if>
 
@@ -214,10 +241,10 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid #2
       </div>
       <div role="radiogroup" aria-labelledby="aud-title" style="display: flex; flex-direction: column">
         <sc-for list="{{audiences}}" as="a" hint-placeholder-count="3">
-          <button type="button" role="radio" aria-checked="{{a.on}}" onClick="{{a.pick}}" style="display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 6px 2px; border: 0; border-bottom: 1px solid #ECECEA; background: transparent; color: #1C1C1C; text-align: left; cursor: pointer">
+          <button type="button" role="radio" aria-checked="{{a.on}}" aria-disabled="{{a.off}}" onClick="{{a.pick}}" style="display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 6px 2px; border: 0; border-bottom: 1px solid #ECECEA; background: transparent; color: {{a.fg}}; text-align: left; cursor: {{a.cursor}}">
             <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
               <span style="font-weight: 600; font-size: 16px">{{a.label}}</span>
-              <span style="font-size: 13px; color: #5E5E5B">{{a.hint}}</span>
+              <span style="font-size: 13px; color: {{a.hintFg}}">{{a.hint}}</span>
             </span>
             <span aria-hidden="true" style="width: 24px; height: 24px; flex-shrink: 0; box-sizing: border-box; border-radius: 50%; border: 2px solid {{a.ring}}; background: {{a.fill}}; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg></span>
           </button>
@@ -275,8 +302,16 @@ class Component extends DCLogic {
     this.from = from;
     var close = ['@lea.k', '@ines.m', '@jade.r'];
     try { var cf = JSON.parse(localStorage.getItem('fs-close-friends') || 'null'); if (Array.isArray(cf)) close = cf; } catch (e) {}
-    this.state = { grey: 0, sheet: null, sheetQuery: '', tagged: [], place: null, placeDraft: '', dest: startDest, step: 'select', selected: [0], current: 0, multi: false, caption: '', audience: 0, closeFriends: close };
+    this.state = { grey: 0, sheet: null, sheetQuery: '', tagged: [], place: null, placeDraft: '', dest: startDest, step: 'select', selected: [0], current: 0, multi: false, caption: '', audience: 0, closeFriends: close, album: 0 };
     this.gallery = this.makeGallery();
+    // The phone's albums (D-295): demo content, the real list is the one the phone gives (D-254).
+    var all = this.gallery.map(function (g, i) { return i; });
+    this.albums = [
+      { name: 'Récents', items: all },
+      { name: 'Favoris', items: [0, 3, 5, 8, 11, 16, 21] },
+      { name: 'Vidéos', items: all.filter((i) => this.gallery[i].isVideo) },
+      { name: 'Captures d’écran', items: [2, 7, 13, 20] }
+    ];
   }
   componentDidMount() { this.startClock(); }
   componentWillUnmount() { clearInterval(this.clockTimer); clearTimeout(this.msgTimer); }
@@ -385,6 +420,7 @@ class Component extends DCLogic {
       return { name: f[0], handle: f[1], avatar: f[2], on: on, ring: on ? '#1F6B4A' : '#C9C9C6', fill: on ? '#1F6B4A' : '#FFFFFF', toggle: () => this.toggleClose(f[1]) };
     });
     var nClose = s.closeFriends.length;
+    var inAlbum = this.albums[s.album].items;
     var gallery = this.gallery.map((g, i) => {
       var pos = s.selected.indexOf(i);
       return Object.assign({}, g, {
@@ -395,7 +431,7 @@ class Component extends DCLogic {
         badgeBg: pos === -1 ? 'rgba(28, 28, 28, 0.25)' : '#1F6B4A',
         pick: () => this.pick(i)
       });
-    });
+    }).filter((g, i) => inAlbum.indexOf(i) !== -1);
     return {
       grey: s.grey,
       closeHref: this.from,
@@ -437,8 +473,8 @@ class Component extends DCLogic {
       sheetAudience: s.sheet === 'audience',
       sheetClose: s.sheet === 'close',
       openClose: () => this.setState({ sheet: 'close', sheetQuery: '' }),
-      backToAudience: () => this.setState({ sheet: 'audience', sheetQuery: '' }),
-      backdropTap: () => this.setState((st) => st.sheet === 'place' ? { place: st.placeDraft.trim() || null, sheet: null } : { sheet: st.sheet === 'close' ? 'audience' : null, sheetQuery: '' }),
+      backToAudience: () => this.setState((st) => ({ sheet: 'audience', sheetQuery: '', audience: st.closeFriends.length === 0 && st.audience === 2 ? 1 : st.audience })),
+      backdropTap: () => this.setState((st) => st.sheet === 'place' ? { place: st.placeDraft.trim() || null, sheet: null } : st.sheet === 'close' ? { sheet: 'audience', sheetQuery: '', audience: st.closeFriends.length === 0 && st.audience === 2 ? 1 : st.audience } : { sheet: null, sheetQuery: '' }),
       closeList: closeList,
       closeNone: closeList.length === 0,
       closeCount: nClose === 0 ? 'Aucun ami proche' : nClose === 1 ? '1 ami proche' : nClose + ' amis proches',
@@ -457,11 +493,28 @@ class Component extends DCLogic {
       hasPlace: !!s.place,
       placeName: s.place || '',
       clearPlace: () => this.setState({ place: null, placeDraft: '', sheet: null }),
-      audiences: AUD.map((label, k) => ({
-        label: label, hint: AUD_HINT[k], on: s.audience === k,
-        ring: s.audience === k ? '#1F6B4A' : '#C9C9C6', fill: s.audience === k ? '#1F6B4A' : '#FFFFFF',
-        pick: () => this.setState({ audience: k, sheet: null })
-      }))
+      audiences: AUD.map((label, k) => {
+        var off = k === 2 && nClose === 0;
+        return {
+          label: label, hint: AUD_HINT[k], on: s.audience === k, off: off,
+          fg: off ? '#8A8A86' : '#1C1C1C', hintFg: off ? '#8A8A86' : '#5E5E5B', cursor: off ? 'default' : 'pointer',
+          ring: off ? '#DEDEDA' : s.audience === k ? '#1F6B4A' : '#C9C9C6', fill: off ? '#F5F5F4' : s.audience === k ? '#1F6B4A' : '#FFFFFF',
+          pick: () => { if (!off) this.setState({ audience: k, sheet: null }); }
+        };
+      }),
+      albumName: this.albums[s.album].name,
+      albumsOpen: s.sheet === 'albums',
+      openAlbums: () => this.setState({ sheet: 'albums' }),
+      closeAlbums: () => this.setState({ sheet: null }),
+      albums: this.albums.map((al, k) => {
+        var cover = this.gallery[al.items[0]];
+        return {
+          name: al.name, count: String(al.items.length), on: s.album === k,
+          coverBg: cover.bg, coverShapes: cover.shapes,
+          ring: s.album === k ? '#1F6B4A' : '#C9C9C6', fill: s.album === k ? '#1F6B4A' : '#FFFFFF',
+          pick: () => this.setState({ album: k, sheet: null })
+        };
+      })
     };
   }
 }
