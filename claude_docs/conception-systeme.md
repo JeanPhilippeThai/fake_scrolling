@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 508, exported 2026-12-09 -->
+<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 509, exported 2026-12-09 -->
 # Conception système – Fake scrolling
 
 Nov 24, 2026 · @Jp
@@ -342,4 +342,4 @@ Fin du flow : il ne finit pas, il tourne tant que le joueur joue. Un tour finit 
 - Aucune feature ne porte le compte du minuteur ni le retour des couleurs après 4 h (étapes 1, 2, 6 et 7) : F-024 les décrit. Ce sont des travaux de fond, sans page, dont la forme revient à la conception système.
 - E-14 n'avait pas de champ pour le moment où l'appli quitte le premier plan : ajouté (D-288).
 - E-14 n'a pas de champ pour « arrêté » (FL-18 étape 3, D-114, D-278) : pour son diagramme d'états (étape 6).
-- La ligne « Les couleurs reviennent après 4 h sans jouer. » sous le minuteur de P-17 est à dessiner (D-288) : F-059 porte `design_a_mettre_a_jour`.
+- La ligne « Les couleurs reviennent après 4 h sans jouer. » sous le minuteur de P-17 est dessinée (D-288, D-289). F-059 ne porte plus `design_a_mettre_a_jour`.

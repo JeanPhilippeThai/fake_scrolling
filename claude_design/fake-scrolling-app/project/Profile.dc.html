@@ -64,7 +64,8 @@ button:focus-visible,a:focus-visible{outline:2px solid #2F4F9E;outline-offset:2p
         </div>
       </div>
       <p style="margin: 0; font-size: 15px; line-height: 1.5">{{bioShown}}</p>
-      <div aria-labelledby="timer-title" role="group" style="background: #FFFFFF; border: 1px solid #DEDEDA; border-radius: 16px; padding: 14px; display: flex; align-items: center; gap: 14px">
+      <div aria-labelledby="timer-title" role="group" style="background: #FFFFFF; border: 1px solid #DEDEDA; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; align-items: center; gap: 14px">
         <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px">
           <div style="display: flex; flex-direction: column; gap: 2px">
             <h2 id="timer-title" style="margin: 0; font-size: 16px; font-weight: 600">Minuteur</h2>
@@ -93,6 +94,8 @@ button:focus-visible,a:focus-visible{outline:2px solid #2F4F9E;outline-offset:2p
             Réinitialiser
           </button>
         </div>
+        </div>
+        <p style="margin: 0; padding-top: 10px; border-top: 1px solid #DEDEDA; font-size: 12px; line-height: 1.4; color: #5E5E5B">Les couleurs reviennent après 4 h sans jouer.</p>
       </div>
     </section>
 

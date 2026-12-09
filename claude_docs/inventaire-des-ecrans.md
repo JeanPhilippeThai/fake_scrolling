@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/JrVRgnJKXnwGC28FuPVUwz, tab "Tab 1", rev 236, exported 2026-12-08 -->
+<!-- Source: https://claude.ai/artifact/JrVRgnJKXnwGC28FuPVUwz, tab "Tab 1", rev 237, exported 2026-12-09 -->
 # Fake scrolling — inventaire des écrans
 
 Nov 15, 2026 · @Jp
@@ -361,7 +361,7 @@ Son propre profil : identité, minuteur de couleur, puis ses posts.
 | Voir ses compteurs | Ligne « 12 posts · 48 amis · 1 204 likes », chiffres en gras | Nombres fixes en démo (calcul réel : à confirmer) | — |
 | Lire sa description | Paragraphe sous la photo | Description en charabia + émojis, 80 caractères max | Même bascule que le pseudo après modification |
 | Changer sa photo de profil | Photo ronde à droite avec badge appareil photo, ouvre P-18 | Photo floutée | Nette environ 1 s après un changement, puis floutée |
-| Suivre le minuteur | Titre « Minuteur » et ligne d'état | Cycle en cours sur 10, % de gris, temps restant (mm:ss) | Après 10 cycles : « Noir et blanc. Réinitialise pour retrouver les couleurs. » |
+| Suivre le minuteur | Titre « Minuteur » et ligne d'état ; en bas de la carte, sous un trait fin, une ligne grise toujours visible, aussi sur P-17.a à P-17.c : « Les couleurs reviennent après 4 h sans jouer. » (D-288, D-289) | Cycle en cours sur 10, % de gris, temps restant (mm:ss) | Après 10 cycles : « Noir et blanc. Réinitialise pour retrouver les couleurs. » |
 | Voir l'avancement des cycles | 10 segments sous la ligne d'état | Cycles écoulés | Gris foncé = passé ou en cours ; gris clair = à venir |
 | Allonger le cycle | Petite flèche haut dans la case « 2 min », à droite | Durée : 1, 2, 3, 5, 10, 15, 20 ou 30 min (2 par défaut) | Flèche grisée à 30 min |
 | Raccourcir le cycle | Petite flèche bas dans la même case | Durée du cycle | Flèche grisée à 1 min |
