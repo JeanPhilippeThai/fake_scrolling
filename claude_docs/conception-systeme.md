@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 533, exported 2026-12-09 -->
+<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 539, exported 2026-12-09 -->
 # Conception système – Fake scrolling
 
 Nov 24, 2026 · @Jp
@@ -176,7 +176,7 @@ Fin du flow : aucune. La vie des bots dure tant qu'un profil est sur le téléph
 
 ## FL-21 Fin du temps gratuit
 
-Le Joueur (R-02) a joué 30 min sans payer : P-36 couvre la page en cours, et le jeu reprend là où il en était dès qu'il l'achète (F-083) ou restaure un achat déjà payé (F-084). L'achat passe par le store du téléphone, seule partie de l'appli qui utilise le réseau (D-253). Mobile seulement. Décisions : D-075, D-135, D-220, D-226, D-253, D-255, D-259, D-261, D-272, D-278, D-279, D-280.
+Le Joueur (R-02) a joué 30 min sans payer : P-36 couvre la page en cours, et le jeu reprend là où il en était dès qu'il l'achète (F-083) ou restaure un achat déjà payé (F-084). L'achat passe par le store du téléphone, seule partie de l'appli qui utilise le réseau (D-253). Mobile seulement. Décisions : D-075, D-135, D-220, D-226, D-253, D-255, D-259, D-261, D-272, D-278, D-279, D-280, D-287, D-299.
 
 ### Entrées
 
@@ -190,7 +190,7 @@ Le Joueur (R-02) a joué 30 min sans payer : P-36 couvre la page en cours, et le
 
 | Étape | Page | Feature | Entités lues | Entités écrites |
 | --- | --- | --- | --- | --- |
-| 1. Le temps gratuit se compte | Toute page sauf P-27 | F-083 | E-19 | E-19 (temps de jeu gratuit passé, appli ouverte et au premier plan, D-075, D-253, D-261) |
+| 1. Le temps gratuit se compte | Toute page sauf P-27 | F-083 | E-19 | E-19 (temps de jeu gratuit passé, appli ouverte et au premier plan, fenêtres du système comprises, D-075, D-253, D-261, D-287) |
 | 2. 30 min atteintes, jeu pas débloqué | P-36 par-dessus la page en cours | F-083 | E-19 | — |
 | 3. « Débloquer pour 2,99 € » | P-36 → P-36.a | F-083 | E-19 | — |
 | 4. Le store confirme l'achat | P-36.a → la page en cours | F-083 | — | E-19 (débloqué : oui) |
@@ -200,7 +200,7 @@ Le Joueur (R-02) a joué 30 min sans payer : P-36 couvre la page en cours, et le
 
 Suite simple : 30 min de jeu gratuit (E-19) → P-36 couvre la page en cours, avec « Tes 30 minutes gratuites sont passées. », sans flèche retour ni croix (D-259) → « Débloquer pour 2,99 € » (F-083) → P-36.a, la fenêtre du store → achat confirmé → P-36 se ferme, la page en cours revient telle qu'elle était, et la ligne de P-20 disparaît. Ou « Restaurer l'achat » (F-084) → P-36.a → achat trouvé → la même fin. Les entités suivent les `operations` des features : F-083 et F-084 lisent et écrivent E-19.
 
-Le travail de fond de ce flow est le compte du temps gratuit. Appli ouverte et au premier plan, sur toute page sauf P-27, le téléphone ajoute le temps passé à E-19 ; appli en arrière-plan ou fermée, rien ne compte (D-075, D-253, D-261). Quand le compte atteint 30 min sans déblocage, P-36 couvre aussitôt la page en cours. Le second travail est la question au store, sans rien afficher, à chaque ouverture (D-280). Tant que P-36 est ouverte, même depuis P-20, le minuteur de couleur s'arrête (D-278), mais les bots continuent et le délai d'une invitation court (D-255, D-272). Aucune notification du système.
+Le travail de fond de ce flow est le compte du temps gratuit. Appli ouverte et au premier plan, sur toute page sauf P-27, fenêtres du système comprises (D-287), le téléphone ajoute le temps passé à E-19 ; appli en arrière-plan ou fermée, rien ne compte (D-075, D-253, D-261). Quand le compte atteint 30 min sans déblocage, P-36 couvre aussitôt la page en cours. Le second travail est la question au store, sans rien afficher, à chaque ouverture (D-280). Tant que P-36 est ouverte, même depuis P-20, le minuteur de couleur s'arrête (D-278), mais les bots continuent et le délai d'une invitation court (D-255, D-272). Aucune notification du système.
 
 ### Points de décision et erreurs
 
@@ -215,6 +215,7 @@ Le travail de fond de ce flow est le compte du temps gratuit. Appli ouverte et a
 | P-36 ouverte depuis P-20 | Le temps gratuit finit pendant qu'elle est ouverte | Elle ne se ferme pas : la croix disparaît et « Tes 30 minutes gratuites sont passées. » s'affiche ; sur Android, le geste retour quitte l'appli (D-279) |
 | P-27 | Le temps gratuit est déjà passé | P-27 n'est jamais couverte ; P-36 couvre P-03 dès « Commencer » (D-261, FL-18) |
 | Page en cours | Le joueur écrivait un post, un message ou un commentaire | P-36 la couvre sans rien effacer, et elle revient telle quelle au déblocage. Si l'appli est fermée entre-temps, ce qui n'était gardé qu'en mémoire, comme le brouillon d'un post, se perd (D-135) |
+| Fenêtre du système : appareil photo, photos, partage, déverrouillage | Les 30 min gratuites finissent pendant qu'elle est ouverte | Elle reste ouverte jusqu'à ce que le joueur la finisse, et ce qu'il y fait reste : la photo prise devient celle du post (D-296). À son retour, P-36 couvre déjà la page en cours ; après l'achat, elle revient avec ce qu'il a fait (D-299) |
 | Appli en arrière-plan ou fermée | Le temps passe | Le temps gratuit ne compte pas (D-075, D-253) |
 | P-36 couvre l'appli | Le minuteur de couleur | Arrêté, comme sur P-36 ouverte depuis P-20 : après l'achat, l'appli est aussi grise qu'à l'ouverture de P-36 (D-278) |
 | P-36 couvre l'appli | Les bots, et les invitations du joueur | Ils continuent ; tout est là au déblocage (D-255, D-272) |
@@ -290,7 +291,7 @@ Fin du flow : la story n'existe plus sur le téléphone : ni rond, ni cercle, ni
 
 ## FL-23 Les cycles du minuteur de couleur
 
-Le Joueur (R-02) joue : appli ouverte et au premier plan, le minuteur de couleur (E-14) compte le temps passé, et à la fin de chaque cycle toute l'appli perd 10 % de couleur (F-024), jusqu'au noir et blanc après 10 cycles. Sur P-17, il suit le minuteur (F-059), règle la durée du cycle (F-060) et retrouve les couleurs avec « Réinitialiser » (F-061) ; après 4 h sans jouer, elles reviennent d'elles-mêmes (D-288). Tout se passe sur le téléphone, sans réseau (D-220, D-230). Mobile seulement. Décisions : D-009, D-075, D-076, D-077, D-114, D-130, D-226, D-227, D-230, D-243, D-253, D-259, D-261, D-278, D-286, D-287, D-288.
+Le Joueur (R-02) joue : appli ouverte et au premier plan, le minuteur de couleur (E-14) compte le temps passé, et à la fin de chaque cycle toute l'appli perd 10 % de couleur (F-024), jusqu'au noir et blanc après 10 cycles. Sur P-17, il suit le minuteur (F-059), règle la durée du cycle (F-060) et retrouve les couleurs avec « Réinitialiser » (F-061) ; après 4 h sans jouer, elles reviennent d'elles-mêmes (D-288). Tout se passe sur le téléphone, sans réseau (D-220, D-230). Mobile seulement. Décisions : D-009, D-075, D-076, D-077, D-114, D-130, D-226, D-227, D-230, D-243, D-253, D-259, D-261, D-278, D-286, D-287, D-288, D-296.
 
 ### Entrées
 
@@ -326,7 +327,7 @@ Le travail de fond de ce flow est le compte du minuteur. Appli ouverte et au pre
 | P-17 | Flèche haut à 30 min, flèche bas à 1 min | Elle est grisée, rien ne change (F-060) |
 | P-17 | Le joueur change la durée en noir et blanc | La durée change ; le gris reste jusqu'à « Réinitialiser » ou 4 h sans jouer (D-288) |
 | P-17 | « Réinitialiser » | Tout de suite, sans confirmation ni message : cycle 1, 0 % de gris, couleurs partout ; la durée reste (F-061, D-077) |
-| Fenêtre du système : partage, photos, déverrouillage | Le temps passe | Il compte, comme sur les pages de l'appli (D-287) |
+| Fenêtre du système : partage, photos, appareil photo, déverrouillage | Le temps passe | Il compte, comme sur les pages de l'appli (D-287, D-296) |
 | Appli en arrière-plan ou fermée, écran verrouillé | Le temps passe | Rien ne compte ; au retour, le cycle reprend où il en était (D-075) |
 | Ouverture ou retour au premier plan | 4 h ou plus sans jouer | Couleurs partout, cycle 1, avant que la première page se montre, sans message ; la durée reste (D-288) |
 | Ouverture ou retour au premier plan | Moins de 4 h sans jouer | Le gris et le cycle sont ceux du départ (D-075) |

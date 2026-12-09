@@ -1,17 +1,17 @@
 # Design and docs: newest vs current
 
-Compared on 2026-12-09. Prompt 5 again on FL-20 « La vie des bots » and FL-22 « Fin d'une story », after FL-24: both flows now say what D-291 to D-294 change for them, and one owner choice settles who stays in « Vue par » when a close friend is unticked (D-297).
+Compared on 2026-12-09. Docs only: a new decision, D-299, says what happens when the 30 free minutes end while a phone window is open, and the flows FL-21 and FL-23 now name the phone windows where time keeps counting. The design was not imported this time (no `newest_claude_design/`), so it stays as it is.
 
 ## Docs
 
-### Registre canonique – Fake scrolling (`registry.md`, rev 1025 -> 1027)
-- D-297: a friend unticked from the close friends list while a « Amis proches » story is running no longer sees it (D-146), but if he had already seen it he stays in « Vue par » (P-37) and the count does not drop. Only a removed or blocked friend leaves the list (D-284).
-- F-036 `etats_ui`: the « Vue par » line adds « un ami décoché des amis proches y reste (D-297) ».
+### Registre canonique – Fake scrolling (`registry.md`, rev 1041 -> 1043)
+- **D-299** (new): when the 30 free minutes end while a phone window is open over the app (camera, D-296; photo picker, D-210; share sheet, F-019.c; unlock, D-176), the app does not close it; what the player does there is kept (the photo taken becomes the post's photo), and P-36 already covers the current page when they come back; after the purchase the page comes back as it was.
+- **F-083**: new `etats_ui` line for that case (D-299).
 
-### Conception système – Fake scrolling (`conception-systeme.md`, rev 515 -> 528)
-- FL-20: cites D-146, D-291, D-292, D-293. The player's post or story exists from the tap on « Partager », even before its art is ready, so the bots' reactions start then (D-291). New decision points: tagged friends react like the other friends and get no notification (D-293); a post whose art is not ready or failed still gets its reactions, and the feed draws it with P-03.a, P-03.b. The « Amis proches » audience cannot be chosen with an empty list (D-292), but the list can empty after publication, and the post follows the list of the moment (D-146). Step 9: a bot's tag notification exists only when a bot tags the player (D-293).
-- FL-22: cites D-146, D-291 to D-294, D-297. The player's story goes P-13 → P-13.c → P-08.b; step 1 reads E-04 (the art, if ready: publishing does not wait, D-291), the 24 h count from the tap, the text is 500 characters at most (D-294), « Amis proches » is greyed while the list is empty (D-292). P-10.b now covers the player's own story whose art failed at publication. New decision point on P-28: changing the close friends list during a « Amis proches » story (D-146, D-292, D-297). The notification row adds that a friend tagged in the player's story gets none (D-293).
+### Conception système – Fake scrolling (`conception-systeme.md`, rev 533 -> 539)
+- **FL-21**: free time counts in phone windows too (step 1 and the background-work paragraph, D-287); a new decision row for the free time ending during a phone window (D-299); D-287 and D-299 added to its decisions.
+- **FL-23**: the phone-window row now names the camera (D-296); D-296 added to its decisions.
 
-## Not imported
+## Unchanged
 
-The design canvas was not imported this round: only the docs changed on claude.ai. « Fake scrolling — inventaire des écrans » is unchanged (rev 238).
+Fake scrolling — inventaire des écrans (rev 247).
