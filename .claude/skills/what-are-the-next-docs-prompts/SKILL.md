@@ -42,7 +42,7 @@ An edit that keeps every link intact (an NFR tightened, a token's value, a colum
    - A row with no prompt is step 6 or 7, written by hand: the item says what to update and where.
    - Read the changed lines (`git diff <commit> -- docs claude_docs`) to say what changed in everyday words.
 4. These items go under `## Changes to follow`, after the old file's items still there. A new item for a prompt that already has one merges into it. Number them all.
-5. Its "For the build" table: the code names, feature specs and tasks a change reaches. They are never items here: the code is step 9 and on. Add each row under `## For the build`, after the old file's lines still there, as `- <changed ID> → <reaches>: <name> (<path>)`. `tackle-next-build-task` turns them into tasks.
+5. Its "For the build" table: the code names, feature specs and tasks a change reaches, and each sizing entry that changed (named by its node), which `infra/` applies. They are never items here: the code is step 9 and on. Add each row under `## For the build`, after the old file's lines still there, as `- <changed ID> → <reaches>: <name> (<path>)`. `tackle-next-build-task` turns them into tasks.
 6. The second line gets the short HEAD.
 
 ## 3. Run the doc tests

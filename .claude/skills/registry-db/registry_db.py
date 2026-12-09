@@ -1547,6 +1547,23 @@ def id_contents(con):
     return out
 
 
+# A sizing entry has no ID of its own: it is compared by its node, field by field, under the infrastructure's names.
+SIZING_FIELDS = ["instances", "mise_a_l_echelle", "zones", "derriere", "primaires", "replicas", "bascule", "bascule_en",
+                 "sauvegarde.frequence", "sauvegarde.retention", "raison"]
+
+
+def sizing_contents(con):
+    """What each node's sizing entry says, to compare two versions: {node: (path, {field: value})}."""
+    out = {}
+    for row in con.execute("SELECT node, instances, scaling, zones, behind, primaries, replicas, failover, failover_time,"
+                           " backup_frequency, backup_retention, reason, path FROM infra_sizing"):
+        out.setdefault(row[0], (row[-1], dict(zip(SIZING_FIELDS, row[1:-1]))))
+    for node, target in con.execute("SELECT source, target FROM refs WHERE rel = 'sizing_read_replica' ORDER BY target"):
+        if node in out:
+            out[node][1].setdefault("lecture_replica", []).append(target)
+    return out
+
+
 def cmd_changes(args):
     """What changed in the docs since a git revision, and what each change reaches in the next layers: the
     prompts to run again, and the code to follow."""
@@ -1559,8 +1576,22 @@ def cmd_changes(args):
             return 2
         prev = sqlite3.connect(prev_path)
         before = id_contents(prev)
+        sizing_before = sizing_contents(prev)
         prev.close()
     after = id_contents(con)
+    sizing_after = sizing_contents(con)
+    # A sizing entry changed, added or removed: infra/ reads it, so the build applies it to the environments.
+    sizing = {}
+    for node in set(sizing_before) | set(sizing_after):
+        b = sizing_before.get(node, (None, {}))[1]
+        h = sizing_after.get(node, (None, {}))[1]
+        keys = sorted(k for k in set(b) | set(h) if b.get(k) != h.get(k))
+        if node not in sizing_before:
+            sizing[node] = "added"
+        elif node not in sizing_after:
+            sizing[node] = "removed"
+        elif keys:
+            sizing[node] = ", ".join(keys)
     changed = {}
     for id_ in set(before) & set(after):
         b, h = before[id_][2], after[id_][2]
@@ -1611,6 +1642,9 @@ def cmd_changes(args):
                 reach.append({"step": 8, "prompt": "16", "changed": id_, "reaches": "(new)", "kind": "nfr",
                               "through": "an app-wide requirement the infrastructure may be sized from", "via": "",
                               "also_changed": ""})
+    for node in sorted(sizing, key=id_key):
+        path = (sizing_after.get(node) or sizing_before[node])[0]
+        build.append({"changed": node, "reaches": node, "name": f"sizing entry ({sizing[node]})", "path": path})
     reach.sort(key=lambda r: (r["step"], int(r["prompt"]) if r["prompt"].isdigit() else 99, id_key(r["changed"]), id_key(r["reaches"])))
 
     def label(id_, d):
@@ -1618,13 +1652,15 @@ def cmd_changes(args):
     print(f"# Changes since {args.rev}\n\nThe docs at {args.rev} compared with the docs as they are now, committed or not.\n")
     print(f"## Changed IDs ({len(changed)})\n" + "\n".join(f"- `{i}` ({after[i][0]}): {', '.join(changed[i])}"
                                                       for i in sorted(changed, key=id_key)) + "\n")
+    print(f"## Changed sizing entries ({len(sizing)})\n\nA sizing entry has no ID: it is named by its node.\n"
+          + "\n".join(f"- `{n}` (sizing entry): {sizing[n]}" for n in sorted(sizing, key=id_key)) + "\n")
     print(f"## Added IDs ({len(added)})\n" + "\n".join(label(i, after) for i in added) + "\n")
     print(f"## Removed IDs ({len(removed)})\n" + "\n".join(label(i, before) for i in removed) + "\n")
     print(f"## Prompts to run again ({len(reach)})\n\nEach row: a changed ID, and an item of a later layer it reaches"
           " (`via` the item of its own layer it went through). `also_changed`: that item changed too.\n")
     print(md_table(reach, ["step", "prompt", "changed", "reaches", "kind", "through", "via", "also_changed"]) if reach else "None.\n")
     print(f"## For the build ({len(build)})\n\nThe code names that carry a changed ID or an item of its own layer it"
-          " reaches, and the feature specs and tasks it reaches.\n")
+          " reaches, the feature specs and tasks it reaches, and the sizing entries that changed, which infra/ reads.\n")
     print(md_table(build, ["changed", "reaches", "name", "path"]) if build else "None.\n")
     return 0
 
