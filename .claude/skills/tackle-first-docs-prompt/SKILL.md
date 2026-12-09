@@ -17,13 +17,15 @@ The session that runs this skill is the **manager**, and never does an item itse
 
 - The file is missing, or has no item left: rebuild it. To rebuild, follow `.claude/skills/what-are-the-next-docs-prompts/SKILL.md`, then read the new list.
 - It says "The docs are clean": go to step 5.
+- First time in this run: for each item with a `Blocked:` line, ask the owner whether what it waits for is done. If so, delete the line.
+- Every item left has a `Blocked:` line: go to step 5.
 - Otherwise go to step 2. Do not read the docs: the helper checks whether the list is outdated.
 
 ### 2. Send a helper
 
 Spawn one general-purpose subagent with this prompt, then wait for its reply and do nothing else meanwhile:
 
-> In `<absolute repo path>`, read `.claude/skills/tackle-first-docs-prompt/SKILL.md` and do its part "The helper" for the first item of the list, exactly. You cannot talk to the owner: every question goes in your reply, as that part says.
+> In `<absolute repo path>`, read `.claude/skills/tackle-first-docs-prompt/SKILL.md` and do its part "The helper" for the first item of the list without a `Blocked:` line, exactly. You cannot talk to the owner: every question goes in your reply, as that part says.
 
 One helper at a time, never two.
 
@@ -34,7 +36,7 @@ Each helper reply ends with one block (see "The helper's replies"). Pass what it
 - `QUESTIONS`: write its text to the owner as it is, then call AskUserQuestion with its JSON as `questions`, as it is. Send the tool's result, as it came back, to the same helper with SendMessage (load SendMessage with ToolSearch if it is deferred), and wait for its next reply.
 - `DONE`: write its report to the owner as it is, then go to step 4.
 - `OUTDATED`: rebuild the list as step 1 says, then go back to step 1. That helper does not count toward the 5.
-- `BLOCKED`: write its text to the owner as it is, then go to step 5: only the owner can unblock it.
+- `BLOCKED`: write its text to the owner as it is, then go back to step 1. That helper does not count toward the 5.
 
 If the owner asks to stop, send that to the helper as it is: it finishes with what is settled, records the rest as open, and replies `DONE`. Then go to step 5.
 
@@ -60,15 +62,15 @@ Rebuilding reruns every doc test, which is slow, and is the manager's job. The l
 
 - The file is missing, or has no item left.
 - `bash .claude/skills/what-are-the-next-docs-prompts/docs_fingerprint.sh` prints something other than the fingerprint in the header, or the header has none. The fingerprint covers `docs/`, `design/`, `claude_docs/`, `claude_design/` and `workflow_docs/`, committed or not. To see what changed, run `git diff --stat <header commit> -- <those paths>` and `git status --short -- <those paths>`.
-- The first item is already done: its result is already in the docs.
-- The first item cites an ID or a file that no longer exists.
+- Your item (step 2) is already done: its result is already in the docs.
+- Your item cites an ID or a file that no longer exists.
 - The manager's message says the docs or the design changed outside the repo, for example a Claude Doc or a design edited since the last import.
 
 If it is outdated, change nothing and reply `OUTDATED`. If the list says "The docs are clean", reply `DONE` with that line.
 
 ### 2. Take the first item
 
-Take the first item of "Fix first", or of "Next prompts". Open your first reply with one line for the owner: what it is and why it comes first.
+Take the first item without a `Blocked:` line, in "Fix first", then in "Next prompts". Open your first reply with one line for the owner: what it is and why it comes first.
 
 ### 3. Do it with the owner
 
@@ -96,7 +98,7 @@ Whatever the item, first read the open questions it can settle: those the item l
 
 **A step with no prompt** (1, 6, 7, and step 8's threat model): the same loop: propose, ask, write, confirm. Write docs only: the code is step 9.
 
-If something only the owner can do stops you (a secret, a permission, a change outside the repo), reply `BLOCKED`.
+If something only the owner can do stops you (a secret, a permission, a change outside the repo), add under the item in the list a line `Blocked: <what>, <who>. Done so far: <what>.`, then reply `BLOCKED`.
 
 ### 4. Strike it off
 
