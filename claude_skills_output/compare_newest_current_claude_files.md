@@ -1,16 +1,18 @@
 # Design and docs: newest vs current
 
-Compared on 2026-12-09. The « Vue par » panel (P-37) now has a loading and an error state, like the other friend lists (D-290). Only the docs were imported: the design canvas on claude.ai holds exactly the 49 files of `claude_design/fake-scrolling-app/.claude-ai.json`, so `claude_design/` stays as it is.
+Compared on 2026-12-09. Prompt 8 on findings #69, #70 and #71: watching a story can now delete it and its notifications (F-036), the player rewatching their own story is written down (FL-22, D-284), and a blocked account's posts are left out of the post search (F-052, F-078, D-276).
 
 ## Docs
 
-### Registre canonique – Fake scrolling (`registry.md`, rev 1008 -> 1010)
-- **D-290** (new): the « Vue par » list of P-37 (F-036) follows D-043 and D-067, like the friend lists of P-24 and P-28: a centred ring in the list while the friends' photos are drawn (D-224), then a message in place with « Réessayer » if it fails (D-239). No new artboard.
-- **F-036**: `etats_ui` gains « liste « Vue par » (P-37) en chargement : anneau centré dans la liste ; en échec : message sur place avec « Réessayer » (D-290) ».
+### Registre canonique – Fake scrolling (`registry.md`, rev 1010 -> 1015)
+- F-036 « Voir une story »: `entites` adds E-08 and `operations` adds « suppression »: when a story ends, its images, text, « vue par » and the notifications that lead to it are erased (#69).
+- E-08 « Notification »: `utilisee_par` adds F-036, the other side of the same link.
+- F-052 « Rechercher des posts »: the description ends « ; jamais ceux d'un compte bloqué (D-276) » (#71).
+- F-078 « Bloquer un compte »: the description adds « ses posts et ses stories n'apparaissent plus chez la personne (D-276) »; its open question on the post search is removed, D-276 answered it (#71).
 
-### Fake scrolling — inventaire des écrans (`inventaire-des-ecrans.md`, rev 237 -> 238)
-- **P-37**, row « Voir qui a vu sa story »: visible states gain « chargement de la liste : anneau centré ; erreur : message sur place avec « Réessayer » (D-290, non dessinés) ».
+### Conception système – Fake scrolling (`conception-systeme.md`, rev 509 -> 513)
+- FL-22 « Fin d'une story »: D-284 joins the decision list; step 3 now writes « E-12 (revue par le joueur, à la fermeture de P-10, D-284 ; il ne compte pas dans « vue par », D-282) » instead of « — (D-282) » (#70, and #74's D-284 part); the prose says « F-051 lit et écrit, F-036 lit, écrit et supprime » (#69); « Manques du registre » adds that E-12 has no field yet for « revue par le joueur » (D-284), for step 6.
 
 ## Unchanged
 
-Design canvas « Fake scrolling — app » (not re-imported: identical to the last exchange); Conception système – Fake scrolling (rev 509).
+Design canvas « Fake scrolling — app » (every `project/` file has the same hash; only the claude.ai viewer runtime `dc-runtime.js` is newer); « Fake scrolling — inventaire des écrans » (rev 238).
