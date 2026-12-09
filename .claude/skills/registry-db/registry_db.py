@@ -1468,6 +1468,124 @@ def cmd_diff(args):
     return 0
 
 
+# The prompt (describe.md) that writes each kind of ID, and its step: what to run again when something it
+# depends on changed. An empty prompt is a step written by hand (6, 7); "build" is the feature spec, the backlog
+# or the code, which tackle-next-build-task follows. Notes (Q, W) follow nothing.
+PROMPT_OF = {
+    "role": ("4", 3), "page": ("4", 3), "page_state": ("4", 3), "feature": ("4", 3), "variant": ("4", 3),
+    "entity": ("4", 3), "decision": ("4", 3),
+    "token": ("15", 2), "primitive": ("15", 2),
+    "flow": ("5", 5),
+    "state_model": ("", 6),
+    "table": ("11", 8), "node": ("12", 8), "data_flow": ("12", 8), "component": ("13", 8),
+    "infra_resource": ("16", 8),
+    "task": ("build", 10),
+}
+
+
+def prompt_of(id_, rel=None):
+    """The prompt that writes `id_`, reached through `rel`; None for what follows nothing."""
+    if rel and rel.startswith("sizing_"):
+        return ("16", 8)                       # a node's sizing entry is the infrastructure's
+    kind = kind_of(id_)
+    if kind in ("rule", "criterion", "nfr"):
+        return ("", 7) if "-X-" in id_ else ("build", 10)
+    return PROMPT_OF.get(kind)
+
+
+def id_contents(con):
+    """What each canonical ID says, to compare two versions: its definition, and a table's columns too."""
+    out = {}
+    for id_, kind, name, data in con.execute("SELECT id, kind, name, data FROM defs WHERE scope = 'canonical'"):
+        out.setdefault(id_, (kind, name, json.loads(data) if data else {}))
+    for row in con.execute("SELECT table_id, name, type, key, reference, required, reason FROM table_columns"):
+        if row[0] in out:
+            out[row[0]][2].setdefault("colonnes", []).append(list(row[1:]))
+    return out
+
+
+def cmd_changes(args):
+    """What changed in the docs since a git revision, and what each change reaches in the next layers: the
+    prompts to run again, and the code to follow."""
+    con = open_db(args)
+    with tempfile.TemporaryDirectory() as tmp:
+        try:
+            prev_path = build_previous(args.root, args.docs, args.rev, tmp)
+        except (ValueError, subprocess.CalledProcessError) as e:
+            print(f"changes {args.rev}: {e}", file=sys.stderr)
+            return 2
+        prev = sqlite3.connect(prev_path)
+        before = id_contents(prev)
+        prev.close()
+    after = id_contents(con)
+    changed = {}
+    for id_ in set(before) & set(after):
+        b, h = before[id_][2], after[id_][2]
+        keys = sorted(k for k in set(b) | set(h) if b.get(k) != h.get(k))
+        if keys:
+            changed[id_] = keys
+    added = sorted(set(after) - set(before), key=id_key)
+    removed = sorted(set(before) - set(after), key=id_key)
+    moved = set(changed) | set(added)
+
+    reach, build = [], []
+    def code_names(src, id_):
+        for k in con.execute("SELECT kind, written, path FROM code WHERE id IS NOT NULL AND idnum(id) = idnum(?)", (id_,)):
+            build.append({"changed": src, "reaches": id_, "name": f"{k['kind']} {k['written']}", "path": k["path"]})
+    for src in sorted(changed, key=id_key):
+        own = prompt_of(src)
+        # Walk the links on through the changed ID's own layer (a token to the primitives that use it), and stop
+        # at the first item of another layer: that layer's prompt runs again for it.
+        seen, frontier = {src}, [src]
+        code_names(src, src)
+        while frontier:
+            nxt = []
+            for s in frontier:
+                for t, rel in con.execute("SELECT DISTINCT target, rel FROM links WHERE source = ? ORDER BY target", (s,)):
+                    if t in seen:
+                        continue
+                    seen.add(t)
+                    p = prompt_of(t, rel)
+                    if p is None:
+                        continue
+                    if p == own:
+                        nxt.append(t)
+                        code_names(src, t)
+                        continue
+                    # Its code follows once its own prompt changes it: a later run lists it then.
+                    row = {"step": p[1], "prompt": p[0], "changed": src, "reaches": t, "kind": kind_of(t), "through": rel,
+                           "via": "" if s == src else s, "also_changed": "yes" if t in moved else ""}
+                    if p[0] == "build":
+                        r = con.execute("SELECT path FROM ids WHERE scope = 'canonical' AND id = ?", (t,)).fetchone()
+                        build.append({"changed": src, "reaches": t, "name": kind_of(t), "path": r[0] if r else ""})
+                    else:
+                        reach.append(row)
+            frontier = nxt
+    # A new app-wide requirement reaches nothing yet: the infrastructure is sized from it once it exists.
+    if con.execute("SELECT 1 FROM sources WHERE content = 'infrastructure'").fetchone():
+        for id_ in added:
+            if kind_of(id_) == "nfr" and "-X-" in id_:
+                reach.append({"step": 8, "prompt": "16", "changed": id_, "reaches": "(new)", "kind": "nfr",
+                              "through": "an app-wide requirement the infrastructure may be sized from", "via": "",
+                              "also_changed": ""})
+    reach.sort(key=lambda r: (r["step"], int(r["prompt"]) if r["prompt"].isdigit() else 99, id_key(r["changed"]), id_key(r["reaches"])))
+
+    def label(id_, d):
+        return f"- `{id_}` ({d[id_][0]}): {d[id_][1] or ''}"
+    print(f"# Changes since {args.rev}\n\nThe docs at {args.rev} compared with the docs as they are now, committed or not.\n")
+    print(f"## Changed IDs ({len(changed)})\n" + "\n".join(f"- `{i}` ({after[i][0]}): {', '.join(changed[i])}"
+                                                      for i in sorted(changed, key=id_key)) + "\n")
+    print(f"## Added IDs ({len(added)})\n" + "\n".join(label(i, after) for i in added) + "\n")
+    print(f"## Removed IDs ({len(removed)})\n" + "\n".join(label(i, before) for i in removed) + "\n")
+    print(f"## Prompts to run again ({len(reach)})\n\nEach row: a changed ID, and an item of a later layer it reaches"
+          " (`via` the item of its own layer it went through). `also_changed`: that item changed too.\n")
+    print(md_table(reach, ["step", "prompt", "changed", "reaches", "kind", "through", "via", "also_changed"]) if reach else "None.\n")
+    print(f"## For the build ({len(build)})\n\nThe code names that carry a changed ID or an item of its own layer it"
+          " reaches, and the feature specs and tasks it reaches.\n")
+    print(md_table(build, ["changed", "reaches", "name", "path"]) if build else "None.\n")
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--root", type=Path, default=None, help="the app repo (default: the git repo around the current folder)")
@@ -1492,10 +1610,12 @@ def main():
     d = sub.add_parser("diff")
     d.add_argument("base")
     d.add_argument("head")
+    ch = sub.add_parser("changes")
+    ch.add_argument("rev", help="git revision of the docs to compare with, e.g. the commit of the last docs list")
     args = ap.parse_args()
     args.root = (args.root or repo_root()).resolve()
     cmds = {"build": cmd_build, "check": cmd_check, "impact": cmd_impact, "where": cmd_where,
-            "query": cmd_query, "schema": cmd_schema, "diff": cmd_diff}
+            "query": cmd_query, "schema": cmd_schema, "diff": cmd_diff, "changes": cmd_changes}
     return cmds[args.cmd](args)
 
 
