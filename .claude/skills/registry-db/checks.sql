@@ -858,3 +858,24 @@ FROM defs d
 WHERE d.scope = 'canonical' AND d.expected_kind IN ('rule', 'criterion', 'nfr') AND d.id LIKE '%-X-%'
   AND NOT EXISTS (SELECT 1 FROM code k WHERE k.kind = 'test_name' AND idnum(k.id) = idnum(d.id))
 ORDER BY d.id COLLATE idnum;
+
+-- check: CODE-10
+-- title: Every contract file of a data flow between an app and the server has a boundary test named after the flow (it("DF-07: refuses a malformed request")), and every test named after a data flow names one that has a contract file
+-- how: Query
+-- severity: Major
+-- needs: code, data_flows
+-- The boundary test sends the server malformed requests generated from the contract's schema (the method's Verification part, "Other checks before release").
+WITH app_server AS (SELECT d.id FROM data_flows d
+                    JOIN nodes a ON a.id = d.source AND a.type = 'infra'
+                    JOIN nodes b ON b.id = d.target AND b.type = 'infra')
+SELECT k.id AS data_flow, 'its contract file has no boundary test named after the flow' AS problem, k.path, NULL AS line
+FROM code k
+WHERE k.kind = 'contract_file'
+  AND EXISTS (SELECT 1 FROM app_server s WHERE idnum(s.id) = idnum(k.id))
+  AND NOT EXISTS (SELECT 1 FROM code t WHERE t.kind = 'boundary_test' AND idnum(t.id) = idnum(k.id))
+UNION ALL
+SELECT t.id, 'the test names a data flow with no contract file in src/shared/', t.path, t.line
+FROM code t
+WHERE t.kind = 'boundary_test'
+  AND NOT EXISTS (SELECT 1 FROM code k WHERE k.kind = 'contract_file' AND idnum(k.id) = idnum(t.id))
+ORDER BY 1, 3;

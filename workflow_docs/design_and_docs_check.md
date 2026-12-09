@@ -1,6 +1,6 @@
 # Building apps with Claude: top to bottom check instruction
 
-Snapshot of the Claude Doc ["Building apps with Claude: top to bottom check instruction"](https://claude.ai/artifact/EstadEuPyWMhdta7gNjwiG), taken on 2026-11-26 (revision 58).
+Snapshot of the Claude Doc ["Building apps with Claude: top to bottom check instruction"](https://claude.ai/artifact/EstadEuPyWMhdta7gNjwiG), taken on 2026-12-09 (revision 61).
 For now the Claude Doc is the source of truth of this check and this file is a copy of it. An app's design is different: its source of truth is the app repo's `claude_design/`, not claude.ai.
 
 These are instructions for an agent. They tell it how to check, layer by layer from the screens of the repo's design down to the feature specs, that every document and every piece of data in a project built with the method is complete, consistent and traceable. It runs in two passes: top to bottom proves that everything in the design made it into the documents, and bottom to top proves that everything in the documents comes from the design or from a decision. Together they make the documents match the design exactly. The check stops before the code: a separate agent checks that the code matches these documents.
@@ -186,6 +186,7 @@ Only when the app has more than one version (web and mobile, desktop and mobile,
 | L9-07 | Every threat-model finding has an NFR or a decision | Read | Major |
 | L9-08 | The drawn graph matches the YAML: no node or edge exists only in the picture | Read | Minor |
 | L9-09 | The stack, the API split, what runs on the server and what on the client, and the tool behind the app command are each a decision (`D`) with its reason | Read | Major |
+| L9-10 | The threat model names, for every entity, who owns its records (a user, a team, the app) and which roles other than the owner may read or change them; an ownership the registry does not settle is an open question | Read | Major |
 
 ### L10 · Page contracts (prompts 13 and 14)
 
@@ -219,6 +220,7 @@ Only features at step 10 or beyond have a spec; a missing spec for a later featu
 | L11-07 | Event names follow `F-NNN.<event>` | Read | Minor |
 | L11-08 | The spec contradicts neither the registry, the page contracts nor a decision | Read | Blocking |
 | L11-09 | The spec links to facts that live elsewhere (column types, status) instead of copying them | Read | Minor |
+| L11-10 | Every ownership the threat model names for an entity the feature reads or writes is a rule (`BR`) in the spec | Read | Major |
 
 ### L12 · Planning and agent documents
 
@@ -453,6 +455,7 @@ This check ends where the code starts. Another agent checks that the code matche
 | One route per page that holds such a feature | Registry | A route named after the page exists in the navigation shell, e.g. `P-03-cart` |
 | A test identifier for every component of such a feature | Page contracts | The component's ID is a test identifier in its feature's UI folder, e.g. `data-testid="C-D04-03"` |
 | A contract file for every data flow between an app and the server that such a feature triggers | Data flows | A file named after the flow exists under `src/shared/`, e.g. `DF-07-coupon-request.ts` |
+| A boundary test for every such contract file | Data flows | A test named after the data flow exists, e.g. `it("DF-07: refuses a malformed request")` |
 | A job folder for every background flow that is built | Flows, data flows | A folder named after the flow exists under `src/server/jobs/` or `src/platform/`, e.g. `FL-09-expire-coupons/` |
 | A test for every rule (`BR`) and every criterion (`AC`) | Feature specs, cross-cutting page | Tests named after those IDs exist |
 | A test, a benchmark or a load scenario for every requirement (`NFR`) | Feature specs, cross-cutting page | One named after the requirement exists, e.g. `NFR-X-3: …` |

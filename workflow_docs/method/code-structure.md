@@ -15,10 +15,10 @@ flowchart TB
     FEAT --> PRIM["primitives/"]
   end
   CLIENT -->|browser APIs, IPC, native bridge| PLAT["platform/ (per-OS code)"]
-  CLIENT -->|network calls| SRV["server/ (features/, core/, jobs/)"]
-  UI -. types only .-> SHARED["shared/ (types, API contracts)"]
-  PLAT -. types only .-> SHARED
-  SRV -. types only .-> SHARED
+  CLIENT -->|network calls only, checked against shared/| SRV["server/ (features/, core/, jobs/)"]
+  UI -. types and schemas .-> SHARED["shared/ (types, API contract schemas)"]
+  PLAT -. types and schemas .-> SHARED
+  SRV -. types and schemas .-> SHARED
 ```
 
 | Folder | What it holds | May import |
