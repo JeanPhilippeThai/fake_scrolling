@@ -1,6 +1,6 @@
 ---
 name: tackle-next-build-task
-description: Take the next item of steps 9 and 10 of the method (a code conformity finding to fix, a walking-skeleton task, or the next feature through the feature loop: spec, tests by a test-writer subagent, code by a builder subagent, proof on the real app, an off-script try by a user subagent, an attack on the server by an attacker subagent, review, each correction turned into a check, pull request) and carry it out with the owner until it is merged; run it again for the next one. Use when the user asks to build the app, to do the next build or code task, to start or continue the walking skeleton or the feature loop, or to take the docs into the code.
+description: Take the next item of the method's steps 9 and 10 (a code conformity finding, a walking-skeleton task, or the next feature through the feature loop) and carry it out with the owner until it is merged. Use when the user asks to build the app, do the next build task, or continue the walking skeleton or the feature loop.
 ---
 
 # Tackle the next build task

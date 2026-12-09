@@ -1,6 +1,6 @@
 ---
 name: tackle-first-docs-prompt
-description: Carry out the items of claude_skills_output/what_are_the_next_docs_prompts_output.md (method prompts to run, or blocking findings to fix) one after another, up to 5 per run, each by a fresh helper subagent; the session passes the helper's questions to the owner and the owner's answers back word for word, rebuilds the list with what-are-the-next-docs-prompts only when it looks outdated, and has each item struck off when done; then it asks the owner to clear the context and run it again. Use when the user asks to tackle, run or do the next docs prompt, or to move the docs forward.
+description: Carry out the items of claude_skills_output/what_are_the_next_docs_prompts_output.md (method prompts to run, or findings to fix), up to 5 per run, each by a fresh helper subagent that works with the owner. Use when the user asks to tackle, run or do the next docs prompt, or to move the docs forward.
 ---
 
 # Tackle the first docs prompts

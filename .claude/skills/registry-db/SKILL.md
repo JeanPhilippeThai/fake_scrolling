@@ -1,6 +1,6 @@
 ---
 name: registry-db
-description: Build and query this app's registry database (.registry/registry.db), an index of every ID in the docs (pages, features, variants, entities, roles, decisions, flows, tables, nodes, data flows, components) and every link between them, and of the names in the code that carry an ID, then run the method's automated checks on it. Use before reading the docs to find where an ID is defined and what cites it, to list the impact of a change, to compare two versions of the docs, or to check the links; the doc tests, test-code-conformity and the other docs skills call it.
+description: Build and query this app's registry database (.registry/registry.db), an index of every ID in the docs and the code and the links between them, and run the method's automated checks on it. Use to find where an ID is defined and what cites it, list a change's impact, compare two versions of the docs, or check the links.
 ---
 
 # Registry database

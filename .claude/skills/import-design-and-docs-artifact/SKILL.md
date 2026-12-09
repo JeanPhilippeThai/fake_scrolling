@@ -1,6 +1,6 @@
 ---
 name: import-design-and-docs-artifact
-description: Import an app's claude.ai artifacts into the current repo - its Design canvases into ./newest_claude_design as a local site you open and click through, and its Claude Docs and other pages into ./newest_claude_docs as Markdown or YAML for LLMs. Use when the user asks to import, pull, download or refresh an app's design or docs artifacts.
+description: Import an app's claude.ai artifacts - its Design canvases into ./newest_claude_design as a local site, its Claude Docs and other pages into ./newest_claude_docs as Markdown or YAML. Use when the user asks to import, pull, download or refresh an app's design or docs artifacts.
 ---
 
 # Import an app's design and docs

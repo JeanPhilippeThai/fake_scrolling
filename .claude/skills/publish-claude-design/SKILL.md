@@ -1,6 +1,6 @@
 ---
 name: publish-claude-design
-description: Publish the repo's design (./claude_design) back to its Claude Design canvases on claude.ai, so that the next round of drawing starts from the checked version - step 5 of the method's design cycle. Refuses when claude.ai changed since the last import. Use when the user asks to publish, push or send the design back to claude.ai, and after Claude has drawn screens in the repo.
+description: Publish the repo's design (./claude_design) back to its Claude Design canvases on claude.ai; refuses when claude.ai changed since the last import. Use when the user asks to publish, push or send the design back to claude.ai, and after Claude has drawn screens in the repo.
 ---
 
 # Publish the repo's design to claude.ai
