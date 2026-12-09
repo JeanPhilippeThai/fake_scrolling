@@ -1,19 +1,16 @@
 # Design and docs: newest vs current
 
-Compared on 2026-12-09. Prompt 5 on FL-24 « Publier un post »: the new flow is written, and six owner choices settle the open questions of the post creation (D-291 to D-296). Four features now wait for a redraw: the album list (F-045), the camera access refused state (F-046), and the greyed « Amis proches » line (F-050, F-072).
+Compared on 2026-12-09. Prompt 5 again on FL-20 « La vie des bots » and FL-22 « Fin d'une story », after FL-24: both flows now say what D-291 to D-294 change for them, and one owner choice settles who stays in « Vue par » when a close friend is unticked (D-297).
 
 ## Docs
 
-### Registre canonique – Fake scrolling (`registry.md`, rev 1015 -> 1025)
-- D-291: publishing never waits nor fails; the fade on P-13.c waits for the art, and when drawing fails there is no fade, the feed or P-10 draws it later. F-051 `etats_ui` says so.
-- D-292: « Amis proches » is greyed on P-26 while the close friends list is empty, and the audience goes back to « Amis » when the list is emptied on P-28. F-050 and F-072 get it in `etats_ui`, carry `design_a_mettre_a_jour: true`, and F-072's open question is closed.
-- D-293: the tag panel P-24 lists all the player's friends and only them; a tagged bot gets no notification and reacts like any other friend. F-048's description says so and its two open questions are closed.
-- D-294: a caption is 500 characters at most, input stops, no counter. F-047 `etats_ui` adds it; its open question is closed.
-- D-295: « Récents » opens the list of the phone's albums. F-045 gets a description and states, `design_a_mettre_a_jour: true`; its open question is closed.
-- D-296: the camera button opens the phone's own camera; refused access shows « Accès à l'appareil photo refusé » with a button to the phone's settings. F-046 adds that state, carries `design_a_mettre_a_jour: true`; its two open questions are closed.
+### Registre canonique – Fake scrolling (`registry.md`, rev 1025 -> 1027)
+- D-297: a friend unticked from the close friends list while a « Amis proches » story is running no longer sees it (D-146), but if he had already seen it he stays in « Vue par » (P-37) and the count does not drop. Only a removed or blocked friend leaves the list (D-284).
+- F-036 `etats_ui`: the « Vue par » line adds « un ami décoché des amis proches y reste (D-297) ».
 
-### Conception système – Fake scrolling (`conception-systeme.md`, rev 513 -> 515)
-- New section FL-24 « Publier un post »: entries (the + button, « Ta story »), 12 steps from P-12 to P-03.d or P-08.b, 26 decision points, and 5 registry gaps (the draft lives in no entity, E-01's post count, E-03's publication moment, the three things to draw, the settled questions).
+### Conception système – Fake scrolling (`conception-systeme.md`, rev 515 -> 528)
+- FL-20: cites D-146, D-291, D-292, D-293. The player's post or story exists from the tap on « Partager », even before its art is ready, so the bots' reactions start then (D-291). New decision points: tagged friends react like the other friends and get no notification (D-293); a post whose art is not ready or failed still gets its reactions, and the feed draws it with P-03.a, P-03.b. The « Amis proches » audience cannot be chosen with an empty list (D-292), but the list can empty after publication, and the post follows the list of the moment (D-146). Step 9: a bot's tag notification exists only when a bot tags the player (D-293).
+- FL-22: cites D-146, D-291 to D-294, D-297. The player's story goes P-13 → P-13.c → P-08.b; step 1 reads E-04 (the art, if ready: publishing does not wait, D-291), the 24 h count from the tap, the text is 500 characters at most (D-294), « Amis proches » is greyed while the list is empty (D-292). P-10.b now covers the player's own story whose art failed at publication. New decision point on P-28: changing the close friends list during a « Amis proches » story (D-146, D-292, D-297). The notification row adds that a friend tagged in the player's story gets none (D-293).
 
 ## Not imported
 

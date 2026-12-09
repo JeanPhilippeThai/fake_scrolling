@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 515, exported 2026-12-09 -->
+<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 528, exported 2026-12-09 -->
 # Conception système – Fake scrolling
 
 Nov 24, 2026 · @Jp
@@ -109,12 +109,12 @@ Fin du flow : le bot est l'ami du joueur (E-09 « ami ») : « Ami » sur P-11, 
 
 ## FL-20 La vie des bots
 
-Les comptes fictifs font vivre le réseau du Joueur (R-02) sans qu'il demande rien : le fil se remplit, les amis répondent, likent, commentent, invitent, écrivent et publient des posts et des stories. Tout se passe sur le téléphone, sans réseau (D-220), à l'heure réelle, même appli fermée (D-272). Mobile seulement. Décisions : D-061, D-071, D-073, D-078, D-079, D-080, D-085, D-088, D-106, D-186, D-190, D-221, D-222, D-223, D-224, D-226, D-234, D-238, D-247, D-248, D-253, D-255, D-258, D-265, D-269, D-270, D-271, D-272, D-273, D-274, D-275, D-276, D-277.
+Les comptes fictifs font vivre le réseau du Joueur (R-02) sans qu'il demande rien : le fil se remplit, les amis répondent, likent, commentent, invitent, écrivent et publient des posts et des stories. Tout se passe sur le téléphone, sans réseau (D-220), à l'heure réelle, même appli fermée (D-272). Mobile seulement. Décisions : D-061, D-071, D-073, D-078, D-079, D-080, D-085, D-088, D-106, D-146, D-186, D-190, D-221, D-222, D-223, D-224, D-226, D-234, D-238, D-247, D-248, D-253, D-255, D-258, D-265, D-269, D-270, D-271, D-272, D-273, D-274, D-275, D-276, D-277, D-291, D-292, D-293.
 
 ### Entrées
 
 - L'arrivée sur le fil après « Commencer » (FL-18) : le fil montre déjà des posts de comptes fictifs (D-248).
-- Un geste du joueur qui appelle une réaction : un message, une photo ou un post envoyé à un ami (F-041, F-042, F-019.a), un post ou une story publié (F-051), un commentaire sur le post d'un compte fictif (F-030).
+- Un geste du joueur qui appelle une réaction : un message, une photo ou un post envoyé à un ami (F-041, F-042, F-019.a), un post ou une story publié (F-051), qui existe dès le toucher de « Partager », même avant que son art soit prêt (D-291), un commentaire sur le post d'un compte fictif (F-030).
 - Le temps qui passe, appli ouverte, en arrière-plan ou fermée (D-272) : invitations, premiers messages, posts, stories et identifications des bots (D-273).
 - Un bot qui accepte une invitation du joueur devient un ami comme les autres : FL-19.
 
@@ -132,7 +132,7 @@ Chaque geste d'un bot passe par la feature du joueur qui fait le même geste, jo
 | 6. Invitation d'un compte fictif | P-03 (pastille), P-04 | F-034 (le bot), F-022 | E-09 (F-034 : au plus 3 en attente) | E-09 (« en attente »), E-08 (« invitation », non vue), une ou deux fois par jour (D-273) |
 | 7. Un ami écrit le premier | P-08, P-09 | F-041 (le bot), F-037, F-038 | E-10 (F-037) ; E-11 (F-038) | E-11, E-10 (non lu) : un nouvel ami 1 fois sur 2 dans les 10 min, puis un ami environ une fois par jour (D-273) |
 | 8. Un ami publie un post ou une story | P-03, P-08, P-09 | F-051 (le bot), F-009, F-036 | E-03 (F-009) ; E-12, E-09 (F-036) | E-03, E-04, E-12 (F-051 : environ un post et une story par jour et par ami, D-273) |
-| 9. Un ami identifie le joueur | P-03 (pastille), P-04 | F-048 et F-051 (le bot), F-022 | E-09 (F-048) | E-03 (personnes identifiées, F-048) ; E-08 (« identification », F-051, D-061) : environ une fois par semaine (D-273) |
+| 9. Un ami identifie le joueur | P-03 (pastille), P-04 | F-048 et F-051 (le bot), F-022 | E-09 (F-048) | E-03 (personnes identifiées, F-048) ; E-08 (« identification », F-051, D-061 : seulement quand un bot identifie le joueur, D-293) : environ une fois par semaine (D-273) |
 | 10. Le joueur voit tout cela | P-03, P-04, P-05, P-08, P-09, P-10 | F-009, F-022, F-036, F-037, F-038 | E-03 (F-009) ; E-08 (F-022) ; E-12 (F-036) ; E-10 (F-037) ; E-11 (F-038) | E-08 (vues à l'ouverture de P-04, F-022, D-106) ; E-10 (lu à l'ouverture, F-037, D-085) ; E-12 (« vue par », F-036, D-078) |
 
 Suite simple : « Commencer » (FL-18) → P-03 : F-009 montre des posts de comptes fictifs, et le téléphone invente les suivants (F-051) → P-11 : le joueur ajoute des amis (FL-19), ou accepte leurs invitations sur P-04 (F-028) → ses amis lui répondent (F-038), réagissent à ses posts et à ses stories (F-022), lui écrivent (F-037) et publient (F-009, F-036). Les entités suivent les `operations` des features : F-051, F-034, F-048 et F-036 lisent et écrivent ; F-016 lit, écrit et supprime ; F-030 et F-041 écrivent ; F-009 lit ; F-022, F-037 et F-038 lisent et écrivent.
@@ -150,7 +150,9 @@ Le travail de fond de ce flow est la vie des bots. Pour chaque geste attendu d'u
 | P-09 | P-09 est ouverte quand le bot écrit | « En train d'écrire » quelques secondes, puis la bulle grise ; la conversation reste lue (D-085, D-270) |
 | Hors de P-09 | Un message du bot arrive | La conversation passe en haut de P-08, en gras avec le point bleu (F-037, D-085) ; aucune notification dans P-04 |
 | P-09 | Le joueur envoie plusieurs messages de suite | Le bot attend le dernier envoi et répond une seule fois, ou pas du tout (D-270, D-277) |
-| Post du joueur | Audience « Amis » ou « Amis proches » sans ami qui puisse le voir | Aucune réaction (D-088, D-271) |
+| Post du joueur | Audience « Amis » ou « Amis proches » sans ami qui puisse le voir | Aucune réaction (D-088, D-271). « Amis proches » ne se choisit pas avec une liste d'amis proches vide (D-292), mais la liste peut se vider après la publication : le post suit la liste du moment (D-146) |
+| Post du joueur | Des amis y sont identifiés (F-048) | Ils réagissent comme les autres amis qui peuvent le voir, ni plus ni moins ; aucune notification n'est écrite pour eux : seul le joueur en a (D-271, D-293) |
+| Post du joueur | Son art n'est pas encore prêt, ou son dessin a échoué (D-224) | Les réactions partent quand même du toucher de « Partager » : le post existe déjà (D-291). Le fil le dessine avec ses propres états (P-03.a, P-03.b) |
 | P-04 | Déjà 3 invitations en attente | Aucune nouvelle invitation tant que le joueur n'en a pas accepté ou refusé une (F-028, D-273) |
 | P-04 | Le joueur accepte l'invitation d'un bot | « Ami » et conversation vide (F-028, D-071) ; le nouvel ami écrit le premier environ 1 fois sur 2 (D-273) |
 | P-04 | Le joueur refuse l'invitation d'un bot | La ligne disparaît (F-028.a) |
@@ -233,11 +235,11 @@ Fin du flow : le jeu est débloqué (E-19 « débloqué : oui ») : P-36 est fer
 
 ## FL-22 Fin d'une story
 
-Une story, du joueur ou d'un ami, disparaît 24 h après sa publication : son rond ou son cercle quitte P-08 et P-09 aussitôt, et rien d'elle ne reste sur le téléphone (D-079, D-234, D-281). Le Joueur (R-02) revoit ses propres stories et qui les a vues jusqu'à leur fin (D-282). Tout se passe sur le téléphone, sans réseau (D-220), à l'heure réelle, même appli fermée (D-272). Mobile seulement. Décisions : D-078, D-079, D-080, D-081, D-148, D-186, D-224, D-226, D-234, D-243, D-253, D-271, D-272, D-273, D-275, D-276, D-281, D-282, D-283, D-284.
+Une story, du joueur ou d'un ami, disparaît 24 h après sa publication : son rond ou son cercle quitte P-08 et P-09 aussitôt, et rien d'elle ne reste sur le téléphone (D-079, D-234, D-281). Le Joueur (R-02) revoit ses propres stories et qui les a vues jusqu'à leur fin (D-282). Tout se passe sur le téléphone, sans réseau (D-220), à l'heure réelle, même appli fermée (D-272). Mobile seulement. Décisions : D-078, D-079, D-080, D-081, D-146, D-148, D-186, D-224, D-226, D-234, D-243, D-253, D-271, D-272, D-273, D-275, D-276, D-281, D-282, D-283, D-284, D-291, D-292, D-293, D-294, D-297.
 
 ### Entrées
 
-- Le joueur publie une story : « Partager en story » sur P-13 (F-051) → P-08.b, avec le toast « Story publiée. ».
+- Le joueur publie une story : « Partager en story » sur P-13 (F-051) → P-13.c → P-08.b, avec le toast « Story publiée. ».
 - Un ami publie une story, environ une par jour (F-051 joué par le téléphone, D-273, D-275) : l'étape 8 de FL-20.
 - Le temps qui passe : la fin arrive 24 h après la publication, que l'appli soit ouverte, en arrière-plan, fermée ou couverte par P-36 (D-079, D-272).
 
@@ -245,7 +247,7 @@ Une story, du joueur ou d'un ami, disparaît 24 h après sa publication : son ro
 
 | Étape | Page | Feature | Entités lues | Entités écrites |
 | --- | --- | --- | --- | --- |
-| 1. Publication | P-13 → P-08.b (le joueur) ; aucune (un ami) | F-051 | — | E-12 (images, texte en charabia, audience, personnes identifiées, lieu ; fin, 24 h après la publication, D-079) |
+| 1. Publication | P-13 → P-13.c → P-08.b (le joueur) ; aucune (un ami) | F-051 | E-04 (l'art de chaque image, s'il est prêt : la publication ne l'attend pas, D-291) | E-12 (images, texte en charabia, audience, personnes identifiées, lieu ; fin, 24 h après la publication, D-079). La publication est le toucher de « Partager en story », même avant que l'art soit prêt (D-291) ; le texte fait 500 caractères au plus avant le charabia (D-294) ; « Amis proches » ne se choisit pas tant que la liste d'amis proches est vide (D-292) |
 | 2. Story d'un ami en cours | P-08 (rangée, cercles), P-09 (cercle) → P-10 | F-036 | E-12 ; E-09 (qui peut la voir, D-080) ; E-01 et E-04 (pseudo et photo de l'auteur) | E-12 (« vue par » : le joueur, à la fermeture de P-10, D-078) |
 | 3. Sa propre story, et qui l'a vue | P-08 (« Ta story ») → P-10 | F-036 | E-12 (« vue par », écrit par les bots qui la regardent, D-271) ; E-01 et E-04 (les amis qui l'ont vue) | E-12 (revue par le joueur, à la fermeture de P-10, D-284 ; il ne compte pas dans « vue par », D-282) |
 | 4. Fin atteinte | Aucune : la page en cours, ou appli en arrière-plan ou fermée | F-036 | E-12 (fin) | E-12 (effacée : images, texte et « vue par », D-234) ; E-08 (les notifications qui mènent à elle, effacées, D-148) |
@@ -263,16 +265,17 @@ Le travail de fond de ce flow est la fin des stories. Le téléphone garde pour 
 | P-08 | Un ami a plusieurs stories en cours, et l'une atteint sa fin | Son rond reste : vert tant qu'une des stories qui restent n'est pas vue, gris sinon (D-081, D-281) |
 | P-10 | La fin arrive pendant la lecture | La story est lue jusqu'au bout, puis n'est plus proposée ; les stories suivantes du même ami s'enchaînent (D-081, D-234) |
 | P-10.a | Dessiner l'art d'une story prend du temps (D-224) | Anneau blanc centré, puis la story (F-036) |
-| P-10.b | Dessiner l'art d'une story échoue (D-224) | « La story n’a pas pu être chargée. » avec « Réessayer » ; elle reste non vue (D-078). Une story finie ne mène jamais là : son rond est déjà parti (D-281) |
+| P-10.b | Dessiner l'art d'une story échoue (D-224) | « La story n’a pas pu être chargée. » avec « Réessayer » ; elle reste non vue (D-078). Une story finie ne mène jamais là : son rond est déjà parti (D-281). La story du joueur dont l'art a échoué à la publication passe aussi par là : pas de fondu sur P-13.c, mais « Ta story » porte déjà son cercle (D-291) |
 | P-08 | Le joueur n'a aucune story en cours | « Ta story » sans cercle : le rond ouvre la création avec Story présélectionnée (F-026.a, D-282) |
 | P-08 | Le joueur a une story en cours | « Ta story » porte un cercle ; un tap relit ses stories sur P-10 avec « Vue par » ; le + ouvre la création (D-282) |
 | P-10 | Le joueur revoit sa story | Il ne compte pas dans « Vue par » ; le nombre grandit à mesure que ses amis la regardent, aussitôt si l'appli est ouverte (D-271, D-272, D-282) ; « Pas encore vue » tant qu'aucun ami ne l'a vue, et chaque story a son propre « Vue par » (D-284) |
+| P-28 | Le joueur change sa liste d'amis proches pendant qu'une de ses stories « Amis proches » est en cours (F-072) | La story suit la liste du moment : un ami décoché ne la voit plus, un ami coché la voit (D-146). Liste vidée : plus personne ne la voit, et « Amis proches » se grise pour la prochaine création (D-292). Un ami décoché qui l'avait déjà vue reste dans « Vue par », et le nombre ne baisse pas (D-297) |
 | P-08 | La story du joueur atteint sa fin | Le cercle de « Ta story » s'en va, avec la liste de ceux qui l'ont vue (D-234, D-282) |
 | P-08 | Le joueur arrive sur Messages | Les ronds se rangent : les amis avec une story pas encore vue d'abord, puis les autres ; dans chaque groupe, la publication la plus récente d'abord (D-283) |
 | P-08 ouverte | Un rond passe au gris, ou un ami qui a déjà un rond publie une nouvelle story | Rien ne bouge ; le rond repasse au vert à sa place. Un ami sans rond qui publie prend la première place (D-283) |
 | Appli en arrière-plan, fermée ou couverte par P-36 | Des stories atteignent leur fin | Au retour, elles sont déjà parties, sans trace (D-253, D-272) |
 | P-09 | Un ami a réagi à la story du joueur par un message (D-271) | Le message reste dans la conversation après la fin de la story : c'est un message comme un autre, sans lien vers elle |
-| P-04 | Une notification mène à la story finie | Elle est effacée avec elle (D-148). Aujourd'hui, aucune n'existe : les bots n'identifient le joueur que dans leurs posts (D-273) |
+| P-04 | Une notification mène à la story finie | Elle est effacée avec elle (D-148). Aujourd'hui, aucune n'existe : les bots n'identifient le joueur que dans leurs posts (D-273), et un ami identifié dans une story du joueur n'en reçoit pas (D-293) |
 | P-31 | Le joueur retire un ami (F-077) ou bloque un compte (F-078) | Les stories en cours de ce compte disparaissent tout de suite de chez lui, sans attendre leur fin (D-186, D-276) |
 | P-21 | « Effacer mes données » (F-063) | Toutes les stories sont effacées avec le reste (D-226) |
 
