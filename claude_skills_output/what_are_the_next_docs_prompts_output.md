@@ -1,6 +1,6 @@
 # Next docs prompts
 
-2026-12-07 · commit 8b04e7a · fingerprint 3575b122eaad
+2026-12-07 · commit 8b04e7a · fingerprint 29f9dfaad082
 
 Doc tests: all passed (0 blocking, 1 Major, 12 Minor). The docs are at step 5, Flows: FL-18 is written and passes, and five background jobs still have no flow (L5-05).
 
@@ -21,4 +21,4 @@ Doc tests: all passed (0 blocking, 1 Major, 12 Minor). The docs are at step 5, F
 | 8 System design | Not done | L8 to L10, B8 to B10 not reached (D-220) |
 
 ## Next prompts
-1. **Prompt 5: flow FL-23 « Les cycles du minuteur de couleur »** (step 5). Give it: F-024's greying, E-14's cycles, counted only while the app is open and in the foreground (D-075, D-255), with P-27 and P-36 never greyed (D-225, D-259). It produces: the background job that advances the colour timer. Open questions: none; the check's lead that E-14 has no field for « arrêté » (FL-18 step 3) waits for E-14's state diagram (step 6).
+1. **Redraw F-059, then prompt 9** (step 1, design cycle step 4). Give it: D-288 « Sur P-17, une ligne grise toujours visible sous le minuteur dit « Les couleurs reviennent après 4 h sans jouer. » (F-059). À dessiner : cette ligne. »: in `Profile.dc.html`, draw that grey line under the timer of P-17 (below the 10 segments and the cycle length), shown at every grey level, black and white included. Run prompt 9 on F-059 to clear its `design_a_mettre_a_jour`, and update the « Suivre le minuteur » row of P-17 in the inventory; then `publish-claude-design`. It produces: the line drawn, the flag cleared.

@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 999, exported 2026-12-08 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1005, exported 2026-12-09 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -559,7 +559,7 @@ features:
 
   - id: F-024
     nom: Voir l'app se griser
-    description: Toute l'interface perd 10 % de couleur par cycle, noir et blanc après 10 cycles, sans message. Seul le temps passé dans l'appli ouverte compte (D-075), sur ce téléphone (D-230), et jamais pendant que P-36 est ouverte (D-278).
+    description: Toute l'interface perd 10 % de couleur par cycle, noir et blanc après 10 cycles, sans message. Seul le temps passé dans l'appli ouverte compte (D-075), sur ce téléphone (D-230), et jamais pendant que P-36 est ouverte (D-278). Après 4 h d'affilée sans jouer, les couleurs reviennent d'elles-mêmes (D-288).
     pages: [P-03, P-04, P-05, P-06, P-07, P-08, P-09, P-10, P-11, P-12, P-13, P-14, P-15, P-16, P-17, P-18, P-19, P-20, P-21, P-23, P-24, P-25, P-26, P-28, P-30, P-31, P-32, P-37]
     plateformes: [mobile]
     acces: [R-02]
@@ -1079,7 +1079,7 @@ features:
 
   - id: F-059
     nom: Suivre le minuteur de couleur
-    description: Cycle en cours sur 10, % de gris, temps restant et 10 segments.
+    description: Cycle en cours sur 10, % de gris, temps restant et 10 segments. Dessous, une ligne grise toujours visible, « Les couleurs reviennent après 4 h sans jouer. » (D-288).
     pages: [P-17]
     plateformes: [mobile]
     acces: [R-02]
@@ -1090,11 +1090,13 @@ features:
       - segments gris foncé passés ou en cours
       - gris clair à venir
       - message noir et blanc après 10 cycles
+      - 'couleurs revenues d''elles-mêmes après 4 h sans jouer : cycle 1, 0 % de gris (D-288)'
+    design_a_mettre_a_jour: true
     questions_ouvertes: []
 
   - id: F-060
     nom: Régler la durée du cycle
-    description: 'Petites flèches haut et bas : 1, 2, 3, 5, 10, 15, 20 ou 30 min. Les cycles déjà écoulés restent ; la nouvelle durée vaut à partir du cycle en cours (D-076).'
+    description: 'Petites flèches haut et bas : 1, 2, 3, 5, 10, 15, 20 ou 30 min. Les cycles déjà écoulés restent ; la nouvelle durée vaut à partir du cycle en cours (D-076), et le temps déjà passé dans ce cycle compte (D-286).'
     pages: [P-17]
     plateformes: [mobile]
     acces: [R-02]
@@ -1466,6 +1468,7 @@ entites:
       - cycles écoulés
       - pourcentage de gris
       - temps restant
+      - moment où l'appli a quitté le premier plan (D-288)
     utilisee_par: [F-024, F-059, F-060, F-061, F-063, F-070]
 
   - id: E-17
@@ -3113,6 +3116,26 @@ decisions:
     choix: 'Le design montre D-282 et D-284. Dans Chat.dc.html, tant que le joueur a une story en cours, le rond « Ta story » de P-08 porte un cercle, vert puis gris une fois revue, et garde le petit + qui ouvre la création avec Story présélectionnée (F-026.a) ; sans story en cours, le rond entier l''ouvre. Un tap sur la photo lit sa story sur P-10, avec « Ta story » et son ancienneté en haut, et en bas « Vue par » et le nombre d''amis, ou « Pas encore vue ». Un tap sur « Vue par » met la story en pause et ouvre le nouveau panneau P-37 « Vue par » : le nombre en titre, puis la photo et le pseudo de chaque ami, le dernier venu en haut ; la croix ou un tap sur le fond le ferme, et l''image en cours repart. La maquette montre une story publiée il y a 1 h et vue par 5 amis ; une story partagée depuis la création part de « Pas encore vue », et ses vues arrivent une à une. P-08.b montre aussi le petit + de « Ta story ». Nouvel ID : P-37. F-026 et F-036 ne portent plus design_a_mettre_a_jour.'
     raison: 'Le design correspond au registre (prompt 9).'
     impacte: [F-026, F-036, P-08, P-08.b, P-10, P-37]
+```
+
+```yaml
+  - id: D-286
+    sujet: 'Changer la durée du cycle en cours de cycle'
+    choix: 'Précise D-076. Le temps déjà passé dans le cycle en cours (E-14, D-075) est gardé, et la nouvelle durée vaut pour ce cycle : il reste la nouvelle durée moins ce temps. S''il a déjà atteint la nouvelle durée, le cycle se termine aussitôt et l''appli perd un cran de couleur (10 %, F-024) ; le cycle suivant dure la nouvelle durée. Par exemple, à 1 min 30 dans un cycle de 2 min, passer à 1 min termine le cycle tout de suite ; passer à 30 min laisse 28 min 30. Le gris ne monte jamais de plus d''un cran d''un coup. Le design ne change pas.'
+    raison: 'Choix du propriétaire, le 2026-12-09 : le temps passé dans l''appli compte toujours, quelle que soit la durée choisie.'
+    impacte: [D-076, F-024, F-060, E-14, P-17, FL-23]
+
+  - id: D-287
+    sujet: 'Les fenêtres du téléphone comptent comme le jeu'
+    choix: 'Précise D-075 et D-253. Quand l''appli ouvre une fenêtre du système (la feuille de partage, F-019.c ; la fenêtre photo du téléphone, F-044 et F-058, D-210 ; le déverrouillage, F-063, D-176 ; la fenêtre du store, P-36.a), le minuteur de couleur (E-14) et le temps gratuit (E-19) continuent de compter, comme sur les pages de l''appli, sauf là où ils sont déjà arrêtés (P-27, D-261 ; P-36 pour le minuteur, D-278). Seuls l''arrière-plan et la fermeture de l''appli les arrêtent. Le design ne change pas.'
+    raison: 'Choix du propriétaire, le 2026-12-09 : le joueur est toujours occupé par le jeu ; seul le fait de poser le téléphone arrête le compte.'
+    impacte: [D-075, D-253, F-024, F-083, E-14, E-19, FL-21, FL-23]
+
+  - id: D-288
+    sujet: 'Les couleurs reviennent après 4 h sans jouer'
+    choix: 'Précise D-075 et D-278. Quand l''appli revient au premier plan ou s''ouvre après au moins 4 h d''affilée sans être ouverte au premier plan (en arrière-plan, fermée, téléphone éteint), le minuteur de couleur (E-14) repart de zéro, quel que soit le gris : cycle 1, 0 % de gris, couleurs partout, comme après « Réinitialiser » (F-061). La durée du cycle choisie reste. Cela se fait avant que la première page se montre, sans message. Les 4 h se mesurent à l''heure du téléphone, depuis le moment où l''appli a quitté le premier plan, que E-14 garde. Cela vaut aussi quand P-36 couvrait l''appli : après l''achat, l''appli est alors en couleur. Sur P-17, une ligne grise toujours visible sous le minuteur dit « Les couleurs reviennent après 4 h sans jouer. » (F-059). À dessiner : cette ligne. F-059 porte design_a_mettre_a_jour: true jusqu''à ce que le prompt 9 constate que le design correspond.'
+    raison: 'Choix du propriétaire, le 2026-12-09 : une vraie pause est récompensée, et chaque retour après une pause commence en couleur.'
+    impacte: [D-075, D-278, F-024, F-059, F-061, E-14, P-17, FL-23]
 ```
 
 ```yaml
