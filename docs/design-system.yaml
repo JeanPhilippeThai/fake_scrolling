@@ -1,0 +1,737 @@
+# Design system de Fake scrolling (prompt 15, étape 2).
+# Lu dans claude_design/fake-scrolling-app/ : les 5 écrans (Main, Chat, Compose, Search, Profile),
+# Inscription, Debloquer et les 43 planches d'état. Une seule plateforme : mobile (iPhone et Android).
+# Les couleurs de l'art généré et des avatars (les palettes PAL, BG, RAIN… du design) n'y sont pas :
+# elles tiennent lieu de l'art que dessinent les algorithmes de l'appli (D-086, D-224) et appartiennent à ces algorithmes.
+# Le « F » des icônes de l'appli (26, 46 et 68 px) suit la taille de l'icône (UI-27) : il n'est pas sur l'échelle des textes.
+# Les décalages de mise en page calculés d'après un élément (76 px à droite d'une légende pour la colonne d'actions,
+# 60 à 90 px en haut d'une page pleine) ne sont pas des espacements.
+
+tokens:
+  # Couleurs
+  - id: TK-01
+    nom: couleur-encre
+    type: couleur
+    valeur: "#1C1C1C"
+    par_plateforme: {}
+  - id: TK-02
+    nom: couleur-surface
+    type: couleur
+    valeur: "#FFFFFF"
+    par_plateforme: {}
+  - id: TK-03
+    nom: couleur-texte-secondaire
+    type: couleur
+    valeur: "#5E5E5B"
+    par_plateforme: {}
+  - id: TK-04
+    nom: couleur-primaire
+    type: couleur
+    valeur: "#1F6B4A"
+    par_plateforme: {}
+  - id: TK-05
+    nom: couleur-primaire-appuyee
+    type: couleur
+    valeur: "#174F37"
+    par_plateforme: {}
+  - id: TK-06
+    nom: couleur-focus
+    type: couleur
+    valeur: "#2F4F9E"
+    par_plateforme: {}
+  - id: TK-07
+    nom: couleur-bordure
+    type: couleur
+    valeur: "#DEDEDA"
+    par_plateforme: {}
+  - id: TK-08
+    nom: couleur-separateur
+    type: couleur
+    valeur: "#ECECEA"
+    par_plateforme: {}
+  - id: TK-09
+    nom: couleur-fond-champ
+    type: couleur
+    valeur: "#F1F1EF"
+    par_plateforme: {}
+  - id: TK-10
+    nom: couleur-fond-page
+    type: couleur
+    valeur: "#F5F5F4"
+    par_plateforme: {}
+  - id: TK-11
+    nom: couleur-desactive
+    type: couleur
+    valeur: "#8A8A86"
+    par_plateforme: {}
+  - id: TK-12
+    nom: couleur-anneau-inactif
+    type: couleur
+    valeur: "#C9C9C6"
+    par_plateforme: {}
+  - id: TK-13
+    nom: couleur-erreur
+    type: couleur
+    valeur: "#B42318"
+    par_plateforme: {}
+  - id: TK-14
+    nom: couleur-like-sur-art
+    type: couleur
+    valeur: "#FF5C7A"
+    par_plateforme: {}
+  - id: TK-15
+    nom: couleur-like-sur-clair
+    type: couleur
+    valeur: "#E11D48"
+    par_plateforme: {}
+  - id: TK-16
+    nom: couleur-voile
+    type: couleur
+    valeur: "rgba(28, 28, 28, 0.5)"
+    par_plateforme: {}
+  - id: TK-17
+    nom: couleur-piste-sur-art
+    type: couleur
+    valeur: "rgba(255, 255, 255, 0.4)"
+    par_plateforme: {}
+  - id: TK-18
+    nom: couleur-theme-noir
+    type: couleur
+    valeur: "#111111"
+    par_plateforme: {}
+  - id: TK-19
+    nom: couleur-theme-orange
+    type: couleur
+    valeur: "linear-gradient(45deg, #FFC300 0%, #FF7A00 50%, #F2542D 100%)"
+    par_plateforme: {}
+  - id: TK-20
+    nom: couleur-theme-rouge
+    type: couleur
+    valeur: "#E11D2E"
+    par_plateforme: {}
+
+  # Polices
+  - id: TK-21
+    nom: police-titre
+    type: typo
+    valeur: "'Bricolage Grotesque' 800"
+    par_plateforme: {}
+  - id: TK-22
+    nom: police-texte
+    type: typo
+    valeur: "'IBM Plex Sans' 400, 500, 600"
+    par_plateforme: {}
+  - id: TK-23
+    nom: police-chiffres
+    type: typo
+    valeur: "'IBM Plex Mono' 400, 500, 600"
+    par_plateforme: {}
+  - id: TK-93
+    nom: police-chinoise
+    type: typo
+    valeur: "police chinoise du téléphone : PingFang SC (iPhone), Noto Sans CJK SC (Android)"
+    par_plateforme: {}
+    raison: "D-301 : les textes de l'interface en chinois simplifié, à la place de TK-21 et TK-22."
+
+  # Tailles de texte : de 11 à 18 px pour lire, de pixel en pixel comme dans tout le design, puis 22, 28 et 44 px pour les titres
+  - id: TK-24
+    nom: texte-11
+    type: typo
+    valeur: "11px"
+    par_plateforme: {}
+  - id: TK-25
+    nom: texte-12
+    type: typo
+    valeur: "12px"
+    par_plateforme: {}
+  - id: TK-26
+    nom: texte-13
+    type: typo
+    valeur: "13px"
+    par_plateforme: {}
+  - id: TK-27
+    nom: texte-14
+    type: typo
+    valeur: "14px"
+    par_plateforme: {}
+  - id: TK-28
+    nom: texte-15
+    type: typo
+    valeur: "15px"
+    par_plateforme: {}
+  - id: TK-29
+    nom: texte-16
+    type: typo
+    valeur: "16px"
+    par_plateforme: {}
+  - id: TK-30
+    nom: texte-17
+    type: typo
+    valeur: "17px"
+    par_plateforme: {}
+  - id: TK-31
+    nom: texte-18
+    type: typo
+    valeur: "18px"
+    par_plateforme: {}
+  - id: TK-32
+    nom: titre-22
+    type: typo
+    valeur: "22px"
+    par_plateforme: {}
+  - id: TK-33
+    nom: titre-28
+    type: typo
+    valeur: "28px"
+    par_plateforme: {}
+  - id: TK-34
+    nom: titre-44
+    type: typo
+    valeur: "44px"
+    par_plateforme: {}
+  - id: TK-35
+    nom: interligne-texte
+    type: typo
+    valeur: "1.4"
+    par_plateforme: {}
+  - id: TK-36
+    nom: interligne-titre
+    type: typo
+    valeur: "1.1"
+    par_plateforme: {}
+  - id: TK-37
+    nom: interligne-serre
+    type: typo
+    valeur: "1.2"
+    par_plateforme: {}
+  - id: TK-38
+    nom: approche-titre
+    type: typo
+    valeur: "-0.01em"
+    par_plateforme: {}
+  - id: TK-39
+    nom: approche-affiche
+    type: typo
+    valeur: "-0.02em"
+    par_plateforme: {}
+
+  # Espacements : échelle de 2 en 2 jusqu'à 16 px, puis 20, 24, 28, 32
+  - id: TK-40
+    nom: espace-2
+    type: espacement
+    valeur: "2px"
+    par_plateforme: {}
+  - id: TK-41
+    nom: espace-4
+    type: espacement
+    valeur: "4px"
+    par_plateforme: {}
+  - id: TK-42
+    nom: espace-6
+    type: espacement
+    valeur: "6px"
+    par_plateforme: {}
+  - id: TK-43
+    nom: espace-8
+    type: espacement
+    valeur: "8px"
+    par_plateforme: {}
+  - id: TK-44
+    nom: espace-10
+    type: espacement
+    valeur: "10px"
+    par_plateforme: {}
+  - id: TK-45
+    nom: espace-12
+    type: espacement
+    valeur: "12px"
+    par_plateforme: {}
+  - id: TK-46
+    nom: espace-14
+    type: espacement
+    valeur: "14px"
+    par_plateforme: {}
+  - id: TK-47
+    nom: espace-16
+    type: espacement
+    valeur: "16px"
+    par_plateforme: {}
+  - id: TK-48
+    nom: espace-20
+    type: espacement
+    valeur: "20px"
+    par_plateforme: {}
+  - id: TK-49
+    nom: espace-24
+    type: espacement
+    valeur: "24px"
+    par_plateforme: {}
+  - id: TK-50
+    nom: espace-28
+    type: espacement
+    valeur: "28px"
+    par_plateforme: {}
+  - id: TK-51
+    nom: espace-32
+    type: espacement
+    valeur: "32px"
+    par_plateforme: {}
+
+  # Rayons
+  - id: TK-52
+    nom: rayon-4
+    type: rayon
+    valeur: "4px"
+    par_plateforme: {}
+  - id: TK-53
+    nom: rayon-8
+    type: rayon
+    valeur: "8px"
+    par_plateforme: {}
+  - id: TK-54
+    nom: rayon-10
+    type: rayon
+    valeur: "10px"
+    par_plateforme: {}
+  - id: TK-55
+    nom: rayon-12
+    type: rayon
+    valeur: "12px"
+    par_plateforme: {}
+  - id: TK-56
+    nom: rayon-14
+    type: rayon
+    valeur: "14px"
+    par_plateforme: {}
+  - id: TK-57
+    nom: rayon-18
+    type: rayon
+    valeur: "18px"
+    par_plateforme: {}
+  - id: TK-58
+    nom: rayon-24
+    type: rayon
+    valeur: "24px"
+    par_plateforme: {}
+  - id: TK-59
+    nom: rayon-pilule
+    type: rayon
+    valeur: "999px"
+    par_plateforme: {}
+  - id: TK-60
+    nom: rayon-rond
+    type: rayon
+    valeur: "50%"
+    par_plateforme: {}
+
+  # Ombres
+  - id: TK-61
+    nom: ombre-legere
+    type: ombre
+    valeur: "0 1px 3px rgba(0, 0, 0, 0.12)"
+    par_plateforme: {}
+  - id: TK-62
+    nom: ombre-flottante
+    type: ombre
+    valeur: "0 4px 16px rgba(0, 0, 0, 0.25)"
+    par_plateforme: {}
+  - id: TK-63
+    nom: ombre-panneau
+    type: ombre
+    valeur: "0 10px 30px rgba(0, 0, 0, 0.25)"
+    par_plateforme: {}
+  - id: TK-64
+    nom: ombre-icone-appli
+    type: ombre
+    valeur: "0 6px 18px rgba(0, 0, 0, 0.18)"
+    par_plateforme: {}
+  - id: TK-65
+    nom: ombre-texte-sur-art
+    type: ombre
+    valeur: "0 1px 3px rgba(0, 0, 0, 0.75)"
+    par_plateforme: {}
+  - id: TK-66
+    nom: ombre-icone-sur-art
+    type: ombre
+    valeur: "drop-shadow(0 1px 2px rgba(0, 0, 0, 0.6))"
+    par_plateforme: {}
+
+  # Tailles
+  - id: TK-67
+    nom: zone-tactile-min
+    type: taille
+    valeur: "44pt"
+    par_plateforme: {}
+    raison: "D-130 : 44 × 44 pt sur iOS, 48 × 48 dp sur Android, pour toute zone à toucher, même quand le dessin est plus petit."
+  - id: TK-68
+    nom: hauteur-bouton-petit
+    type: taille
+    valeur: "36px"
+    par_plateforme: {}
+  - id: TK-69
+    nom: hauteur-bouton-dialogue
+    type: taille
+    valeur: "48px"
+    par_plateforme: {}
+  - id: TK-70
+    nom: hauteur-bouton
+    type: taille
+    valeur: "52px"
+    par_plateforme: {}
+  - id: TK-71
+    nom: hauteur-ligne
+    type: taille
+    valeur: "56px"
+    par_plateforme: {}
+  - id: TK-72
+    nom: hauteur-ligne-riche
+    type: taille
+    valeur: "64px"
+    par_plateforme: {}
+  - id: TK-73
+    nom: icone-18
+    type: taille
+    valeur: "18px"
+    par_plateforme: {}
+  - id: TK-74
+    nom: icone-20
+    type: taille
+    valeur: "20px"
+    par_plateforme: {}
+  - id: TK-75
+    nom: icone-22
+    type: taille
+    valeur: "22px"
+    par_plateforme: {}
+  - id: TK-76
+    nom: icone-24
+    type: taille
+    valeur: "24px"
+    par_plateforme: {}
+  - id: TK-77
+    nom: icone-sur-art
+    type: taille
+    valeur: "30px"
+    par_plateforme: {}
+  - id: TK-78
+    nom: avatar-34
+    type: taille
+    valeur: "34px"
+    par_plateforme: {}
+  - id: TK-79
+    nom: avatar-40
+    type: taille
+    valeur: "40px"
+    par_plateforme: {}
+  - id: TK-80
+    nom: avatar-46
+    type: taille
+    valeur: "46px"
+    par_plateforme: {}
+  - id: TK-81
+    nom: avatar-52
+    type: taille
+    valeur: "52px"
+    par_plateforme: {}
+  - id: TK-82
+    nom: avatar-60
+    type: taille
+    valeur: "60px"
+    par_plateforme: {}
+  - id: TK-83
+    nom: avatar-84
+    type: taille
+    valeur: "84px"
+    par_plateforme: {}
+  - id: TK-84
+    nom: chargement-28
+    type: taille
+    valeur: "28px"
+    par_plateforme: {}
+
+  # Durées
+  - id: TK-85
+    nom: duree-glissement
+    type: duree
+    valeur: "0.35s cubic-bezier(0.2, 0.8, 0.2, 1)"
+    par_plateforme: {}
+  - id: TK-86
+    nom: duree-ouverture
+    type: duree
+    valeur: "0.32s cubic-bezier(0.2, 0.8, 0.2, 1)"
+    par_plateforme: {}
+  - id: TK-87
+    nom: duree-fermeture
+    type: duree
+    valeur: "0.24s ease-in"
+    par_plateforme: {}
+  - id: TK-88
+    nom: duree-gris
+    type: duree
+    valeur: "1.2s ease"
+    par_plateforme: {}
+    raison: "Le passage d'un niveau de gris au suivant sur toute l'interface (F-024)."
+  - id: TK-89
+    nom: duree-rotation
+    type: duree
+    valeur: "0.9s linear"
+    par_plateforme: {}
+  - id: TK-90
+    nom: duree-coeur
+    type: duree
+    valeur: "0.9s ease-out"
+    par_plateforme: {}
+  - id: TK-91
+    nom: duree-respiration
+    type: duree
+    valeur: "8s ease-in-out"
+    par_plateforme: {}
+    raison: "Le post Inspire / Expire (F-014), dessiné par l'art généré (UI-31)."
+  - id: TK-92
+    nom: duree-story
+    type: duree
+    valeur: "5s linear"
+    par_plateforme: {}
+
+primitives:
+  - id: UI-01
+    nom: barre-navigation
+    variantes: [standard]
+    etats: [repos, courant, focus, "desactive : sans objet", "chargement : sans objet", "erreur : sans objet"]
+    tokens: [TK-02, TK-07, TK-03, TK-04, TK-01, TK-22, TK-24, TK-76, TK-55, TK-41, TK-46, TK-06]
+    plateformes: [mobile]
+  - id: UI-02
+    nom: bouton
+    variantes: [principal, sombre, secondaire, danger, danger-contour, texte, texte-neutre]
+    etats: [repos, focus, desactive, chargement, "erreur : sans objet (le message d'erreur est UI-20)"]
+    tokens: [TK-04, TK-05, TK-01, TK-02, TK-07, TK-13, TK-11, TK-03, TK-22, TK-28, TK-29, TK-26, TK-55, TK-54, TK-59, TK-68, TK-69, TK-70, TK-67, TK-45, TK-06]
+    plateformes: [mobile]
+  - id: UI-03
+    nom: bouton-icone
+    variantes: [sur-clair, sur-art, rond-plein]
+    etats: [repos, presse, focus, desactive, "chargement : sans objet", "erreur : sans objet"]
+    tokens: [TK-01, TK-02, TK-03, TK-09, TK-11, TK-66, TK-75, TK-76, TK-73, TK-67, TK-60, TK-06]
+    plateformes: [mobile]
+  - id: UI-04
+    nom: action-post
+    variantes: [like, commentaires, enregistrer, partager]
+    etats: [repos, presse, focus, "desactive : sans objet", "chargement : sans objet", "erreur : sans objet"]
+    tokens: [TK-02, TK-14, TK-66, TK-65, TK-77, TK-23, TK-25, TK-37, TK-90, TK-67, TK-06]
+    plateformes: [mobile]
+  - id: UI-05  # le texte d'aide d'un champ vide est en TK-03 (D-302)
+    nom: champ-texte
+    variantes: [contour, rempli, pilule, zone-texte]
+    etats: [repos, focus, desactive, erreur, "chargement : sans objet"]
+    tokens: [TK-01, TK-02, TK-03, TK-07, TK-09, TK-13, TK-22, TK-28, TK-29, TK-35, TK-55, TK-59, TK-46, TK-69, TK-70, TK-06]
+    plateformes: [mobile]
+  - id: UI-06
+    nom: avatar
+    variantes: [simple, anneau-story, bordure-sur-art]
+    etats: [repos, story-vue, story-non-vue, "focus : celui du bouton qui le porte", "desactive : sans objet", "chargement : sans objet", "erreur : sans objet"]
+    tokens: [TK-78, TK-79, TK-80, TK-81, TK-82, TK-83, TK-60, TK-02, TK-04, TK-07]
+    plateformes: [mobile]
+  - id: UI-07
+    nom: feuille
+    variantes: [titre-affiche, titre-barre]
+    etats: [ouverte, chargement, vide, erreur, "focus : celui de ses boutons", "desactive : sans objet"]
+    tokens: [TK-02, TK-16, TK-07, TK-58, TK-59, TK-21, TK-32, TK-22, TK-31, TK-47, TK-46, TK-44, TK-49, TK-50, TK-86, TK-87]
+    plateformes: [mobile]
+  - id: UI-08
+    nom: dialogue-confirmation
+    variantes: [danger]
+    etats: [ouvert, erreur, "focus : celui de ses boutons", "desactive : sans objet", "chargement : sans objet"]
+    tokens: [TK-02, TK-16, TK-31, TK-27, TK-03, TK-35, TK-57, TK-48, TK-45]
+    plateformes: [mobile]
+  - id: UI-09
+    nom: panneau-flottant
+    variantes: [notifications]
+    etats: [ouvert, chargement, vide, erreur, "focus : celui de ses lignes", "desactive : sans objet"]
+    tokens: [TK-02, TK-57, TK-63, TK-16, TK-03, TK-27, TK-47, TK-43]
+    plateformes: [mobile]
+  - id: UI-10
+    nom: toast
+    variantes: [standard]
+    etats: [visible, "focus : sans objet", "desactive : sans objet", "chargement : sans objet", "erreur : sans objet"]
+    tokens: [TK-01, TK-02, TK-27, TK-59, TK-62, TK-44, TK-47]
+    plateformes: [mobile]
+  - id: UI-11
+    nom: ligne-liste
+    variantes: [navigation, action, personne, choix, carte]
+    etats: [repos, focus, selectionnee, desactivee, "chargement : sans objet", "erreur : sans objet"]
+    tokens: [TK-01, TK-03, TK-08, TK-07, TK-11, TK-04, TK-22, TK-23, TK-28, TK-29, TK-25, TK-71, TK-72, TK-56, TK-40, TK-46, TK-47, TK-45, TK-06]
+    plateformes: [mobile]
+  - id: UI-12
+    nom: interrupteur
+    variantes: [standard]
+    etats: [actif, inactif, focus, desactive, "chargement : sans objet", "erreur : sans objet"]
+    tokens: [TK-04, TK-11, TK-02, TK-59, TK-06]
+    plateformes: [mobile]
+  - id: UI-13
+    nom: selecteur
+    variantes: [radio, case]
+    etats: [coche, vide, focus, desactive, "chargement : sans objet", "erreur : sans objet"]
+    tokens: [TK-04, TK-12, TK-10, TK-07, TK-02, TK-60, TK-06]
+    plateformes: [mobile]
+  - id: UI-14
+    nom: controle-segmente
+    variantes: [standard]
+    etats: [choisi, repos, focus, "desactive : sans objet", "chargement : sans objet", "erreur : sans objet"]
+    tokens: [TK-09, TK-02, TK-01, TK-03, TK-61, TK-55, TK-53, TK-28, TK-41, TK-06]
+    plateformes: [mobile]
+  - id: UI-15
+    nom: tuile-choix
+    variantes: [theme, photo-profil]
+    etats: [choisie, repos, focus, "desactive : sans objet", "chargement : sans objet", "erreur : sans objet"]
+    tokens: [TK-01, TK-07, TK-02, TK-56, TK-60, TK-27, TK-45, TK-43, TK-06]
+    plateformes: [mobile]
+  - id: UI-16
+    nom: en-tete
+    variantes: [page, edition, sur-art]
+    etats: [repos, "focus : celui de ses boutons", "desactive : sans objet", "chargement : sans objet", "erreur : sans objet"]
+    tokens: [TK-01, TK-02, TK-08, TK-22, TK-30, TK-31, TK-66, TK-67, TK-43, TK-44]
+    plateformes: [mobile]
+  - id: UI-17
+    nom: texte
+    variantes: [titre-page, titre-feuille, titre-section, etiquette, corps, secondaire, chiffres, legende-sur-art, texte-post]
+    etats: [repos, "focus : sans objet", "desactive : sans objet", "chargement : sans objet", "erreur : sans objet"]
+    tokens: [TK-01, TK-03, TK-02, TK-21, TK-22, TK-23, TK-93, TK-24, TK-25, TK-26, TK-27, TK-28, TK-29, TK-30, TK-31, TK-32, TK-33, TK-34, TK-35, TK-36, TK-37, TK-38, TK-39, TK-65]
+    plateformes: [mobile]
+  - id: UI-18
+    nom: indicateur-chargement
+    variantes: [sur-clair, sur-art, dans-bouton]
+    etats: [chargement, "focus : sans objet", "desactive : sans objet", "erreur : sans objet"]
+    tokens: [TK-07, TK-01, TK-17, TK-02, TK-84, TK-74, TK-73, TK-60, TK-89]
+    plateformes: [mobile]
+  - id: UI-19
+    nom: etat-vide
+    variantes: [page, panneau]
+    etats: [vide, "focus : celui de son bouton", "desactive : sans objet", "chargement : sans objet", "erreur : sans objet"]
+    tokens: [TK-01, TK-03, TK-22, TK-30, TK-27, TK-35, TK-42, TK-48, TK-51]
+    plateformes: [mobile]
+  - id: UI-20
+    nom: message-erreur
+    variantes: [bandeau, centre, ligne]
+    etats: [erreur, "focus : celui de « Réessayer »", "desactive : sans objet", "chargement : sans objet"]
+    tokens: [TK-13, TK-02, TK-01, TK-27, TK-35, TK-42, TK-44, TK-47, TK-67]
+    plateformes: [mobile]
+  - id: UI-21
+    nom: pastille
+    variantes: [compteur]
+    etats: [visible, "focus : sans objet", "desactive : sans objet", "chargement : sans objet", "erreur : sans objet"]
+    tokens: [TK-15, TK-02, TK-24, TK-59]
+    plateformes: [mobile]
+  - id: UI-22
+    nom: points-carrousel
+    variantes: [standard]
+    etats: [courant, repos, "focus : sans objet", "desactive : sans objet", "chargement : sans objet", "erreur : sans objet"]
+    tokens: [TK-02, TK-17, TK-60, TK-66]
+    plateformes: [mobile]
+  - id: UI-23
+    nom: barre-progression
+    variantes: [story, video]
+    etats: [en-cours, finie, "focus : sans objet", "desactive : sans objet", "chargement : sans objet", "erreur : sans objet"]
+    tokens: [TK-02, TK-17, TK-52, TK-60, TK-92]
+    plateformes: [mobile]
+  - id: UI-24
+    nom: bulle-message
+    variantes: [envoyee, recue, systeme, post-partage]
+    etats: [repos, focus, "desactive : sans objet", "chargement : sans objet", "erreur : sans objet"]
+    tokens: [TK-04, TK-02, TK-01, TK-09, TK-10, TK-08, TK-03, TK-28, TK-29, TK-26, TK-57, TK-56, TK-45, TK-06]
+    plateformes: [mobile]
+  - id: UI-25
+    nom: vignette
+    variantes: [carree, portrait]
+    etats: [repos, selectionnee, desactivee, focus, "chargement : sans objet", "erreur : sans objet"]
+    tokens: [TK-04, TK-02, TK-23, TK-24, TK-65, TK-06]
+    plateformes: [mobile]
+  - id: UI-26
+    nom: boite-info
+    variantes: [statut]
+    etats: [repos, "focus : sans objet", "desactive : sans objet", "chargement : sans objet", "erreur : sans objet"]
+    tokens: [TK-10, TK-01, TK-27, TK-35, TK-55, TK-45, TK-46]
+    plateformes: [mobile]
+  - id: UI-27
+    nom: icone-appli
+    variantes: [noir, orange, rouge]
+    etats: [repos, "focus : sans objet", "desactive : sans objet", "chargement : sans objet", "erreur : sans objet"]
+    tokens: [TK-18, TK-19, TK-20, TK-02, TK-21, TK-64, TK-58, TK-57]
+    plateformes: [mobile]
+  - id: UI-28
+    nom: tiroir
+    variantes: [gauche]
+    etats: [ouvert, ferme, "focus : celui de ses lignes", "desactive : sans objet", "chargement : sans objet", "erreur : sans objet"]
+    tokens: [TK-02, TK-16, TK-63, TK-08, TK-03, TK-26, TK-86, TK-87]
+    plateformes: [mobile]
+  - id: UI-29
+    nom: segments-minuteur
+    variantes: [standard]
+    etats: [ecoule, a-venir, "focus : sans objet", "desactive : sans objet", "chargement : sans objet", "erreur : sans objet"]
+    tokens: [TK-07, TK-52, TK-41, TK-23, TK-28]
+    plateformes: [mobile]
+  - id: UI-30
+    nom: lien
+    variantes: [standard]
+    etats: [repos, appuye, focus, "desactive : sans objet", "chargement : sans objet", "erreur : sans objet"]
+    tokens: [TK-04, TK-05, TK-06]
+    plateformes: [mobile]
+  - id: UI-31
+    nom: art-genere
+    variantes: [image, video, texte, respiration]
+    etats: [repos, lecture, chargement, erreur, "focus : sans objet", "desactive : sans objet"]
+    tokens: [TK-01, TK-10, TK-21, TK-33, TK-34, TK-36, TK-39, TK-85, TK-88, TK-91]
+    plateformes: [mobile]
+
+# Après le YAML (prompt 15) : écarts du design, éléments sans primitive, contrastes sous 4,5:1.
+# D-303 : ces écarts ne sont pas redessinés ; l'appli prend le token proche.
+ecarts:
+  - {valeur: "font-size 10px", ecran: "Main, Search (pastille des notifications)", token_proche: TK-24}
+  - {valeur: "font-size 19px", ecran: "Chat, Profile, P-21 (titre du dialogue de confirmation)", token_proche: TK-31}
+  - {valeur: "font-size 24px", ecran: "Profile, P-17 (nom en haut du profil)", token_proche: TK-32}
+  - {valeur: "font-size 30px", ecran: "Inscription, Debloquer, P-36 (titres), Chat (texte d'une story)", token_proche: TK-33}
+  - {valeur: "line-height 1.45 et 1.5", ecran: "partout (légendes, commentaires, textes d'information)", token_proche: TK-35}
+  - {valeur: "line-height 1.05, 1.15, 1.25, 1.3, 1.35", ecran: "Main, Chat, Profile, P-17, P-09", token_proche: "TK-36 ou TK-37"}
+  - {valeur: "espacement 1px", ecran: "Chat, Profile", token_proche: TK-40}
+  - {valeur: "espacement 3px", ecran: "barre de navigation (entre icône et libellé), Chat", token_proche: TK-41}
+  - {valeur: "espacement 4.5px et 5px", ecran: "Chat, P-08, Main (points du carrousel)", token_proche: TK-41}
+  - {valeur: "espacement 9px", ecran: "Chat", token_proche: TK-44}
+  - {valeur: "espacement 18px", ecran: "Chat, P-08 (en-tête), Profile (tiroir), Search", token_proche: TK-47}
+  - {valeur: "espacement 22px", ecran: "dialogue de confirmation, P-17 (chiffres du profil), états vides", token_proche: "TK-48 ou TK-49"}
+  - {valeur: "espacement 26px et 36px", ecran: "Chat (champ de message), P-04 (notifications vides)", token_proche: "TK-50, TK-51"}
+  - {valeur: "rayon 2px", ecran: "Chat, P-10 (barres de la story)", token_proche: TK-52}
+  - {valeur: "rayon 6px", ecran: "Main (vignette d'une notification)", token_proche: TK-52}
+  - {valeur: "rayon 9px", ecran: "Compose (choix Post / Story)", token_proche: TK-53}
+  - {valeur: "rayon 13px", ecran: "barre de navigation (bouton Publier)", token_proche: TK-55}
+  - {valeur: "rayon 16px", ecran: "Profile, P-17 (carte Minuteur)", token_proche: TK-56}
+  - {valeur: "rayon 20px", ecran: "dialogue de confirmation (Chat, Profile, P-21)", token_proche: TK-57}
+  - {valeur: "couleur #F7F7F5", ecran: "Chat (message du système)", token_proche: TK-10}
+  - {valeur: "couleur #B5B5B1", ecran: "Debloquer, P-36 (indicateur dans le bouton, « Restaurer l'achat » grisé)", token_proche: TK-12}
+  - {valeur: "couleur #24315E", ecran: "P-03, P-04 (fond du fil sous les planches d'état)", token_proche: "aucun : tient lieu de l'art"}
+  - {valeur: "voile 0.45, 0.35, 0.2", ecran: "Compose (feuilles), Profile (tiroir), Main et P-04 (notifications)", token_proche: TK-16}
+  - {valeur: "ombre 4px 0 24px rgba(0,0,0,0.18)", ecran: "Profile (tiroir)", token_proche: TK-63}
+  - {valeur: "ombre 0 4px 14px rgba(0,0,0,0.2)", ecran: "Compose", token_proche: TK-62}
+  - {valeur: "ombre 0 1px 2px rgba(0,0,0,0.25)", ecran: "Profile", token_proche: TK-61}
+  - {valeur: "hauteur 42px", ecran: "champ de commentaire et Publier (Main, Search, P-05), Chat (Envoyer)", token_proche: TK-67}
+  - {valeur: "hauteur 60px et 68px", ecran: "Chat (discussions), Compose (personnes, albums)", token_proche: TK-72}
+  - {valeur: "icône 26px", ecran: "Main, P-04 (cloche)", token_proche: TK-76}
+  - {valeur: "icônes 29px et 32px", ecran: "colonne d'actions d'un post (Main, Search, Chat)", token_proche: TK-77}
+  - {valeur: "avatar 44px et 58px", ecran: "Chat (en-tête d'une discussion, ta story)", token_proche: "TK-80, TK-82"}
+  - {valeur: "chargement 20px et 18px", ecran: "P-03 (posts suivants), Debloquer, P-36 (dans le bouton)", token_proche: "TK-74, TK-73"}
+  - {valeur: "durée 0.8s (gris) et 0.2s", ecran: "Chat, Profile", token_proche: "TK-88, TK-87"}
+  - {valeur: "durée 4.5s (fondu)", ecran: "P-13 (transformation)", token_proche: TK-91}
+
+elements_sans_primitive:
+  - "Les 3 bandes de couleur d'une tendance (Search, P-14) : ce qu'elles montrent est une question ouverte de F-053 ; sans primitive tant qu'elle n'est pas tranchée."
+  - "Les flèches ▲ ▼ de la durée du minuteur (Profile, P-17) : 30 × 22 px, des bouton-icone (UI-03) plus petits que tous les autres."
+  - "La rangée des stories (Chat, P-08) et la colonne d'actions d'un post : des compositions d'UI-06 et d'UI-04, pas des primitives."
+
+zones_tactiles_sous_le_minimum:  # D-130 : la zone à toucher grandit jusqu'à TK-67 autour du même dessin
+  - "flèches du minuteur 30 × 22 (Profile)"
+  - "cœur d'un commentaire 36 × 32 (Main, Search, P-05)"
+  - "actions d'un post 46 × 40 (Main, Search, Chat)"
+  - "« Plus d'options » d'une personne 36 × 44 (Chat), Envoyer une photo 42 × 42 (Chat)"
+
+contrastes_sous_4_5:
+  - {texte: "#8A8A86 (TK-11)", fond: "#FFFFFF", ratio: "3,47:1", ou: "« Publier » grisé (P-05), « Suivant » grisé (P-12), « Amis proches » grisé et sa ligne d'aide (P-26)", suite: "D-302 : éléments éteints, gardés pâles"}
+  - {texte: "#8A8A86 (TK-11)", fond: "#FFFFFF", ratio: "3,47:1", ou: "« Écris une légende… » dans la légende vide (planche P-26)", suite: "D-302 : passe en TK-03 (6,51:1), à redessiner (F-047)"}
+  - {texte: "#B5B5B1", fond: "#FFFFFF", ratio: "2,06:1", ou: "« Restaurer l'achat » grisé pendant un achat (P-36)", suite: "D-302 : élément éteint ; D-303 : l'appli prend TK-11"}
+  - {texte: "#FFFFFF (TK-02) avec TK-65", fond: "l'art généré", ratio: "selon l'art", ou: "nom et légende d'un post, compteurs, texte d'une story (Main, Search, Chat)", suite: "D-304 : dégradé sombre en bas, à redessiner (F-020, F-036)"}

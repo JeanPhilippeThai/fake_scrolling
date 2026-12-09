@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1048, exported 2026-12-09 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1052, exported 2026-12-09 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -539,6 +539,7 @@ features:
     etats_ui:
       - pseudo et légende en charabia
     questions_ouvertes: []
+    design_a_mettre_a_jour: true
 
   - id: F-021
     nom: Déplier la légende
@@ -742,6 +743,7 @@ features:
       - 'erreur : « La story n’a pas pu être chargée. » avec « Réessayer »'
       - 'liste « Vue par » (P-37) en chargement : anneau centré dans la liste ; en échec : message sur place avec « Réessayer » (D-290)'
     questions_ouvertes: []
+    design_a_mettre_a_jour: true
 ```
 
 ```yaml
@@ -915,6 +917,7 @@ features:
       - 'une seule vidéo : sa durée sur la miniature (D-165)'
       - '500 caractères au plus : la saisie s''arrête, sans compteur (D-294)'
     questions_ouvertes: []
+    design_a_mettre_a_jour: true
 
   - id: F-048
     nom: Identifier des personnes
@@ -3225,6 +3228,30 @@ decisions:
     choix: 'Précise D-295 et D-298. Le panneau P-38 ne liste que les albums du téléphone qui ont au moins une photo ou une vidéo, comme la galerie du téléphone : le joueur ne choisit jamais un album vide, et P-12 n''a pas d''état « album vide ». P-38 n''a ni état de chargement ni état d''erreur : comme la grille de P-12, il s''affiche aussitôt, car le téléphone donne ses albums sans attendre (D-254). Le design ne change pas.'
     raison: 'Choix du propriétaire, le 2026-12-09 : comme sur le téléphone, et rien de plus à dessiner.'
     impacte: [F-045, P-38, P-12, FL-24]
+
+  - id: D-301
+    sujet: 'Le chinois s''écrit dans la police du téléphone'
+    choix: 'Précise D-233. Quand le téléphone est en chinois simplifié, les textes de l''interface prennent la police chinoise du téléphone (PingFang SC sur iPhone, Noto Sans CJK SC sur Android) : l''appli n''embarque pas de police chinoise. Les chiffres et les identifiants gardent la police de l''appli (TK-23). Le design ne change pas.'
+    raison: 'Choix du propriétaire, le 2026-12-09 : l''appli reste légère, et chaque téléphone montre le chinois qu''il sait déjà bien afficher.'
+    impacte: [D-233]
+
+  - id: D-302
+    sujet: 'Texte d''aide lisible, éléments éteints pâles'
+    choix: 'Précise D-130. Le texte d''aide d''un champ vide (« Écris une légende… », « Rechercher », « Ajouter un commentaire… ») prend le gris des textes secondaires (TK-03, 6,5:1 sur blanc). Un bouton ou une option qu''on ne peut pas toucher (« Publier » d''un commentaire vide, « Suivant » sans photo choisie, « Amis proches » grisé, « Restaurer l''achat » pendant un achat) reste gris pâle (TK-11, 3,5:1) pour se voir éteint : le contraste de D-130 ne compte pas un élément éteint. F-047 porte design_a_mettre_a_jour: true jusqu''à ce que le prompt 9 constate que le design montre l''aide de la légende en TK-03.'
+    raison: 'Choix du propriétaire, le 2026-12-09 : ce qu''on doit lire se lit bien, et ce qui est éteint se voit éteint.'
+    impacte: [D-130, F-047]
+
+  - id: D-303
+    sujet: 'Les petits écarts du design ne sont pas redessinés'
+    choix: 'Les écarts du design que liste docs/design-system.yaml (une valeur vue une seule fois, ou presque égale à un token, comme un titre de 30 px à côté de 28 px) ne sont pas redessinés : l''appli prend le token le plus proche que donne la liste. Le prompt 15 refait la liste quand le design change.'
+    raison: 'Choix du propriétaire, le 2026-12-09 : des différences que personne ne voit ne valent pas une passe de dessin.'
+    impacte: [D-130]
+
+  - id: D-304
+    sujet: 'Un dégradé sombre sous le texte blanc posé sur l''art'
+    choix: 'Précise D-130 et D-086. Un dégradé sombre monte du bas de chaque post plein écran (P-03, P-16, P-30) et de chaque story (P-10), derrière le pseudo, la légende, les compteurs et le texte écrits en blanc : ce texte reste lisible sur tout art généré, même clair. Le reste de l''image n''est pas assombri. F-020 et F-036 portent design_a_mettre_a_jour: true jusqu''à ce que le prompt 9 constate que le design le montre ; le prompt 15 lui donne alors son token.'
+    raison: 'Choix du propriétaire, le 2026-12-09 : le texte de l''appli garde son contraste (D-130) quel que soit l''art.'
+    impacte: [D-130, D-086, F-020, F-036, P-03, P-16, P-30, P-10]
 ```
 
 ```yaml
