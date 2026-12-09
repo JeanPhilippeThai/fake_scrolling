@@ -1,6 +1,6 @@
 # Build the app
 
-Part of [the method](../method.md). Snapshot of the "Build" tab of the Claude Doc ["Building apps with Claude: the method"](https://claude.ai/artifact/CNNN4eUxaLSfQh2ohtNAP4), revision 19, taken on 2026-12-07.
+Part of [the method](../method.md). Snapshot of the "Build" tab of the Claude Doc ["Building apps with Claude: the method"](https://claude.ai/artifact/CNNN4eUxaLSfQh2ohtNAP4), revision 35, taken on 2026-12-09.
 
 Steps 9 and 10, narrow and deep: how Claude works on the repo, the loop for one feature, and what happens when the description changes after code exists. Read this part at the start of every coding session. "The description" means everything decided in [Describe the app](describe.md) and [Code structure](code-structure.md): the registry, flows, state models and system design.
 
@@ -11,8 +11,8 @@ Five rules hold for every task of steps 9 and 10, whoever carries it out. The re
 | Rule | What it means | How it holds |
 | --- | --- | --- |
 | 1. Done means proven | A task is done when evidence shows that it works, never because the code is written or an agent says so | Tests named after their IDs, proofs on the real app on every platform with the screenshots in the pull request, every check green |
-| 2. Use it like a real person | Scripted proofs check only what someone thought of; the app must also hold up for a user who does not follow the script | A user agent uses each feature off-script before review (step 5 of the loop below) |
-| 3. The builder never grades | The agent that writes the code never writes, changes or sees all of the checks that judge it, and never decides that its own work is done | The test writer, the builder, the reviewer and the user agent are separate agents; hidden tests; the session, not the builder, runs the proofs |
+| 2. Use it like a real person | Scripted proofs check only what someone thought of; the app must also hold up for a user who does not follow the script | A user agent uses each feature off-script, and an attacker agent goes at its server, before review (step 5 of the loop below) |
+| 3. The builder never grades | The agent that writes the code never writes, changes or sees all of the checks that judge it, and never decides that its own work is done | The test writer, the builder, the reviewer, the user agent and the attacker agent are separate agents; hidden tests; the session, not the builder, runs the proofs |
 | 4. Guard the one-way doors | A change whose effect cannot easily be undone never lands without your decision and a way back | [One-way doors](#one-way-doors), below: a decision (`D`) for each, and a gate in CI |
 | 5. Every correction becomes a check | A mistake found once is caught automatically from then on, so the checks grow with the project | [Corrections become checks](#corrections-become-checks), below: the cheapest check that would have caught it, proven and logged |
 
@@ -26,9 +26,9 @@ The loop for one feature (step 10; the shared skill tackle-next-build-task runs 
 2. **Detail:** write the feature's spec for this feature only, starting from its components in the page contracts (rules, criteria with their proof blocks, data, API calls, events). A contract that still holds a MANQUANT stops the feature here, citing its `F`, `FL`, `E` and `D` IDs.
 3. **Tests first:** the test writer, a separate agent that never reads the code, turns the feature's rules and acceptance criteria into tests named after their IDs, plus the hidden tests (see [Verification](verification.md#tests-claude-cannot-game)). They land before any code and fail; the builder never changes them.
 4. **Build:** small steps, one idea at a time, inside the feature's folder. Each step is explained in the chat or the pull request, never in a code comment.
-5. **Prove it:** drive the real app with the `app` command on every platform the feature is on (web, desktop, iOS, Android), follow each proof block, check the snapshot, save the screenshots (see [Verification](verification.md)). A failing proof goes back to step 4. Then a user agent, which has read neither the spec nor the code, uses the feature off-script as a real person would (see [Verification](verification.md#using-it-like-a-real-person)); what it finds goes back to step 4 too.
+5. **Prove it:** drive the real app with the `app` command on every platform the feature is on (web, desktop, iOS, Android), follow each proof block, check the snapshot, save the screenshots (see [Verification](verification.md)). A failing proof goes back to step 4. Then a user agent, which has read neither the spec nor the code, uses the feature off-script as a real person would (see [Verification](verification.md#using-it-like-a-real-person)); what it finds goes back to step 4 too. A feature with a server side then faces an attacker agent, which goes at the server without the app (see [Verification, "Using it like an attacker"](verification.md#using-it-like-an-attacker)); what it finds goes back to step 4 as well.
 6. **Fix the docs:** if the code proved a doc wrong, update it in the same pull request. A change to the description follows "When the design changes" below: listed first, applied only after your OK, recorded as a decision.
-7. **Turn corrections into checks:** each mistake corrected during the task, by you, the reviewer, a proof or the user agent, gets the check that would have caught it ("Corrections become checks" below).
+7. **Turn corrections into checks:** each mistake corrected during the task, by you, the reviewer, a proof, the user agent or the attacker agent, gets the check that would have caught it ("Corrections become checks" below).
 8. **Ship:** all checks green, import bans, hidden tests, the gaming scan and the one-way gate included, proofs passing on every platform the feature is on, then a pull request with the screenshots attached. Merging deploys the feature with its flag off; releasing it is step 11, in [Release and watch](release.md). The merge also updates the task's status in the backlog.
 
 Recommended defaults, to adapt per project and write into its `CLAUDE.md`:
@@ -65,7 +65,7 @@ Rules:
 
 ## Corrections become checks
 
-Whenever something is corrected, by you in review, by the reviewer agent, by a failing proof, by the user agent, by CI or by a bug seen in production, the fix is not done until a check exists that would have caught it. The checks grow with the project, and the same mistake is never fixed by hand twice.
+Whenever something is corrected, by you in review, by the reviewer agent, by a failing proof, by the user agent, by the attacker agent, by CI or by a bug seen in production, the fix is not done until a check exists that would have caught it. The checks grow with the project, and the same mistake is never fixed by hand twice.
 
 1. **Find the check.** Ask what would have caught the mistake, and take the cheapest check that does, in this order: a test named after the rule or criterion it breaks, written by the test writer (a missing rule is a change to the spec: you decide it first, as "When the design changes" says); a lint rule or a pattern of the gaming scan, for a mistake in how code is written rather than in what it does; a check of the registry database, for a mistake in the docs (those checks are shared by every app, so it is proposed to the method); a line in the review checklist, `docs/review-checklist.md`, which the reviewer agent reads on every pull request, only when no automatic check fits.
 2. **Prove it.** The check fails on the mistake (the code before the fix, or a planted defect for a lint rule or a registry check) and passes once it is fixed.

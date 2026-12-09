@@ -1,6 +1,6 @@
 # Verification
 
-Part of [the method](../method.md). Snapshot of the "Verification" tab of the Claude Doc ["Building apps with Claude: the method"](https://claude.ai/artifact/CNNN4eUxaLSfQh2ohtNAP4), revision 16, taken on 2026-12-07.
+Part of [the method](../method.md). Snapshot of the "Verification" tab of the Claude Doc ["Building apps with Claude: the method"](https://claude.ai/artifact/CNNN4eUxaLSfQh2ohtNAP4), revision 40, taken on 2026-12-09.
 
 How Claude checks its own work before anything reaches users. TLA+ models check the design (step 6), runtime proofs check the running app (step 10), and a set of automated checks guards the code in CI. What happens once code reaches users is in [Release and watch](release.md). Read this part when writing a state model or a feature's proof blocks, and before shipping a feature.
 
@@ -88,6 +88,25 @@ Rules:
 - A finding that shows a behaviour the spec never settled is a question for you, not a bug: it becomes a rule only once you decide.
 - The user agent is not the builder and not the session that read the spec: whoever built the feature never judges it.
 
+### Using it like an attacker
+
+The user agent is clumsy, not hostile: it reaches each feature through its flows, as a person would. Before review, every feature with a server side also faces an attacker agent, which skips the app and goes at the server as someone breaking in would. It is a subagent that has read neither the spec, nor the tests, nor the code. It gets the feature's registry entry (its roles and `acces`), the data flows (`DF`) the feature triggers with their contracts in `shared/`, the threat model's findings on them, two test accounts for each role, and the address of the server under test. It:
+
+- opens each page by a direct link, signed out, then as a role that is not allowed;
+- swaps every ID in a link or a request for one that belongs to the other account of the same role, then to an account of another role, and tries to read, change and delete that record;
+- sends each request of the feature straight to the server, without the app: a field missing, an extra field, the wrong type, null, a text longer than its column, a negative, zero or huge number, a date far in the past or the future;
+- puts SQL, HTML and script fragments in every text field, and a file of the wrong kind or size wherever a file is taken;
+- replays a request, sends a state change out of the order its state model (`SM`) allows, and sends the same request many times in one second;
+- uses an expired session, a session after sign-out, and the other account's session;
+- reports each request accepted that should have been refused, each record of another account it could read or change, each error that shows internals (a stack trace, a query, a file path) and each crash, with the request that caused it.
+
+Rules:
+
+- It runs only against the server of the feature's worktree or staging, with test accounts and test data: never production, never a real person's account.
+- Each problem goes back to the builder, and becomes a check: a boundary test, an ownership test or an access test ("Other checks before release" below).
+- A finding that shows something the spec never settled (who may see a record, the limit of a field) is a question for you, not a bug.
+- Like the user agent, it is not the builder and not the session that read the spec.
+
 ## Tests Claude cannot game
 
 All tests green must mean the code follows the spec, not that it was shaped to the tests. So the agent that builds a feature never writes its tests, cannot change them and cannot see all of them, and every test must fail before the code that makes it pass exists. No guard alone makes cheating impossible; together they leave one way to turn the suite green: code that applies the rules.
@@ -115,7 +134,7 @@ Mutation tests and runtime proofs complete these guards: the first catch tests t
 
 Rules:
 
-- The test writer, the hidden-tests repo, the gaming scan, the reviewer and the one-way gate are set up in step 9, with the walking skeleton. You create the private repo and the key CI reads it with.
+- The test writer, the hidden-tests repo, the gaming scan, the boundary tests, the reviewer and the one-way gate are set up in step 9, with the walking skeleton. You create the private repo and the key CI reads it with.
 - A failing hidden test sends the work back to step 4 with the ID it checks. The builder fixes the code from the spec and never asks to see the test.
 - Hidden tests are named after their IDs like visible ones (`it("BR-012-3: refuses an expired coupon")`), and traceability counts both.
 - When a feature's spec changes, the test writer updates both sets before any code changes.
@@ -130,11 +149,13 @@ Each of these is set up once, mostly in steps 8 and 9, then runs on its own.
 | Property-based and fuzz tests | Inputs nobody thought of: random values checked against a rule that must always hold | Parsers, sync, pricing, any rule that holds for every input; generated from the Lean reference where one exists | On each pull request |
 | Contract tests | App and server drifting apart, including app versions still installed on users' devices | The API contracts in `shared/`: every supported app version against the current server | On each pull request touching `ui/client/`, `server/` or `shared/` |
 | Access tests | A role using a feature it has no right to: the server must refuse every role missing from the feature's `acces` | Every feature with a server side; tests named after the role and the feature, e.g. `it("R-04 refused on F-035")` | On each pull request |
+| Ownership tests | A user with an allowed role reaching another user's record by changing its ID in a link or a request | Every feature that reads or writes a record someone owns: for each ownership rule (`BR`, from the threat model), the server refuses the other account; tests named after the rule, e.g. `it("BR-012-4: refuses another user's coupon")` | On each pull request |
+| Boundary tests | Data the code does not expect: a wrong type, a missing or extra field, null, a value past its column's size or its rule's limit | Every server endpoint and job input. The server checks each request against its contract's schema in `shared/` before any code reads it, and refuses it with an error that names the field. Tests generated from each schema send malformed requests, named after the data flow, e.g. `it("DF-07 refuses a malformed request")` | On each pull request touching `server/` or `shared/` |
 | Schema check | The data model file and the real database drifting apart | `docs/system-design/data-model.yaml` against the database migrations | On each pull request touching either |
 | Benchmarks | Slowdowns in code that runs often | `.hot.ts` files, and server endpoints with a latency requirement | On each pull request touching them; a regression past its `NFR` fails the build |
 | Load and soak tests | The server failing at peak, or degrading over hours (leaks, growing queues) | The server; soak tests also for the desktop app | Before each server release, against staging |
-| Threat model | Attacks the design invites: who can do what, what leaks if one part is compromised | The whole app, written in step 8 from the data-flow graph (every flow marked sensitive is examined) and updated with every design change | Its findings become security requirements (`NFR-X`) and auditing needs |
-| Penetration tests | What the threat model missed | Server and apps | Before the first public release, then on a schedule |
+| Threat model | Attacks the design invites: who can do what, what leaks if one part is compromised | The whole app, written in step 8 from the data-flow graph (every flow marked sensitive is examined) and the entities (who owns each record, who else may read or change it), and updated with every design change | Its findings become security requirements (`NFR-X`) and auditing needs; each owner it names becomes a rule (BR) with its ownership test |
+| Penetration tests | What the threat model and the attacker agent missed | Server and apps | Before the first public release, then on a schedule |
 | One-way gate | A one-way door gone through without your decision: a destructive migration, an API contract changed or removed ("One-way doors" in [Build](build.md#one-way-doors)) | The database migrations and the API contracts in shared/, plus each kind of door added since | On each pull request; it fails unless the pull request cites an existing decision on a line "One-way door: D-NN" |
 
 ## Pitfalls
@@ -149,3 +170,5 @@ Each of these is set up once, mostly in steps 8 and 9, then runs on its own.
 | Testing the server only against the latest app | Users who have not updated start seeing errors | Contract tests against every supported app version |
 | Code shaped to the tests | Every test is green while the bug is still there: special cases for the test values, or behavior that changes under test | Tests written and locked by another agent, hidden tests, red before green, the gaming scan (Tests Claude cannot game) |
 | Proving only the scripted path | Real people go back, reload, click twice, lose the network and type what nobody planned | A user agent that never read the spec uses each feature off-script ([Using it like a real person](#using-it-like-a-real-person)) |
+| Testing only users who play fair | Someone who edits an ID or calls the server without the app reads or changes other people's data, or crashes the server | An attacker agent before review ([Using it like an attacker](#using-it-like-an-attacker)), ownership tests, and boundary tests |
+| Trusting the types | Types vanish once the code runs: the server takes whatever arrives | Each API contract is a schema the server checks every request against, and boundary tests send it malformed requests |
