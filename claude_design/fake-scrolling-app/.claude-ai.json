@@ -1,7 +1,7 @@
 {
  "url": "https://claude.ai/artifact/9fxJvdH8dPEDrrLKNWerJT",
  "format": 2,
- "synced": "2026-12-09T10:10:49+00:00",
+ "synced": "2026-12-09T11:14:34+00:00",
  "files": {
   "project/Chat.dc.html": "889ac30ac55d79e6b00eee07c9def98f046d91d1c56638803d1ddc538fd324e9",
   "project/Compose.dc.html": "b530a6c1c0e50093839ce41c13ea17b08fc43ca49bbfd4773349eced0914aa21",
@@ -52,22 +52,5 @@
   "project/Profile.dc.html": "1be8e71f5760715bbb531ba8657ffd3aa3b1df57c6039e589b35c92fad875465",
   "project/Search.dc.html": "8941f3c6ea5160bc511639a3efd5f646ccb12f24e88e326cd64435d5b75aef66",
   "project/canvas.json": "13ba011925b4988219aa277ad0348d1ec0dd64af49494ede061000fad900d43a"
- },
- "round": {
-  "project/Chat.dc.html": "changed",
-  "project/Compose.dc.html": "changed",
-  "project/Debloquer.dc.html": "added",
-  "project/Etat-P13-story-succes.dc.html": "changed",
-  "project/Etat-P17-posts-chargement.dc.html": "changed",
-  "project/Etat-P17-posts-erreur.dc.html": "changed",
-  "project/Etat-P17-posts-vide.dc.html": "changed",
-  "project/Etat-P36-achat-echoue.dc.html": "added",
-  "project/Etat-P36-achat-en-cours.dc.html": "added",
-  "project/Etat-P36-aucun-achat.dc.html": "added",
-  "project/Etat-P36-paiement-en-attente.dc.html": "added",
-  "project/Main.dc.html": "changed",
-  "project/Profile.dc.html": "changed",
-  "project/Search.dc.html": "changed",
-  "project/canvas.json": "changed"
  }
 }

@@ -1,6 +1,6 @@
 # Designs — Fake scrolling
 
-Imported 2026-12-07 by the `import-design-and-docs-artifact` skill.
+Imported 2026-12-09 by the `import-design-and-docs-artifact` skill.
 
 | Canvas | Folder | Source |
 | --- | --- | --- |

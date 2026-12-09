@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1010, exported 2026-12-09 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1015, exported 2026-12-09 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -709,8 +709,8 @@ features:
     plateformes: [mobile]
     acces: [R-02]
     variantes: []
-    entites: [E-12, E-09, E-01, E-04]
-    operations: [lecture, écriture]
+    entites: [E-12, E-09, E-01, E-04, E-08]
+    operations: [lecture, écriture, suppression]
     etats_ui:
       - 'cercle vert : une story en cours pas encore vue (D-078, D-081)'
       - 'cercle gris : toutes vues'
@@ -966,7 +966,7 @@ features:
 
   - id: F-052
     nom: Rechercher des posts
-    description: Le téléphone change la saisie en une graine ; jusqu'à 18 posts, les plus proches de cette graine, s'affichent, trouvés et générés sur le téléphone (D-088, D-139, D-224).
+    description: Le téléphone change la saisie en une graine ; jusqu'à 18 posts, les plus proches de cette graine, s'affichent, trouvés et générés sur le téléphone (D-088, D-139, D-224) ; jamais ceux d'un compte bloqué (D-276).
     pages: [P-14, P-15, P-15.a, P-15.b, P-15.c]
     plateformes: [mobile]
     acces: [R-02]
@@ -1265,7 +1265,7 @@ features:
 
   - id: F-078
     nom: Bloquer un compte
-    description: '« ⋯ » en haut de la conversation (P-09) ou sur un compte trouvé dans P-11, puis « Bloquer » dans le panneau P-31 et sa confirmation. Le compte bloqué ne trouve plus la personne, ne peut plus lui demander d''être ami et ne voit plus ses posts ni ses stories ; s''ils étaient amis, l''amitié et la conversation sont effacées ; ses likes et commentaires sur les posts de la personne, les identifications entre eux et les demandes en attente sont effacés ; il n''est pas prévenu (D-186, D-190).'
+    description: '« ⋯ » en haut de la conversation (P-09) ou sur un compte trouvé dans P-11, puis « Bloquer » dans le panneau P-31 et sa confirmation. Le compte bloqué ne trouve plus la personne, ne peut plus lui demander d''être ami et ne voit plus ses posts ni ses stories ; s''ils étaient amis, l''amitié et la conversation sont effacées ; ses likes et commentaires sur les posts de la personne, les identifications entre eux et les demandes en attente sont effacés ; ses posts et ses stories n''apparaissent plus chez la personne (D-276) ; il n''est pas prévenu (D-186, D-190).'
     pages: [P-09, P-11, P-31]
     plateformes: [mobile]
     acces: [R-02]
@@ -1275,8 +1275,7 @@ features:
     etats_ui:
       - 'confirmation : « Bloquer @… ? » · « Ce compte ne pourra plus te trouver, ni te demander en ami, ni voir tes posts et tes stories. », « Votre amitié et votre discussion seront effacées. » s''ils sont amis, « Il n’en sera pas prévenu. », bouton rouge « Bloquer » et « Annuler »'
       - 'fait : le panneau se ferme ; depuis P-09, retour à P-08 sans la conversation ; dans P-11, le compte montre « Bloqué », gris et désactivé, sans « ⋯ »'
-    questions_ouvertes:
-      - 'Celle qui bloque voit-elle encore les posts « Tout le monde » du compte bloqué dans sa recherche (F-052) ?'
+    questions_ouvertes: []
 
   - id: F-079
     nom: Débloquer un compte
@@ -1412,7 +1411,7 @@ entites:
       - ancienneté
       - post concerné (miniature)
       - vue / non vue (ouvrir P-04 les marque toutes vues, D-106)
-    utilisee_par: [F-016, F-022, F-028, F-030, F-034, F-051, F-063, F-078]
+    utilisee_par: [F-016, F-022, F-028, F-030, F-034, F-036, F-051, F-063, F-078]
 
   - id: E-09
     nom: Relation d'amitié

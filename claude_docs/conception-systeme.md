@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 509, exported 2026-12-09 -->
+<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 513, exported 2026-12-09 -->
 # Conception système – Fake scrolling
 
 Nov 24, 2026 · @Jp
@@ -233,7 +233,7 @@ Fin du flow : le jeu est débloqué (E-19 « débloqué : oui ») : P-36 est fer
 
 ## FL-22 Fin d'une story
 
-Une story, du joueur ou d'un ami, disparaît 24 h après sa publication : son rond ou son cercle quitte P-08 et P-09 aussitôt, et rien d'elle ne reste sur le téléphone (D-079, D-234, D-281). Le Joueur (R-02) revoit ses propres stories et qui les a vues jusqu'à leur fin (D-282). Tout se passe sur le téléphone, sans réseau (D-220), à l'heure réelle, même appli fermée (D-272). Mobile seulement. Décisions : D-078, D-079, D-080, D-081, D-148, D-186, D-224, D-226, D-234, D-243, D-253, D-271, D-272, D-273, D-275, D-276, D-281, D-282, D-283.
+Une story, du joueur ou d'un ami, disparaît 24 h après sa publication : son rond ou son cercle quitte P-08 et P-09 aussitôt, et rien d'elle ne reste sur le téléphone (D-079, D-234, D-281). Le Joueur (R-02) revoit ses propres stories et qui les a vues jusqu'à leur fin (D-282). Tout se passe sur le téléphone, sans réseau (D-220), à l'heure réelle, même appli fermée (D-272). Mobile seulement. Décisions : D-078, D-079, D-080, D-081, D-148, D-186, D-224, D-226, D-234, D-243, D-253, D-271, D-272, D-273, D-275, D-276, D-281, D-282, D-283, D-284.
 
 ### Entrées
 
@@ -247,11 +247,11 @@ Une story, du joueur ou d'un ami, disparaît 24 h après sa publication : son ro
 | --- | --- | --- | --- | --- |
 | 1. Publication | P-13 → P-08.b (le joueur) ; aucune (un ami) | F-051 | — | E-12 (images, texte en charabia, audience, personnes identifiées, lieu ; fin, 24 h après la publication, D-079) |
 | 2. Story d'un ami en cours | P-08 (rangée, cercles), P-09 (cercle) → P-10 | F-036 | E-12 ; E-09 (qui peut la voir, D-080) ; E-01 et E-04 (pseudo et photo de l'auteur) | E-12 (« vue par » : le joueur, à la fermeture de P-10, D-078) |
-| 3. Sa propre story, et qui l'a vue | P-08 (« Ta story ») → P-10 | F-036 | E-12 (« vue par », écrit par les bots qui la regardent, D-271) ; E-01 et E-04 (les amis qui l'ont vue) | — (D-282) |
+| 3. Sa propre story, et qui l'a vue | P-08 (« Ta story ») → P-10 | F-036 | E-12 (« vue par », écrit par les bots qui la regardent, D-271) ; E-01 et E-04 (les amis qui l'ont vue) | E-12 (revue par le joueur, à la fermeture de P-10, D-284 ; il ne compte pas dans « vue par », D-282) |
 | 4. Fin atteinte | Aucune : la page en cours, ou appli en arrière-plan ou fermée | F-036 | E-12 (fin) | E-12 (effacée : images, texte et « vue par », D-234) ; E-08 (les notifications qui mènent à elle, effacées, D-148) |
 | 5. Le joueur le voit | P-08, P-09 | F-036 | E-12, E-09 | — |
 
-Suite simple, pour un ami : sa story publiée (FL-20) → son rond vert dans la rangée de P-08 et le cercle autour de sa photo (P-08, P-09) → P-10 → gris une fois vue (D-078) → 24 h après la publication, rond et cercle s'en vont aussitôt (D-281). Pour le joueur : « Partager en story » (F-051) → P-08.b → « Ta story » porte un cercle ; un tap la relit sur P-10 avec « Vue par » (D-282) → 24 h après, le cercle s'en va et le rond rouvre la création (F-026.a). Les entités suivent les `operations` des features : F-051 et F-036 lisent et écrivent.
+Suite simple, pour un ami : sa story publiée (FL-20) → son rond vert dans la rangée de P-08 et le cercle autour de sa photo (P-08, P-09) → P-10 → gris une fois vue (D-078) → 24 h après la publication, rond et cercle s'en vont aussitôt (D-281). Pour le joueur : « Partager en story » (F-051) → P-08.b → « Ta story » porte un cercle ; un tap la relit sur P-10 avec « Vue par » (D-282) → 24 h après, le cercle s'en va et le rond rouvre la création (F-026.a). Les entités suivent les `operations` des features : F-051 lit et écrit, F-036 lit, écrit et supprime.
 
 Le travail de fond de ce flow est la fin des stories. Le téléphone garde pour chaque story le moment de sa fin (E-12, 24 h après la publication, D-079). Appli ouverte, la story disparaît à ce moment-là, sous les yeux du joueur (D-281). Appli en arrière-plan ou fermée, rien ne tourne : au retour au premier plan ou à la prochaine ouverture, le téléphone efface d'un coup toutes les stories finies, avant de montrer la rangée (D-272). Effacer une story efface ses images, son texte, sa liste « vue par » (D-234) et les notifications qui mènent à elle (D-148). Aucune notification du système.
 
@@ -282,7 +282,7 @@ Fin du flow : la story n'existe plus sur le téléphone : ni rond, ni cercle, ni
 
 - Aucune feature ne porte la fin d'une story (étape 4) : F-036 la décrit. C'est un travail de fond, sans page, dont la forme revient à la conception système.
 - Le cercle de « Ta story », la lecture de sa propre story avec « Vue par » et la liste des amis qui l'ont vue (P-37) sont dessinés (D-284, D-285).
-- E-12 n'a pas d'états (en cours, finie) : à poser avec son diagramme d'états (étape 6).
+- E-12 n'a pas d'états (en cours, finie), ni de champ où garder que le joueur a revu sa story (D-284) : à poser avec son diagramme d'états (étape 6).
 - Réglé : voir sa propre story et qui l'a vue (D-282), et l'ordre des ronds de la rangée (D-283), les deux questions de F-036.
 
 ## FL-23 Les cycles du minuteur de couleur
