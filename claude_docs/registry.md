@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1005, exported 2026-12-09 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1008, exported 2026-12-09 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -1091,7 +1091,6 @@ features:
       - gris clair à venir
       - message noir et blanc après 10 cycles
       - 'couleurs revenues d''elles-mêmes après 4 h sans jouer : cycle 1, 0 % de gris (D-288)'
-    design_a_mettre_a_jour: true
     questions_ouvertes: []
 
   - id: F-060
@@ -3136,6 +3135,12 @@ decisions:
     choix: 'Précise D-075 et D-278. Quand l''appli revient au premier plan ou s''ouvre après au moins 4 h d''affilée sans être ouverte au premier plan (en arrière-plan, fermée, téléphone éteint), le minuteur de couleur (E-14) repart de zéro, quel que soit le gris : cycle 1, 0 % de gris, couleurs partout, comme après « Réinitialiser » (F-061). La durée du cycle choisie reste. Cela se fait avant que la première page se montre, sans message. Les 4 h se mesurent à l''heure du téléphone, depuis le moment où l''appli a quitté le premier plan, que E-14 garde. Cela vaut aussi quand P-36 couvrait l''appli : après l''achat, l''appli est alors en couleur. Sur P-17, une ligne grise toujours visible sous le minuteur dit « Les couleurs reviennent après 4 h sans jouer. » (F-059). À dessiner : cette ligne. F-059 porte design_a_mettre_a_jour: true jusqu''à ce que le prompt 9 constate que le design correspond.'
     raison: 'Choix du propriétaire, le 2026-12-09 : une vraie pause est récompensée, et chaque retour après une pause commence en couleur.'
     impacte: [D-075, D-278, F-024, F-059, F-061, E-14, P-17, FL-23]
+
+  - id: D-289
+    sujet: 'Prompt 9 : la ligne des 4 h dessinée'
+    choix: 'Le design montre D-288. Dans Profile.dc.html, la carte « Minuteur » de P-17 se termine, sous les segments, la durée du cycle et « Réinitialiser », par un trait fin puis une ligne grise qui dit « Les couleurs reviennent après 4 h sans jouer. » Elle est toujours visible, à tous les niveaux de gris, noir et blanc compris, et aussi sur les états P-17.a, P-17.b et P-17.c. Aucun nouvel ID. F-059 ne porte plus design_a_mettre_a_jour.'
+    raison: 'Choix du propriétaire, le 2026-12-09 : la ligne fait partie du minuteur, et la carte reste la même quoi qu''il arrive à ses posts. Le design correspond au registre (prompt 9).'
+    impacte: [F-059, P-17, P-17.a, P-17.b, P-17.c]
 ```
 
 ```yaml

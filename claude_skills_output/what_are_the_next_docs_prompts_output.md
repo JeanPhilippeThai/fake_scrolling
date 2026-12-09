@@ -1,6 +1,6 @@
 # Next docs prompts
 
-2026-12-07 · commit 8b04e7a · fingerprint 29f9dfaad082
+2026-12-07 · commit 8b04e7a · fingerprint baa3ca8807a9
 
 Doc tests: all passed (0 blocking, 1 Major, 12 Minor). The docs are at step 5, Flows: FL-18 is written and passes, and five background jobs still have no flow (L5-05).
 
@@ -21,4 +21,3 @@ Doc tests: all passed (0 blocking, 1 Major, 12 Minor). The docs are at step 5, F
 | 8 System design | Not done | L8 to L10, B8 to B10 not reached (D-220) |
 
 ## Next prompts
-1. **Redraw F-059, then prompt 9** (step 1, design cycle step 4). Give it: D-288 « Sur P-17, une ligne grise toujours visible sous le minuteur dit « Les couleurs reviennent après 4 h sans jouer. » (F-059). À dessiner : cette ligne. »: in `Profile.dc.html`, draw that grey line under the timer of P-17 (below the 10 segments and the cycle length), shown at every grey level, black and white included. Run prompt 9 on F-059 to clear its `design_a_mettre_a_jour`, and update the « Suivre le minuteur » row of P-17 in the inventory; then `publish-claude-design`. It produces: the line drawn, the flag cleared.
