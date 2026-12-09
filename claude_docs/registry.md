@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1041, exported 2026-12-09 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1043, exported 2026-12-09 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -1326,6 +1326,7 @@ features:
       - 'fin du temps gratuit : P-36 s''ouvre par-dessus la page en cours, sans flèche retour ni croix, avec « Tes 30 minutes gratuites sont passées. » au-dessus du titre ; rien n''est perdu ; sur Android, le geste retour quitte l''appli (D-259)'
       - 'ouverte depuis P-20 : P-36 a une croix en haut à droite qui la ferme et ramène au Profil, et pas la phrase du temps gratuit ; sur Android, le geste retour fait comme la croix (D-200, D-259)'
       - 'temps gratuit fini pendant que P-36 est ouverte depuis P-20 : la page ne se ferme pas, la croix disparaît et « Tes 30 minutes gratuites sont passées. » s''affiche au-dessus du titre ; sur Android, le geste retour quitte alors l''appli (D-279)'
+      - 'temps gratuit fini pendant qu''une fenêtre du système est ouverte (appareil photo, photos, partage, déverrouillage) : elle reste ouverte jusqu''à ce que le joueur la finisse, ce qu''il y fait reste, et P-36 couvre déjà la page en cours à son retour (D-299)'
       - 'minuteur de couleur arrêté tant que P-36 est ouverte, qu''elle couvre l''appli ou ait été ouverte depuis P-20 : après l''achat, l''appli est aussi grise qu''avant (D-278)'
       - 'achat en cours (P-36.a) : la fenêtre du store est ouverte ou sa réponse attendue ; le bouton, gris, montre un anneau et « Achat en cours… »'
       - 'achat annulé dans la fenêtre du store : P-36 reste telle quelle, aucun message'
@@ -3211,6 +3212,12 @@ decisions:
     choix: 'Le design montre D-292, D-295 et D-296. Dans Compose.dc.html, un tap sur « Récents » de P-12 ouvre le nouveau panneau P-38 « Albums », qui monte du bas comme les panneaux de P-13 : chaque album du téléphone avec sa vignette, son nom et son nombre de photos et vidéos, l''album choisi coché en vert ; un tap en choisit un et ferme le panneau ; son nom remplace « Récents », la grille ne montre que ses photos et ses vidéos, et la sélection reste. La maquette montre 4 albums : Récents, Favoris, Vidéos et Captures d''écran. Accès à l''appareil photo refusé : P-12 garde l''aperçu, les boutons et la grille ; entre les boutons et la grille, un bandeau gris « Accès à l''appareil photo refusé » · « Pour prendre une photo, autorise fake scrolling à utiliser l''appareil photo dans les réglages du téléphone. » avec le bouton vert « Ouvrir les réglages ». Les photos restent choisissables, et le bandeau reste tant que le joueur est sur P-12. États P-12.d (iPhone) et P-12.e (Android : « paramètres » et « Ouvrir les paramètres », D-199). Sur P-26, tant que la liste d''amis proches est vide, « Amis proches » et sa phrase sont gris, sa case est grisée et ne se coche pas ; la phrase ne change pas. État P-26.a, avec « Amis » choisi et « Aucun ami proche » à droite de « Modifier la liste ». Dans la maquette, fermer P-28 avec une liste vide alors que « Amis proches » est choisi repasse l''audience à « Amis ». Nouveaux IDs : P-12.d, P-12.e, P-26.a et P-38. F-045, F-046, F-050 et F-072 ne portent plus design_a_mettre_a_jour.'
     raison: 'Choix du propriétaire, le 2026-12-09 : le bandeau laisse la galerie utilisable, le panneau suit les autres panneaux de la création, et « Aucun ami proche » dit déjà pourquoi le choix est grisé. Le design correspond au registre (prompt 9).'
     impacte: [F-045, F-046, F-050, F-072, P-12, P-12.d, P-12.e, P-26, P-26.a, P-38, FL-24]
+
+  - id: D-299
+    sujet: 'Fin du temps gratuit pendant une fenêtre du téléphone'
+    choix: 'Précise D-259 et D-287. Quand les 30 min gratuites finissent pendant qu''une fenêtre du système est ouverte par-dessus l''appli (l''appareil photo, D-296 ; la fenêtre photo du téléphone, D-210 ; la feuille de partage, F-019.c ; le déverrouillage, D-176), l''appli ne la ferme pas : le joueur la finit, et ce qu''il y fait reste, par exemple la photo prise devient celle du post (D-296). À son retour dans l''appli, P-36 couvre déjà la page en cours ; après l''achat, la page revient telle qu''elle était, avec ce qu''il a fait dans la fenêtre (D-259). Le design ne change pas.'
+    raison: 'Choix du propriétaire, le 2026-12-09 : le joueur garde ce qu''il était en train de faire, et rien n''est perdu.'
+    impacte: [F-083, F-019, F-044, F-046, F-058, F-063, P-36, D-259, D-287, FL-21]
 ```
 
 ```yaml

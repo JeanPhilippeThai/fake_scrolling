@@ -1,6 +1,6 @@
 # Next docs prompts
 
-2026-12-09 · commit c98e30f · fingerprint 7273830ab5e8
+2026-12-09 · commit c98e30f · fingerprint 1b7a046ff641
 Changes read up to: commit c98e30f
 
 Doc tests: all passed (0 blocking, 3 Major, 14 Minor). The docs are at step 1, Design: the new albums panel P-38 has no empty state (#79, class B, a question for the owner). Step 2 comes next: the design system (prompt 15), with no `docs/design-system.yaml` yet. Steps 3 and 4 are done; step 5 is in progress (FL-18 to FL-24 written).
@@ -20,9 +20,6 @@ Doc tests: all passed (0 blocking, 3 Major, 14 Minor). The docs are at step 1, D
 | 6 Entities and states | Not done | L6, B6 not reached (D-220) |
 | 7 NFRs | Not done | L7, B7 not reached (D-220) |
 | 8 System design | Not done | L8 to L10, INF, B8 to B10, BINF not reached (D-220) |
-
-## Changes to follow
-1. **Prompt 5 again: flows FL-18 « Premier lancement », FL-19 « Un bot accepte une invitation », FL-21 « Fin du temps gratuit » and FL-23 « Les cycles du minuteur de couleur »** (step 5). Changed since e8aa2c0: F-024 (the colour timer) and F-027 (the close button) now also cover the new albums panel P-38 (D-298); F-036, a friend unticked from the close friends stays in a story's « Vue par » (D-297). Check and update: FL-23 and FL-21 (P-38 greys and is covered like the other creation pages, D-287, D-135), FL-18 and FL-19 (through F-024, F-027 and F-036 on P-03, P-04, P-08). Give it: `claude_docs/conception-systeme.md` (FL-18, FL-19, FL-21, FL-23), D-297 and D-298 in `claude_docs/registry.md`.
 
 ## Next prompts
 1. **Prompt 8: sort the check's findings #79, #76, #78** (step 1, then step 5; `claude_skills_output/design_and_docs_check_output.md`). #79 (L1-02, class B): the albums panel P-38 has no empty, loading or error state, and nothing says what P-12 shows when the chosen album holds nothing (« Ta galerie est vide. » would be wrong); the check recommends that P-38 lists only the albums that hold something, as the phone does, with no loading or error state, like P-12 (a decision, nothing to draw); the other choices need a state drawn (an empty album on P-12, or greyed empty albums on P-38). #76 (class A): FL-24 has F-050 read E-09 to grey « Amis proches » (D-292), but F-050 lists only E-03 and E-12, in writing, and E-09 does not list F-050. #78 (Minor, class A): words left stale in the inventory (P-13 caption limit, D-294; P-24 « 8 amis en démo », D-293) and F-046's « sans effet » state (D-296). It produces: the owner's choice for #79 as a decision, the registry and the inventory in line, edited in their Claude Docs, then imported and promoted.
