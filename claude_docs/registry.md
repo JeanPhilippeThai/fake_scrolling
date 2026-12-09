@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1008, exported 2026-12-09 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1010, exported 2026-12-09 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -724,6 +724,7 @@ features:
       - barres de progression
       - 'chargement : anneau blanc centré'
       - 'erreur : « La story n’a pas pu être chargée. » avec « Réessayer »'
+      - 'liste « Vue par » (P-37) en chargement : anneau centré dans la liste ; en échec : message sur place avec « Réessayer » (D-290)'
     questions_ouvertes: []
 ```
 
@@ -3141,6 +3142,12 @@ decisions:
     choix: 'Le design montre D-288. Dans Profile.dc.html, la carte « Minuteur » de P-17 se termine, sous les segments, la durée du cycle et « Réinitialiser », par un trait fin puis une ligne grise qui dit « Les couleurs reviennent après 4 h sans jouer. » Elle est toujours visible, à tous les niveaux de gris, noir et blanc compris, et aussi sur les états P-17.a, P-17.b et P-17.c. Aucun nouvel ID. F-059 ne porte plus design_a_mettre_a_jour.'
     raison: 'Choix du propriétaire, le 2026-12-09 : la ligne fait partie du minuteur, et la carte reste la même quoi qu''il arrive à ses posts. Le design correspond au registre (prompt 9).'
     impacte: [F-059, P-17, P-17.a, P-17.b, P-17.c]
+
+  - id: D-290
+    sujet: 'États de chargement et d''erreur du panneau Vue par'
+    choix: 'La liste « Vue par » de P-37 (F-036) suit D-043 et D-067, comme les listes d''amis de P-24 et P-28 : un anneau centré dans la liste pendant que les photos des amis se dessinent (D-224), puis un message sur place avec « Réessayer » si elle échoue (D-239). Pas de nouvel artboard.'
+    raison: 'Choix du propriétaire, le 2026-12-09 : P-37 est une liste d''amis comme les autres ; seul l''emplacement change, comme pour D-036.'
+    impacte: [F-036, P-37]
 ```
 
 ```yaml
