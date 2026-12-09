@@ -19,7 +19,10 @@ Docs are read from docs/ and claude_docs/ at the repo root: *.yaml files, and th
 *.md files, joined in order so that a YAML split over several blocks parses as one. A flow (prompt 5)
 is prose, not YAML: it is defined by a Markdown heading that starts with its ID ("## FL-01 Connexion"),
 and its section cites the pages, features and entities it links to. A rule, a criterion or a requirement
-(BR, AC, NFR) is defined by the first line that starts with its ID, in a feature spec or the cross-cutting page.
+(BR, AC, NFR) is defined by the first line that starts with its ID, in a feature spec or the cross-cutting page,
+with a criterion's proof block under it. The TLA+ models give the rules they check (BR_007_2), the backlog its
+tasks (T) and what they serve, the questions register and the workarounds log their entries (Q, W), and the
+threat model its findings.
 The code is read from src/ for its names only, never for what it does: the folders, files, routes, test
 identifiers and test names that carry an ID land in the `code` table.
 """
@@ -108,6 +111,24 @@ ROUTE_RE = re.compile(r"(?<![\w-])(P-[WDM]?\d{2,})-[a-z][a-z0-9]*(?:-[a-z0-9]+)*
 COMPONENT_RE = re.compile(r"(?<![\w-])C-[WDM]?\d{2,}-\d{2,}(?![\w-])")
 TEST_NAME_RE = re.compile(r"""["'`]((?:BR|AC|NFR)-(?:\d{3,}|X)-\d+)\s*:\s*([^"'`]*)""")
 BOUNDARY_TEST_RE = re.compile(r"""["'`](DF-\d{2,})\s*:\s*([^"'`]*)""")
+# A line that starts like a rule, criterion or requirement but whose ID breaks the format (BR-12-3).
+SPEC_NEAR_RE = re.compile(r"^\s*(?:[-*+]\s+|#{1,6}\s+|\|\s*)?(?:\*\*|`)?((?:BR|AC|NFR)-[\w.-]*)")
+# A feature spec is named after its feature: docs/features/F-012-apply-coupon.md.
+SPEC_FILE_RE = re.compile(r"^(F-\d{3,})(?![\d])")
+# The lines of a proof block, under its criterion: Reach, Do, Expect (in the snapshot), Proof.
+PROOF_FIELD_RE = re.compile(r"^\s*(?:[-*]\s+)?(?:\*\*)?(Reach|Do|Expect[^:]*|Proof)(?:\*\*)?\s*:\s*(.*)$", re.I)
+NO_SCREEN_RE = re.compile(r"nothing on screen|no proof block|rien à l'écran|pas de bloc de preuve", re.I)
+SCREENSHOT_RE = re.compile(r"([A-Z]{2,3}-(?:\d{3,}|X)-\d+)\.(web|desktop|ios|android)\.png")
+# A quoted name in a Do line, unless it is what is typed ("type "OLD10" in …").
+QUOTED_NAME_RE = re.compile(r"(?<!\w)(type|tape|saisis|enter|write)?\s*[\"“«]\s*([^\"”»]+?)\s*[\"”»]", re.I)
+# A rule checked in a TLA+ model is named after its business rule: BR_007_2 == …
+MODEL_RULE_RE = re.compile(r"^\s*(BR_(?:\d{3,}|X)_\d+)\s*(?:\([^)]*\))?\s*==")
+COLUMN_REF_RE = re.compile(r"(?<![\w-])(TB-\d{2,}\.[A-Za-z_][\w.]*)")
+THREAT_FILE_RE = re.compile(r"threat|menace", re.I)
+NOTE_FILES = {"questions.md": ("question", "Q"), "workarounds.md": ("workaround", "W")}
+NOTE_RE = re.compile(r"^\s*(?:[-*+]\s+|#{1,6}\s+|\|\s*)?(?:\*\*|`)?((?:Q|W)-\d{2,})(?![\w-])(.*)$")
+LIST_ITEM_RE = re.compile(r"^\s*(?:[-*+]|\d+[.)])\s+\S")
+TABLE_SEP_RE = re.compile(r"^\s*\|?\s*:?-{3,}:?\s*(?:\|\s*:?-{3,}:?\s*)*\|?\s*$")
 CODE_SKIP_DIRS = {"node_modules", "dist", "build", "coverage", "vendor", "__pycache__"}
 CODE_MAX_BYTES = 2_000_000
 # The link from a flow to each kind of ID its section cites.
@@ -125,6 +146,7 @@ REL_DIRECTION = {
     "component_feature": 0, "component_table": 0, "component_data_flow": 0,
     "component_condition": 0, "component_visible_role": 0, "flow_page": 0, "flow_feature": 0, "flow_entity": 0, "flow_role": 0,
     "flow_decision": 0, "flow_flow": 0, "flow_cites": 0,
+    "task_feature": 0, "task_serves": 0, "note_cites": 0,
 }
 
 SCHEMA = """
@@ -153,6 +175,17 @@ CREATE TABLE page_contracts(page TEXT, name TEXT, path TEXT);
 CREATE TABLE components(id TEXT, page TEXT, accessible_name TEXT, type TEXT, feature TEXT, path TEXT);
 CREATE TABLE component_columns(component TEXT, column_ref TEXT, mode TEXT);
 CREATE TABLE component_conditions(component TEXT, mode TEXT, condition TEXT);
+CREATE TABLE condition_columns(component TEXT, column_ref TEXT);
+CREATE TABLE page_entries(page TEXT, kind TEXT, value TEXT, path TEXT);
+CREATE TABLE spec_files(path TEXT, feature TEXT, cross_cutting INT);
+CREATE TABLE spec_lines(id TEXT, path TEXT, line INT);
+CREATE TABLE spec_bad_ids(path TEXT, line INT, written TEXT);
+CREATE TABLE proof_blocks(criterion TEXT, path TEXT, line INT, reach TEXT, act TEXT, expect TEXT, proof TEXT, no_screen INT);
+CREATE TABLE proof_items(criterion TEXT, path TEXT, line INT, kind TEXT, value TEXT, platform TEXT);
+CREATE TABLE model_rules(rule TEXT, written TEXT, path TEXT, line INT);
+CREATE TABLE tasks(id TEXT, feature TEXT, serves TEXT, title TEXT, status TEXT, path TEXT, line INT);
+CREATE TABLE notes(kind TEXT, id TEXT, path TEXT, line INT, text TEXT);
+CREATE TABLE threat_findings(path TEXT, line INT, text TEXT);
 CREATE TABLE flows(scope TEXT, id TEXT, name TEXT, path TEXT, line INT, end_line INT);
 CREATE TABLE missing(path TEXT, line INT, text TEXT);
 CREATE TABLE mentions(scope TEXT, id TEXT, kind TEXT, path TEXT, line INT, written TEXT);
@@ -283,7 +316,7 @@ def doc_files(root, docs):
         if not base.is_dir():
             continue
         for p in sorted(base.rglob("*")):
-            if p.is_file() and p.suffix.lower() in (".md", ".yaml", ".yml"):
+            if p.is_file() and p.suffix.lower() in (".md", ".yaml", ".yml", ".tla"):
                 files.append(p)
     return files
 
@@ -485,10 +518,18 @@ class Builder:
                     canonical_registries.append(path)
             elif doc is not None:
                 self.problem(path, "the YAML is not a mapping of sections (roles, pages, features, …)")
+            if p.suffix.lower() == ".tla":
+                self.load_model(path, lines)
             if p.suffix.lower() == ".md":
                 self.load_flows(path, scope, lines, skip)
                 if scope == CANONICAL and (p.parent.name == "features" or p.name.startswith("cross-cutting")):
                     self.load_specs(path, lines, skip)
+                if scope == CANONICAL and p.name == "backlog.md":
+                    self.load_backlog(path, lines, skip)
+                if scope == CANONICAL and p.name in NOTE_FILES:
+                    self.load_notes(path, lines, skip, *NOTE_FILES[p.name])
+                if scope == CANONICAL and THREAT_FILE_RE.search(p.stem):
+                    self.load_threat_model(path, lines, skip)
             # A doc named or titled "archive" is frozen history: kept, never held to the current IDs.
             self.row("docs", path, scope, int(self.is_archive(path, lines)))
             # Every ID cited. After the merge, a live doc cites canonical IDs only, inventories included.
@@ -699,24 +740,169 @@ class Builder:
 
     def load_specs(self, path, lines, skip):
         """A feature spec (docs/features/*.md) or the cross-cutting page: the first line that starts with a
-        BR, AC or NFR ID defines it, and the rest of the line is its wording."""
-        found = False
+        BR, AC or NFR ID defines it, and the rest of the line is its wording. Under a criterion, its proof
+        block (Reach, Do, Expect, Proof) runs to the next ID line or heading."""
+        name = Path(path).name
+        cross = name.startswith("cross-cutting")
+        m = SPEC_FILE_RE.match(name)
+        self.row("spec_files", path, m.group(1) if m else None, int(cross))
+        found, block = False, None
+
+        def close():
+            if not block:
+                return
+            self.row("proof_blocks", *block)
+            # The names it clicks or fills (not what it types), and the screenshots it lists.
+            for q in QUOTED_NAME_RE.finditer(block[4] or ""):
+                if not q.group(1):
+                    self.row("proof_items", block[0], path, block[2], "name", q.group(2), None)
+            for s in SCREENSHOT_RE.finditer(block[6] or ""):
+                self.row("proof_items", block[0], path, block[2], "screenshot", s.group(1), s.group(2))
+
         for n, line in enumerate(lines, 1):
-            m = None if n in skip else SPEC_ID_RE.match(line)
-            if not m or id_number(m.group(1)) in self.spec_ids:
+            if n in skip:
                 continue
-            self.spec_ids.add(id_number(m.group(1)))
-            wording = m.group(3).strip(NAME_TRIM + "|`") or None
-            self.define(CANONICAL, m.group(1), SPEC_KINDS[m.group(2)], path, wording, {"texte": wording}, n)
+            m = SPEC_ID_RE.match(line)
+            if m or HEADING_RE.match(line):
+                close()
+                block = None
+            if not m:
+                near = SPEC_NEAR_RE.match(line)
+                if near:
+                    self.row("spec_bad_ids", path, n, near.group(1))
+                elif block:
+                    f = PROOF_FIELD_RE.match(line)
+                    if f:
+                        key = {"reach": 3, "do": 4, "proof": 6}.get(f.group(1).lower(), 5)
+                        block[key] = ((block[key] + " ") if block[key] else "") + f.group(2).strip()
+                    if NO_SCREEN_RE.search(line):
+                        block[7] = 1
+                continue
+            sid = m.group(1)
+            self.row("spec_lines", sid, path, n)
+            if m.group(2) == "AC":
+                block = [sid, path, n, None, None, None, None, int(bool(NO_SCREEN_RE.search(line)))]
             found = True
+            if id_number(sid) in self.spec_ids:
+                continue
+            self.spec_ids.add(id_number(sid))
+            wording = m.group(3).strip(NAME_TRIM + "|`") or None
+            self.define(CANONICAL, sid, SPEC_KINDS[m.group(2)], path, wording, {"texte": wording}, n)
+        close()
         if found:
             self.row("sources", path, "markdown", "specs", CANONICAL, None)
+
+    def load_model(self, path, lines):
+        """A TLA+ model (docs/system-design/*.tla): each rule it checks is named after a business rule."""
+        found = False
+        for n, line in enumerate(lines, 1):
+            m = MODEL_RULE_RE.match(line)
+            if m:
+                self.row("model_rules", m.group(1).replace("_", "-"), m.group(1), path, n)
+                found = True
+        self.row("sources", path, "tla", "models" if found else "other", CANONICAL, None)
+
+    @staticmethod
+    def md_tables(lines, skip):
+        """The Markdown tables of a file, as (header cells, [(line number, cells)])."""
+        tables, n = [], 0
+        while n < len(lines) - 1:
+            if n + 1 not in skip and lines[n].lstrip().startswith("|") and TABLE_SEP_RE.match(lines[n + 1]):
+                head = [c.strip().strip("*`").strip() for c in lines[n].strip().strip("|").split("|")]
+                body, k = [], n + 2
+                while k < len(lines) and lines[k].lstrip().startswith("|"):
+                    body.append((k + 1, [c.strip() for c in lines[k].strip().strip("|").split("|")]))
+                    k += 1
+                tables.append((head, body))
+                n = k
+            else:
+                n += 1
+        return tables
+
+    def load_backlog(self, path, lines, skip):
+        """The backlog (docs/backlog.md): a table with a task ID, its feature, and the rules, criteria and
+        decisions it serves (`Serves`)."""
+        found = False
+        for head, body in self.md_tables(lines, skip):
+            low = [h.lower() for h in head]
+            if not any("serves" in h for h in low):
+                continue
+            col = lambda *names: next((i for i, h in enumerate(low) if any(h.startswith(x) for x in names)), None)
+            serves = next(i for i, h in enumerate(low) if "serves" in h)
+            # The ID column is the one that holds T IDs, else the one headed ID, else the first.
+            id_col = next((i for i in range(len(head)) if any(i < len(c) and re.match(r"\W*T-\d", c[i]) for _, c in body)),
+                          col("id", "task id", "tâche id"))
+            id_col = 0 if id_col is None else id_col
+            feat, status = col("feature", "fonctionnalité"), col("status", "statut")
+            title = next((i for i, h in enumerate(low) if i not in (id_col, feat, serves, status)
+                          and h.startswith(("title", "titre", "task", "tâche", "description", "what"))), None)
+            for n, cells in body:
+                get = lambda i: cells[i].strip().strip("*`").strip() if i is not None and i < len(cells) else ""
+                tid = get(id_col)
+                self.row("tasks", tid, get(feat) or None, get(serves) or None, get(title) or None,
+                         get(status) or None, path, n)
+                if kind_of(tid) == "task":
+                    self.define(CANONICAL, tid, "task", path, get(title) or None, {"cells": cells}, n)
+                    self.ref(CANONICAL, tid, "task_feature", ids_in(get(feat)), path)
+                    self.ref(CANONICAL, tid, "task_serves", ids_in(get(serves)), path)
+                found = True
+        if found:
+            self.row("sources", path, "markdown", "backlog", CANONICAL, None)
+
+    def load_notes(self, path, lines, skip, kind, prefix):
+        """The questions register (Q) or the workarounds log (W): an entry starts with its ID and runs to
+        the next entry, heading or blank line."""
+        entries, cur = [], None
+        for n, line in enumerate(lines, 1):
+            m = None if n in skip else NOTE_RE.match(line)
+            heading = HEADING_RE.match(line)
+            if m and m.group(1).startswith(prefix + "-"):
+                # An entry under its own heading runs to the next heading, blank lines included.
+                cur = [m.group(1), n, [m.group(2)], bool(heading)]
+                entries.append(cur)
+            elif cur and not heading and n not in skip and (line.strip() or cur[3]):
+                cur[2].append(line)
+            else:
+                cur = None
+        for nid, n, body, _ in entries:
+            body = "\n".join(body).strip(NAME_TRIM + "|` \n")
+            self.row("notes", kind, nid, path, n, body)
+            self.define(CANONICAL, nid, kind, path, body[:120] or None, {"texte": body}, n)
+            self.ref(CANONICAL, nid, "note_cites", sorted(set(ids_in(body)) - {nid}, key=id_key), path)
+        if entries:
+            self.row("sources", path, "markdown", "notes", CANONICAL, None)
+
+    def load_threat_model(self, path, lines, skip):
+        """The threat model: each top-level list item and each table row is a finding."""
+        found, fence = False, None
+        for n, line in enumerate(lines, 1):
+            s = line.strip()
+            if fence:
+                fence = None if s.startswith(fence) and s.strip(fence[0]) == "" else fence
+                continue
+            m = FENCE_OPEN_RE.match(s)
+            if m:
+                fence = m.group(1)
+                continue
+            if n not in skip and LIST_ITEM_RE.match(line) and not line[:1].isspace():
+                self.row("threat_findings", path, n, s)
+                found = True
+        for head, body in self.md_tables(lines, skip):
+            for n, cells in body:
+                self.row("threat_findings", path, n, " | ".join(cells))
+                found = True
+        if found:
+            self.row("sources", path, "markdown", "threat_model", CANONICAL, None)
 
     def load_contract(self, doc, path, lines):
         s = CANONICAL
         page = text(doc.get("page"))
         self.row("page_contracts", page, text(doc.get("nom")), path)
         self.ref(s, page, "contract_role", doc.get("acces"), path)
+        entry = doc.get("entree") if isinstance(doc.get("entree"), dict) else {}
+        for kind, key in (("parameter", "parametres"), ("condition", "conditions")):
+            for v in as_list(entry.get(key)):
+                self.row("page_entries", page, kind, text(v), path)
         for c in self.items(doc, "composants", path):
             cid = self.define(s, c.get("id"), "component", path, c.get("nom_accessible"), c)
             if not cid:
@@ -734,6 +920,8 @@ class Builder:
                 for cond in as_list(c.get(key)):
                     self.row("component_conditions", cid, mode, text(cond))
                     self.ref(s, cid, "component_condition", ids_in(cond), path)
+                    for col in sorted(set(COLUMN_REF_RE.findall(text(cond) or ""))):
+                        self.row("condition_columns", cid, col)
                     if mode == "visible":
                         # The roles a visible_si names are the only ones that see the component (L10-07).
                         self.ref(s, cid, "component_visible_role", [x for x in ids_in(cond) if kind_of(x) == "role"], path)
@@ -819,7 +1007,10 @@ def open_db(args):
             fresh = False
     if not fresh:
         Builder(args.root, args.docs, db_path, fp, args.code).build()
-    return read_only(db_path)
+    con = read_only(db_path)
+    # L0-03 compares the fingerprint the database was built with to the docs as they are now.
+    con.create_function("docs_fingerprint", 0, lambda: fp)
+    return con
 
 
 def read_only(db_path):
@@ -832,6 +1023,8 @@ def prepare(con):
     con.create_collation("idnum", lambda a, b: (id_key(a) > id_key(b)) - (id_key(a) < id_key(b)))
     # idnum(id) is the ID as a number, as defs.number holds it: idnum('D-001') = 'D-1'.
     con.create_function("idnum", 1, lambda s: id_number(s) if s else None, deterministic=True)
+    # The fingerprint of the docs as they are now; open_db knows it, a bare connection does not.
+    con.create_function("docs_fingerprint", 0, lambda: None)
     return con
 
 
@@ -922,11 +1115,11 @@ def run_checks(con, wanted=None):
     # Flows are written one at a time (prompt 5); step 8 starts once they all exist.
     if "flows" in have and have & {"data_model", "data_flows"}:
         have.add("flows_done")
-    results = []
-    for c in load_checks():
-        # A name is a check (L3-02) or every check of a group (L3, CODE).
-        if wanted and c["id"] not in wanted and c["id"].split("-")[0] not in wanted:
-            continue
+    checks = load_checks()
+    by_id = {c["id"]: c for c in checks}
+    done = {}
+
+    def run_one(c):
         needs = [n.strip() for n in c.get("needs", "").split(",") if n.strip()]
         reason = None
         special = ("multi_platform", "previous", "flows_done")
@@ -945,17 +1138,42 @@ def run_checks(con, wanted=None):
             elif n not in special and n not in have:
                 reason = f"no {n.replace('_', ' ')} in the docs yet"
         if reason:
-            results.append((c, "not reached", reason, []))
-            continue
+            return "not reached", reason, []
         try:
             rows = con.execute(c["sql"]).fetchall()
         except sqlite3.Error as e:
-            results.append((c, "error", str(e), []))
-            continue
+            return "error", str(e), []
         if c["id"].startswith("L3-"):
             # An archived registry passed L3 before the merge, by the rules then (L4-01): L3 is canonical only.
             rows = [r for r in rows if not gates_not(r)]
-        results.append((c, "findings" if rows else "passed", None, rows))
+        if c.get("summarizes"):
+            # G-05: the canonical findings of the checks it sums up, each as one row, then its own.
+            own, rows = rows, []
+            for sid in (s.strip() for s in c["summarizes"].split(",")):
+                if sid not in by_id:
+                    continue
+                if sid not in done:
+                    done[sid] = run_one(by_id[sid])
+                status, _, found = done[sid]
+                for r in found:
+                    if gates_not(r):
+                        continue
+                    cols = [k for k in r.keys() if k not in ("path", "line", "scope")]
+                    rest = " · ".join(str(r[k]) for k in cols[1:] if r[k] is not None)
+                    path = r["path"] if "path" in r.keys() else None
+                    rows.append(con.execute("SELECT ? AS check_id, ? AS item, ? AS problem, ? AS path",
+                                            (sid, None if r[cols[0]] is None else str(r[cols[0]]), rest, path)).fetchone())
+            rows += own
+        return ("findings" if rows else "passed"), None, rows
+
+    results = []
+    for c in checks:
+        # A name is a check (L3-02) or every check of a group (L3, CODE).
+        if wanted and c["id"] not in wanted and c["id"].split("-")[0] not in wanted:
+            continue
+        if c["id"] not in done:
+            done[c["id"]] = run_one(c)
+        results.append((c, *done[c["id"]]))
     return results
 
 
@@ -979,7 +1197,7 @@ def cmd_check(args):
         con.close()
     failed = False
     print(f"# Registry checks\n\nDatabase built from the docs at commit {meta.get('commit') or '-'}, "
-          f"fingerprint {meta.get('fingerprint')}: it matches the docs as they are now (L0-03 passed).\n")
+          f"fingerprint {meta.get('fingerprint')}.\n")
     if args.since:
         print(f"Compared with the docs at {args.since} for the checks that need the previous version.\n")
     print("| Check | How | Severity | Result |\n| --- | --- | --- | --- |")
