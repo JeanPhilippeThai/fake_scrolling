@@ -1,10 +1,10 @@
 {
  "url": "https://claude.ai/artifact/9fxJvdH8dPEDrrLKNWerJT",
  "format": 2,
- "synced": "2026-12-09T11:14:34+00:00",
+ "synced": "2026-12-09T17:20:40+00:00",
  "files": {
   "project/Chat.dc.html": "889ac30ac55d79e6b00eee07c9def98f046d91d1c56638803d1ddc538fd324e9",
-  "project/Compose.dc.html": "b530a6c1c0e50093839ce41c13ea17b08fc43ca49bbfd4773349eced0914aa21",
+  "project/Compose.dc.html": "9366913008e193ecb3898bcbec70135bde5c4c22366ada0c85931ef895e79043",
   "project/Debloquer.dc.html": "8139e5b40c0723fa42f44da65d52e0508da90362e59abe336a20f3dd2c99b9d1",
   "project/Etat-P03-fil-chargement.dc.html": "dbbfa22739633c288a921566d220d8d84512debbab58c05e69ba048e29405bee",
   "project/Etat-P03-fil-erreur.dc.html": "9d91346390ad587603f67f22b37fb3672e75b92f64902a539048d05e0b2917f6",
@@ -24,6 +24,8 @@
   "project/Etat-P10-story-erreur.dc.html": "92a834e14601acdd5dc14801fd1153a74a351410d371021bb80f05dc8d6d70ad",
   "project/Etat-P11-comptes-chargement.dc.html": "2c2c52d58f51970123f8a78b30763d5bd590282628af9bb385cc8c882bbf5463",
   "project/Etat-P11-comptes-erreur.dc.html": "8e5cdf2c2ed3b9aff6efa7d5cb689f523c2479b599e9efb2e3d0a67aa4550594",
+  "project/Etat-P12-appareil-photo-refuse-android.dc.html": "f09acd1beb750ba7d88c0f0c3a6d8292f88b2fda7becee8d39b6609cc9e79131",
+  "project/Etat-P12-appareil-photo-refuse.dc.html": "c4a1237d731bdcbfd959a49f9c34e1921101f3bd0f6ff62dba54af619b29f1a4",
   "project/Etat-P12-galerie-acces-refuse-android.dc.html": "27baab8a17885045ff49e950f1981fa3d9a63967b07b28b9fc69433a8f45e7e1",
   "project/Etat-P12-galerie-acces-refuse.dc.html": "d8b4a409ef2b09108300e4ce0f5339f69772653bf39aede7098162175a5554aa",
   "project/Etat-P12-galerie-vide.dc.html": "b6e18c9e6c0c50fb6df6c0ce65b1dc67c0ca9e82adf286329e9046486bf40cb3",
@@ -40,6 +42,7 @@
   "project/Etat-P17-posts-vide.dc.html": "b48b2649460c43d9bcdba7c6e93c1a8f797462d1b6ebca8548bfa54f6b4a328f",
   "project/Etat-P18-photo-erreur.dc.html": "afc9b89b829ddd054bfc0e977c3ea3feca7289a209d241572ff0b66b59934d6b",
   "project/Etat-P21-suppression-echec.dc.html": "c951a32104f6ab9df7aba0926fa0572cfae1158bc633954ff7e9a566cb3b2635",
+  "project/Etat-P26-amis-proches-vide.dc.html": "c6d4cc52ae0e3ff7eba547156f58eaa755df61e67776b67f71a863674596b4ee",
   "project/Etat-P32-chargement.dc.html": "17625258c7b333bbce1c2c9953a5b80bcd2f261e3679987fa307a12d01de74b5",
   "project/Etat-P32-erreur.dc.html": "e1a8226af39ef7c37c0b1322dbb423b6d8ac9d994222e5733f4141231093d300",
   "project/Etat-P32-vide.dc.html": "abefc3b17ce84fe1e5165ec771bbf2187db8aaaab1d76940dd02fb08cd5d6dcd",
@@ -51,6 +54,13 @@
   "project/Main.dc.html": "487e141d07b759c5f84eee71b37d672f1efb7413e21b5f2d4f04df00fe1dcac3",
   "project/Profile.dc.html": "1be8e71f5760715bbb531ba8657ffd3aa3b1df57c6039e589b35c92fad875465",
   "project/Search.dc.html": "8941f3c6ea5160bc511639a3efd5f646ccb12f24e88e326cd64435d5b75aef66",
-  "project/canvas.json": "13ba011925b4988219aa277ad0348d1ec0dd64af49494ede061000fad900d43a"
+  "project/canvas.json": "567a1aade64d53be617426b3632652d6129fdb12cb8c88b11b74a492075c9428"
+ },
+ "round": {
+  "project/Compose.dc.html": "changed",
+  "project/Etat-P12-appareil-photo-refuse-android.dc.html": "added",
+  "project/Etat-P12-appareil-photo-refuse.dc.html": "added",
+  "project/Etat-P26-amis-proches-vide.dc.html": "added",
+  "project/canvas.json": "changed"
  }
 }
