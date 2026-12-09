@@ -41,9 +41,13 @@ An edit that keeps every link intact (an NFR tightened, a token's value, a colum
    - A row whose `reaches` is `(new)` is a new app-wide requirement: prompt 16 checks whether the infrastructure must be sized for it.
    - A row with no prompt is step 6 or 7, written by hand: the item says what to update and where.
    - Read the changed lines (`git diff <commit> -- docs claude_docs`) to say what changed in everyday words.
-4. These items go under `## Changes to follow`, after the old file's items still there. A new item for a prompt that already has one merges into it. Number them all.
-5. Its "For the build" table: the code names, feature specs and tasks a change reaches, and each sizing entry that changed (named by its node), which `infra/` applies. They are never items here: the code is step 9 and on. Add each row under `## For the build`, after the old file's lines still there, as `- <changed ID> → <reaches>: <name> (<path>)`. `tackle-next-build-task` turns them into tasks.
-6. The second line gets the short HEAD.
+4. Its "One-way changes no migration carries" table, once the app is in production: each row is a change to the docs that production cannot take in one deploy (a table or a column dropped, a store moved, re-engined or removed, a region changed). All its rows make one item, put first:
+
+   `1. **Prompt 17: plan a migration** (Build the app, Migrations). One-way since <commit>: <each item: its change>. Put the official docs back to what production runs, then write the migration in docs/migrations/ with one backlog task per step.`
+
+5. These items go under `## Changes to follow`, after the old file's items still there, the prompt 17 item first. A new item for a prompt that already has one merges into it. Number them all.
+6. Its "For the build" table: the code names, feature specs and tasks a change reaches, and each sizing entry that changed (named by its node), which `infra/` applies. They are never items here: the code is step 9 and on. Add each row under `## For the build`, after the old file's lines still there, as `- <changed ID> → <reaches>: <name> (<path>)`. `tackle-next-build-task` turns them into tasks.
+7. The second line gets the short HEAD.
 
 ## 3. Run the doc tests
 

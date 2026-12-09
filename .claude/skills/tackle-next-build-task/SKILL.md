@@ -33,10 +33,11 @@ The first of these is the item. Tell the owner in one line what it is and why it
 2. **A row of a `Query` CODE check**: the code and the docs disagree. Sort it as `.claude/skills/test-code-conformity/SKILL.md` says (its step 2), then fix the side that is wrong. The code is wrong: fix it, on a branch of its own, through section 5. The code names an ID the docs lack: ask the owner whether the name is wrong or the docs lack the item; a change to the docs goes through "When the design changes" in `build.md`, never straight into the code.
 3. **A task begun**: `In progress` in the backlog, a `task/` branch or worktree (`git branch -a --list '*task/*'`, `git worktree list`), or an open pull request (`gh pr list`): finish it, from where it stopped (section 4 says how to tell).
 4. **A line under `## For the build`** in `claude_skills_output/what_are_the_next_docs_prompts_output.md`: a change in the docs the code must follow (a primitive whose tokens changed, a resource of `infra/`, a node's sizing entry that `infra/` applies to each environment, the test or the spec of a requirement whose wording changed). Write it as a task (section 3) whose `Serves` cites the changed ID, and delete its line from the list file in the same pull request; lines about the same changed ID make one task. Then do it.
-5. **No backlog yet**: write the step 9 tasks (section 3).
-6. **A step 9 task of section 3 that the backlog lacks** (the method added it after the backlog was written): write it, then do it.
-7. **The first task `To do` or unblocked**, in backlog order.
-8. **Every task `Done`**: write the next feature's task (section 3). No feature left: say so, and stop; releasing is step 11, the owner's (`workflow_docs/method/release.md`).
+5. **A migration step** (`docs/migrations/`, once the app is in production): the task of a migration's first step that is not `Done`. Production runs between two states until the migration ends, so its steps come before any feature task. Do it as section 4 says for a migration step.
+6. **No backlog yet**: write the step 9 tasks (section 3).
+7. **A step 9 task of section 3 that the backlog lacks** (the method added it after the backlog was written): write it, then do it.
+8. **The first task `To do` or unblocked**, in backlog order.
+9. **Every task `Done`**: write the next feature's task (section 3). No feature left: say so, and stop; releasing is step 11, the owner's (`workflow_docs/method/release.md`).
 
 ## 3. Write tasks
 
@@ -59,6 +60,13 @@ Accounts, stores, hosting, secrets and the private hidden-tests repo with the ke
 ## 4. Do the task
 
 Branch `task/<task>-<name>`, in its own worktree. Set its `Status` to `In progress` in the first commit. A run that ends before landing first commits and pushes the branch, with the `Status` set to `Blocked: <what, who>` and each question still waiting for the owner in the feature's `questions_ouvertes`. The next run resumes at the first stage not done, read from the branch (a spec, test commits, code commits, an open pull request).
+
+**A migration step** (`build.md`, "Migrations"): read its step in the migration doc. In one pull request:
+
+1. Change the official docs by exactly what the step's `docs` lists, where each doc lives (a Claude Doc if the app's `CLAUDE.md` says so), and nothing else: `registry_db.py check --since origin/main` must pass G-06.
+2. Change the code, the database migrations and `infra/` so that they hold the step's state (`etat`), with the subagents of a step 10 task when the step changes behaviour (tests first, builder, reviewer).
+3. Prove it on staging as its `preuve` says, and its way back (`retour`) too, when it has one. A step that removes data first has a backup proven restorable. A step with no way back, or that goes through any other one-way door, cites its decision on a line `One-way door: D-NN`.
+4. Land it (section 5) with the task's `Status` set to `Blocked: production deploy and proof (owner)`, not `Done`: deploying to production is the owner's. Once they say its `preuve` holds in production, set it `Done` in a pull request of its own. Only then does the next step start.
 
 **A step 9 task**: build it, prove it as its line says (the app running on each platform, the screenshot, the check failing on a planted banned import), then land it (section 5).
 
