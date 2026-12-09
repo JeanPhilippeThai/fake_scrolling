@@ -52,12 +52,12 @@ Read `workflow_docs/method.md` and `workflow_docs/method/describe.md`. Map the l
 | Layers | Step |
 | --- | --- |
 | L1, B1 | 1 Design |
-| L2, B2 | 2 Raw extraction |
+| L2, DS, B2, BDS | 2 Raw extraction, and the design system (prompt 15) |
 | L3, L4, B3, B4 | 3 Registry, 4 Check and arbitrate |
 | L5, B5 | 5 Flows |
 | L6, B6 | 6 Entities and states |
 | L7, B7 | 7 NFRs |
-| L8, L9, L10, B8, B9, B10 | 8 System design |
+| L8, L9, L10, INF, B8, B9, B10, BINF | 8 System design, the infrastructure last (prompt 16) |
 
 A step is done when each of its layers is "passed" or has only Minor findings. "Not reached" or "not run" means not done. The docs are at the first step not done.
 

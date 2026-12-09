@@ -28,7 +28,7 @@ Then read the `## Verdict` of `claude_skills_output/design_and_docs_check_output
 
 **A row of a `Query` check is a finding.** Open the file and line it points to, and quote the line as evidence.
 
-**A row of a `Query, then read` check (CODE-02, CODE-07, CODE-09) is a lead.** It names something the docs hold and the code does not hold yet. Read its row in `docs/backlog.md`:
+**A row of a `Query, then read` check (CODE-02, CODE-07, CODE-09, CODE-12) is a lead.** It names something the docs hold and the code does not hold yet. Read its row in `docs/backlog.md`:
 
 - A task that serves it has a done status: a finding.
 - No such task, a task not done, or no backlog: it goes under "Not built yet".

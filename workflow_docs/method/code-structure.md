@@ -1,6 +1,6 @@
 # Code structure
 
-Part of [the method](../method.md). Snapshot of the "Code structure" tab of the Claude Doc ["Building apps with Claude: the method"](https://claude.ai/artifact/CNNN4eUxaLSfQh2ohtNAP4), revision 22, taken on 2026-12-09.
+Part of [the method](../method.md). Snapshot of the "Code structure" tab of the Claude Doc ["Building apps with Claude: the method"](https://claude.ai/artifact/CNNN4eUxaLSfQh2ohtNAP4), revision 23, taken on 2026-12-09.
 
 How the code is laid out (set up in step 9, the walking skeleton, on the stack decided in step 8) and the rules every agent follows when it writes code. Read this part before touching code.
 
@@ -25,7 +25,7 @@ flowchart TB
 | --- | --- | --- |
 | `ui/features/` | One folder per registry feature, e.g. `F-012-apply-coupon/`: its screens, logic and tests, variants included | `ui/client/`, `ui/primitives/`, `shared/`. Never another feature; never `platform/` or `server/`, not even their types |
 | `ui/client/` | The only code that talks to the platform side (browser APIs on the web, IPC on desktop, the native bridge on mobile) and to the server (network calls) | `shared/` |
-| `ui/primitives/` | UI building blocks and the navigation shell, used by every feature | `shared/` |
+| `ui/primitives/` | UI building blocks and the navigation shell, used by every feature: one folder per primitive of the design system, named after it (UI-03-button/), and the tokens in one file generated from docs/design-system.yaml | `shared/` |
 | `platform/` | Per-platform code, one folder per capability: `startup/`, `notifications/`, `update/`. On-device background jobs found in step 5 live here too. On the web, this side is what the browser offers: service worker, web push, local storage | `shared/`. Never `ui/` or `server/` |
 | `server/features/` | One folder per registry feature that needs the server, named like its UI folder (`F-012-apply-coupon/`): its API handlers, logic, data access and tests | `server/core/`, `shared/`. Never another feature; never `ui/` or `platform/` |
 | `server/core/` | The server framework: HTTP, auth, database access, logging, feature flags | `shared/` |
@@ -34,6 +34,7 @@ flowchart TB
 | `tools/app/` | The app command that drives the real app for runtime verification. Never shipped | `shared/`. Nothing in `src/` imports it |
 | `verify/lean/` | Lean reference versions and their proofs, only where a decision asks for one. Never shipped | Nothing. Nothing in `src/` imports it |
 | `.claude/skills/registry-db/` | The shared skill that builds the registry database from the docs and runs its checks, copied into every app with the method and never edited there. Never shipped | Nothing. Nothing in src/ imports it |
+| `infra/` | The infrastructure as code, at the repo's root: one file or folder per resource, named after it (`IR-02-jobs-queue.tf`), and the size of the server and of each store, as `docs/system-design/infrastructure.yaml` gives them. Never shipped with the app | Nothing. Nothing in `src/` imports it |
 
 A feature's spec lives in `docs/features/F-012-apply-coupon.md`, where both its UI folder and its server folder can point to it.
 
@@ -51,6 +52,7 @@ When two features must talk, they go through the framework: a route or a message
 | Import bans (the folder table) | No hidden coupling: a change cannot break code it does not touch, on any platform | Lint rules run in CI; a banned import fails the build |
 | No comments in code | Comments go stale, and Claude trusts what it reads | A lint rule or the review rejects any comment |
 | Names carry rules | Claude knows a file's constraints from its name, before opening it | The markers below, listed in `CLAUDE.md`; lint checks what it can |
+| The look comes from the design system | A feature cannot drift from the design, and a new colour is one change in one place | The token lint fails the build on a raw colour, font or size in `ui/features/`: features use the primitives and their tokens |
 
 ## File-name markers
 

@@ -74,13 +74,16 @@ KINDS = [
     ("question", r"Q-\d{2,}"),
     ("workaround", r"W-\d{2,}"),
     ("task", r"T-\d{3,}"),
+    ("token", r"TK-\d{2,}"),
+    ("primitive", r"UI-\d{2,}"),
+    ("infra_resource", r"IR-\d{2,}"),
 ]
 KIND_RES = [(k, re.compile(p)) for k, p in KINDS]
 MENTION_RE = re.compile(r"(?<![\w-])(?:" + "|".join(p for _, p in KINDS) + r")(?![\w-])")
 # A format template copied from a prompt is not data. It is a YAML block where a placeholder ID is a
 # value (`stockage: N-xx`, not a quoted sentence or a comment that names one), or where every `nom:`
 # is empty.
-PLACEHOLDER_RE = re.compile(r"(?<![\w-])(?:P-[WDM]?|F-|E-|R-|D-|TB-|N-|DF-|FL-|C-|SM-E-)(?:x{2,3}|NNN?)(?![\w])")
+PLACEHOLDER_RE = re.compile(r"(?<![\w-])(?:P-[WDM]?|F-|E-|R-|D-|TB-|N-|DF-|FL-|C-|SM-E-|TK-|UI-|IR-)(?:x{2,3}|NNN?)(?![\w])")
 QUOTED_RE = re.compile(r"\"(?:[^\"\\]|\\.)*\"|'(?:[^']|'')*'")
 COMMENT_RE = re.compile(r"(?:^|\s)#.*$")
 EMPTY_NOM_RE = re.compile(r"^\s*(?:-\s*)?nom\s*:\s*$")
@@ -107,6 +110,11 @@ SPEC_KINDS = {"BR": "rule", "AC": "criterion", "NFR": "nfr"}
 FEATURE_FOLDER_RE = re.compile(r"(F-\d{3,})(?:-|$)")
 JOB_FOLDER_RE = re.compile(r"(FL-\d{2,})(?:-|$)")
 CONTRACT_FILE_RE = re.compile(r"(DF-\d{2,})[-.]")
+# A primitive's folder in src/ui/primitives/ (UI-03-button), an infrastructure resource's file or folder in infra/
+# (IR-02-jobs-queue.tf). Other names there (the navigation shell, the tokens file, main.tf) carry no ID.
+PRIMITIVE_FOLDER_RE = re.compile(r"(UI-\d+)(?:-|$)")
+INFRA_FILE_RE = re.compile(r"(IR-\d+)(?:[-.]|$)")
+INFRA_DIR = "infra"
 ROUTE_RE = re.compile(r"(?<![\w-])(P-[WDM]?\d{2,})-[a-z][a-z0-9]*(?:-[a-z0-9]+)*(?![\w-])")
 COMPONENT_RE = re.compile(r"(?<![\w-])C-[WDM]?\d{2,}-\d{2,}(?![\w-])")
 TEST_NAME_RE = re.compile(r"""["'`]((?:BR|AC|NFR)-(?:\d{3,}|X)-\d+)\s*:\s*([^"'`]*)""")
@@ -147,6 +155,9 @@ REL_DIRECTION = {
     "component_condition": 0, "component_visible_role": 0, "flow_page": 0, "flow_feature": 0, "flow_entity": 0, "flow_role": 0,
     "flow_decision": 0, "flow_flow": 0, "flow_cites": 0,
     "task_feature": 0, "task_serves": 0, "note_cites": 0,
+    "primitive_token": 0, "component_primitive": 0,
+    "sizing_node": 0, "sizing_cites": 0, "sizing_behind": 0, "sizing_read_replica": 0,
+    "resource_cites": 0, "resource_flow": 0, "resource_reads": 0, "resource_dead_letter": 0, "resource_serves": 0,
 }
 
 SCHEMA = """
@@ -172,7 +183,16 @@ CREATE TABLE table_columns(table_id TEXT, name TEXT, type TEXT, key TEXT, refere
 CREATE TABLE nodes(id TEXT, type TEXT, name TEXT, role TEXT, model TEXT, path TEXT);
 CREATE TABLE data_flows(id TEXT, source TEXT, target TEXT, protocol TEXT, sensitive INT, path TEXT);
 CREATE TABLE page_contracts(page TEXT, name TEXT, path TEXT);
-CREATE TABLE components(id TEXT, page TEXT, accessible_name TEXT, type TEXT, feature TEXT, path TEXT);
+CREATE TABLE components(id TEXT, page TEXT, accessible_name TEXT, type TEXT, feature TEXT, primitive TEXT, path TEXT);
+CREATE TABLE tokens(id TEXT, name TEXT, type TEXT, value TEXT, reason TEXT, path TEXT);
+CREATE TABLE primitives(id TEXT, name TEXT, states TEXT, path TEXT);
+CREATE TABLE primitive_platforms(primitive TEXT, platform TEXT);
+CREATE TABLE infra_regions(name TEXT, usage TEXT, reason TEXT, path TEXT);
+-- One row per entry of `dimensionnement`: the server or a store, by its node. Empty when the entry does not say.
+CREATE TABLE infra_sizing(node TEXT, instances TEXT, scaling TEXT, zones TEXT, behind TEXT, primaries TEXT,
+  replicas TEXT, failover TEXT, backup_frequency TEXT, backup_retention TEXT, reason TEXT, path TEXT);
+CREATE TABLE infra_resources(id TEXT, type TEXT, name TEXT, ordering TEXT, order_key TEXT, delivery TEXT,
+  retries TEXT, dead_letter TEXT, instances TEXT, scaling TEXT, reason TEXT, path TEXT);
 CREATE TABLE component_columns(component TEXT, column_ref TEXT, mode TEXT);
 CREATE TABLE component_conditions(component TEXT, mode TEXT, condition TEXT);
 CREATE TABLE condition_columns(component TEXT, column_ref TEXT);
@@ -341,7 +361,9 @@ def fingerprint(root, docs, code=None):
         h.update(p.read_bytes())
     h.update(json.dumps(docs).encode())
     # The code is read for its names: a file's path, size and date are enough to see a change.
-    for folder, _, files in code_walk(root, code):
+    # infra/, the infrastructure as code, sits at the root, next to the code folder.
+    walks = [code_walk(root, code), code_walk(root, INFRA_DIR if code else None)]
+    for folder, _, files in (x for walk in walks for x in walk):
         h.update(str(folder.relative_to(root)).encode())
         for f in files:
             st = (folder / f).stat()
@@ -595,6 +617,13 @@ class Builder:
         if "page" in doc and "composants" in doc:
             self.load_contract(doc, path, lines)
             sections.append("page_contract")
+        if "tokens" in doc or "primitives" in doc:
+            self.load_design_system(doc, path)
+            sections.append("design_system")
+        # Not `noeuds`: that key is the data-flow file's.
+        if any(k in doc for k in ("regions", "dimensionnement", "ressources")):
+            self.load_infrastructure(doc, path, lines)
+            sections.append("infrastructure")
         if not sections:
             sections.append("other")
         for s in sections:
@@ -730,6 +759,71 @@ class Builder:
             self.ref(s, fid, "data_flow_entity", f.get("donnees"), path)
             self.ref(s, fid, "data_flow_feature", f.get("features"), path)
             self.ref(s, fid, "data_flow_flow", f.get("flows"), path)
+
+    def load_design_system(self, doc, path):
+        """docs/design-system.yaml (prompt 15): tokens (TK) and primitives (UI), each primitive with its tokens."""
+        s = CANONICAL
+        for t in self.items(doc, "tokens", path):
+            tid = self.define(s, t.get("id"), "token", path, t.get("nom"), t)
+            if tid:
+                self.row("tokens", tid, text(t.get("nom")), text(t.get("type")), text(t.get("valeur")),
+                         text(t.get("raison")), path)
+        for p in self.items(doc, "primitives", path):
+            pid = self.define(s, p.get("id"), "primitive", path, p.get("nom"), p)
+            if not pid:
+                continue
+            states = [text(x) for x in as_list(p.get("etats")) if x not in (None, "")]
+            self.row("primitives", pid, text(p.get("nom")), ", ".join(states) or None, path)
+            for plat in as_list(p.get("plateformes")):
+                self.row("primitive_platforms", pid, str(plat))
+            self.ref(s, pid, "primitive_token", p.get("tokens"), path)
+
+    def load_infrastructure(self, doc, path, lines):
+        """docs/system-design/infrastructure.yaml (prompt 16): regions, the sizing of the server and of each
+        store by node, and the resources (IR): load balancers, queues, worker pools, caches."""
+        s = CANONICAL
+
+        def cites(v):
+            return [x for x in ids_in(v) if kind_of(x) in ("nfr", "decision")]
+
+        for r in as_list(doc.get("regions")):
+            if isinstance(r, dict):
+                self.row("infra_regions", text(r.get("nom")), text(r.get("usage")), text(r.get("raison")), path)
+            else:
+                self.problem(path, f"an item of `regions` is not a mapping: {text(r)[:120]}")
+        for e in self.items(doc, "dimensionnement", path):
+            node = text(e.get("noeud"))
+            if not node:
+                self.problem(path, f"a sizing entry names no node (noeud): {text(e)[:120]}")
+                continue
+            backup = e.get("sauvegarde")
+            freq, keep = ((backup.get("frequence"), backup.get("retention")) if isinstance(backup, dict)
+                          else (backup, None))
+            self.row("infra_sizing", node, text(e.get("instances")), text(e.get("mise_a_l_echelle")),
+                     text(e.get("zones")), text(e.get("derriere")), text(e.get("primaires")), text(e.get("replicas")),
+                     text(e.get("bascule")), text(freq), text(keep), text(e.get("raison")), path)
+            self.row("refs", s, node, "sizing_node", node, path)
+            self.ref(s, node, "sizing_cites", cites(e.get("raison")), path)
+            self.ref(s, node, "sizing_behind", e.get("derriere"), path)
+            self.ref(s, node, "sizing_read_replica", e.get("lecture_replica"), path)
+        for r in self.items(doc, "ressources", path):
+            rid = self.define(s, r.get("id"), "infra_resource", path, r.get("nom"), r)
+            if not rid:
+                continue
+            self.row("infra_resources", rid, text(r.get("type")), text(r.get("nom")), text(r.get("ordre")),
+                     text(r.get("cle")), text(r.get("livraison")), text(r.get("tentatives")), text(r.get("echecs")),
+                     text(r.get("instances")), text(r.get("mise_a_l_echelle")), text(r.get("raison")), path)
+            self.ref(s, rid, "resource_cites", cites(r.get("raison")), path)
+            self.ref(s, rid, "resource_flow", r.get("flows"), path)
+            self.ref(s, rid, "resource_reads", r.get("lit"), path)
+            self.ref(s, rid, "resource_dead_letter", r.get("echecs"), path)
+            # Any other node, flow or resource it names is one it serves (a cache in front of a store).
+            rest = {k: v for k, v in r.items() if k not in ("id", "raison", "flows", "lit", "echecs")}
+            self.ref(s, rid, "resource_serves", sorted({x for x in ids_in(rest) if x != rid and kind_of(x) in
+                                                        ("node", "flow", "infra_resource")}, key=id_key), path)
+        for n, line in enumerate(lines, 1):
+            if "MANQUANT" in line:
+                self.row("missing", path, n, line.strip())
 
     def load_flows(self, path, scope, lines, skip):
         """Flows (prompt 5) are prose: a heading that starts with an FL ID defines that flow, and every
@@ -921,9 +1015,10 @@ class Builder:
             if not cid:
                 continue
             self.row("components", cid, page, text(c.get("nom_accessible")), text(c.get("type")),
-                     text(c.get("feature")), path)
+                     text(c.get("feature")), text(c.get("primitive")), path)
             self.row("refs", s, cid, "component_page", page, path)
             self.ref(s, cid, "component_feature", c.get("feature"), path)
+            self.ref(s, cid, "component_primitive", c.get("primitive"), path)
             for mode, key in (("read", "lit"), ("write", "ecrit")):
                 for col in as_list(c.get(key)):
                     self.row("component_columns", cid, text(col), mode)
@@ -943,9 +1038,24 @@ class Builder:
                 self.row("missing", path, n, line.strip())
 
     # -- reading the code's names -------------------------------------------------------------
+    def scan_infra(self):
+        """The files and folders right under infra/ that are named after a resource (IR-02-jobs-queue.tf)."""
+        base = self.root / INFRA_DIR
+        if not self.code or not base.is_dir():
+            return
+        count = 0
+        for entry in sorted(base.iterdir()):
+            if entry.name.startswith("IR-"):
+                m = INFRA_FILE_RE.match(entry.name)
+                path = self.rel(entry) + ("/" if entry.is_dir() else "")
+                self.row("code", "infra_file", m.group(1) if m else None, path, None, entry.name, None)
+                count += 1
+        self.row("sources", INFRA_DIR + "/", "names", "infra_code", None, f"{count} names that carry a resource ID, or should")
+
     def scan_code(self):
         """Names only, never what the code does. `code.id` is empty for a folder that should carry an ID
         and does not; `code.feature` is the feature folder the name sits in."""
+        self.scan_infra()
         if not self.code or not (self.root / self.code).is_dir():
             return
         base, count = self.root / self.code, 0
@@ -973,6 +1083,9 @@ class Builder:
                 if shell:
                     for m in ROUTE_RE.finditer(d):
                         name("route", m.group(1), path, None, m.group(0))
+                if len(sub) == 3 and sub[:2] == ("ui", "primitives") and d.startswith("UI-"):
+                    m = PRIMITIVE_FOLDER_RE.match(d)
+                    name("primitive_folder", m.group(1) if m else None, path, None, d)
             for f in files:
                 p, path = folder / f, self.rel(folder / f)
                 is_test = ".test." in f
@@ -1111,9 +1224,12 @@ def check_order(cid):
     m = re.match(r"([A-Z]+)(\d*)-(\d+)", cid)
     if not m:
         return (9, 0, 0, cid)
-    group = {"BUILD": 0, "L": 1, "B": 2, "G": 3}.get(m.group(1), 4)
-    layer = int(m.group(2) or 0)
-    return (group, -layer if m.group(1) == "B" else layer, int(m.group(3)), cid)
+    # The letter layers keep every numbered ID in place: DS right after L1, INF right after L10; on the way up,
+    # BINF right after B11 and BDS right after B2.
+    letter = {"DS": ("L", 1.5), "INF": ("L", 10.5), "BDS": ("B", 1.5), "BINF": ("B", 10.5)}
+    prefix, layer = letter.get(m.group(1), (m.group(1), int(m.group(2) or 0)))
+    group = {"BUILD": 0, "L": 1, "B": 2, "G": 3}.get(prefix, 4)
+    return (group, -layer if prefix == "B" else layer, int(m.group(3)), cid)
 
 
 def contents(con):

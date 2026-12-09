@@ -1,6 +1,6 @@
 # Describe the app
 
-Part of [the method](../method.md). Snapshot of the "Describe" tab of the Claude Doc ["Building apps with Claude: the method"](https://claude.ai/artifact/CNNN4eUxaLSfQh2ohtNAP4), revision 28, taken on 2026-12-09.
+Part of [the method](../method.md). Snapshot of the "Describe" tab of the Claude Doc ["Building apps with Claude: the method"](https://claude.ai/artifact/CNNN4eUxaLSfQh2ohtNAP4), revision 37, taken on 2026-12-09.
 
 Steps 1 to 8 of the pipeline, wide and shallow: from the Claude Design mock-up to a checked registry, flows, entity states and a system design. Read this part before starting an app, and whenever the registry, a flow or a design decision changes. How the code is laid out is in [Code structure](code-structure.md); how the design is checked is in [Verification](verification.md).
 
@@ -11,7 +11,7 @@ The repo holds the official design, the one the method has checked. Claude Desig
 1. **Draw** the next version on claude.ai.
 2. **Import** it into the repo (`import-design-and-docs-artifact`), **compare** it with the current version (`compare-newest-current-claude-files`) and **promote** it (`promote-newest-claude-files`).
 3. **Check** it with the method: the doc tests list the missing screens, states and edge cases, and what is drawn but missing from the registry.
-4. **Fix** it in the repo: Claude draws what is missing in `claude_design/`, then runs prompt 9 so that the registry has everything drawn. The repo is now ahead of claude.ai.
+4. **Fix** it in the repo: Claude draws what is missing in `claude_design/`, then runs prompt 9 so that the registry has everything drawn, and prompt 15 when a colour, a size or a building block changed. The repo is now ahead of claude.ai.
 5. **Publish** the repo's design back to claude.ai (`publish-claude-design`) before drawing there again.
 
 Each import records what claude.ai held, file by file. Promotion refuses to replace a repo change that was never published, and publishing refuses to overwrite what was drawn on claude.ai since the last import: when both sides changed, they are merged by hand. Docs are not part of this cycle: a doc is always edited in its Claude Doc first, then imported.
@@ -20,7 +20,7 @@ The owner may remove or change on claude.ai what the repo drew in the last round
 
 ## The prompts
 
-These prompts take a Claude Design mock-up to a checked registry, then to flows and a system design. They are kept in French, word for word as used; prompt 2's format was aligned on 16 November 2026 with the multi-platform registry format (platforms, variant pages, entity fields), and roles and access were added on 17 November, along with web as a platform. Prompts 1 to 6 are the main line, and prompts 5 and 6 are reused for every flow and every question. Prompts 8 to 10, after them, cover cases met in practice, prompts 11 and 12 write the data model and the data-flow graph in step 8, and prompts 13 and 14 then write a contract for every page and check it against them. Prompt 7, for changes after code exists, is in [Build the app](build.md).
+These prompts take a Claude Design mock-up to a checked registry, then to flows and a system design. They are kept in French, word for word as used; prompt 2's format was aligned on 16 November 2026 with the multi-platform registry format (platforms, variant pages, entity fields), and roles and access were added on 17 November, along with web as a platform. Prompts 1 to 6 are the main line, and prompts 5 and 6 are reused for every flow and every question. Prompts 8 to 10, after them, cover cases met in practice, prompts 11 and 12 write the data model and the data-flow graph in step 8, and prompts 13 and 14 then write a contract for every page and check it against them. Prompt 15 names the design system in step 2, and prompt 16 sizes the infrastructure at the end of step 8. Prompt 7, for changes after code exists, is in [Build the app](build.md).
 
 **Prompt 1: raw extraction**
 
@@ -232,6 +232,43 @@ Après le YAML, ajoute :
 3. « Cas ambigus à trancher » : les cas encore ouverts des deux registres, dédoublonnés, chacun avec ses alias.
 ````
 
+## Design system
+
+The screens of every platform are drawn with one set of colours, type sizes, spacings and building blocks. Prompt 15 names them right after the raw extraction of step 2: tokens (`TK`) for the values, primitives (`UI`) for the building blocks. Every component of a page contract then names its primitive (prompt 13), and the code builds each primitive once, in `ui/primitives/`. A token or a primitive changes in the design first, through the design cycle, then prompt 15 runs again.
+
+**Prompt 15: design system** (step 2, once over every platform's design; again whenever the design changes a colour, a size or a building block)
+
+````text
+À partir des designs de toutes les plateformes, nomme le design system avec lequel les écrans sont dessinés, dans docs/design-system.yaml, avec exactement cette structure :
+
+```yaml
+tokens:
+  - id: TK-01
+    nom: couleur-primaire  # nom de code, repris tel quel dans le code
+    type: couleur          # couleur | typo | espacement | rayon | ombre | taille | duree
+    valeur: "#1A73E8"
+    par_plateforme: {}     # {mobile: "16px"} seulement si la valeur diffère
+    raison:                # seulement pour un token qu'aucune primitive n'utilise : ce qui s'en sert
+
+primitives:
+  - id: UI-01
+    nom: bouton
+    variantes: [principal, secondaire, danger]
+    etats: [repos, focus, desactive, chargement, erreur]
+    tokens: [TK-01]
+    plateformes: [web, mobile]
+```
+
+Règles :
+- Chaque couleur, police, taille, espacement, rayon et ombre vu sur un écran est la valeur d'un token. Une valeur vue une seule fois, ou presque égale à un token (15 px à côté de 16 px), est un écart du design : liste-la, ne crée pas de token pour elle.
+- Les espacements et les tailles de texte suivent chacun une échelle ; une valeur hors échelle est un écart.
+- Chaque élément d'un écran est dessiné par une primitive. Un élément qu'aucune primitive ne dessine est une primitive manquante ou un écart : liste-le.
+- Un seul design system pour toutes les plateformes. Une valeur ou une primitive qui diffère selon la plateforme le dit (`par_plateforme`, `plateformes`).
+- Les IDs TK-xx et UI-xx sont définitifs : ne jamais renuméroter.
+
+Après le YAML, liste : les écarts du design (valeur, écran, token le plus proche), les éléments sans primitive, et les paires texte/fond dont le contraste est sous 4,5:1.
+````
+
 ## Prompts for the data model and data flows
 
 Two prompts for step 8, run in this order once the flows exist. Each writes one file of the system design. The graph is drawn from its file, never edited by hand.
@@ -319,7 +356,7 @@ A contract stays one line per item. The detailed rules stay in the feature spec,
 **Prompt 13: page contracts** (every page, in one pass)
 
 ````text
-À partir du registre (pages, features, rôles), de l'extraction du prompt 1, du modèle de données (TB-xx), du graphe de flux (N-xx, DF-xx) et des diagrammes d'états (SM-E-xx), écris le contrat de chaque page dans docs/pages/<id de page>.yaml, avec exactement cette structure :
+À partir du registre (pages, features, rôles), de l'extraction du prompt 1, du modèle de données (TB-xx), du graphe de flux (N-xx, DF-xx) des diagrammes d'états (SM-E-xx) et du design system (primitives UI-xx), écris le contrat de chaque page dans docs/pages/<id de page>.yaml, avec exactement cette structure :
 
 ```yaml
 page: P-D04
@@ -332,6 +369,7 @@ composants:
   - id: C-D04-01
     nom_accessible:        # le libellé lu par un lecteur d'écran et cliqué par la commande app
     type:                  # bouton, champ, liste, texte, carte…
+    primitive: UI-xx       # la primitive du design system qui le dessine
     feature: F-xxx         # ou F-xxx.a
     lit: [TB-xx.colonne]
     ecrit: [TB-xx.colonne]
@@ -347,16 +385,17 @@ Règles :
 - Chaque élément vu par le prompt 1 sur cette page devient un composant, ou tu dis pourquoi il disparaît.
 - Chaque donnée lue ou écrite cite sa colonne exacte et le flux qui l'amène ou l'emporte.
 - Chaque condition cite ce qu'elle teste : un rôle R-xx, un état d'un SM-E-xx, un flag F-xxx ou une colonne TB-xx.
-- Si une donnée, une colonne, un flux, un état ou une feature manque, ne l'invente pas : écris MANQUANT suivi de ce qu'il faudrait, et continue.
+- Chaque composant cite la primitive du design system qui le dessine, sur la plateforme de la page.
+- Si une donnée, une colonne, un flux, un état, une primitive ou une feature manque, ne l'invente pas : écris MANQUANT suivi de ce qu'il faudrait, et continue.
 - Les IDs C-xx sont définitifs : ne jamais renuméroter.
 
 À la fin, liste tous les MANQUANT, page par page.
 ````
 
-**Prompt 14: check the contracts** (right after prompt 13, then after every change to the registry, the data model, the data flows or a state model)
+**Prompt 14: check the contracts** (right after prompt 13, then after every change to the registry, the data model, the data flows, a state model or the design system)
 
 ```text
-Vérifie les contrats de pages (docs/pages/*.yaml) contre le registre, le modèle de données, le graphe de flux et les diagrammes d'états, sans rien corriger :
+Vérifie les contrats de pages (docs/pages/*.yaml) contre le registre, le modèle de données, le graphe de flux, les diagrammes d'états et le design system, sans rien corriger :
 - Chaque MANQUANT encore présent.
 - Composant dont la feature n'est pas listée sur cette page dans le registre, et feature de la page sans aucun composant.
 - Colonne lue ou écrite qui n'existe pas dans data-model.yaml, et colonne qu'aucun composant ne lit ni n'écrit sans que sa `raison` dise ce qui s'en sert (le serveur, un job FL-xx, une règle).
@@ -365,6 +404,7 @@ Vérifie les contrats de pages (docs/pages/*.yaml) contre le registre, le modèl
 - Condition sur un état qui n'existe pas dans le SM-E-xx de l'entité, ou sur un flag ou une colonne qui n'existe pas.
 - Paramètre d'entrée d'une page qu'aucune page ni aucun flow ne fournit.
 - Deux composants avec le même nom accessible sur la même page.
+- Composant sans primitive, ou dont la primitive n'existe pas dans docs/design-system.yaml ou n'est pas sur la plateforme de la page.
 - Donnée personnelle, identifiant ou paiement écrit via un flux qui n'est pas `sensible: true`.
 
 Liste les écarts page par page, puis classe-les avec le prompt 8.
@@ -373,9 +413,75 @@ Liste les écarts page par page, puis classe-les avec le prompt 8.
 How gaps stay visible from then on:
 
 - Prompts 13 and 14 run once every page has been extracted, before step 9. Their findings go through prompt 8, like the registry check.
-- Prompt 14 runs again after each change to the registry, the data model, the data flows or a state model: run it after any of prompts 4, 7, 9, 10, 11 or 12 has changed something.
+- Prompt 14 runs again after each change to the registry, the data model, the data flows, a state model or the design system: run it after any of prompts 4, 7, 9, 10, 11, 12 or 15 has changed something.
 - From step 3, as soon as the registry exists, the mechanical half of prompt 3, and of prompt 14 once the contracts exist, runs as queries on the registry database, on every pull request (see [Reference](reference.md)). A gap then fails the build the moment it appears. Claude keeps running both prompts for the checks that need judgment.
 - A page whose contract still holds a MANQUANT blocks step 10 for every feature on it.
+
+## Infrastructure
+
+The last part of step 8, once the page contracts are checked. The NFRs of step 7 say how much load the app must hold, how long it may be down and how much data it may lose; prompt 16 turns them into regions, sizes, replicas, failover, backups, load balancers, queues and workers. The choices that are hard to undo (the regions, the hosting provider, each store's primary set-up, the queue technology) are decisions taken here. The numbers are first estimates from the NFRs: before the first release, load, soak and failover tests prove them, and they are tuned.
+
+**Prompt 16: infrastructure** (once the page contracts are checked; again whenever a load, availability, RPO, RTO or data-residency NFR changes)
+
+````text
+À partir des NFR (charge, volume de données, disponibilité, RPO, RTO, résidence des données), du graphe de flux (N-xx, DF-xx), du modèle de données (TB-xx), des flows FL-xx et des diagrammes d'états (SM-E-xx), écris l'infrastructure dans docs/system-design/infrastructure.yaml, avec exactement cette structure :
+
+```yaml
+regions:
+  - nom: eu-west-3
+    usage: principale        # principale | secours
+    raison: [NFR-X-xx]
+
+dimensionnement:             # le serveur et chaque stockage de data-flows.yaml
+  - noeud: N-xx              # le serveur
+    instances: {min: 2, max: 6}
+    mise_a_l_echelle: "CPU > 70 % pendant 5 min"   # ou aucune
+    zones: 2
+    derriere: IR-xx          # le répartiteur de charge devant ce nœud
+    raison: [NFR-X-xx, D-xx]
+  - noeud: N-xx              # un stockage
+    primaires: 1
+    replicas: 1
+    bascule: automatique     # automatique | manuelle | aucune
+    lecture_replica: [DF-xx] # flux qui supportent une donnée de quelques secondes ; les autres lisent le primaire
+    sauvegarde: {frequence: 15 min, retention: 30 jours}
+    raison: [NFR-X-xx]
+
+ressources:
+  - id: IR-01
+    type: repartiteur        # repartiteur | file | workers | cache | cdn
+    nom:
+    raison: [NFR-X-xx]
+  - id: IR-02
+    type: file
+    nom:
+    ordre: fifo_par_cle      # aucun | fifo | fifo_par_cle
+    cle:                     # pour fifo_par_cle, ex. E-xx.id
+    livraison: au_moins_une_fois   # au_moins_une_fois | au_plus_une_fois | exactement_une_fois
+    tentatives: 5
+    echecs: IR-03            # la file où va un message après la dernière tentative
+    flows: [FL-xx]
+    raison: [D-xx]
+  - id: IR-04
+    type: workers
+    nom:
+    lit: [IR-02]
+    instances: {min: 1, max: 4}
+    mise_a_l_echelle: "plus de 100 messages en attente dans IR-02"
+    raison: [NFR-X-xx]
+```
+
+Règles :
+- Chaque nombre vient d'une NFR ou d'une décision, citée dans `raison`. Si une NFR manque (charge, disponibilité, RPO, RTO), ne devine pas : écris MANQUANT suivi de ce qu'il faudrait, et continue.
+- La sauvegarde d'un stockage est au moins aussi fréquente que son RPO, et sa bascule tient dans son RTO.
+- Un flux ne lit un replica que s'il supporte une donnée de quelques secondes : jamais une lecture juste après l'écriture de la même action, jamais pour décider d'un changement d'état d'un SM-E-xx.
+- Chaque job de fond (un FL-xx cité par un flux) passe par une file, ou une décision dit pourquoi non. Une file dit son ordre, sa garantie de livraison, ses tentatives et où va un message après la dernière. Si elle peut livrer deux fois le même message, dis quelle règle rend le second traitement sans effet, ou pose la question.
+- Les régions, l'hébergeur, la technologie de file et le nombre de primaires de chaque stockage sont des décisions : propose-les avec leur raison, je valide, puis ajoute-les dans `decisions`.
+- Les données d'un flux `sensible: true` ne sont stockées et sauvegardées que dans les régions que permet l'exigence de résidence des données.
+- Les IDs IR-xx sont définitifs : ne jamais renuméroter.
+
+Après le YAML, liste : les MANQUANT, les décisions à prendre, et les nombres à prouver avant la première mise en production (charge, endurance, bascule, restauration).
+````
 
 ## Pitfalls
 
@@ -385,3 +491,5 @@ How gaps stay visible from then on:
 | Merging elements too early | Two things that look alike get fused before their differences show | Extract page by page first (prompt 1); merge only in the registry, one reason per merge |
 | Vague requirements ("fast", "secure") | No one can tell when they are met | A number or a test: "under 300 ms at p95" |
 | Finding a missing column, flow or condition while coding | The gap surfaces late, mid-feature, and the fix ripples back through the design | A contract for every page in step 8 (prompts 13 and 14), checked in CI as soon as they exist |
+| Choosing colours and sizes screen by screen | The screens drift apart, and every feature restyles the same button its own way | One design system, named in step 2 (prompt 15) and built once in `ui/primitives/` |
+| Sizing servers and databases by guess | Too small fails at the first peak, too big costs every month, and nobody knows how much data a crash loses | Load, availability, RPO and RTO as NFRs in step 7; prompt 16 sizes from them, and tests prove the numbers before the first release |

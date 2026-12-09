@@ -1,6 +1,6 @@
 # Build the app
 
-Part of [the method](../method.md). Snapshot of the "Build" tab of the Claude Doc ["Building apps with Claude: the method"](https://claude.ai/artifact/CNNN4eUxaLSfQh2ohtNAP4), revision 35, taken on 2026-12-09.
+Part of [the method](../method.md). Snapshot of the "Build" tab of the Claude Doc ["Building apps with Claude: the method"](https://claude.ai/artifact/CNNN4eUxaLSfQh2ohtNAP4), revision 36, taken on 2026-12-09.
 
 Steps 9 and 10, narrow and deep: how Claude works on the repo, the loop for one feature, and what happens when the description changes after code exists. Read this part at the start of every coding session. "The description" means everything decided in [Describe the app](describe.md) and [Code structure](code-structure.md): the registry, flows, state models and system design.
 
@@ -54,6 +54,7 @@ A one-way door is a change whose effect cannot easily be undone once it has land
 | Changing or removing an API contract that an installed app version uses | Old app versions break, and users cannot be made to update | A new version of the contract beside the old one, kept until the oldest supported app version drops |
 | Changing a public URL, a deep link, or an event name that dashboards read | Links, bookmarks and dashboards break | A redirect or an alias for the old name |
 | Sending to real people or moving money: emails, push notifications, payments, a store submission | What is sent cannot be unsent | Behind a flag, tried on staging and on test accounts first |
+| Moving stored data to another region, or changing a store's engine or how many primaries it has | The data must be copied while users keep writing to it, and the old set-up cannot simply be switched back on | Both set-ups side by side: copy, move the reads, then the writes, and keep the old one until the copy is checked; a backup proven restorable first |
 | Deleting user data, deleting or renumbering an ID, rewriting the history of `main` | The data or the traceability is lost | Retire instead of delete; a backup first |
 
 Rules:
@@ -114,6 +115,8 @@ Because each feature has its own folder, a change in the registry shows up in th
 | Entity changed (`E`) | Every feature in its `utilisee_par` is affected, plus a data migration task. Its TLA+ model is updated and rechecked before any code changes |
 | Architecture decision changed (framework, API split) | The framework or shared change is its own task first, then one task per feature that must adapt |
 | A released feature changed | The change ships behind its own flag and is released like a new feature. The server keeps serving app versions that predate it |
+| A token or a primitive changed (`TK`, `UI`) | The design changes first, through the design cycle, then prompt 15. The primitive's folder or the tokens file changes in its own task; the features that use it follow without a change |
+| A load, availability, RPO, RTO or data-residency NFR changed | Prompt 16 runs again. The change to `infra/` is its own task, and load, soak or failover tests prove the new numbers before it is released |
 
 Moving code between folders is the one costly case, so merges and splits are best settled in step 4, before any code exists.
 

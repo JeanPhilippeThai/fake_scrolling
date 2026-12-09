@@ -56,6 +56,52 @@ WHERE d.scope = 'canonical' AND d.kind = 'feature'
        OR lower(CAST(json_extract(d.data, '$.design_a_mettre_a_jour') AS TEXT)) IN ('true', 'oui', 'yes'))
 ORDER BY d.id COLLATE idnum;
 
+-- check: DS-01
+-- title: Every token has an ID (TK-NN), a code name, a type and a value; every primitive has an ID (UI-NN), a name, its states and the tokens it uses, and every token it cites exists
+-- how: Query
+-- severity: Major
+-- needs: design_system
+SELECT t.id AS item, 'the token has no ' || TRIM(
+    CASE WHEN COALESCE(t.name, '') = '' THEN 'nom ' ELSE '' END ||
+    CASE WHEN COALESCE(t.type, '') = '' THEN 'type ' ELSE '' END ||
+    CASE WHEN COALESCE(t.value, '') = '' THEN 'valeur' ELSE '' END) AS problem, t.path
+FROM tokens t
+WHERE COALESCE(t.name, '') = '' OR COALESCE(t.type, '') = '' OR COALESCE(t.value, '') = ''
+UNION ALL
+SELECT p.id, 'the primitive has no ' || TRIM(
+    CASE WHEN COALESCE(p.name, '') = '' THEN 'nom ' ELSE '' END ||
+    CASE WHEN COALESCE(p.states, '') = '' THEN 'etats ' ELSE '' END ||
+    CASE WHEN u.id IS NULL THEN 'tokens' ELSE '' END), p.path
+FROM primitives p
+LEFT JOIN (SELECT DISTINCT source AS id FROM refs WHERE scope = 'canonical' AND rel = 'primitive_token') u ON u.id = p.id
+WHERE COALESCE(p.name, '') = '' OR COALESCE(p.states, '') = '' OR u.id IS NULL
+UNION ALL
+SELECT r.source, 'cites ' || r.target || ', which is not a token of the design system', r.path
+FROM refs r
+WHERE r.scope = 'canonical' AND r.rel = 'primitive_token'
+  AND NOT EXISTS (SELECT 1 FROM tokens t WHERE idnum(t.id) = idnum(r.target))
+ORDER BY 1;
+
+-- check: DS-05
+-- title: Every primitive lists its states (focus, disabled, loading, error) and its platforms, and each state is drawn in the design
+-- how: Query, then read
+-- severity: Minor
+-- needs: design_system
+-- A primitive nobody can act on (a text, a divider) has no focus or disabled state: read before it becomes a finding.
+WITH s AS (SELECT id, name, path, ', ' || LOWER(COALESCE(states, '')) || ',' AS st FROM primitives)
+SELECT p.id AS primitive, p.name, 'lists no platforms (plateformes)' AS problem, p.path
+FROM primitives p
+WHERE NOT EXISTS (SELECT 1 FROM primitive_platforms x WHERE x.primitive = p.id)
+UNION ALL
+SELECT s.id, s.name, 'its states (etats) lack ' || TRIM(
+    CASE WHEN instr(s.st, 'focus') = 0 THEN 'focus ' ELSE '' END ||
+    CASE WHEN instr(s.st, 'sactiv') = 0 THEN 'desactive ' ELSE '' END ||
+    CASE WHEN instr(s.st, 'chargement') = 0 THEN 'chargement ' ELSE '' END ||
+    CASE WHEN instr(s.st, 'erreur') = 0 THEN 'erreur' ELSE '' END), s.path
+FROM s
+WHERE instr(s.st, 'focus') = 0 OR instr(s.st, 'sactiv') = 0 OR instr(s.st, 'chargement') = 0 OR instr(s.st, 'erreur') = 0
+ORDER BY 1;
+
 -- check: L3-01
 -- title: Every ID has its kind's format and is unique; every page state's page exists and is on the same platform; no ID in ids_retires is defined again; no two IDs share a number (D-01 and D-001)
 -- how: Query
@@ -736,7 +782,149 @@ ORDER BY 1, 2;
 -- how: Query
 -- severity: Blocking
 -- needs: page_contract
-SELECT path, line, text FROM missing ORDER BY 1, 2;
+-- The infrastructure file's MANQUANT are INF-02's.
+SELECT path, line, text FROM missing WHERE path IN (SELECT path FROM page_contracts) ORDER BY 1, 2;
+
+-- check: L10-13
+-- title: Every component names the primitive that draws it (primitive: UI-xx), which exists in the design system and is on the platform of the component's page
+-- how: Query
+-- severity: Major
+-- needs: page_contract, design_system
+-- A primitive written MANQUANT is L10-12's.
+SELECT c.id AS component, c.page, 'names no primitive (primitive: UI-xx)' AS problem, c.path
+FROM components c
+WHERE COALESCE(c.primitive, '') = ''
+UNION ALL
+SELECT c.id, c.page, 'names ' || c.primitive || ', which is not a primitive of the design system', c.path
+FROM components c
+WHERE COALESCE(c.primitive, '') != '' AND c.primitive NOT LIKE '%MANQUANT%'
+  AND NOT EXISTS (SELECT 1 FROM primitives p WHERE idnum(p.id) = idnum(c.primitive))
+UNION ALL
+SELECT c.id, c.page, p.id || ' is not on ' || pg.platform || ', the platform of the page', c.path
+FROM components c
+JOIN pages pg ON pg.scope = 'canonical' AND pg.id = c.page
+JOIN primitives p ON idnum(p.id) = idnum(c.primitive)
+WHERE COALESCE(pg.platform, '') != ''
+  AND EXISTS (SELECT 1 FROM primitive_platforms x WHERE x.primitive = p.id)
+  AND NOT EXISTS (SELECT 1 FROM primitive_platforms x WHERE x.primitive = p.id AND x.platform = pg.platform)
+ORDER BY 1;
+
+-- check: INF-01
+-- title: The server and every store of the data-flow file have a sizing entry, and every entry's node exists and is the server or a store
+-- how: Query
+-- severity: Major
+-- needs: infrastructure, data_flows
+-- The data-flow file cannot tell the server from an app (both are infra): one infra node with a sizing entry is the server.
+SELECT n.id AS node, n.name, 'store with no sizing entry in dimensionnement' AS problem, n.path
+FROM nodes n
+WHERE n.type = 'stockage' AND NOT EXISTS (SELECT 1 FROM infra_sizing s WHERE s.node = n.id)
+UNION ALL
+SELECT 'server', NULL, 'no infra node (the server) has a sizing entry in dimensionnement',
+  (SELECT MIN(path) FROM sources WHERE content = 'infrastructure')
+WHERE NOT EXISTS (SELECT 1 FROM infra_sizing s JOIN nodes n ON n.id = s.node WHERE n.type = 'infra')
+UNION ALL
+SELECT s.node, NULL, 'the sizing entry names a node that is not in the data-flow file', s.path
+FROM infra_sizing s
+WHERE NOT EXISTS (SELECT 1 FROM nodes n WHERE n.id = s.node)
+UNION ALL
+SELECT s.node, n.name, 'the sizing entry names a node of type ' || COALESCE(n.type, '?') || ', not the server or a store', s.path
+FROM infra_sizing s JOIN nodes n ON n.id = s.node
+WHERE COALESCE(n.type, '') NOT IN ('infra', 'stockage')
+ORDER BY 1;
+
+-- check: INF-02
+-- title: Every sizing entry and every resource (IR-NN) cites in raison the NFR or the decision its numbers come from, and each one exists; no MANQUANT is left in the infrastructure file
+-- how: Query
+-- severity: Major
+-- needs: infrastructure
+SELECT s.node AS item, 'the sizing entry cites no NFR and no decision in raison' AS problem, s.path, NULL AS line
+FROM infra_sizing s
+WHERE NOT EXISTS (SELECT 1 FROM refs r WHERE r.scope = 'canonical' AND r.rel = 'sizing_cites' AND r.source = s.node)
+UNION ALL
+SELECT x.id, 'the resource cites no NFR and no decision in raison', x.path, NULL
+FROM infra_resources x
+WHERE NOT EXISTS (SELECT 1 FROM refs r WHERE r.scope = 'canonical' AND r.rel = 'resource_cites' AND r.source = x.id)
+UNION ALL
+SELECT r.source, 'cites ' || r.target || ', which does not exist', r.path, NULL
+FROM refs r
+WHERE r.scope = 'canonical' AND r.rel IN ('sizing_cites', 'resource_cites')
+  AND NOT EXISTS (SELECT 1 FROM defs d WHERE d.scope = 'canonical' AND idnum(d.id) = idnum(r.target))
+UNION ALL
+SELECT 'MANQUANT', m.text, m.path, m.line
+FROM missing m
+WHERE m.path IN (SELECT path FROM sources WHERE content = 'infrastructure')
+ORDER BY 1, 4;
+
+-- check: INF-03
+-- title: Every store states its primary, its replicas, its failover and its backups (frequency, retention); the backup interval meets the RPO and the failover meets the RTO
+-- how: Query, then read
+-- severity: Blocking
+-- needs: infrastructure, data_flows
+-- The query finds what a store leaves out; whether the numbers meet the RPO and the RTO is read.
+SELECT s.node AS store, n.name, 'states no ' || TRIM(
+    CASE WHEN COALESCE(s.primaries, '') = '' THEN 'primaires ' ELSE '' END ||
+    CASE WHEN COALESCE(s.replicas, '') = '' THEN 'replicas ' ELSE '' END ||
+    CASE WHEN COALESCE(s.failover, '') = '' THEN 'bascule ' ELSE '' END ||
+    CASE WHEN COALESCE(s.backup_frequency, '') = '' THEN 'sauvegarde.frequence ' ELSE '' END ||
+    CASE WHEN COALESCE(s.backup_retention, '') = '' THEN 'sauvegarde.retention' ELSE '' END) AS problem, s.path
+FROM infra_sizing s JOIN nodes n ON n.id = s.node AND n.type = 'stockage'
+WHERE COALESCE(s.primaries, '') = '' OR COALESCE(s.replicas, '') = '' OR COALESCE(s.failover, '') = ''
+   OR COALESCE(s.backup_frequency, '') = '' OR COALESCE(s.backup_retention, '') = ''
+ORDER BY 1;
+
+-- check: INF-04
+-- title: Every queue states its order, its delivery guarantee, its retries and where a message goes after the last retry, and a worker pool reads it, except a queue that only holds the messages another queue gave up on; every worker pool reads a queue; every load balancer stands in front of a node
+-- how: Query
+-- severity: Major
+-- needs: infrastructure
+WITH dead AS (SELECT DISTINCT target AS id FROM refs WHERE scope = 'canonical' AND rel = 'resource_dead_letter'),
+queues AS (SELECT * FROM infra_resources WHERE type = 'file' AND id NOT IN (SELECT id FROM dead))
+SELECT q.id AS resource, 'the queue states no ' || TRIM(
+    CASE WHEN COALESCE(q.ordering, '') = '' THEN 'ordre ' ELSE '' END ||
+    CASE WHEN q.ordering = 'fifo_par_cle' AND COALESCE(q.order_key, '') = '' THEN 'cle ' ELSE '' END ||
+    CASE WHEN COALESCE(q.delivery, '') = '' THEN 'livraison ' ELSE '' END ||
+    CASE WHEN COALESCE(q.retries, '') = '' THEN 'tentatives ' ELSE '' END ||
+    CASE WHEN COALESCE(q.dead_letter, '') = '' THEN 'echecs' ELSE '' END) AS problem, q.path
+FROM queues q
+WHERE COALESCE(q.ordering, '') = '' OR (q.ordering = 'fifo_par_cle' AND COALESCE(q.order_key, '') = '')
+   OR COALESCE(q.delivery, '') = '' OR COALESCE(q.retries, '') = '' OR COALESCE(q.dead_letter, '') = ''
+UNION ALL
+SELECT x.id, 'its echecs, ' || x.dead_letter || ', is not a queue (type: file) of the infrastructure file', x.path
+FROM infra_resources x
+WHERE COALESCE(x.dead_letter, '') != ''
+  AND NOT EXISTS (SELECT 1 FROM infra_resources q WHERE q.id = x.dead_letter AND q.type = 'file')
+UNION ALL
+SELECT q.id, 'no worker pool reads this queue (lit)', q.path
+FROM queues q
+WHERE NOT EXISTS (SELECT 1 FROM refs r JOIN infra_resources w ON w.id = r.source AND w.type = 'workers'
+                  WHERE r.scope = 'canonical' AND r.rel = 'resource_reads' AND r.target = q.id)
+UNION ALL
+SELECT w.id, 'the worker pool reads no queue (lit)', w.path
+FROM infra_resources w
+WHERE w.type = 'workers'
+  AND NOT EXISTS (SELECT 1 FROM refs r JOIN infra_resources q ON q.id = r.target AND q.type = 'file'
+                  WHERE r.scope = 'canonical' AND r.rel = 'resource_reads' AND r.source = w.id)
+UNION ALL
+SELECT b.id, 'no sizing entry stands behind this load balancer (derriere)', b.path
+FROM infra_resources b
+WHERE b.type = 'reparteur'
+  AND NOT EXISTS (SELECT 1 FROM refs r WHERE r.scope = 'canonical' AND r.rel = 'sizing_behind' AND r.target = b.id)
+ORDER BY 1;
+
+-- check: INF-05
+-- title: Every background flow (FL) that a data flow cites goes through a queue, or a decision says why it does not
+-- how: Query, then read
+-- severity: Major
+-- needs: infrastructure, data_flows
+-- A flow a decision cites is left out: read that the decision says why no queue carries it.
+SELECT r.target AS flow, GROUP_CONCAT(DISTINCT r.source) AS cited_by, 'no queue carries it (flows of a resource of type file)' AS problem
+FROM refs r
+WHERE r.scope = 'canonical' AND r.rel = 'data_flow_flow'
+  AND NOT EXISTS (SELECT 1 FROM refs q JOIN infra_resources x ON x.id = q.source AND x.type = 'file'
+                  WHERE q.scope = 'canonical' AND q.rel = 'resource_flow' AND idnum(q.target) = idnum(r.target))
+  AND NOT EXISTS (SELECT 1 FROM refs d WHERE d.scope = 'canonical' AND d.rel = 'decision_cites' AND idnum(d.target) = idnum(r.target))
+GROUP BY r.target
+ORDER BY r.target COLLATE idnum;
 
 -- check: L11-01
 -- title: Every spec belongs to a canonical feature and cites its `F`, `FL`, `E` and `D` IDs
@@ -906,6 +1094,27 @@ UNION ALL
 SELECT o.feature, 'an open question of the feature is in the register too: one place only', o.path, NULL
 FROM open_q o WHERE o.question GLOB '*Q-[0-9][0-9]*'
 ORDER BY 1 COLLATE idnum, 2;
+
+-- check: BDS-01
+-- title: Every token is used by a primitive, or its raison says what uses it
+-- how: Query
+-- severity: Minor
+-- needs: design_system
+SELECT t.id AS token, t.name, 'no primitive uses this token, and its raison does not say what uses it' AS problem, t.path
+FROM tokens t
+WHERE TRIM(COALESCE(t.reason, '')) = ''
+  AND NOT EXISTS (SELECT 1 FROM refs r WHERE r.scope = 'canonical' AND r.rel = 'primitive_token' AND idnum(r.target) = idnum(t.id))
+ORDER BY t.id COLLATE idnum;
+
+-- check: BDS-02
+-- title: Every primitive is used by a component of a page contract
+-- how: Query
+-- severity: Minor
+-- needs: design_system, page_contract
+SELECT p.id AS primitive, p.name, 'no component of a page contract names this primitive' AS problem, p.path
+FROM primitives p
+WHERE NOT EXISTS (SELECT 1 FROM components c WHERE idnum(c.primitive) = idnum(p.id))
+ORDER BY p.id COLLATE idnum;
 
 -- check: B4-01
 -- title: Every canonical item has an alias in at least one per-platform registry, or a decision created it after the merge
@@ -1099,6 +1308,21 @@ FROM page_entries e
 WHERE NOT EXISTS (SELECT 1 FROM refs r WHERE r.scope = 'canonical' AND r.rel = 'flow_page' AND (r.target = e.page OR r.target LIKE e.page || '.%'))
 ORDER BY 1, 2, 3;
 
+-- check: BINF-01
+-- title: Every resource (IR) serves a node of the data-flow file, a background flow (FL) or another resource
+-- how: Query
+-- severity: Major
+-- needs: infrastructure
+-- A resource serves what it carries (flows), reads (lit) or names besides its raison, the node a sizing entry puts
+-- behind it (derriere), and the queue it holds the failed messages of (echecs).
+SELECT x.id AS resource, x.type, 'serves no node, no background flow and no other resource' AS problem, x.path
+FROM infra_resources x
+WHERE NOT EXISTS (SELECT 1 FROM refs r WHERE r.scope = 'canonical' AND r.source = x.id
+                  AND r.rel IN ('resource_flow', 'resource_reads', 'resource_serves'))
+  AND NOT EXISTS (SELECT 1 FROM refs r WHERE r.scope = 'canonical' AND r.target = x.id
+                  AND r.rel IN ('sizing_behind', 'resource_dead_letter', 'resource_serves'))
+ORDER BY x.id COLLATE idnum;
+
 -- check: B12-01
 -- title: Every backlog task serves a canonical feature and existing rules, criteria or decisions; no task builds something the registry does not hold
 -- how: Query
@@ -1151,7 +1375,7 @@ ORDER BY 1 COLLATE idnum, 2;
 SELECT scope, id, problem, path, line FROM id_problems WHERE NOT registry ORDER BY 1, 2;
 
 -- check: G-02
--- title: Every ID cited anywhere exists or is in ids_retires (for the kinds the database reads: P, F, E, R, D, TB, N, DF, FL, C); an ID followed by … is an example; a range cites every ID in it; archives are not checked
+-- title: Every ID cited anywhere exists or is in ids_retires (for the kinds the database reads: P, F, E, R, D, TB, N, DF, FL, C, TK, UI, IR); an ID followed by … is an example; a range cites every ID in it; archives are not checked
 -- how: Query
 -- severity: Major
 -- needs:
@@ -1159,7 +1383,8 @@ SELECT m.scope, m.id, m.path, GROUP_CONCAT(m.line) AS lines, 'cited, but not def
 FROM mentions m
 WHERE m.scope = 'canonical'
   AND m.path NOT IN (SELECT path FROM docs WHERE archived = 1)
-  AND m.kind IN ('role','page','page_state','feature','variant','entity','decision','table','node','data_flow','flow','component')
+  AND m.kind IN ('role','page','page_state','feature','variant','entity','decision','table','node','data_flow','flow','component',
+                 'token','primitive','infra_resource')
   AND EXISTS (SELECT 1 FROM defs k WHERE k.scope = m.scope
               AND k.expected_kind = CASE m.kind WHEN 'page_state' THEN 'page' ELSE m.kind END)
   AND NOT EXISTS (SELECT 1 FROM defs d WHERE d.scope = m.scope AND d.id = m.id)
@@ -1192,7 +1417,7 @@ ORDER BY p.id COLLATE idnum;
 -- how: Query
 -- severity: Major
 -- needs: registry
--- summarizes: L3-02, L3-03, L10-03, L10-06, L10-07, L10-08, L10-12, L12-01, B12-01
+-- summarizes: L3-02, L3-03, L10-03, L10-06, L10-07, L10-08, L10-12, L10-13, L12-01, B12-01
 -- The script adds one row per canonical finding of the checks it summarizes (the method's list, as queries:
 -- the leads of L10-10 and L11-04 are read, not counted), then these rows: a column no screen reads or writes,
 -- that no condition tests, and whose raison does not say what uses it (the server, a job FL-xx, a rule).
@@ -1407,3 +1632,48 @@ FROM code t
 WHERE t.kind = 'boundary_test'
   AND NOT EXISTS (SELECT 1 FROM code k WHERE k.kind = 'contract_file' AND idnum(k.id) = idnum(t.id))
 ORDER BY 1, 3;
+
+-- check: CODE-11
+-- title: Every UI folder of src/ui/primitives/ is named after a primitive of the design system (UI-03-button), and every IR file or folder of infra/ after a resource of the infrastructure file (IR-02-jobs-queue.tf), one per primitive and one per resource
+-- how: Query
+-- severity: Major
+-- needs: code
+-- Other names there carry no ID: the navigation shell, the tokens file, infra/main.tf.
+SELECT k.written AS name, k.path,
+  CASE WHEN k.id IS NULL THEN 'its name does not start with a primitive ID (UI-03-button)'
+       ELSE 'names ' || k.id || ', which is not a primitive of the design system' END AS problem
+FROM code k
+WHERE k.kind = 'primitive_folder'
+  AND (k.id IS NULL OR NOT EXISTS (SELECT 1 FROM primitives p WHERE idnum(p.id) = idnum(k.id)))
+UNION ALL
+SELECT k.written, k.path,
+  CASE WHEN k.id IS NULL THEN 'its name does not start with a resource ID (IR-02-jobs-queue.tf)'
+       ELSE 'names ' || k.id || ', which is not a resource of the infrastructure file' END
+FROM code k
+WHERE k.kind = 'infra_file'
+  AND (k.id IS NULL OR NOT EXISTS (SELECT 1 FROM infra_resources x WHERE idnum(x.id) = idnum(k.id)))
+UNION ALL
+SELECT GROUP_CONCAT(written, ', '), GROUP_CONCAT(path, ', '), 'several names for ' || MIN(id)
+FROM code
+WHERE kind IN ('primitive_folder', 'infra_file') AND id IS NOT NULL
+GROUP BY kind, idnum(id)
+HAVING COUNT(*) > 1
+ORDER BY 2;
+
+-- check: CODE-12
+-- title: Every primitive of the design system has its folder in src/ui/primitives/, and every resource of the infrastructure file its file or folder in infra/
+-- how: Query, then read
+-- severity: Minor
+-- needs: code
+-- Each row is a primitive or a resource not built yet: a finding only when the backlog says it is done.
+-- Runs once a first primitive folder, or a first resource file, exists.
+SELECT p.id AS item, p.name, 'no folder in src/ui/primitives/ is named after it' AS problem
+FROM primitives p
+WHERE EXISTS (SELECT 1 FROM code WHERE kind = 'primitive_folder' AND id IS NOT NULL)
+  AND NOT EXISTS (SELECT 1 FROM code k WHERE k.kind = 'primitive_folder' AND idnum(k.id) = idnum(p.id))
+UNION ALL
+SELECT x.id, x.name, 'no file or folder of infra/ is named after it'
+FROM infra_resources x
+WHERE EXISTS (SELECT 1 FROM code WHERE kind = 'infra_file' AND id IS NOT NULL)
+  AND NOT EXISTS (SELECT 1 FROM code k WHERE k.kind = 'infra_file' AND idnum(k.id) = idnum(x.id))
+ORDER BY 1;
