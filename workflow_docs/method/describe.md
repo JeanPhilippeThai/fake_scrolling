@@ -1,6 +1,6 @@
 # Describe the app
 
-Part of [the method](../method.md). Snapshot of the "Describe" tab of the Claude Doc ["Building apps with Claude: the method"](https://claude.ai/artifact/CNNN4eUxaLSfQh2ohtNAP4), revision 23, taken on 2026-11-24.
+Part of [the method](../method.md). Snapshot of the "Describe" tab of the Claude Doc ["Building apps with Claude: the method"](https://claude.ai/artifact/CNNN4eUxaLSfQh2ohtNAP4), revision 25, taken on 2026-12-09.
 
 Steps 1 to 8 of the pipeline, wide and shallow: from the Claude Design mock-up to a checked registry, flows, entity states and a system design. Read this part before starting an app, and whenever the registry, a flow or a design decision changes. How the code is laid out is in [Code structure](code-structure.md); how the design is checked is in [Verification](verification.md).
 
@@ -305,6 +305,7 @@ Après le YAML :
 1. Dessine le graphe à partir du YAML : nœuds = N-xx, arêtes = DF-xx.
 2. Liste les features qui lisent ou écrivent des données mais n'apparaissent dans aucun flux, et les stockages qu'aucun flux n'atteint.
 3. Liste les flux `sensible: true`, pour le threat model.
+4. Pour chaque entité E-xx, dis à qui appartient chaque enregistrement (un utilisateur, une équipe, l'app) et quels rôles peuvent le lire ou le modifier sans en être propriétaire, pour le threat model. Si le registre ne le dit pas, ne l'invente pas : mets-le dans les questions.
 ````
 
 ## Page contracts

@@ -1,12 +1,12 @@
 # Code structure
 
-Part of [the method](../method.md). Snapshot of the "Code structure" tab of the Claude Doc ["Building apps with Claude: the method"](https://claude.ai/artifact/CNNN4eUxaLSfQh2ohtNAP4), revision 18, taken on 2026-12-01.
+Part of [the method](../method.md). Snapshot of the "Code structure" tab of the Claude Doc ["Building apps with Claude: the method"](https://claude.ai/artifact/CNNN4eUxaLSfQh2ohtNAP4), revision 22, taken on 2026-12-09.
 
 How the code is laid out (set up in step 9, the walking skeleton, on the stack decided in step 8) and the rules every agent follows when it writes code. Read this part before touching code.
 
 ## Folders
 
-The folder layout is itself context: where a file sits and what it is called tell Claude its rules before it reads a line. The code splits into three sides that never import each other. The UI is the same code on every platform the app targets: web, desktop, iOS, Android. The platform side does what each platform does differently: the browser on the web, the operating system elsewhere. The server holds the data and the logic users share. Only types cross, through `shared/`.
+The folder layout is itself context: where a file sits and what it is called tell Claude its rules before it reads a line. The code splits into three sides that never import each other. The UI is the same code on every platform the app targets: web, desktop, iOS, Android. The platform side does what each platform does differently: the browser on the web, the operating system elsewhere. The server holds the data and the logic users share. Only types and the schemas of the API contracts cross, through `shared/`.
 
 ```mermaid
 flowchart TB
@@ -30,7 +30,7 @@ flowchart TB
 | `server/features/` | One folder per registry feature that needs the server, named like its UI folder (`F-012-apply-coupon/`): its API handlers, logic, data access and tests | `server/core/`, `shared/`. Never another feature; never `ui/` or `platform/` |
 | `server/core/` | The server framework: HTTP, auth, database access, logging, feature flags | `shared/` |
 | `server/jobs/` | Server background jobs found in step 5: expiry, cleanup, scheduled sends | `server/core/`, `shared/` |
-| `shared/` | Types that cross a boundary, including the API contracts between client and server, and nothing else | Nothing |
+| `shared/` | Types that cross a boundary, including the API contracts between client and server, each written as a schema that its type is derived from and that the server checks every request against, and nothing else | Nothing |
 | `tools/app/` | The app command that drives the real app for runtime verification. Never shipped | `shared/`. Nothing in `src/` imports it |
 | `verify/lean/` | Lean reference versions and their proofs, only where a decision asks for one. Never shipped | Nothing. Nothing in `src/` imports it |
 | `.claude/skills/registry-db/` | The shared skill that builds the registry database from the docs and runs its checks, copied into every app with the method and never edited there. Never shipped | Nothing. Nothing in src/ imports it |
