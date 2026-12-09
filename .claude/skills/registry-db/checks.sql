@@ -448,7 +448,8 @@ ORDER BY 1;
 -- query finds only what is certain: more fields than columns to hold them. A field and a column match when their
 -- names do, case, spaces, dashes and underscores aside; the others are compared by count. A field that says it is
 -- computed, or that the table's raison names, needs no column; a primary key holds no field, a foreign key may
--- (an "auteur" field in an author_id column). Which column has no field is B8-02's lead.
+-- (an "auteur" field in an author_id column); a column with its own raison is the server's, not a field's.
+-- Which column has no field is B8-02's lead.
 WITH f AS (
   SELECT ef.entity, ef.field, LOWER(REPLACE(REPLACE(REPLACE(TRIM(ef.field), '_', ''), '-', ''), ' ', '')) AS n
   FROM entity_fields ef WHERE ef.scope = 'canonical'
@@ -456,7 +457,7 @@ WITH f AS (
   SELECT t.id AS table_id, t.entity, t.reason, c.name,
     LOWER(REPLACE(REPLACE(REPLACE(TRIM(c.name), '_', ''), '-', ''), ' ', '')) AS n
   FROM data_tables t JOIN table_columns c ON c.table_id = t.id
-  WHERE LOWER(COALESCE(c.key, '')) NOT IN ('primaire', 'primary')
+  WHERE LOWER(COALESCE(c.key, '')) NOT IN ('primaire', 'primary') AND TRIM(COALESCE(c.reason, '')) = ''
 ), uf AS (
   SELECT f.entity, f.field FROM f
   WHERE EXISTS (SELECT 1 FROM data_tables t WHERE t.entity = f.entity)
@@ -969,8 +970,8 @@ ORDER BY 1 COLLATE idnum;
 -- severity: Major
 -- needs: registry, data_model
 -- One lead per table: its columns that no field matches by name (a field is often a phrase, its column a code
--- name), unless a decision explains the table (its raison cites one, or one cites the table). Then any table
--- whose raison keeps something for later.
+-- name) and that have no raison of their own, unless a decision explains the table (its raison cites one, or
+-- one cites the table). Then any table whose raison keeps something for later.
 WITH f AS (
   SELECT entity, LOWER(REPLACE(REPLACE(REPLACE(TRIM(field), '_', ''), '-', ''), ' ', '')) AS n
   FROM entity_fields WHERE scope = 'canonical'
@@ -980,6 +981,7 @@ SELECT c.table_id, GROUP_CONCAT(c.name, ', ') AS columns,
 FROM table_columns c JOIN data_tables t ON t.id = c.table_id
 WHERE t.entity GLOB 'E-[0-9]*'
   AND LOWER(COALESCE(c.key, '')) NOT IN ('primaire', 'primary') AND COALESCE(c.reference, '') = ''
+  AND TRIM(COALESCE(c.reason, '')) = ''
   AND NOT EXISTS (SELECT 1 FROM f WHERE f.entity = t.entity AND f.n = LOWER(REPLACE(REPLACE(REPLACE(TRIM(c.name), '_', ''), '-', ''), ' ', '')))
   AND COALESCE(t.reason, '') NOT GLOB '*D-[0-9][0-9]*'
   AND NOT EXISTS (SELECT 1 FROM refs r WHERE r.scope = 'canonical' AND r.rel = 'decision_cites' AND r.target = t.id)
@@ -1192,12 +1194,14 @@ ORDER BY p.id COLLATE idnum;
 -- needs: registry
 -- summarizes: L3-02, L3-03, L10-03, L10-06, L10-07, L10-08, L10-12, L12-01, B12-01
 -- The script adds one row per canonical finding of the checks it summarizes (the method's list, as queries:
--- the leads of L10-10 and L11-04 are read, not counted), then these rows: a column nothing reads or writes.
-SELECT 'G-05' AS check_id, c.table_id || '.' || c.name AS item, 'no component reads or writes this column, and no condition tests it' AS problem,
-  t.path
+-- the leads of L10-10 and L11-04 are read, not counted), then these rows: a column no screen reads or writes,
+-- that no condition tests, and whose raison does not say what uses it (the server, a job FL-xx, a rule).
+SELECT 'G-05' AS check_id, c.table_id || '.' || c.name AS item,
+  'no component reads or writes this column, no condition tests it, and its raison does not say what uses it' AS problem, t.path
 FROM table_columns c JOIN data_tables t ON t.id = c.table_id
 WHERE EXISTS (SELECT 1 FROM page_contracts)
   AND LOWER(COALESCE(c.key, '')) NOT IN ('primaire', 'primary') AND COALESCE(c.reference, '') = ''
+  AND TRIM(COALESCE(c.reason, '')) = ''
   AND NOT EXISTS (SELECT 1 FROM component_columns k WHERE k.column_ref = c.table_id || '.' || c.name)
   AND NOT EXISTS (SELECT 1 FROM condition_columns k WHERE k.column_ref = c.table_id || '.' || c.name)
 ORDER BY 2;
