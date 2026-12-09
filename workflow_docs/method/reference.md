@@ -1,6 +1,6 @@
 # Reference
 
-Part of [the method](../method.md). Snapshot of the "Reference" tab of the Claude Doc ["Building apps with Claude: the method"](https://claude.ai/artifact/CNNN4eUxaLSfQh2ohtNAP4), revision 34, taken on 2026-12-09.
+Part of [the method](../method.md). Snapshot of the "Reference" tab of the Claude Doc ["Building apps with Claude: the method"](https://claude.ai/artifact/CNNN4eUxaLSfQh2ohtNAP4), revision 35, taken on 2026-12-09.
 
 Where each fact lives, how it is named, and how any line of code traces back to it. Every other part relies on these rules: read this one once, then come back to look things up.
 
@@ -148,7 +148,7 @@ Each check is a query that must return no rows. Foreign keys catch the simplest 
 | A feature lists a page that does not list it, or the reverse | Prompt 3 |
 | A feature without a page or a role; an entity, a role or a variant without its feature | Prompt 3 |
 | A component whose feature is not on its page, or a page feature with no component | Prompt 14 |
-| A column read or written that is not in the data model; a column nothing reads or writes | Prompt 14 |
+| A column read or written that is not in the data model; a column no screen reads or writes whose raison does not say what uses it | Prompt 14 |
 | Data a component uses with no flow carrying it between its app and its store | Prompt 14 |
 | A component visible to a role that has no access to its feature | Prompt 14 |
 | A condition on a state, flag or column that does not exist | Prompt 14 |

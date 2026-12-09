@@ -1,6 +1,6 @@
 # Describe the app
 
-Part of [the method](../method.md). Snapshot of the "Describe" tab of the Claude Doc ["Building apps with Claude: the method"](https://claude.ai/artifact/CNNN4eUxaLSfQh2ohtNAP4), revision 25, taken on 2026-12-09.
+Part of [the method](../method.md). Snapshot of the "Describe" tab of the Claude Doc ["Building apps with Claude: the method"](https://claude.ai/artifact/CNNN4eUxaLSfQh2ohtNAP4), revision 28, taken on 2026-12-09.
 
 Steps 1 to 8 of the pipeline, wide and shallow: from the Claude Design mock-up to a checked registry, flows, entity states and a system design. Read this part before starting an app, and whenever the registry, a flow or a design decision changes. How the code is laid out is in [Code structure](code-structure.md); how the design is checked is in [Verification](verification.md).
 
@@ -254,6 +254,7 @@ tables:
         type:              # type exact du moteur : uuid, text, numeric(12,2), timestamptz…
         cle:               # primaire | unique | vide
         reference:         # TB-xx.colonne si clé étrangère
+        raison:            # seulement pour une colonne qu'aucun écran ne lit ni n'écrit : ce qui s'en sert
         obligatoire: true
     index: []
 ```
@@ -263,6 +264,7 @@ Règles :
 - Le moteur de chaque stockage est une décision : propose-le avec sa raison, je valide, puis ajoute-le dans `decisions`.
 - Chaque entité E-xx du registre est stockée dans au moins une table, et chaque table cite l'entité qu'elle stocke.
 - Chaque champ d'une entité correspond à une colonne, ou tu expliques pourquoi il est calculé.
+- Une colonne qu'aucun écran ne lira ni n'écrira (horodatage, jeton, date de purge) dit dans sa `raison` ce qui s'en sert : le serveur, un flow FL-xx ou une règle. Si rien ne s'en sert, elle n'a rien à faire là.
 - Pour une collection NoSQL, `colonnes` liste les champs du document ; un champ imbriqué s'écrit parent.enfant.
 - Les IDs TB-xx et N-xx sont définitifs : ne jamais renuméroter.
 
@@ -357,7 +359,7 @@ Règles :
 Vérifie les contrats de pages (docs/pages/*.yaml) contre le registre, le modèle de données, le graphe de flux et les diagrammes d'états, sans rien corriger :
 - Chaque MANQUANT encore présent.
 - Composant dont la feature n'est pas listée sur cette page dans le registre, et feature de la page sans aucun composant.
-- Colonne lue ou écrite qui n'existe pas dans data-model.yaml, et colonne qu'aucun composant ni aucun job ne lit ni n'écrit.
+- Colonne lue ou écrite qui n'existe pas dans data-model.yaml, et colonne qu'aucun composant ne lit ni n'écrit sans que sa `raison` dise ce qui s'en sert (le serveur, un job FL-xx, une règle).
 - Donnée lue ou écrite sans flux DF-xx qui la transporte entre l'app de cette page et son stockage.
 - Composant ou page visible par un rôle qui n'a pas accès à la feature (`acces`), et page sans rôle autorisé.
 - Condition sur un état qui n'existe pas dans le SM-E-xx de l'entité, ou sur un flag ou une colonne qui n'existe pas.

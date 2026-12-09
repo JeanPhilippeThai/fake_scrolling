@@ -168,7 +168,7 @@ CREATE TABLE entities(scope TEXT, id TEXT, name TEXT, path TEXT);
 CREATE TABLE entity_fields(scope TEXT, entity TEXT, field TEXT);
 CREATE TABLE decisions(scope TEXT, id TEXT, subject TEXT, choice TEXT, reason TEXT, path TEXT);
 CREATE TABLE data_tables(id TEXT, name TEXT, type TEXT, store TEXT, entity TEXT, reason TEXT, path TEXT);
-CREATE TABLE table_columns(table_id TEXT, name TEXT, type TEXT, key TEXT, reference TEXT, required INT);
+CREATE TABLE table_columns(table_id TEXT, name TEXT, type TEXT, key TEXT, reference TEXT, required INT, reason TEXT);
 CREATE TABLE nodes(id TEXT, type TEXT, name TEXT, role TEXT, model TEXT, path TEXT);
 CREATE TABLE data_flows(id TEXT, source TEXT, target TEXT, protocol TEXT, sensitive INT, path TEXT);
 CREATE TABLE page_contracts(page TEXT, name TEXT, path TEXT);
@@ -707,7 +707,7 @@ class Builder:
                     continue
                 req = c.get("obligatoire")
                 self.row("table_columns", tid, text(c.get("nom")), text(c.get("type")), text(c.get("cle")),
-                         text(c.get("reference")), None if req is None else int(bool(req)))
+                         text(c.get("reference")), None if req is None else int(bool(req)), text(c.get("raison")))
                 self.ref(s, tid, "column_reference", [x for x in ids_in(c.get("reference")) if kind_of(x) == "table"], path)
 
     def load_data_flows(self, doc, path):
