@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1025, exported 2026-12-09 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1027, exported 2026-12-09 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -720,7 +720,7 @@ features:
       - 'fin atteinte pendant la lecture sur P-10 : la story est lue jusqu''au bout, puis n''est plus proposée (D-234)'
       - 'ordre de la rangée : après « Ta story », les amis qui ont une story pas encore vue, puis les autres ; dans chaque groupe, la publication la plus récente d''abord ; refait à chaque arrivée sur P-08, jamais sous les yeux du joueur (D-283)'
       - '« Ta story » avec une story en cours : un cercle, vert, puis gris une fois revue ; un tap lit ses stories sur P-10 avec en bas « Vue par » et le nombre d''amis qui ont vu celle-ci, ou « Pas encore vue » tant qu''aucun ne l''a vue ; un tap sur « Vue par » ouvre P-37, la liste de ces amis ; le + ouvre la création (D-282, D-284)'
-      - 'ami retiré ou bloqué : il quitte aussitôt la liste « Vue par » et le nombre baisse d''un (D-284)'
+      - 'ami retiré ou bloqué : il quitte aussitôt la liste « Vue par » et le nombre baisse d''un (D-284) ; un ami décoché des amis proches y reste (D-297)'
       - barres de progression
       - 'chargement : anneau blanc centré'
       - 'erreur : « La story n’a pas pu être chargée. » avec « Réessayer »'
@@ -3187,6 +3187,12 @@ decisions:
     choix: 'Règle les questions de F-046. Le bouton appareil photo de P-12 et « Ouvrir l''appareil photo » de P-12.a (F-046.a) ouvrent l''appareil photo du téléphone, une fenêtre du système non dessinée (D-197), qui ne prend que des photos (D-165). La photo prise devient la photo du post ou de la story, et son art se prépare aussitôt (D-224, D-232) ; annuler ramène à P-12 sans rien changer. Le téléphone demande une fois l''accès à l''appareil photo, par sa propre fenêtre. S''il est refusé, P-12 montre, comme P-12.b, « Accès à l''appareil photo refusé » avec un bouton qui ouvre les réglages du téléphone (« paramètres » sur Android, D-199). Le temps passé dans l''appareil photo compte comme le jeu (D-287). À dessiner : l''état accès à l''appareil photo refusé, pour l''iPhone et pour Android. F-046 porte design_a_mettre_a_jour: true jusqu''à ce que le prompt 9 constate que le design correspond.'
     raison: 'Choix du propriétaire, le 2026-12-09 : l''appareil photo du téléphone est celui que le joueur connaît, et l''appli n''a rien à dessiner pour la prise de vue.'
     impacte: [F-046, F-046.a, P-12, P-12.a, D-197, FL-24]
+
+  - id: D-297
+    sujet: '« Vue par » : un ami décoché des amis proches y reste'
+    choix: 'Précise D-146 et D-284. Quand le joueur décoche un ami de sa liste d''amis proches (F-072) pendant qu''une de ses stories « Amis proches » est en cours, cet ami ne la voit plus (D-146) ; s''il l''avait déjà vue, il reste dans « Vue par » (P-37) et le nombre ne baisse pas. Seuls un ami retiré (F-077) ou bloqué (F-078) quittent la liste (D-284). Le design ne change pas.'
+    raison: 'Choix du propriétaire, le 2026-12-09 : « Vue par » dit qui a vu la story ; cet ami l''a vue et reste un ami.'
+    impacte: [F-036, F-072, E-12, P-37, D-146, D-284, FL-22]
 ```
 
 ```yaml
