@@ -70,7 +70,7 @@ If it is outdated, change nothing and reply `OUTDATED`. If the list says "The do
 
 ### 2. Take the first item
 
-Take the first item without a `Blocked:` line, in "Fix first", then in "Next prompts". Open your first reply with one line for the owner: what it is and why it comes first.
+Take the first item without a `Blocked:` line, in "Fix first", then in "Changes to follow", then in "Next prompts". Never take a line of "For the build": the code is `tackle-next-build-task`'s. Open your first reply with one line for the owner: what it is and why it comes first.
 
 ### 3. Do it with the owner
 
@@ -96,6 +96,8 @@ Whatever the item, first read the open questions it can settle: those the item l
 - Class A: show the fix, apply it once the owner agrees, and fix the findings it caused ("Caused by").
 - Class B or C: ask its question as step 3 of a prompt says, apply the choice and record it in `decisions`. For C, also set `design_a_mettre_a_jour: true` on the features it concerns.
 
+**A change to follow** ("Prompt <p> again"): a doc it depends on changed, and the items it names may no longer hold. Run it as a prompt, above, on those items only, with the change as its input: read what changed (`git diff <the commit the item names> -- docs claude_docs`), then check each item it names against it. An item that still holds is left as it is: say why to the owner. The item is done when each one is updated or confirmed to hold.
+
 **A step with no prompt** (1, 6, 7, and step 8's threat model): the same loop: propose, ask, write, confirm. Write docs only: the code is step 9.
 
 If something only the owner can do stops you (a secret, a permission, a change outside the repo), add under the item in the list a line `Blocked: <what>, <who>. Done so far: <what>.`, then reply `BLOCKED`.
@@ -106,8 +108,8 @@ The item is done when its result is written, each question is answered or record
 
 In the list file:
 
-1. Delete the item and renumber the rest.
-2. If your work flagged a feature `design_a_mettre_a_jour` (`registry_db.py check L1-04` lists it) or added to `claude_design/` something the registry lacks (an L3-14 finding), put first the redraw item that `.claude/skills/what-are-the-next-docs-prompts/SKILL.md` puts first for them (section 5), naming each feature and the decision that says what to redraw. If the list already starts with one, add them to it. Renumber, and drop the last item if there are more than 5.
+1. Delete the item and renumber the rest of its section. Leave the `Changes read up to` line as it is.
+2. If your work flagged a feature `design_a_mettre_a_jour` (`registry_db.py check L1-04` lists it) or added to `claude_design/` something the registry lacks (an L3-14 finding), put first the redraw item that `.claude/skills/what-are-the-next-docs-prompts/SKILL.md` puts first for them (section 6), naming each feature and the decision that says what to redraw. If the list already starts with one, add them to it. Renumber, and drop the last item if there are more than 5.
 3. Replace the header's fingerprint with the script's new output, so that your own changes do not make the list look outdated.
 
 Change nothing else. Then reply `DONE`.
