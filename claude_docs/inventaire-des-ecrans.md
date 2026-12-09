@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/JrVRgnJKXnwGC28FuPVUwz, tab "Tab 1", rev 237, exported 2026-12-09 -->
+<!-- Source: https://claude.ai/artifact/JrVRgnJKXnwGC28FuPVUwz, tab "Tab 1", rev 238, exported 2026-12-09 -->
 # Fake scrolling — inventaire des écrans
 
 Nov 15, 2026 · @Jp
@@ -595,6 +595,6 @@ Panneau du bas ouvert par « Vue par » en bas de sa propre story (P-10) : les a
 | Élément | Description | Données | États visibles |
 | --- | --- | --- | --- |
 | Lire le nombre de vues | Titre « Vue par » et le nombre | Nombre d'amis qui ont vu cette story | — |
-| Voir qui a vu sa story | Une ligne par ami : photo floue et pseudo, le dernier venu en haut | Amis qui ont vu cette story (5 en démo), pseudo en charabia | Un ami retiré ou bloqué quitte la liste, et le nombre baisse d'un (D-284) |
+| Voir qui a vu sa story | Une ligne par ami : photo floue et pseudo, le dernier venu en haut | Amis qui ont vu cette story (5 en démo), pseudo en charabia | Un ami retiré ou bloqué quitte la liste, et le nombre baisse d'un (D-284) ; chargement de la liste : anneau centré ; erreur : message sur place avec « Réessayer » (D-290, non dessinés) |
 | Fermer le panneau | Croix en haut à droite, ou un tap sur le fond assombri | Aucune | L'image en cours de la story repart |
 | Voir l'app se griser | Toute la page perd 10 % de couleur par cycle | Cycles écoulés | De couleur à noir et blanc |
