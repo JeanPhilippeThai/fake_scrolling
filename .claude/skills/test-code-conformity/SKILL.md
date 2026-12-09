@@ -1,6 +1,6 @@
 ---
 name: test-code-conformity
-description: Check that this app's code holds everything its docs name (a folder per feature, a route per page, a test identifier per component, a contract file and a boundary test per data flow, a job folder per background flow, a test per rule, criterion and requirement) and names nothing the docs lack, with the registry database's CODE checks, and write the report to claude_skills_output/code_conformity_output.md. Use when the user asks to check the code against the docs, whether everything in the docs is implemented, or what is left to build, and before a feature's pull request.
+description: Check that this app's code holds every name its docs expect and nothing they lack, with the registry database's CODE checks, and write the report to claude_skills_output/code_conformity_output.md. Use when the user asks to check the code against the docs or what is left to build, and before a feature's pull request.
 ---
 
 # Test the code conformity

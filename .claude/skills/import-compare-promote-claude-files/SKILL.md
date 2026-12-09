@@ -1,6 +1,6 @@
 ---
 name: import-compare-promote-claude-files
-description: In one call, import an app's claude.ai design and docs, compare them with the current version and, only if every check is green, promote them - step 2 of the method's design cycle. Stops at the first step that is not green and says what is waiting. Use when the user asks to import, compare and promote at once, or to bring the latest claude.ai design or docs into the repo in one go.
+description: Import an app's claude.ai design and docs, compare them with the current version and promote them only if every check is green; stops at the first step that is not. Use when the user asks to import, compare and promote at once, or to bring the latest claude.ai design or docs in one go.
 ---
 
 # Import, compare and promote in one call
