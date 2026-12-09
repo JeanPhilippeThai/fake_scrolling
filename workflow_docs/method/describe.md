@@ -1,6 +1,6 @@
 # Describe the app
 
-Part of [the method](../method.md). Snapshot of the "Describe" tab of the Claude Doc ["Building apps with Claude: the method"](https://claude.ai/artifact/CNNN4eUxaLSfQh2ohtNAP4), revision 37, taken on 2026-12-09.
+Part of [the method](../method.md). Snapshot of the "Describe" tab of the Claude Doc ["Building apps with Claude: the method"](https://claude.ai/artifact/CNNN4eUxaLSfQh2ohtNAP4), revision 40, taken on 2026-12-09.
 
 Steps 1 to 8 of the pipeline, wide and shallow: from the Claude Design mock-up to a checked registry, flows, entity states and a system design. Read this part before starting an app, and whenever the registry, a flow or a design decision changes. How the code is laid out is in [Code structure](code-structure.md); how the design is checked is in [Verification](verification.md).
 
@@ -419,7 +419,7 @@ How gaps stay visible from then on:
 
 ## Infrastructure
 
-The last part of step 8, once the page contracts are checked. The NFRs of step 7 say how much load the app must hold, how long it may be down and how much data it may lose; prompt 16 turns them into regions, sizes, replicas, failover, backups, load balancers, queues and workers. The choices that are hard to undo (the regions, the hosting provider, each store's primary set-up, the queue technology) are decisions taken here. The numbers are first estimates from the NFRs: before the first release, load, soak and failover tests prove them, and they are tuned.
+The last part of step 8, once the page contracts are checked. The NFRs of step 7 say how much load the app must hold, how long it may be down and how much data it may lose; prompt 16 turns them into regions, sizes, replicas, failover, backups, load balancers, queues and workers. The choices that are hard to undo (the regions, the hosting provider, each store's primary set-up, the queue technology) are decisions taken here. The numbers are first estimates from the NFRs: before the first release, load, soak and failover tests prove them, and they are tuned. The six NFRs the infrastructure is sized from start their line with their measure and number (NFR-X-3: rpo ≤ 15 min, we lose at most 15 minutes of data), so that a query checks every backup against the RPO and every failover against the RTO. The code in infra/ reads every number from this file and never types one: a change of size is a change of this file.
 
 **Prompt 16: infrastructure** (once the page contracts are checked; again whenever a load, availability, RPO, RTO or data-residency NFR changes)
 
@@ -443,6 +443,7 @@ dimensionnement:             # le serveur et chaque stockage de data-flows.yaml
     primaires: 1
     replicas: 1
     bascule: automatique     # automatique | manuelle | aucune
+    bascule_en: 2 min        # le temps jusqu'à ce que le stockage serve de nouveau
     lecture_replica: [DF-xx] # flux qui supportent une donnée de quelques secondes ; les autres lisent le primaire
     sauvegarde: {frequence: 15 min, retention: 30 jours}
     raison: [NFR-X-xx]
@@ -473,7 +474,7 @@ ressources:
 
 Règles :
 - Chaque nombre vient d'une NFR ou d'une décision, citée dans `raison`. Si une NFR manque (charge, disponibilité, RPO, RTO), ne devine pas : écris MANQUANT suivi de ce qu'il faudrait, et continue.
-- La sauvegarde d'un stockage est au moins aussi fréquente que son RPO, et sa bascule tient dans son RTO.
+- La sauvegarde d'un stockage est au moins aussi fréquente que son RPO, et sa bascule (`bascule_en`) tient dans son RTO. Écris l'une et l'autre en durée (15 min, 2 min, 1 h) : une requête les compare aux NFR.
 - Un flux ne lit un replica que s'il supporte une donnée de quelques secondes : jamais une lecture juste après l'écriture de la même action, jamais pour décider d'un changement d'état d'un SM-E-xx.
 - Chaque job de fond (un FL-xx cité par un flux) passe par une file, ou une décision dit pourquoi non. Une file dit son ordre, sa garantie de livraison, ses tentatives et où va un message après la dernière. Si elle peut livrer deux fois le même message, dis quelle règle rend le second traitement sans effet, ou pose la question.
 - Les régions, l'hébergeur, la technologie de file et le nombre de primaires de chaque stockage sont des décisions : propose-les avec leur raison, je valide, puis ajoute-les dans `decisions`.

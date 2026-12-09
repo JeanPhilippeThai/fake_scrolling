@@ -1,6 +1,6 @@
 # Code structure
 
-Part of [the method](../method.md). Snapshot of the "Code structure" tab of the Claude Doc ["Building apps with Claude: the method"](https://claude.ai/artifact/CNNN4eUxaLSfQh2ohtNAP4), revision 23, taken on 2026-12-09.
+Part of [the method](../method.md). Snapshot of the "Code structure" tab of the Claude Doc ["Building apps with Claude: the method"](https://claude.ai/artifact/CNNN4eUxaLSfQh2ohtNAP4), revision 25, taken on 2026-12-09.
 
 How the code is laid out (set up in step 9, the walking skeleton, on the stack decided in step 8) and the rules every agent follows when it writes code. Read this part before touching code.
 
@@ -34,7 +34,7 @@ flowchart TB
 | `tools/app/` | The app command that drives the real app for runtime verification. Never shipped | `shared/`. Nothing in `src/` imports it |
 | `verify/lean/` | Lean reference versions and their proofs, only where a decision asks for one. Never shipped | Nothing. Nothing in `src/` imports it |
 | `.claude/skills/registry-db/` | The shared skill that builds the registry database from the docs and runs its checks, copied into every app with the method and never edited there. Never shipped | Nothing. Nothing in src/ imports it |
-| `infra/` | The infrastructure as code, at the repo's root: one file or folder per resource, named after it (`IR-02-jobs-queue.tf`), and the size of the server and of each store, as `docs/system-design/infrastructure.yaml` gives them. Never shipped with the app | Nothing. Nothing in `src/` imports it |
+| `infra/` | The infrastructure as code, at the repo's root: one file or folder per resource, named after it (`IR-02-jobs-queue.tf`), and the size of the server and of each store, read from `docs/system-design/infrastructure.yaml`, never typed. Never shipped with the app | Nothing. Nothing in `src/` imports it |
 
 A feature's spec lives in `docs/features/F-012-apply-coupon.md`, where both its UI folder and its server folder can point to it.
 
@@ -53,6 +53,7 @@ When two features must talk, they go through the framework: a route or a message
 | No comments in code | Comments go stale, and Claude trusts what it reads | A lint rule or the review rejects any comment |
 | Names carry rules | Claude knows a file's constraints from its name, before opening it | The markers below, listed in `CLAUDE.md`; lint checks what it can |
 | The look comes from the design system | A feature cannot drift from the design, and a new colour is one change in one place | The token lint fails the build on a raw colour, font or size in `ui/features/`: features use the primitives and their tokens |
+| The sizes come from the infrastructure file | The infrastructure cannot drift from its plan, and a size changes in one place, checked against the NFRs | The infra lint fails the build on a number typed in a sized field of `infra/` (instances, replicas, zones, retries, backup interval): it reads `docs/system-design/infrastructure.yaml`. A drift check fails it when the real infrastructure no longer matches `infra/` |
 
 ## File-name markers
 

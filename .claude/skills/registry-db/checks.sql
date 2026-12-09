@@ -451,6 +451,32 @@ FROM spec_lines s JOIN spec_files f ON f.path = s.path
 WHERE s.id GLOB 'NFR-[0-9]*' AND f.cross_cutting = 1
 ORDER BY 1 COLLATE idnum;
 
+-- check: L7-07
+-- title: Every requirement of L7-05 starts with a measure the database knows and a number it can read (rpo ≤ 15 min, a duration for the RPO and the RTO); once the infrastructure exists, an app-wide RPO and an app-wide RTO exist
+-- how: Query
+-- severity: Major
+-- needs: specs
+-- The measures: charge, volume, disponibilite, rpo, rto, residence. An app-wide NFR that names the RPO or the RTO
+-- without starting with it is one written before this format.
+SELECT m.nfr AS item, m.measure || ' ' || m.op || ' ' || m.value AS written,
+  CASE WHEN m.measure IN ('rpo', 'rto') THEN 'not a duration the database reads (15 min, 1 h, 30 s, 0)'
+       ELSE 'no value after the measure' END AS problem, m.path, m.line
+FROM nfr_measures m
+WHERE (m.measure IN ('rpo', 'rto') AND m.seconds IS NULL) OR TRIM(COALESCE(m.value, '')) = ''
+UNION ALL
+SELECT d.id, d.name, 'names the RPO or the RTO but does not start with it: write rpo ≤ <duration> or rto ≤ <duration> first', d.path, d.line
+FROM defs d
+WHERE d.scope = 'canonical' AND d.expected_kind = 'nfr' AND d.id GLOB 'NFR-X-*'
+  AND names_rpo_rto(d.name)
+  AND NOT EXISTS (SELECT 1 FROM nfr_measures m WHERE m.nfr = d.id)
+UNION ALL
+SELECT 'NFR-X', NULL, 'no app-wide ' || UPPER(w.measure) || ': write one as rpo ≤ <duration> or rto ≤ <duration>, the infrastructure is sized from it',
+  (SELECT MIN(path) FROM sources WHERE content = 'infrastructure'), NULL
+FROM (SELECT 'rpo' AS measure UNION ALL SELECT 'rto') w
+WHERE EXISTS (SELECT 1 FROM sources WHERE content = 'infrastructure')
+  AND NOT EXISTS (SELECT 1 FROM nfr_measures m WHERE m.measure = w.measure AND m.nfr GLOB 'NFR-X-*')
+ORDER BY 1, 5;
+
 -- check: L8-01
 -- title: Every table has an ID, a name, a type, a store (N-xx) and the entity it stores, or "aucune" with a reason
 -- how: Query
@@ -856,20 +882,21 @@ WHERE m.path IN (SELECT path FROM sources WHERE content = 'infrastructure')
 ORDER BY 1, 4;
 
 -- check: INF-03
--- title: Every store states its primary, its replicas, its failover and its backups (frequency, retention); the backup interval meets the RPO and the failover meets the RTO
--- how: Query, then read
+-- title: Every store states its primary, its replicas, its failover with the time it takes (bascule_en) and its backups (frequency, retention)
+-- how: Query
 -- severity: Blocking
 -- needs: infrastructure, data_flows
--- The query finds what a store leaves out; whether the numbers meet the RPO and the RTO is read.
+-- Whether the numbers meet the RPO and the RTO is INF-10's.
 SELECT s.node AS store, n.name, 'states no ' || TRIM(
     CASE WHEN COALESCE(s.primaries, '') = '' THEN 'primaires ' ELSE '' END ||
     CASE WHEN COALESCE(s.replicas, '') = '' THEN 'replicas ' ELSE '' END ||
     CASE WHEN COALESCE(s.failover, '') = '' THEN 'bascule ' ELSE '' END ||
+    CASE WHEN COALESCE(s.failover_time, '') = '' THEN 'bascule_en ' ELSE '' END ||
     CASE WHEN COALESCE(s.backup_frequency, '') = '' THEN 'sauvegarde.frequence ' ELSE '' END ||
     CASE WHEN COALESCE(s.backup_retention, '') = '' THEN 'sauvegarde.retention' ELSE '' END) AS problem, s.path
 FROM infra_sizing s JOIN nodes n ON n.id = s.node AND n.type = 'stockage'
 WHERE COALESCE(s.primaries, '') = '' OR COALESCE(s.replicas, '') = '' OR COALESCE(s.failover, '') = ''
-   OR COALESCE(s.backup_frequency, '') = '' OR COALESCE(s.backup_retention, '') = ''
+   OR COALESCE(s.failover_time, '') = '' OR COALESCE(s.backup_frequency, '') = '' OR COALESCE(s.backup_retention, '') = ''
 ORDER BY 1;
 
 -- check: INF-04
@@ -1307,6 +1334,35 @@ SELECT e.page, e.kind, e.value, 'no flow reaches this page' AS problem, e.path
 FROM page_entries e
 WHERE NOT EXISTS (SELECT 1 FROM refs r WHERE r.scope = 'canonical' AND r.rel = 'flow_page' AND (r.target = e.page OR r.target LIKE e.page || '.%'))
 ORDER BY 1, 2, 3;
+
+-- check: INF-10
+-- title: Every store's backup interval is at most the RPO, and its failover time (bascule_en) at most the RTO: every app-wide RPO and RTO, and those its sizing entry cites; a duration the database cannot read is a finding
+-- how: Query
+-- severity: Blocking
+-- needs: infrastructure, specs, data_flows
+-- A duration is a number and a unit (30 s, 15 min, 2 h, 1 j); a backup may be `continue`. A missing one is INF-03's.
+WITH stores AS (SELECT s.* FROM infra_sizing s JOIN nodes n ON n.id = s.node AND n.type = 'stockage'),
+limits AS (SELECT s.node, m.nfr, m.measure, m.value, m.seconds
+           FROM stores s JOIN nfr_measures m ON m.measure IN ('rpo', 'rto') AND m.seconds IS NOT NULL
+           WHERE m.nfr GLOB 'NFR-X-*'
+              OR EXISTS (SELECT 1 FROM refs r WHERE r.scope = 'canonical' AND r.rel = 'sizing_cites'
+                         AND r.source = s.node AND idnum(r.target) = idnum(m.nfr)))
+SELECT s.node AS store, 'its backup interval, ' || s.backup_frequency || ', is not a duration the database reads (15 min, 1 h, continue)' AS problem, s.path
+FROM stores s
+WHERE COALESCE(s.backup_frequency, '') != '' AND s.backup_seconds IS NULL
+UNION ALL
+SELECT s.node, 'its failover time, ' || s.failover_time || ', is not a duration the database reads (30 s, 2 min, 1 h)', s.path
+FROM stores s
+WHERE COALESCE(s.failover_time, '') != '' AND s.failover_seconds IS NULL
+UNION ALL
+SELECT s.node, 'backups every ' || s.backup_frequency || ', but ' || l.nfr || ' allows at most ' || l.value || ' of data lost (RPO)', s.path
+FROM limits l JOIN stores s ON s.node = l.node
+WHERE l.measure = 'rpo' AND s.backup_seconds > l.seconds
+UNION ALL
+SELECT s.node, 'back in ' || s.failover_time || ' after a failure, but ' || l.nfr || ' allows at most ' || l.value || ' down (RTO)', s.path
+FROM limits l JOIN stores s ON s.node = l.node
+WHERE l.measure = 'rto' AND s.failover_seconds > l.seconds
+ORDER BY 1, 2;
 
 -- check: BINF-01
 -- title: Every resource (IR) serves a node of the data-flow file, a background flow (FL) or another resource

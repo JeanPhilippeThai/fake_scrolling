@@ -1,6 +1,6 @@
 # Reference
 
-Part of [the method](../method.md). Snapshot of the "Reference" tab of the Claude Doc ["Building apps with Claude: the method"](https://claude.ai/artifact/CNNN4eUxaLSfQh2ohtNAP4), revision 39, taken on 2026-12-09.
+Part of [the method](../method.md). Snapshot of the "Reference" tab of the Claude Doc ["Building apps with Claude: the method"](https://claude.ai/artifact/CNNN4eUxaLSfQh2ohtNAP4), revision 40, taken on 2026-12-09.
 
 Where each fact lives, how it is named, and how any line of code traces back to it. Every other part relies on these rules: read this one once, then come back to look things up.
 
@@ -135,7 +135,7 @@ Every ID above is a primary key and every link is a foreign key. From step 3, as
 | `docs/pages/*.yaml` | Components (`C`) and what they read, write, travel through and depend on (roles, states, flags, columns) |
 | `docs/design-system.yaml` | Tokens (`TK`) and primitives (`UI`), each primitive linked to its tokens |
 | `docs/system-design/infrastructure.yaml` | Sizing entries, each linked to its node, and resources (`IR`), each linked to the nodes, flows and resources it serves; both linked to the NFRs and decisions they cite |
-| `docs/features/*.md` | Rules (`BR`), criteria (`AC`) and requirements (`NFR`), read from the IDs that start their lines, with their proof blocks |
+| `docs/features/*.md` | Rules (`BR`), criteria (`AC`) and requirements (`NFR`), read from the IDs that start their lines, with their proof blocks; with the cross-cutting page, the measure and number that start an infrastructure NFR (rpo ≤ 15 min) |
 | `docs/system-design/*.tla` | State models (`SM`) and the rules they check (`BR_007_2`) |
 | `docs/backlog.md`, `docs/questions.md`, `docs/workarounds.md` | Tasks (`T`) with their `Serves` column, questions (`Q`), workarounds (`W`) |
 | The code | Feature folders, primitive folders, route names, test identifiers, contract files, job folders, test names and the files of infra/, scanned for the IDs they carry (proof screenshots and event names are not scanned yet); the code itself is not stored |
