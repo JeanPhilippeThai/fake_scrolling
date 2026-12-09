@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1015, exported 2026-12-09 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1025, exported 2026-12-09 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -850,20 +850,23 @@ features:
 
   - id: F-045
     nom: Choisir un album
-    description: Bouton « Récents » avec chevron.
+    description: 'Bouton « Récents » avec chevron : ouvre la liste des albums de la galerie du téléphone ; un album choisi ne montre que ses photos et ses vidéos, et son nom remplace « Récents » (D-295).'
     pages: [P-12]
     plateformes: [mobile]
     acces: [R-02]
     variantes: []
     entites: [E-04]
     operations: [lecture]
-    etats_ui: [sans effet]
-    questions_ouvertes:
-      - Liste des albums
+    etats_ui:
+      - « Récents » par défaut
+      - nom de l'album choisi
+      - liste des albums ouverte
+    design_a_mettre_a_jour: true
+    questions_ouvertes: []
 
   - id: F-046
     nom: Prendre une photo
-    description: 'Bouton appareil photo au-dessus de la grille : la photo prise devient la photo du post ou de la story (D-068). Son art se prépare aussitôt en arrière-plan sur le téléphone (D-120, D-224).'
+    description: 'Bouton appareil photo au-dessus de la grille : la photo prise devient la photo du post ou de la story (D-068). Son art se prépare aussitôt en arrière-plan sur le téléphone (D-120, D-224). Ouvre l''appareil photo du téléphone, une fenêtre du système (D-296).'
     pages: [P-12]
     plateformes: [mobile]
     acces: [R-02]
@@ -877,9 +880,9 @@ features:
     etats_ui:
       - sans effet
       - 'galerie vide : bouton « Ouvrir l''appareil photo » (F-046.a)'
-    questions_ouvertes:
-      - 'Écran de prise de vue non dessiné : appareil photo du téléphone ou caméra dans l''appli ?'
-      - Autorisation d'accès à l'appareil photo, et état si elle est refusée
+      - 'accès à l''appareil photo refusé : « Accès à l''appareil photo refusé » avec un bouton qui ouvre les réglages du téléphone (D-296)'
+    design_a_mettre_a_jour: true
+    questions_ouvertes: []
 
   - id: F-047
     nom: Rédiger la légende
@@ -895,12 +898,12 @@ features:
       - rempli
       - pastille du nombre de photos si carrousel
       - 'une seule vidéo : sa durée sur la miniature (D-165)'
-    questions_ouvertes:
-      - Limite de longueur
+      - '500 caractères au plus : la saisie s''arrête, sans compteur (D-294)'
+    questions_ouvertes: []
 
   - id: F-048
     nom: Identifier des personnes
-    description: 'Ligne de la légende qui ouvre un panneau : recherche et amis à cocher, pour un post ou une story (D-059) ; chaque personne identifiée est notifiée à la publication (D-061).'
+    description: 'Ligne de la légende qui ouvre un panneau : recherche et cases à cocher parmi tous ses amis, et seulement eux, pour un post ou une story (D-059, D-293). Un bot qui identifie le joueur le notifie (D-061) ; un ami identifié par le joueur n''a pas de notification (D-293).'
     pages: [P-13, P-24]
     plateformes: [mobile]
     acces: [R-02]
@@ -914,9 +917,7 @@ features:
       - « Aucun ami trouvé. »
       - 'chargement : anneau centré dans la liste (D-043)'
       - 'échec du chargement : message sur place avec « Réessayer » (D-043)'
-    questions_ouvertes:
-      - Liste limitée à 8 amis de démo
-      - 'Accès supposé : seuls des amis peuvent être identifiés (ami ou non, E-09)'
+    questions_ouvertes: []
 
   - id: F-049
     nom: Ajouter un lieu
@@ -946,6 +947,8 @@ features:
     etats_ui:
       - choix coché
       - valeur affichée sur la ligne
+      - '« Amis proches » grisé tant que la liste d''amis proches est vide (D-292)'
+    design_a_mettre_a_jour: true
     questions_ouvertes: []
 
   - id: F-051
@@ -959,7 +962,7 @@ features:
     operations: [lecture, écriture]
     etats_ui:
       - libellé selon la destination choisie
-      - 'transformation : la vraie photo et la vraie légende s''effacent en fondu pour l''art généré et le charabia (P-13.c, D-120)'
+      - 'transformation : la vraie photo et la vraie légende s''effacent en fondu pour l''art généré et le charabia (P-13.c, D-120) ; le fondu attend que l''art soit prêt ; si le dessin échoue, pas de fondu (D-291)'
       - 'succès fil : l''Accueil affiche le toast « Post publié. » (D-031)'
       - 'succès story : Messages affiche le toast « Story publiée. » (D-031)'
     questions_ouvertes: []
@@ -1227,8 +1230,9 @@ features:
       - 'chargement : anneau centré dans la liste (D-067)'
       - 'échec du chargement : message sur place avec « Réessayer » (D-067)'
       - 'sur P-26 : nombre d''amis proches à droite de « Modifier la liste » (« Aucun ami proche », « 1 ami proche », « N amis proches »)'
-    questions_ouvertes:
-      - 'Liste vide quand on choisit « Amis proches » : P-28 s''ouvre-t-il, ou le choix est-il refusé ?'
+      - 'liste vidée alors que « Amis proches » est choisi : l''audience repasse à « Amis » à la fermeture de P-28 (D-292)'
+    design_a_mettre_a_jour: true
+    questions_ouvertes: []
 
   - id: F-075
     nom: Ouvrir un post reçu
@@ -3147,6 +3151,42 @@ decisions:
     choix: 'La liste « Vue par » de P-37 (F-036) suit D-043 et D-067, comme les listes d''amis de P-24 et P-28 : un anneau centré dans la liste pendant que les photos des amis se dessinent (D-224), puis un message sur place avec « Réessayer » si elle échoue (D-239). Pas de nouvel artboard.'
     raison: 'Choix du propriétaire, le 2026-12-09 : P-37 est une liste d''amis comme les autres ; seul l''emplacement change, comme pour D-036.'
     impacte: [F-036, P-37]
+
+  - id: D-291
+    sujet: 'Publier : le post part tout de suite, même si l''art n''est pas prêt'
+    choix: 'Précise D-120 et D-239. Le toucher de « Partager dans le fil » ou « Partager en story » (F-051) enregistre le post ou la story tout de suite sur le téléphone, sans attente ni échec. Sur P-13.c, la vraie photo se change en art généré dès qu''il est prêt (D-224), puis l''Accueil affiche « Post publié. » ou Messages « Story publiée. » (D-031). Si le dessin de l''art échoue, pas de fondu : l''Accueil ou Messages s''ouvre avec son toast, et le post est dessiné par le fil comme les autres (P-03.a, P-03.b), la story par P-10 (P-10.a, P-10.b). Le design ne change pas.'
+    raison: 'Choix du propriétaire, le 2026-12-09 : rien n''échoue sans réseau ; seul l''affichage de l''art peut attendre ou rater, et il se rattrape là où le post se montre.'
+    impacte: [D-120, D-239, F-051, P-13.c, P-03.d, P-08.b, FL-24]
+
+  - id: D-292
+    sujet: 'Amis proches : choix grisé tant que la liste est vide'
+    choix: 'Règle la question de F-072. Sur P-26, tant que la liste d''amis proches (E-09 « ami proche », D-060) est vide, la ligne « Amis proches » est grisée et ne se coche pas ; « Modifier la liste » reste actif et ouvre P-28. Si le joueur décoche tous ses amis proches sur P-28 alors que « Amis proches » est choisi, l''audience repasse à « Amis » quand P-28 se ferme, et « Amis proches » est grisé. Pareil pour un post et une story (D-059). À dessiner : la ligne « Amis proches » grisée sur P-26. F-050 et F-072 portent design_a_mettre_a_jour: true jusqu''à ce que le prompt 9 constate que le design correspond.'
+    raison: 'Choix du propriétaire, le 2026-12-09 : un post « Amis proches » sans ami proche ne serait vu par personne ; le choix ne s''offre que quand il a un sens.'
+    impacte: [F-050, F-072, P-26, P-28, E-09, FL-24]
+
+  - id: D-293
+    sujet: 'Identifier des personnes : tous ses amis, et rien de plus pour eux'
+    choix: 'Règle les questions de F-048. La liste de P-24 montre tous les amis du joueur (E-09 « ami »), et seulement eux, quel que soit leur nombre ; la recherche filtre parmi eux. Sans ami, elle dit « Aucun ami trouvé. ». Les 8 amis du design ne sont qu''un exemple. Un ami identifié est un compte fictif : aucune notification n''est écrite pour lui, car seul le joueur en a ; D-061 ne vaut que quand un bot identifie le joueur (D-273). L''ami identifié réagit au post comme les autres amis qui peuvent le voir (D-271), ni plus ni moins. Le design ne change pas.'
+    raison: 'Choix du propriétaire, le 2026-12-09 : comme dans un vrai réseau, on identifie ses amis ; être identifié ne change pas ce que fait un bot.'
+    impacte: [F-048, F-051, P-24, E-08, E-09, D-061, FL-24]
+
+  - id: D-294
+    sujet: 'Légende : 500 caractères au plus'
+    choix: 'Règle la question de F-047. La légende d''un post ou d''une story fait 500 caractères au plus : la saisie s''arrête à 500, sans compteur ni message, comme le lieu à 60 (D-157). Elle part en charabia à la publication (D-118). Le design ne change pas.'
+    raison: 'Choix du propriétaire, le 2026-12-09 : une légende courte, qui tient sur l''écran du fil.'
+    impacte: [F-047, P-13, FL-24]
+
+  - id: D-295
+    sujet: 'Choisir un album : les albums du téléphone'
+    choix: 'Règle la question de F-045. Un tap sur « Récents » de P-12 ouvre la liste des albums de la galerie du téléphone (Récents, Favoris, Captures d''écran… : ceux que le téléphone donne, D-254). En choisir un ne montre plus que ses photos et ses vidéos dans la grille, et son nom remplace « Récents » ; la sélection en cours reste. À dessiner : la liste des albums. F-045 porte design_a_mettre_a_jour: true jusqu''à ce que le prompt 9 constate que le design correspond.'
+    raison: 'Choix du propriétaire, le 2026-12-09 : retrouver une photo dans une grande galerie, comme dans les vrais réseaux.'
+    impacte: [F-045, P-12, FL-24]
+
+  - id: D-296
+    sujet: 'Prendre une photo : l''appareil photo du téléphone'
+    choix: 'Règle les questions de F-046. Le bouton appareil photo de P-12 et « Ouvrir l''appareil photo » de P-12.a (F-046.a) ouvrent l''appareil photo du téléphone, une fenêtre du système non dessinée (D-197), qui ne prend que des photos (D-165). La photo prise devient la photo du post ou de la story, et son art se prépare aussitôt (D-224, D-232) ; annuler ramène à P-12 sans rien changer. Le téléphone demande une fois l''accès à l''appareil photo, par sa propre fenêtre. S''il est refusé, P-12 montre, comme P-12.b, « Accès à l''appareil photo refusé » avec un bouton qui ouvre les réglages du téléphone (« paramètres » sur Android, D-199). Le temps passé dans l''appareil photo compte comme le jeu (D-287). À dessiner : l''état accès à l''appareil photo refusé, pour l''iPhone et pour Android. F-046 porte design_a_mettre_a_jour: true jusqu''à ce que le prompt 9 constate que le design correspond.'
+    raison: 'Choix du propriétaire, le 2026-12-09 : l''appareil photo du téléphone est celui que le joueur connaît, et l''appli n''a rien à dessiner pour la prise de vue.'
+    impacte: [F-046, F-046.a, P-12, P-12.a, D-197, FL-24]
 ```
 
 ```yaml

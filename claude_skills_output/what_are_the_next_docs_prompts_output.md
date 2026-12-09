@@ -1,6 +1,6 @@
 # Next docs prompts
 
-2026-12-09 · commit 33dadfd · fingerprint 3feed17f63ec
+2026-12-09 · commit 33dadfd · fingerprint f57d0df6a585
 
 Doc tests: all passed (0 blocking, 1 Major, 13 Minor). The docs are at step 5, Flows: FL-18 to FL-23 are written and pass (#69 to #71 fixed by #165), and 33 features and 15 pages are in no flow yet.
 
@@ -21,7 +21,7 @@ Doc tests: all passed (0 blocking, 1 Major, 13 Minor). The docs are at step 5, F
 | 8 System design | Not done | L8 to L10, B8 to B10 not reached (D-220) |
 
 ## Next prompts
-1. **Prompt 5: flow FL-24 « Publier un post »** (step 5). Give it: P-12 (F-044, F-045, F-046, states P-12.a to P-12.c) → P-13 (F-047, F-068, F-049 through P-25, F-050 through P-26, F-072 through P-28, F-048 through P-24) → the post published on P-17 and in the feed; D-224 for the generated art, D-288 and FL-23 for the grey. It produces: the flow, its cases and the registry's gaps. Open questions: F-045: liste des albums; F-047: limite de longueur; F-048: liste limitée à 8 amis de démo, et seuls des amis peuvent être identifiés (E-09); F-072: liste vide quand on choisit « Amis proches » : P-28 s'ouvre-t-il, ou le choix est-il refusé ?
+1. **Redraw, then prompt 9** (step 4 of the design cycle). Redraw in `claude_design/` what the flagged features lack: F-045, the list of the phone's albums opened by « Récents » on P-12 (D-295); F-046, the state « Accès à l'appareil photo refusé » on P-12 with a button to the phone's settings, for iPhone and Android (D-296); F-050 and F-072, the « Amis proches » line greyed on P-26 while the close friends list is empty (D-292). Then run prompt 9 (`workflow_docs/method/describe.md`) on them, which clears their `design_a_mettre_a_jour` flags and gives the new states their IDs, then `publish-claude-design`. It produces: the redrawn screens, their registry IDs, and the canvas on claude.ai up to date.
 2. **Prompt 5: flow FL-25 « Rechercher des posts »** (step 5). Give it: P-14 (F-053, states P-14.a, P-14.b) → F-052 → P-15 (states P-15.a to P-15.c) → F-054 → P-16 (F-017, F-018, F-021), with D-139's search by seed, D-158 for the suggestions and D-276 for blocked accounts. It produces: the flow, its cases and the registry's gaps. Open questions: F-052: règle de la recherche par graine (D-139) : comment un texte devient une graine, ce que « proche » veut dire, et un post trop loin est-il écarté (P-15.b) ?
 3. **Prompt 5: flow FL-26 « Modifier son profil »** (step 5). Give it: P-17 → F-056 → P-19, and P-17 → F-058 → P-18 (state P-18.a), back to P-17 (F-057, F-062). It produces: the flow, its cases and the registry's gaps.
 4. **Prompt 5: flow FL-27 « Enregistrer et partager un post »** (step 5). Give it: P-03, P-16 or P-30 → F-018 → P-06 (F-031 to create a collection, F-027 to close), and → F-019 (variants F-019.a, F-019.c) → P-07, then back to the post; D-224 for the generated art. It produces: the flow, its cases and the registry's gaps. Open questions: F-031: saisie du nom de la collection.
