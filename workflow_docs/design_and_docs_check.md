@@ -1,6 +1,6 @@
 # Building apps with Claude: top to bottom check instruction
 
-Snapshot of the Claude Doc ["Building apps with Claude: top to bottom check instruction"](https://claude.ai/artifact/EstadEuPyWMhdta7gNjwiG), taken on 2026-12-09 (revision 70).
+Snapshot of the Claude Doc ["Building apps with Claude: top to bottom check instruction"](https://claude.ai/artifact/EstadEuPyWMhdta7gNjwiG), taken on 2026-12-09 (revision 72).
 For now the Claude Doc is the source of truth of this check and this file is a copy of it. An app's design is different: its source of truth is the app repo's `claude_design/`, not claude.ai.
 
 These are instructions for an agent. They tell it how to check, layer by layer from the screens of the repo's design down to the feature specs, that every document and every piece of data in a project built with the method is complete, consistent and traceable. It runs in two passes: top to bottom proves that everything in the design made it into the documents, and bottom to top proves that everything in the documents comes from the design or from a decision. Together they make the documents match the design exactly. The check stops before the code: a separate agent checks that the code matches these documents.
@@ -22,6 +22,7 @@ Read the method doc first, "Building apps with Claude: the method" ([method.md](
 | Page contracts | `docs/pages/*.yaml` |
 | Feature specs | `docs/features/*.md` |
 | Product brief, backlog, questions, workarounds | `docs/product-brief.md`, `backlog.md`, `questions.md`, `workarounds.md` |
+| Migrations (prompt 17), once the app is in production (the registry's `mise_en_production`) | `docs/migrations/*.md` |
 | Agent instructions | `CLAUDE.md` |
 | Registry database (mode B only) | `.registry/registry.db` |
 
@@ -270,6 +271,8 @@ Only features at step 10 or beyond have a spec; a missing spec for a later featu
 | L12-05 | The supported range of app versions, per installed platform, is a decision, and so is how long the server keeps serving the previous web release | Read | Major |
 | L12-06 | The product brief contradicts neither the registry nor a decision | Read | Major |
 | L12-07 | `CLAUDE.md` points to the sources of truth instead of copying them, lists the file-name markers and the app command, and every path it gives exists | Read | Major |
+| L12-08 | Every migration (`MIG-NN`) cites an existing decision and states what production runs now and its target; every step names a backlog task that exists and whose Serves cites the migration, the state production runs once it is done, what it changes in the docs, its proof, and its way back or `sans_retour: true` | Query | Major |
+| L12-09 | A migration's steps go in order: a step's task is Done only once every earlier step's task is, at most one of them is In progress, and at most one step has no way back | Query | Major |
 
 ## Bottom-up pass
 
@@ -415,10 +418,11 @@ Layer checks look at one document at a time. These follow a chain from end to en
 | ID | Check | How | If it fails |
 | --- | --- | --- | --- |
 | G-01 | Every ID is unique across all documents, and its prefix belongs to one kind of item only | Query | Major |
-| G-02 | Every ID cited anywhere exists, or is listed in ids_retires; an ID followed by … is a format example, not a citation; a range (R-01 à R-07) cites every ID in it; archived registries are not checked | Query | Major |
+| G-02 | Every ID cited anywhere exists, or is listed in ids_retires; an ID followed by … is a format example, not a citation; a range (R-01 à R-07) cites every ID in it; archived registries are not checked, nor are the IDs a migration doc names for its steps to come | Query | Major |
 | G-03 | No ID was renumbered or reused: every ID that disappeared since the previous version of the documents (the base of the pull request, or the current documents before a promotion) is listed in ids_retires with the decision that retired it, or lives on as an alias. An ID is compared as a number | Query | Major |
 | G-04 | One source of truth: a fact found in two places with different values is a finding, and the precedence order says which is probably wrong | Read | Major |
 | G-05 | Mode B: every query in the method's "Checks that run on every pull request" returns no rows, except those that read the code scan | Query | Major |
+| G-06 | Once the registry has `mise_en_production`, every one-way change since the previous version of the documents (a table or a column removed, a column's type or a table's store changed, a store removed or its engine or number of primaries changed, a region removed or its use changed) is listed in the docs of the step under way of a migration: its first step whose task was not Done in the previous version | Query | Blocking |
 
 ### Traces from the top down
 

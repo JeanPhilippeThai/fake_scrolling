@@ -1122,6 +1122,73 @@ SELECT o.feature, 'an open question of the feature is in the register too: one p
 FROM open_q o WHERE o.question GLOB '*Q-[0-9][0-9]*'
 ORDER BY 1 COLLATE idnum, 2;
 
+-- check: L12-08
+-- title: Every migration (MIG-NN) cites an existing decision and states what production runs now and its target; every step names a backlog task that exists and whose Serves cites the migration, the state production runs once it is done, what it changes in the docs, its proof, and its way back or sans_retour: true
+-- how: Query
+-- severity: Major
+-- needs: migrations
+WITH bare AS (
+  SELECT s.*,
+    TRIM(CASE WHEN TRIM(COALESCE(s.task, '')) = '' THEN 'tache ' ELSE '' END ||
+         CASE WHEN TRIM(COALESCE(s.state, '')) = '' THEN 'etat ' ELSE '' END ||
+         CASE WHEN NOT EXISTS (SELECT 1 FROM migration_items i WHERE i.migration = s.migration AND i.n = s.n)
+              THEN 'docs ' ELSE '' END ||
+         CASE WHEN TRIM(COALESCE(s.proof, '')) = '' THEN 'preuve ' ELSE '' END ||
+         CASE WHEN TRIM(COALESCE(s.back, '')) = '' AND s.no_return = 0 THEN 'retour (or sans_retour: true)' ELSE '' END) AS lacks
+  FROM migration_steps s
+)
+SELECT m.id AS migration, NULL AS step, 'cites no decision (D-NN) that exists' AS problem, m.path
+FROM migrations m
+WHERE NOT EXISTS (SELECT 1 FROM refs r JOIN defs d ON d.scope = 'canonical' AND d.expected_kind = 'decision'
+                  AND d.number = idnum(r.target)
+                  WHERE r.rel = 'migration_decision' AND r.source = m.id)
+UNION ALL
+SELECT m.id, NULL, 'states no ' || TRIM(CASE WHEN TRIM(COALESCE(m.start, '')) = '' THEN 'depart ' ELSE '' END ||
+                                        CASE WHEN TRIM(COALESCE(m.target, '')) = '' THEN 'cible' ELSE '' END), m.path
+FROM migrations m
+WHERE TRIM(COALESCE(m.start, '')) = '' OR TRIM(COALESCE(m.target, '')) = ''
+UNION ALL
+SELECT m.id, NULL, 'has no step (etapes)', m.path
+FROM migrations m
+WHERE NOT EXISTS (SELECT 1 FROM migration_steps s WHERE s.migration = m.id)
+UNION ALL
+SELECT b.migration, b.n, 'states no ' || b.lacks, b.path
+FROM bare b
+WHERE b.lacks != ''
+UNION ALL
+SELECT s.migration, s.n, 'its task ' || s.task || ' is not in the backlog', s.path
+FROM migration_steps s
+WHERE TRIM(COALESCE(s.task, '')) != '' AND NOT EXISTS (SELECT 1 FROM tasks t WHERE idnum(t.id) = idnum(s.task))
+UNION ALL
+SELECT s.migration, s.n, 'its task ' || t.id || ' does not cite ' || s.migration || ' in Serves', s.path
+FROM migration_steps s JOIN tasks t ON idnum(t.id) = idnum(s.task)
+WHERE NOT EXISTS (SELECT 1 FROM refs r WHERE r.rel = 'task_serves' AND r.source = t.id AND idnum(r.target) = idnum(s.migration))
+ORDER BY 1, 2, 3;
+
+-- check: L12-09
+-- title: A migration's steps go in order: a step's task is Done only once every earlier step's task is, at most one of them is In progress, and at most one step has no way back
+-- how: Query
+-- severity: Major
+-- needs: migrations, backlog
+-- A step's status is its task's, in the backlog: To do, In progress, Blocked: …, Done.
+WITH st AS (
+  SELECT s.migration, s.n, s.task, s.no_return, s.path, LOWER(TRIM(COALESCE(t.status, ''))) AS status
+  FROM migration_steps s LEFT JOIN tasks t ON idnum(t.id) = idnum(s.task)
+)
+SELECT a.migration, a.n AS step, 'its task ' || a.task || ' is Done, but the task of an earlier step is not' AS problem, a.path
+FROM st a
+WHERE a.status = 'done'
+  AND EXISTS (SELECT 1 FROM st b WHERE b.migration = a.migration AND b.n < a.n AND b.status != 'done')
+UNION ALL
+SELECT migration, NULL, COUNT(*) || ' steps are In progress at once: one at a time', MIN(path)
+FROM st WHERE status LIKE 'in progress%'
+GROUP BY migration HAVING COUNT(*) > 1
+UNION ALL
+SELECT migration, NULL, COUNT(*) || ' steps have no way back: a migration has one point of no return', MIN(path)
+FROM st WHERE no_return = 1
+GROUP BY migration HAVING COUNT(*) > 1
+ORDER BY 1, 2, 3;
+
 -- check: BDS-01
 -- title: Every token is used by a primitive, or its raison says what uses it
 -- how: Query
@@ -1431,7 +1498,7 @@ ORDER BY 1 COLLATE idnum, 2;
 SELECT scope, id, problem, path, line FROM id_problems WHERE NOT registry ORDER BY 1, 2;
 
 -- check: G-02
--- title: Every ID cited anywhere exists or is in ids_retires (for the kinds the database reads: P, F, E, R, D, TB, N, DF, FL, C, TK, UI, IR); an ID followed by … is an example; a range cites every ID in it; archives are not checked
+-- title: Every ID cited anywhere exists or is in ids_retires (for the kinds the database reads: P, F, E, R, D, TB, N, DF, FL, C, TK, UI, IR); an ID followed by … is an example; a range cites every ID in it; archives are not checked, nor are the IDs a migration doc names for its steps to come
 -- how: Query
 -- severity: Major
 -- needs:
@@ -1439,6 +1506,7 @@ SELECT m.scope, m.id, m.path, GROUP_CONCAT(m.line) AS lines, 'cited, but not def
 FROM mentions m
 WHERE m.scope = 'canonical'
   AND m.path NOT IN (SELECT path FROM docs WHERE archived = 1)
+  AND m.path NOT IN (SELECT path FROM sources WHERE content = 'migrations')
   AND m.kind IN ('role','page','page_state','feature','variant','entity','decision','table','node','data_flow','flow','component',
                  'token','primitive','infra_resource')
   AND EXISTS (SELECT 1 FROM defs k WHERE k.scope = m.scope
@@ -1486,6 +1554,71 @@ WHERE EXISTS (SELECT 1 FROM page_contracts)
   AND NOT EXISTS (SELECT 1 FROM component_columns k WHERE k.column_ref = c.table_id || '.' || c.name)
   AND NOT EXISTS (SELECT 1 FROM condition_columns k WHERE k.column_ref = c.table_id || '.' || c.name)
 ORDER BY 2;
+
+-- check: G-06
+-- title: Once the registry has mise_en_production, every one-way change since the previous version of the docs (a table or a column removed, a column's type or a table's store changed, a store removed or its engine or number of primaries changed, a region removed or its use changed) is listed in the docs of the step under way of a migration: its first step whose task was not Done in the previous version
+-- how: Query
+-- severity: Blocking
+-- needs: previous, production
+-- A step lists a table (TB-04), a column (TB-04.nom), a node (N-03) or `regions`; a table covers its columns.
+-- A step's task new since the previous version counts with its status now.
+WITH oneway(item, change, path) AS (
+  SELECT p.id, 'table removed', p.path
+  FROM prev.data_tables p
+  WHERE NOT EXISTS (SELECT 1 FROM main.data_tables t WHERE idnum(t.id) = idnum(p.id))
+  UNION ALL
+  SELECT t.id, 'moved from store ' || COALESCE(p.store, '-') || ' to ' || COALESCE(t.store, '-'), t.path
+  FROM prev.data_tables p JOIN main.data_tables t ON idnum(t.id) = idnum(p.id)
+  WHERE COALESCE(p.store, '') != COALESCE(t.store, '')
+  UNION ALL
+  SELECT t.id || '.' || p.name, 'column removed or renamed', t.path
+  FROM prev.table_columns p JOIN main.data_tables t ON idnum(t.id) = idnum(p.table_id)
+  WHERE NOT EXISTS (SELECT 1 FROM main.table_columns c WHERE idnum(c.table_id) = idnum(p.table_id) AND c.name = p.name)
+  UNION ALL
+  SELECT t.id || '.' || c.name, 'type changed from ' || COALESCE(p.type, '-') || ' to ' || COALESCE(c.type, '-'), t.path
+  FROM prev.table_columns p
+  JOIN main.table_columns c ON idnum(c.table_id) = idnum(p.table_id) AND c.name = p.name
+  JOIN main.data_tables t ON t.id = c.table_id
+  WHERE COALESCE(p.type, '') != COALESCE(c.type, '')
+  UNION ALL
+  SELECT p.id, 'store removed', p.path
+  FROM prev.nodes p
+  WHERE p.type = 'stockage' AND NOT EXISTS (SELECT 1 FROM main.nodes n WHERE idnum(n.id) = idnum(p.id))
+  UNION ALL
+  SELECT n.id, 'engine changed from ' || COALESCE(p.model, '-') || ' to ' || COALESCE(n.model, '-'), n.path
+  FROM prev.nodes p JOIN main.nodes n ON idnum(n.id) = idnum(p.id)
+  WHERE p.type = 'stockage' AND COALESCE(p.model, '') != COALESCE(n.model, '')
+  UNION ALL
+  SELECT s.node, 'primaries changed from ' || COALESCE(p.primaries, '-') || ' to ' || COALESCE(s.primaries, '-'), s.path
+  FROM prev.infra_sizing p JOIN main.infra_sizing s ON idnum(s.node) = idnum(p.node)
+  WHERE COALESCE(p.primaries, '') != COALESCE(s.primaries, '')
+  UNION ALL
+  SELECT 'regions', 'region ' || p.name || ' removed', p.path
+  FROM prev.infra_regions p
+  WHERE NOT EXISTS (SELECT 1 FROM main.infra_regions r WHERE r.name = p.name)
+  UNION ALL
+  SELECT 'regions', 'region ' || r.name || ': its use changed from ' || COALESCE(p.usage, '-') || ' to ' || COALESCE(r.usage, '-'), r.path
+  FROM prev.infra_regions p JOIN main.infra_regions r ON r.name = p.name
+  WHERE COALESCE(p.usage, '') != COALESCE(r.usage, '')
+),
+status_then AS (
+  SELECT s.migration, s.n, LOWER(TRIM(COALESCE(
+      (SELECT t.status FROM prev.tasks t WHERE idnum(t.id) = idnum(s.task)),
+      (SELECT t.status FROM main.tasks t WHERE idnum(t.id) = idnum(s.task)), ''))) AS status
+  FROM main.migration_steps s
+),
+under_way AS (
+  SELECT migration, MIN(n) AS n FROM status_then WHERE status != 'done' GROUP BY migration
+)
+SELECT o.item, o.change,
+  'no migration step under way lists it: plan the change with prompt 17, and keep the docs as production runs until its step' AS problem,
+  o.path
+FROM oneway o
+WHERE NOT EXISTS (
+  SELECT 1 FROM under_way u JOIN main.migration_items i ON i.migration = u.migration AND i.n = u.n
+  WHERE i.item = o.item OR idnum(i.item) = idnum(o.item)
+     OR (instr(o.item, '.') > 0 AND idnum(i.item) = idnum(substr(o.item, 1, instr(o.item, '.') - 1))))
+ORDER BY 1, 2;
 
 -- check: CODE-01
 -- title: Every folder of src/ui/features/ and src/server/features/ is named after a feature of the registry (F-012-apply-coupon), one folder per feature on each side; a variant has no folder of its own

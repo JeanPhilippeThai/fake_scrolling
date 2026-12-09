@@ -1,6 +1,6 @@
 # Build the app
 
-Part of [the method](../method.md). Snapshot of the "Build" tab of the Claude Doc ["Building apps with Claude: the method"](https://claude.ai/artifact/CNNN4eUxaLSfQh2ohtNAP4), revision 36, taken on 2026-12-09.
+Part of [the method](../method.md). Snapshot of the "Build" tab of the Claude Doc ["Building apps with Claude: the method"](https://claude.ai/artifact/CNNN4eUxaLSfQh2ohtNAP4), revision 38, taken on 2026-12-09.
 
 Steps 9 and 10, narrow and deep: how Claude works on the repo, the loop for one feature, and what happens when the description changes after code exists. Read this part at the start of every coding session. "The description" means everything decided in [Describe the app](describe.md) and [Code structure](code-structure.md): the registry, flows, state models and system design.
 
@@ -63,6 +63,7 @@ Rules:
 - The pull request that goes through a door cites its decision in its description, on a line `One-way door: D-NN`.
 - The one-way gate, a CI check set up in step 9, fails a pull request that holds a destructive migration (`DROP`, `RENAME`, `ALTER … TYPE`, `TRUNCATE`, or `DELETE` or `UPDATE` on existing rows) or that changes or deletes an existing API contract file in `shared/`, unless it cites a `D` that exists in the registry. Each new kind of door that a correction reveals is added to the gate.
 - What the gate cannot see (a send to real people, a store submission, an action in a provider's console) is caught by the reviewer and by the session, which asks you first.
+- Once the app is in production, a one-way door the docs show (a table, a column, a store, a region) goes through a migration, one step at a time: see Migrations, below.
 
 ## Corrections become checks
 
@@ -116,9 +117,70 @@ Because each feature has its own folder, a change in the registry shows up in th
 | Architecture decision changed (framework, API split) | The framework or shared change is its own task first, then one task per feature that must adapt |
 | A released feature changed | The change ships behind its own flag and is released like a new feature. The server keeps serving app versions that predate it |
 | A token or a primitive changed (`TK`, `UI`) | The design changes first, through the design cycle, then prompt 15. The primitive's folder or the tokens file changes in its own task; the features that use it follow without a change |
-| A load, availability, RPO, RTO or data-residency NFR changed | Prompt 16 runs again. The change to `infra/` is its own task, and load, soak or failover tests prove the new numbers before it is released |
+| A load, availability, RPO, RTO or data-residency NFR changed | Prompt 16 runs again. The change to `infra/` is its own task, and load, soak or failover tests prove the new numbers before it is released; once the app is in production, a region or a store's primaries it changes go through a migration |
+| A one-way change once the app is in production: a table or a column dropped, a store moved, re-engined or removed | Prompt 17 writes a migration and one task per step; the official docs, the code and `infra/` then move one step at a time, each step deployed and proven before the next (Migrations, below) |
 
 Moving code between folders is the one costly case, so merges and splits are best settled in step 4, before any code exists.
+
+## Migrations
+
+Once the app is in production, the docs say what production runs, and a one-way door in them is never crossed in one pull request: the next deploy would apply it at once, data and all, through the database migrations and `infra/`, which reads every size from the infrastructure file. The registry records the day the first release reached users (`mise_en_production`, written as Release and watch says); from that day on, such a change goes through a migration. Before it, there is no data to move: the docs change straight to the target.
+
+The one-way changes the docs can show, which the registry database finds by comparing the docs with their previous version (check G-06):
+
+- a table or a column removed, a column's type changed, or a table moved to another store;
+- a store removed, or its engine or its number of primaries changed;
+- a region removed, or its use changed.
+
+A migration is written by prompt 17 in its own doc, `docs/migrations/MIG-NN-name.md`, never straight into the official docs. It holds the decision that opens the door, what production runs now, the target, and the steps between them. Each step is a state production can run on its own, deployed and proven before the next one starts, usually by expanding then contracting: add the new beside the old, copy, move the reads, then the writes, and remove the old last. Each step:
+
+- is one backlog task, whose `Serves` cites the migration and its decision; the task's status is the step's;
+- lists what it changes in the official docs: its pull request changes them by exactly that, along with the code and `infra/`, so the docs always say what production runs or is about to;
+- says how it is proven in production, and its way back, or that it is the point of no return, which its decision accepts.
+
+Rules:
+
+- The steps go in order: a step's task starts once the previous one's is `Done`, proven in production. Claude prepares each production deploy; you run it, as Release and watch says.
+- The check G-06 fails a pull request whose docs make a one-way change that the step under way does not list: the first step whose task was not `Done` before that pull request.
+- A step that removes data first has a backup proven restorable, and its pull request cites the decision on a line `One-way door: D-NN`.
+- Once every step is `Done`, the migration doc stays as the record, and the IDs the migration removed go to `ids_retires` with its decision.
+
+**Prompt 17: plan a migration** (once the app is in production, for a one-way change; the official docs stay as production runs)
+
+````text
+Changement à sens unique voulu : [décris-le, avec les IDs concernés et la raison].
+L'app est en production : ne modifie pas les docs officielles. Écris la migration dans docs/migrations/MIG-NN-<nom>.md, avec exactement cette structure :
+
+```yaml
+migration:
+  id: MIG-01
+  nom:
+  decision: D-xx           # la porte à sens unique : pourquoi, et ce qu'elle accepte de perdre
+  depart: >                # ce que la production fait aujourd'hui, d'après les docs officielles
+  cible: >                 # ce que diront les docs officielles une fois la dernière étape faite
+  etapes:
+    - tache: T-xxx         # une tâche du backlog par étape ; son statut est celui de l'étape
+      etat: >              # ce que fait la production une fois l'étape faite, vrai à lui seul
+      docs: [N-xx, DF-xx]  # ce que l'étape change dans les docs officielles, et rien d'autre (TB-xx.colonne, regions)
+      preuve: >            # comment on sait, en production, que l'étape tient
+      retour: >            # comment revenir à l'étape d'avant
+    - tache: T-xxx
+      etat: >
+      docs: [N-xx]
+      preuve: >
+      sans_retour: true    # le point de non-retour : la décision dit pourquoi on l'accepte
+```
+
+Règles :
+- Chaque étape laisse la production dans un état qui tient seul : les checks du registre passent sur les docs de chaque étape, et chaque stockage tient son RPO et son RTO pendant toute la migration.
+- Élargir d'abord, réduire ensuite : ajoute le nouveau à côté de l'ancien, copie, bascule les lectures, puis les écritures, et ne retire l'ancien qu'une fois la copie vérifiée. Une sauvegarde dont la restauration est prouvée précède toute étape qui supprime des données.
+- Le point de non-retour vient le plus tard possible, et une seule étape le porte.
+- Ajoute au backlog une tâche par étape, dans l'ordre, avec dans Serves l'ID de la migration et sa décision.
+- La décision (D-xx) est proposée avec sa raison et son retour ; je valide, puis elle va dans `decisions`.
+- Les IDs MIG-xx sont définitifs : ne jamais renuméroter.
+
+Après le YAML, liste : les décisions à prendre, les nombres à prouver (temps de copie, temps d'arrêt éventuel) et ce que la migration coûte tant qu'elle dure (deux stockages payés, écritures doublées).
+````
 
 ## Pitfalls
 
@@ -127,3 +189,4 @@ Moving code between folders is the one costly case, so merges and splits are bes
 | Answering a question only in the chat | The answer is lost when the session ends | Record it as a decision (`D`) in the registry |
 | Going through a one-way door in an ordinary pull request | Rolling the code back does not bring back the data, the old contract or the email sent | A decision with its way back first, and the one-way gate in CI |
 | Fixing the same kind of mistake by hand again | Each fix depends on someone noticing, and the next session has forgotten the last one | Turn every correction into the cheapest check that would have caught it |
+| Writing the target of a one-way change straight into the docs once the app is in production | The next deploy applies it at once, data and all, with no state in between to come back to | A migration (prompt 17): the docs and the code move one step at a time, and the check G-06 refuses a jump |

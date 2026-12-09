@@ -77,13 +77,14 @@ KINDS = [
     ("token", r"TK-\d{2,}"),
     ("primitive", r"UI-\d{2,}"),
     ("infra_resource", r"IR-\d{2,}"),
+    ("migration", r"MIG-\d{2,}"),
 ]
 KIND_RES = [(k, re.compile(p)) for k, p in KINDS]
 MENTION_RE = re.compile(r"(?<![\w-])(?:" + "|".join(p for _, p in KINDS) + r")(?![\w-])")
 # A format template copied from a prompt is not data. It is a YAML block where a placeholder ID is a
 # value (`stockage: N-xx`, not a quoted sentence or a comment that names one), or where every `nom:`
 # is empty.
-PLACEHOLDER_RE = re.compile(r"(?<![\w-])(?:P-[WDM]?|F-|E-|R-|D-|TB-|N-|DF-|FL-|C-|SM-E-|TK-|UI-|IR-)(?:x{2,3}|NNN?)(?![\w])")
+PLACEHOLDER_RE = re.compile(r"(?<![\w-])(?:P-[WDM]?|F-|E-|R-|D-|TB-|N-|DF-|FL-|C-|SM-E-|TK-|UI-|IR-|MIG-|T-)(?:x{2,3}|NNN?)(?![\w])")
 QUOTED_RE = re.compile(r"\"(?:[^\"\\]|\\.)*\"|'(?:[^']|'')*'")
 COMMENT_RE = re.compile(r"(?:^|\s)#.*$")
 EMPTY_NOM_RE = re.compile(r"^\s*(?:-\s*)?nom\s*:\s*$")
@@ -188,6 +189,7 @@ REL_DIRECTION = {
     "primitive_token": 0, "component_primitive": 0,
     "sizing_node": 0, "sizing_cites": 0, "sizing_behind": 0, "sizing_read_replica": 0,
     "resource_cites": 0, "resource_flow": 0, "resource_reads": 0, "resource_dead_letter": 0, "resource_serves": 0,
+    "migration_decision": 0, "migration_task": 1,
 }
 
 SCHEMA = """
@@ -226,6 +228,13 @@ CREATE TABLE infra_sizing(node TEXT, instances TEXT, scaling TEXT, zones TEXT, b
   backup_seconds REAL, failover_seconds REAL);
 -- The measure and number an NFR starts with (rpo ≤ 15 min); seconds for an RPO or an RTO the script can read.
 CREATE TABLE nfr_measures(nfr TEXT, measure TEXT, op TEXT, value TEXT, seconds REAL, path TEXT, line INT);
+-- The day the app went into production: the registry's `mise_en_production`.
+CREATE TABLE production(since TEXT, path TEXT);
+-- A migration (prompt 17) and its steps, in order. The items of a step: what it changes in the official docs
+-- (an ID, TB-xx.column, or `regions`). A step's status is its task's, in the backlog.
+CREATE TABLE migrations(id TEXT, name TEXT, decision TEXT, start TEXT, target TEXT, path TEXT);
+CREATE TABLE migration_steps(migration TEXT, n INT, task TEXT, state TEXT, back TEXT, no_return INT, proof TEXT, path TEXT);
+CREATE TABLE migration_items(migration TEXT, n INT, item TEXT);
 CREATE TABLE infra_resources(id TEXT, type TEXT, name TEXT, ordering TEXT, order_key TEXT, delivery TEXT,
   retries TEXT, dead_letter TEXT, instances TEXT, scaling TEXT, reason TEXT, path TEXT);
 CREATE TABLE component_columns(component TEXT, column_ref TEXT, mode TEXT);
@@ -659,6 +668,9 @@ class Builder:
         if any(k in doc for k in ("regions", "dimensionnement", "ressources")):
             self.load_infrastructure(doc, path, lines)
             sections.append("infrastructure")
+        if isinstance(doc.get("migration"), dict):
+            self.load_migration(doc["migration"], path, scope)
+            sections.append("migrations")
         if not sections:
             sections.append("other")
         for s in sections:
@@ -744,6 +756,8 @@ class Builder:
             found = True
         if found:
             self.row("sources", path, "yaml", "notes", scope, None)
+        if scope == CANONICAL and doc.get("mise_en_production") not in (None, ""):
+            self.row("production", text(doc.get("mise_en_production")), path)
         for r in self.items(doc, "ids_retires", path):
             # No `id`: an old per-platform ID retired before the merge, never canonical.
             rid = text(r.get("id"))
@@ -754,6 +768,23 @@ class Builder:
                 self.row("retired", scope, rid, text(r.get("decision")), path)
             olds = ids_in(r.get("alias"))
             self.alias(kind_of(rid or (olds[0] if olds else "")) or "unknown", rid, r, scope, path, retired=1)
+
+    def load_migration(self, m, path, scope):
+        """A migration doc (prompt 17): its decision, start and target, and its steps in order, each one a
+        backlog task with what it changes in the official docs."""
+        mid = self.define(scope, m.get("id"), "migration", path, m.get("nom"), m)
+        if not mid:
+            return
+        self.row("migrations", mid, text(m.get("nom")), text(m.get("decision")), text(m.get("depart")),
+                 text(m.get("cible")), path)
+        self.ref(scope, mid, "migration_decision", m.get("decision"), path)
+        for n, e in enumerate(self.items(m, "etapes", path), 1):
+            self.row("migration_steps", mid, n, text(e.get("tache")), text(e.get("etat")), text(e.get("retour")),
+                     int(e.get("sans_retour") is True), text(e.get("preuve")), path)
+            self.ref(scope, mid, "migration_task", e.get("tache"), path)
+            for item in as_list(e.get("docs")):
+                if text(item):
+                    self.row("migration_items", mid, n, text(item).strip())
 
     def load_data_model(self, doc, path):
         s = CANONICAL
@@ -1287,6 +1318,8 @@ def run_checks(con, wanted=None):
     # Flows are written one at a time (prompt 5); step 8 starts once they all exist.
     if "flows" in have and have & {"data_model", "data_flows"}:
         have.add("flows_done")
+    if con.execute("SELECT 1 FROM production").fetchone():
+        have.add("production")
     checks = load_checks()
     by_id = {c["id"]: c for c in checks}
     done = {}
@@ -1294,7 +1327,7 @@ def run_checks(con, wanted=None):
     def run_one(c):
         needs = [n.strip() for n in c.get("needs", "").split(",") if n.strip()]
         reason = None
-        special = ("multi_platform", "previous", "flows_done")
+        special = ("multi_platform", "previous", "flows_done", "production")
         for n in needs:
             if n == "multi_platform" and not multi:
                 reason = "the app has one platform"
@@ -1303,6 +1336,8 @@ def run_checks(con, wanted=None):
             elif n == "flows_done" and n not in have:
                 reason = ("no flows in the docs yet" if "flows" not in have else
                           "step 5 is in progress: the flows are complete once the data model or the data flows exist")
+            elif n == "production" and n not in have:
+                reason = "the app is not in production yet: no mise_en_production in the registry"
             elif n == "code" and n not in have:
                 reason = "no code yet: no src/ folder"
             elif n == "specs" and n not in have:
@@ -1578,6 +1613,10 @@ def cmd_changes(args):
         before = id_contents(prev)
         sizing_before = sizing_contents(prev)
         prev.close()
+        # Once in production, a one-way change no migration step under way lists (G-06): prompt 17 plans it.
+        con.execute("ATTACH DATABASE ? AS prev", (f"file:{prev_path}?mode=ro",))
+        (_, one_way_status, one_way_reason, one_way), = run_checks(con, {"G-06"})
+        con.execute("DETACH DATABASE prev")
     after = id_contents(con)
     sizing_after = sizing_contents(con)
     # A sizing entry changed, added or removed: infra/ reads it, so the build applies it to the environments.
@@ -1652,6 +1691,12 @@ def cmd_changes(args):
     print(f"# Changes since {args.rev}\n\nThe docs at {args.rev} compared with the docs as they are now, committed or not.\n")
     print(f"## Changed IDs ({len(changed)})\n" + "\n".join(f"- `{i}` ({after[i][0]}): {', '.join(changed[i])}"
                                                       for i in sorted(changed, key=id_key)) + "\n")
+    if one_way_status == "not reached":
+        print(f"## One-way changes no migration carries (0)\n\nNot checked: {one_way_reason}.\n")
+    else:
+        print(f"## One-way changes no migration carries ({len(one_way)})\n\nThe app is in production: each one needs"
+              " a migration (prompt 17), and the docs stay as production runs until the step that lists it.\n")
+        print(md_table([dict(r) for r in one_way], ["item", "change", "path"]) if one_way else "None.\n")
     print(f"## Changed sizing entries ({len(sizing)})\n\nA sizing entry has no ID: it is named by its node.\n"
           + "\n".join(f"- `{n}` (sizing entry): {sizing[n]}" for n in sorted(sizing, key=id_key)) + "\n")
     print(f"## Added IDs ({len(added)})\n" + "\n".join(label(i, after) for i in added) + "\n")

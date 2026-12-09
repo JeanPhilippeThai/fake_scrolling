@@ -1,6 +1,6 @@
 # Release and watch
 
-Part of [the method](../method.md). Snapshot of the "Release" tab of the Claude Doc ["Building apps with Claude: the method"](https://claude.ai/artifact/CNNN4eUxaLSfQh2ohtNAP4), revision 7, taken on 2026-12-09.
+Part of [the method](../method.md). Snapshot of the "Release" tab of the Claude Doc ["Building apps with Claude: the method"](https://claude.ai/artifact/CNNN4eUxaLSfQh2ohtNAP4), revision 8, taken on 2026-12-09.
 
 Step 11: getting a merged feature to users, then learning from real use. Merging is not releasing. A feature is deployed with its flag off, released to a growing share of users while someone watches, and only then is it done. Read this part when preparing a release or investigating a problem in production. Checks that run before this point are in [Verification](verification.md).
 
@@ -48,6 +48,7 @@ Two things make release matter more for the installed apps (iOS, Android, deskto
 - A bug that reached users gets a test before its fix ships, written by the test writer and failing on the code before the fix (see [Verification](verification.md#tests-claude-cannot-game)), and a proof block or a TLA+ rule if it fits.
 - The server supports a stated range of app versions; dropping the oldest one is a decision (`D`).
 - Once a feature is fully released, its flag is removed. A flag kept on purpose is written in the workarounds log.
+- The day the first release reaches users, the registry gets a top-level `mise_en_production: <date>` (in `docs/registry.yaml`). From then on, the docs say what production runs, and a one-way change to them (a table or a column dropped, a store moved, re-engined or removed) goes through a migration, one step at a time: Migrations, in Build the app.
 
 ## Pitfalls
 

@@ -1,6 +1,6 @@
 # Reference
 
-Part of [the method](../method.md). Snapshot of the "Reference" tab of the Claude Doc ["Building apps with Claude: the method"](https://claude.ai/artifact/CNNN4eUxaLSfQh2ohtNAP4), revision 40, taken on 2026-12-09.
+Part of [the method](../method.md). Snapshot of the "Reference" tab of the Claude Doc ["Building apps with Claude: the method"](https://claude.ai/artifact/CNNN4eUxaLSfQh2ohtNAP4), revision 41, taken on 2026-12-09.
 
 Where each fact lives, how it is named, and how any line of code traces back to it. Every other part relies on these rules: read this one once, then come back to look things up.
 
@@ -27,6 +27,8 @@ Each kind of fact has one home. Any other place that mentions it links there ins
 | Open questions about one feature | That feature's `questions_ouvertes` | `docs/registry.yaml` |
 | Open questions about the whole app | The questions register | `docs/questions.md` |
 | Shortcuts taken on purpose, technical debt | The workarounds log | `docs/workarounds.md` |
+| The day the app went into production | The registry, `mise_en_production` | `docs/registry.yaml` |
+| A one-way change once the app is in production: its decision, what production runs now, its target and its steps | The migration doc, one per migration; each step's progress is its task's, in the backlog | `docs/migrations/MIG-NN-name.md` |
 | Look and copy of the screens | The design in the repo, never the canvases on claude.ai: claude.ai only drafts the next version, and the repo's version is published back to it ([the design cycle](describe.md#the-design-cycle)) | `claude_design/` |
 | How Claude works on the repo, including the file-name markers | The agent instructions | `CLAUDE.md` |
 | What the code actually does | The code and its tests | `src/ui/`, `src/platform/`, `src/server/`, `src/shared/` |
@@ -71,6 +73,7 @@ Every item someone may need to point at gets a short, stable ID. An ID is never 
 | Token of the design system | `TK-NN` | `TK-04` "couleur-primaire" | Design system |
 | Primitive of the design system | `UI-NN` | `UI-03` "Button" | Design system |
 | Infrastructure resource: a load balancer, a queue, a worker pool, a cache | `IR-NN` | `IR-02` | Infrastructure file |
+| Migration, once the app is in production | `MIG-NN` | `MIG-01` | Its migration doc |
 | Business rule | `BR-<feature>-<n>` | `BR-012-3` | Feature spec |
 | Acceptance criterion | `AC-<feature>-<n>`, `AC-X-<n>` for app-wide | `AC-012-1`, `AC-X-2` | Feature spec, or the cross-cutting page |
 | Non-functional requirement | `NFR-<feature>-<n>`, `NFR-X-<n>` for app-wide | `NFR-012-1`, `NFR-X-3` | Feature spec, or the cross-cutting page |
@@ -116,6 +119,7 @@ Where the IDs go:
 - **Job:** each background flow is one folder named after it, e.g. `src/server/jobs/FL-09-expire-coupons/`, or under `src/platform/` when it runs on the device.
 - **Primitive:** each primitive of the design system is one folder named after it, e.g. `src/ui/primitives/UI-03-button/`.
 - **Infrastructure as code:** each resource is one file or folder of `infra/` named after it, e.g. `infra/IR-02-jobs-queue.tf`.
+- **Migration:** each step is a backlog task whose `Serves` cites the migration and its decision, e.g. `MIG-01, D-12`, and lists what it changes in the docs; the pull request that goes through its door cites the decision on a line `One-way door: D-NN`.
 - **Code:** no comment, and an ID only in a name: a folder, a file, a route, a test identifier, a test, an event or a flag. The folder names carry the feature (`src/ui/features/F-012-apply-coupon/`, `src/server/features/F-012-apply-coupon/`), the test name and the commit title carry the rest, and the registry carries the why.
 - **Commit and pull request title:** the task ID and the main references, e.g. `T-041: apply a coupon (D-07, BR-012-3)`.
 - **Production:** the flag, events, traces and crash reports carry the feature ID, so a problem seen by users leads back to `F-012` and its rules.
@@ -135,6 +139,7 @@ Every ID above is a primary key and every link is a foreign key. From step 3, as
 | `docs/pages/*.yaml` | Components (`C`) and what they read, write, travel through and depend on (roles, states, flags, columns) |
 | `docs/design-system.yaml` | Tokens (`TK`) and primitives (`UI`), each primitive linked to its tokens |
 | `docs/system-design/infrastructure.yaml` | Sizing entries, each linked to its node, and resources (`IR`), each linked to the nodes, flows and resources it serves; both linked to the NFRs and decisions they cite |
+| `docs/migrations/*.md` | Migrations (`MIG`), each linked to its decision and to the task of each step, with what each step changes in the docs; with the registry's `mise_en_production`, the day the app went into production |
 | `docs/features/*.md` | Rules (`BR`), criteria (`AC`) and requirements (`NFR`), read from the IDs that start their lines, with their proof blocks; with the cross-cutting page, the measure and number that start an infrastructure NFR (rpo ≤ 15 min) |
 | `docs/system-design/*.tla` | State models (`SM`) and the rules they check (`BR_007_2`) |
 | `docs/backlog.md`, `docs/questions.md`, `docs/workarounds.md` | Tasks (`T`) with their `Serves` column, questions (`Q`), workarounds (`W`) |
