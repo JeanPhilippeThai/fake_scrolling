@@ -444,30 +444,34 @@ ORDER BY 1;
 -- how: Query
 -- severity: Major
 -- needs: registry, data_model
--- A field and a column match when their names do, case, spaces, dashes and underscores aside. A key column
--- (primaire, or a reference) needs no field; the table's raison explains a column or a field by naming it.
+-- The docs do not say which column holds which field (a field is often a phrase, its column a code name), so the
+-- query finds only what is certain: more fields than columns to hold them. A field and a column match when their
+-- names do, case, spaces, dashes and underscores aside; the others are compared by count. A field that says it is
+-- computed, or that the table's raison names, needs no column; a primary key holds no field, a foreign key may
+-- (an "auteur" field in an author_id column). Which column has no field is B8-02's lead.
 WITH f AS (
   SELECT ef.entity, ef.field, LOWER(REPLACE(REPLACE(REPLACE(TRIM(ef.field), '_', ''), '-', ''), ' ', '')) AS n
   FROM entity_fields ef WHERE ef.scope = 'canonical'
 ), c AS (
-  SELECT t.id AS table_id, t.entity, t.reason, c.name, c.key, c.reference,
+  SELECT t.id AS table_id, t.entity, t.reason, c.name,
     LOWER(REPLACE(REPLACE(REPLACE(TRIM(c.name), '_', ''), '-', ''), ' ', '')) AS n
   FROM data_tables t JOIN table_columns c ON c.table_id = t.id
+  WHERE LOWER(COALESCE(c.key, '')) NOT IN ('primaire', 'primary')
+), uf AS (
+  SELECT f.entity, f.field FROM f
+  WHERE EXISTS (SELECT 1 FROM data_tables t WHERE t.entity = f.entity)
+    AND NOT EXISTS (SELECT 1 FROM c WHERE c.entity = f.entity AND c.n = f.n)
+    AND NOT (LOWER(f.field) LIKE '%calcul%' OR LOWER(f.field) LIKE '%comput%' OR LOWER(f.field) LIKE '%deriv%' OR LOWER(f.field) LIKE '%dériv%')
+    AND NOT EXISTS (SELECT 1 FROM data_tables t WHERE t.entity = f.entity AND LOWER(COALESCE(t.reason, '')) LIKE '%' || LOWER(TRIM(f.field)) || '%')
+), uc AS (
+  SELECT c.entity, COUNT(*) AS n FROM c WHERE NOT EXISTS (SELECT 1 FROM f WHERE f.entity = c.entity AND f.n = c.n) GROUP BY c.entity
 )
-SELECT f.entity AS item, f.field AS name, 'no column of the tables that store ' || f.entity || ' holds this field, and nothing says it is computed' AS problem
-FROM f
-WHERE EXISTS (SELECT 1 FROM data_tables t WHERE t.entity = f.entity)
-  AND NOT EXISTS (SELECT 1 FROM c WHERE c.entity = f.entity AND c.n = f.n)
-  AND NOT (LOWER(f.field) LIKE '%calcul%' OR LOWER(f.field) LIKE '%comput%' OR LOWER(f.field) LIKE '%deriv%' OR LOWER(f.field) LIKE '%dériv%')
-  AND NOT EXISTS (SELECT 1 FROM data_tables t WHERE t.entity = f.entity AND LOWER(COALESCE(t.reason, '')) LIKE '%' || LOWER(TRIM(f.field)) || '%')
-UNION ALL
-SELECT c.table_id, c.name, 'matches no field of ' || c.entity || ', is no key, and the table''s raison does not explain it'
-FROM c
-WHERE c.entity GLOB 'E-[0-9]*'
-  AND LOWER(COALESCE(c.key, '')) NOT IN ('primaire', 'primary') AND COALESCE(c.reference, '') = ''
-  AND NOT EXISTS (SELECT 1 FROM f WHERE f.entity = c.entity AND f.n = c.n)
-  AND LOWER(COALESCE(c.reason, '')) NOT LIKE '%' || LOWER(c.name) || '%'
-ORDER BY 1, 2;
+SELECT uf.entity AS item, GROUP_CONCAT(uf.field, '; ') AS fields,
+  COUNT(*) || ' fields match no column by name, and only ' || COALESCE(uc.n, 0)
+    || ' other columns are left to hold them: at least ' || (COUNT(*) - COALESCE(uc.n, 0)) || ' have no column, and nothing says they are computed' AS problem
+FROM uf LEFT JOIN uc ON uc.entity = uf.entity
+GROUP BY uf.entity HAVING COUNT(*) > COALESCE(MAX(uc.n), 0)
+ORDER BY 1;
 
 -- check: L8-04
 -- title: Every foreign key points to an existing TB-xx.column
@@ -839,21 +843,33 @@ ORDER BY 1 COLLATE idnum, 2;
 -- how: Query
 -- severity: Major
 -- needs: backlog
+-- A dash in the feature column says the task serves no feature on purpose (the walking skeleton). A rule,
+-- criterion or requirement is checked once its spec exists: its feature's, or the cross-cutting page for X.
+WITH served AS (
+  SELECT r.source AS task, r.target AS id, t.path, t.line FROM refs r JOIN tasks t ON t.id = r.source
+  WHERE r.scope = 'canonical' AND r.rel = 'task_serves'
+    AND (r.target GLOB 'D-[0-9]*' OR EXISTS (
+      SELECT 1 FROM spec_files s
+      WHERE CASE WHEN r.target GLOB '*-X-*' THEN s.cross_cutting = 1
+                 ELSE idnum(s.feature) = idnum('F-' || substr(substr(r.target, instr(r.target, '-') + 1), 1,
+                        instr(substr(r.target, instr(r.target, '-') + 1), '-') - 1)) END))
+)
 SELECT COALESCE(NULLIF(t.id, ''), '(none)') AS task, 'its ID is not T-NNN' AS problem, t.path, t.line
 FROM tasks t WHERE COALESCE(t.id, '') NOT GLOB 'T-[0-9][0-9][0-9]*' OR substr(t.id, 3) GLOB '*[^0-9]*'
 UNION ALL
 SELECT t.id, 'its feature column cites no feature (F-NNN)', t.path, t.line
-FROM tasks t WHERE COALESCE(t.feature, '') NOT GLOB '*F-[0-9][0-9][0-9]*'
+FROM tasks t
+WHERE COALESCE(t.feature, '') NOT GLOB '*F-[0-9][0-9][0-9]*'
+  AND NOT (COALESCE(t.feature, '') != '' AND TRIM(t.feature, ' -–—') = '')
 UNION ALL
 SELECT t.id, 'Serves cites no rule, criterion or decision', t.path, t.line
 FROM tasks t
 WHERE COALESCE(t.serves, '') NOT GLOB '*BR-*' AND COALESCE(t.serves, '') NOT GLOB '*AC-*'
   AND COALESCE(t.serves, '') NOT GLOB '*NFR-*' AND COALESCE(t.serves, '') NOT GLOB '*D-[0-9]*'
 UNION ALL
-SELECT r.source, 'Serves cites ' || r.target || ', which does not exist', t.path, t.line
-FROM refs r JOIN tasks t ON t.id = r.source
-WHERE r.scope = 'canonical' AND r.rel = 'task_serves'
-  AND NOT EXISTS (SELECT 1 FROM defs d WHERE d.scope = 'canonical' AND d.number = idnum(r.target))
+SELECT s.task, 'Serves cites ' || s.id || ', which does not exist', s.path, s.line
+FROM served s
+WHERE NOT EXISTS (SELECT 1 FROM defs d WHERE d.scope = 'canonical' AND d.number = idnum(s.id))
 ORDER BY 1 COLLATE idnum, 2;
 
 -- check: L12-03
@@ -879,8 +895,12 @@ WHERE m.kind = 'question' AND m.scope = 'canonical'
   AND NOT EXISTS (SELECT 1 FROM notes n WHERE n.kind = 'question' AND n.id = m.id)
 GROUP BY m.id, m.path
 UNION ALL
-SELECT o.feature, 'an open question of the feature cites a decision: settled, it leaves questions_ouvertes', o.path, NULL
-FROM open_q o WHERE o.question GLOB '*D-[0-9][0-9]*'
+SELECT o.feature, 'an open question of the feature reads as settled: '
+  || CASE WHEN o.question GLOB '*D-[0-9][0-9]*' THEN 'its decision settles it, so it leaves questions_ouvertes'
+          ELSE 'it cites no decision (D-xx)' END, o.path, NULL
+FROM open_q o
+WHERE LOWER(o.question) LIKE '%settled%' OR LOWER(o.question) LIKE '%resolved%' OR LOWER(o.question) LIKE '%tranch%'
+   OR LOWER(o.question) LIKE '%résolu%' OR LOWER(o.question) LIKE '%réglé%'
 UNION ALL
 SELECT o.feature, 'an open question of the feature is in the register too: one place only', o.path, NULL
 FROM open_q o WHERE o.question GLOB '*Q-[0-9][0-9]*'
@@ -906,10 +926,14 @@ ORDER BY 1, 2;
 -- how: Query
 -- severity: Major
 -- needs: registry, multi_platform
--- old: each canonical feature's alias, in the archived registry of its platform.
+-- old: each canonical feature's alias, in the archived registry of its platform. As in B4-01, a decision taken
+-- after the merge (one with no alias) that cites the feature explains a platform it gained since.
 WITH fp AS (
-  SELECT feature, platform FROM feature_platforms
+  SELECT feature, platform FROM feature_platforms f
   WHERE scope = 'canonical' AND platform IN (SELECT scope FROM docs WHERE scope != 'canonical')
+    AND NOT EXISTS (SELECT 1 FROM refs r JOIN decisions x ON x.scope = 'canonical' AND x.id = r.source
+                    WHERE r.scope = 'canonical' AND r.rel = 'decision_cites' AND r.target = f.feature
+                      AND NOT EXISTS (SELECT 1 FROM aliases a WHERE a.id = x.id))
 ), old AS (
   SELECT a.id AS feature, d.scope AS platform, d.id AS old_id
   FROM aliases a JOIN defs d ON d.id = a.alias AND d.scope != 'canonical' AND d.expected_kind = 'feature'
@@ -944,19 +968,29 @@ ORDER BY 1 COLLATE idnum;
 -- how: Query, then read
 -- severity: Major
 -- needs: registry, data_model
--- Unlike L8-03, a raison is not enough here: it must cite a decision (D-xx), or a decision must cite the table.
+-- One lead per table: its columns that no field matches by name (a field is often a phrase, its column a code
+-- name), unless a decision explains the table (its raison cites one, or one cites the table). Then any table
+-- whose raison keeps something for later.
 WITH f AS (
   SELECT entity, LOWER(REPLACE(REPLACE(REPLACE(TRIM(field), '_', ''), '-', ''), ' ', '')) AS n
   FROM entity_fields WHERE scope = 'canonical'
 )
-SELECT c.table_id, c.name AS column_name, 'matches no field of ' || t.entity || ', is no foreign key, and no decision explains it' AS problem
+SELECT c.table_id, GROUP_CONCAT(c.name, ', ') AS columns,
+  'no field of ' || t.entity || ' has these names: read which ones a field, a key or a decision explains' AS problem
 FROM table_columns c JOIN data_tables t ON t.id = c.table_id
 WHERE t.entity GLOB 'E-[0-9]*'
   AND LOWER(COALESCE(c.key, '')) NOT IN ('primaire', 'primary') AND COALESCE(c.reference, '') = ''
   AND NOT EXISTS (SELECT 1 FROM f WHERE f.entity = t.entity AND f.n = LOWER(REPLACE(REPLACE(REPLACE(TRIM(c.name), '_', ''), '-', ''), ' ', '')))
   AND COALESCE(t.reason, '') NOT GLOB '*D-[0-9][0-9]*'
   AND NOT EXISTS (SELECT 1 FROM refs r WHERE r.scope = 'canonical' AND r.rel = 'decision_cites' AND r.target = t.id)
-ORDER BY 1 COLLATE idnum, 2;
+GROUP BY c.table_id, t.entity
+UNION ALL
+SELECT t.id, NULL, 'its raison keeps something for later: ' || t.reason
+FROM data_tables t
+WHERE LOWER(COALESCE(t.reason, '')) LIKE '%for later%' OR LOWER(COALESCE(t.reason, '')) LIKE '%pour plus tard%'
+   OR LOWER(COALESCE(t.reason, '')) LIKE '%future use%' OR LOWER(COALESCE(t.reason, '')) LIKE '%usage futur%'
+   OR LOWER(COALESCE(t.reason, '')) LIKE '%pour le futur%'
+ORDER BY 1 COLLATE idnum;
 
 -- check: B8-03
 -- title: Every store is a node in the data-flow file
@@ -991,7 +1025,14 @@ ORDER BY 1 COLLATE idnum, 2;
 -- how: Query
 -- severity: Major
 -- needs: registry, data_flows, data_model
--- An infra node is an app or the server: the type does not tell them apart, so it is read, not queried.
+-- An infra node is an app or the server: the type does not tell them apart, so it is read, not queried. A file
+-- store (modele: fichiers) holds no table. A decision explains a third party by citing its node or by naming it:
+-- the start of the node's name, before a colon or a parenthesis ("Google" for "Google : connexion (Sign-In)").
+WITH third AS (
+  SELECT n.*, TRIM(CASE WHEN instr(n1, '(') > 0 THEN substr(n1, 1, instr(n1, '(') - 1) ELSE n1 END) AS short
+  FROM (SELECT *, CASE WHEN instr(name, ':') > 0 THEN substr(name, 1, instr(name, ':') - 1) ELSE name END AS n1
+        FROM nodes WHERE type = 'tiers') n
+)
 SELECT n.id, n.type, 'an actor whose role ' || COALESCE(n.role, '(none)') || ' is not a canonical role' AS problem, n.path
 FROM nodes n
 WHERE n.type = 'acteur' AND NOT EXISTS (SELECT 1 FROM roles o WHERE o.scope = 'canonical' AND o.id = n.role)
@@ -999,11 +1040,14 @@ UNION ALL
 SELECT n.id, n.type, 'a store no table of the data model uses (stockage)', n.path
 FROM nodes n
 WHERE n.type = 'stockage' AND NOT EXISTS (SELECT 1 FROM data_tables t WHERE t.store = n.id)
+  AND LOWER(COALESCE(n.model, '')) NOT IN ('fichiers', 'files', 'objets', 'objects')
 UNION ALL
-SELECT n.id, n.type, 'a third party no decision cites', n.path
-FROM nodes n
-WHERE n.type = 'tiers'
-  AND NOT EXISTS (SELECT 1 FROM refs r WHERE r.scope = 'canonical' AND r.rel = 'decision_cites' AND r.target = n.id)
+SELECT n.id, n.type, 'a third party no decision cites or names', n.path
+FROM third n
+WHERE NOT EXISTS (SELECT 1 FROM refs r WHERE r.scope = 'canonical' AND r.rel = 'decision_cites' AND r.target = n.id)
+  AND NOT (LENGTH(COALESCE(n.short, '')) >= 3 AND EXISTS (
+    SELECT 1 FROM decisions x WHERE x.scope = 'canonical'
+      AND COALESCE(x.subject, '') || ' ' || COALESCE(x.choice, '') || ' ' || COALESCE(x.reason, '') LIKE '%' || n.short || '%'))
 ORDER BY 1 COLLATE idnum;
 
 -- check: B9-03
@@ -1067,7 +1111,12 @@ UNION ALL
 SELECT r.source, r.target, 'Serves cites a rule, criterion or decision that does not exist', r.path
 FROM refs r
 WHERE r.scope = 'canonical' AND r.rel = 'task_serves'
-  AND (r.target GLOB 'BR-*' OR r.target GLOB 'AC-*' OR r.target GLOB 'NFR-*' OR r.target GLOB 'D-*')
+  AND (r.target GLOB 'D-[0-9]*' OR ((r.target GLOB 'BR-*' OR r.target GLOB 'AC-*' OR r.target GLOB 'NFR-*') AND EXISTS (
+    -- A rule, criterion or requirement is checked once its spec exists, as in L12-01.
+    SELECT 1 FROM spec_files s
+    WHERE CASE WHEN r.target GLOB '*-X-*' THEN s.cross_cutting = 1
+               ELSE idnum(s.feature) = idnum('F-' || substr(substr(r.target, instr(r.target, '-') + 1), 1,
+                      instr(substr(r.target, instr(r.target, '-') + 1), '-') - 1)) END)))
   AND NOT EXISTS (SELECT 1 FROM defs d WHERE d.scope = 'canonical' AND d.number = idnum(r.target))
 ORDER BY 1 COLLATE idnum, 2;
 
@@ -1084,6 +1133,12 @@ SELECT n.id, 'cites ' || r.target || ', which does not exist', n.path, n.line
 FROM notes n JOIN refs r ON r.scope = 'canonical' AND r.rel = 'note_cites' AND r.source = n.id
 WHERE NOT EXISTS (SELECT 1 FROM defs d WHERE d.scope = 'canonical' AND d.number = idnum(r.target))
   AND NOT EXISTS (SELECT 1 FROM retired x WHERE x.id = r.target)
+  -- A rule, criterion or requirement is checked once its spec exists, as in L12-01.
+  AND (NOT (r.target GLOB 'BR-*' OR r.target GLOB 'AC-*' OR r.target GLOB 'NFR-*') OR EXISTS (
+    SELECT 1 FROM spec_files s
+    WHERE CASE WHEN r.target GLOB '*-X-*' THEN s.cross_cutting = 1
+               ELSE idnum(s.feature) = idnum('F-' || substr(substr(r.target, instr(r.target, '-') + 1), 1,
+                      instr(substr(r.target, instr(r.target, '-') + 1), '-') - 1)) END))
 ORDER BY 1 COLLATE idnum, 2;
 
 -- check: G-01

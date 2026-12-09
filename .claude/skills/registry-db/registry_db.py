@@ -667,6 +667,19 @@ class Builder:
             cited = ids_in({k: v for k, v in d.items() if k not in ("id", "alias", "alias_partiel")})
             self.ref(scope, did, "decision_cites", sorted(set(cited) - {did}), path)
             self.alias("decision", did, d, scope, path)
+        # The app-wide questions may sit in the registry, as a top-level questions_ouvertes of Q items: the register.
+        found = False
+        for q in as_list(doc.get("questions_ouvertes")):
+            qid = text(q.get("id")) if isinstance(q, dict) else None
+            if scope != CANONICAL or kind_of(qid or "") != "question":
+                continue
+            body = " · ".join(f"{k}: {text(v)}" for k, v in q.items() if k != "id" and v not in (None, ""))
+            self.row("notes", "question", qid, path, self.id_lines.get(path, {}).get(qid), body)
+            self.define(scope, qid, "question", path, text(q.get("question")), q)
+            self.ref(scope, qid, "note_cites", sorted(set(ids_in({k: v for k, v in q.items() if k != "id"})) - {qid}, key=id_key), path)
+            found = True
+        if found:
+            self.row("sources", path, "yaml", "notes", scope, None)
         for r in self.items(doc, "ids_retires", path):
             # No `id`: an old per-platform ID retired before the merge, never canonical.
             rid = text(r.get("id"))
