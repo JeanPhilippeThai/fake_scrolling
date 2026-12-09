@@ -7,6 +7,18 @@
 -- A row whose `scope` column is not 'canonical' comes from a frozen archive: it is shown, and never fails the build.
 -- L3 rows from an archive are not shown at all: an archive passed L3 before the merge (L4-01).
 
+-- check: L0-03
+-- title: Mode B: the database was built from the same commit as the documents
+-- how: Query
+-- severity: Blocking
+-- needs:
+-- docs_fingerprint() is the fingerprint of the docs (and of this script) as they are now.
+SELECT 'fingerprint' AS item,
+  'the database was built from docs whose fingerprint is ' || m.value || ', the docs now give ' || docs_fingerprint()
+    || ': rebuild it (registry_db.py build)' AS problem
+FROM meta m
+WHERE m.key = 'fingerprint' AND docs_fingerprint() IS NOT NULL AND m.value != docs_fingerprint();
+
 -- check: L0-04
 -- title: Every doc the database reads parses, and every item in it has an ID
 -- how: Query
@@ -368,6 +380,31 @@ WHERE f.scope = 'canonical' AND a.n > 1
                   WHERE r.scope = 'canonical' AND r.rel = 'flow_feature' AND COALESCE(v.feature, r.target) = f.id)
 ORDER BY f.id COLLATE idnum;
 
+-- check: L6-04
+-- title: Every rule a model checks is named after a business rule (`BR_007_2` for `BR-007-2`), and that rule exists in a feature spec or the cross-cutting page
+-- how: Query
+-- severity: Major
+-- needs: models, specs
+SELECT m.written AS model_rule, m.rule AS business_rule, 'no such rule in a feature spec or the cross-cutting page' AS problem,
+  m.path, m.line
+FROM model_rules m
+WHERE NOT EXISTS (SELECT 1 FROM defs d WHERE d.scope = 'canonical' AND d.expected_kind = 'rule' AND d.number = idnum(m.rule))
+ORDER BY 2 COLLATE idnum;
+
+-- check: L7-02
+-- title: App-wide NFRs are in the cross-cutting page with `NFR-X` IDs; feature-level ones exist only where they are specific
+-- how: Query, then read
+-- severity: Minor
+-- needs: specs
+SELECT s.id, 'an app-wide requirement outside the cross-cutting page' AS problem, s.path, s.line
+FROM spec_lines s JOIN spec_files f ON f.path = s.path
+WHERE s.id GLOB 'NFR-X-*' AND f.cross_cutting = 0
+UNION ALL
+SELECT s.id, 'a feature''s requirement in the cross-cutting page: app-wide, it is an NFR-X; else it goes in its feature''s spec', s.path, s.line
+FROM spec_lines s JOIN spec_files f ON f.path = s.path
+WHERE s.id GLOB 'NFR-[0-9]*' AND f.cross_cutting = 1
+ORDER BY 1 COLLATE idnum;
+
 -- check: L8-01
 -- title: Every table has an ID, a name, a type, a store (N-xx) and the entity it stores, or "aucune" with a reason
 -- how: Query
@@ -401,6 +438,36 @@ FROM data_tables t
 WHERE LOWER(COALESCE(t.entity, '')) NOT LIKE 'aucune%'
   AND NOT EXISTS (SELECT 1 FROM entities e WHERE e.scope = 'canonical' AND e.id = t.entity)
 ORDER BY 1;
+
+-- check: L8-03
+-- title: Every entity field has a column or is explained as computed; every column has a field or is explained
+-- how: Query
+-- severity: Major
+-- needs: registry, data_model
+-- A field and a column match when their names do, case, spaces, dashes and underscores aside. A key column
+-- (primaire, or a reference) needs no field; the table's raison explains a column or a field by naming it.
+WITH f AS (
+  SELECT ef.entity, ef.field, LOWER(REPLACE(REPLACE(REPLACE(TRIM(ef.field), '_', ''), '-', ''), ' ', '')) AS n
+  FROM entity_fields ef WHERE ef.scope = 'canonical'
+), c AS (
+  SELECT t.id AS table_id, t.entity, t.reason, c.name, c.key, c.reference,
+    LOWER(REPLACE(REPLACE(REPLACE(TRIM(c.name), '_', ''), '-', ''), ' ', '')) AS n
+  FROM data_tables t JOIN table_columns c ON c.table_id = t.id
+)
+SELECT f.entity AS item, f.field AS name, 'no column of the tables that store ' || f.entity || ' holds this field, and nothing says it is computed' AS problem
+FROM f
+WHERE EXISTS (SELECT 1 FROM data_tables t WHERE t.entity = f.entity)
+  AND NOT EXISTS (SELECT 1 FROM c WHERE c.entity = f.entity AND c.n = f.n)
+  AND NOT (LOWER(f.field) LIKE '%calcul%' OR LOWER(f.field) LIKE '%comput%' OR LOWER(f.field) LIKE '%deriv%' OR LOWER(f.field) LIKE '%dériv%')
+  AND NOT EXISTS (SELECT 1 FROM data_tables t WHERE t.entity = f.entity AND LOWER(COALESCE(t.reason, '')) LIKE '%' || LOWER(TRIM(f.field)) || '%')
+UNION ALL
+SELECT c.table_id, c.name, 'matches no field of ' || c.entity || ', is no key, and the table''s raison does not explain it'
+FROM c
+WHERE c.entity GLOB 'E-[0-9]*'
+  AND LOWER(COALESCE(c.key, '')) NOT IN ('primaire', 'primary') AND COALESCE(c.reference, '') = ''
+  AND NOT EXISTS (SELECT 1 FROM f WHERE f.entity = c.entity AND f.n = c.n)
+  AND LOWER(COALESCE(c.reason, '')) NOT LIKE '%' || LOWER(c.name) || '%'
+ORDER BY 1, 2;
 
 -- check: L8-04
 -- title: Every foreign key points to an existing TB-xx.column
@@ -524,6 +591,55 @@ FROM page_features f JOIN page_contracts pc ON pc.page = f.page
 WHERE NOT EXISTS (SELECT 1 FROM components c WHERE c.page = f.page AND c.feature = f.feature)
 ORDER BY 2, 3;
 
+-- check: L10-04
+-- title: A feature on several platforms has its components on each platform's pages; a difference between them matches a variant
+-- how: Query, then read
+-- severity: Major
+-- needs: registry, page_contract
+-- cp: each component with its base feature (a variant counts for its feature) and its page's platform.
+WITH cp AS (
+  SELECT c.id, c.type, c.feature AS written, p.platform,
+    CASE WHEN instr(c.feature, '.') > 0 THEN substr(c.feature, 1, instr(c.feature, '.') - 1) ELSE c.feature END AS feature
+  FROM components c JOIN pages p ON p.scope = 'canonical' AND p.id = c.page
+), fp AS (SELECT feature, platform FROM feature_platforms WHERE scope = 'canonical')
+SELECT fp.feature AS item, fp.platform, 'the feature has components, none on a page of this platform' AS problem
+FROM fp
+WHERE (SELECT COUNT(*) FROM fp g WHERE g.feature = fp.feature) > 1
+  AND EXISTS (SELECT 1 FROM cp WHERE cp.feature = fp.feature)
+  AND NOT EXISTS (SELECT 1 FROM cp WHERE cp.feature = fp.feature AND cp.platform = fp.platform)
+UNION ALL
+SELECT cp.id, cp.platform, 'cites the variant ' || cp.written || ', which is for ' || GROUP_CONCAT(vp.platform) || ' only'
+FROM cp JOIN variant_platforms vp ON vp.scope = 'canonical' AND vp.variant = cp.written
+GROUP BY cp.id, cp.platform, cp.written HAVING SUM(vp.platform = cp.platform) = 0
+UNION ALL
+SELECT a.feature, a.platform, 'a ' || a.type || ' here, none on ' || b.platform || ', and no variant of the feature says why'
+FROM (SELECT DISTINCT feature, platform, type FROM cp WHERE written = feature) a
+JOIN (SELECT DISTINCT feature, platform FROM cp) b ON b.feature = a.feature AND b.platform != a.platform
+WHERE NOT EXISTS (SELECT 1 FROM cp x WHERE x.feature = a.feature AND x.platform = b.platform AND x.type = a.type)
+  AND NOT EXISTS (SELECT 1 FROM variants v JOIN variant_platforms vp ON vp.scope = v.scope AND vp.variant = v.id
+                  WHERE v.scope = 'canonical' AND v.feature = a.feature AND vp.platform IN (a.platform, b.platform))
+ORDER BY 1, 2;
+
+-- check: L10-05
+-- title: The same component on two platforms keeps the same accessible name, unless a variant says otherwise
+-- how: Query, then read
+-- severity: Minor
+-- needs: registry, page_contract
+-- A name a feature shows on one platform and not on another where the feature has components too.
+WITH cp AS (
+  SELECT c.id, c.accessible_name, c.feature AS written, p.platform,
+    CASE WHEN instr(c.feature, '.') > 0 THEN substr(c.feature, 1, instr(c.feature, '.') - 1) ELSE c.feature END AS feature
+  FROM components c JOIN pages p ON p.scope = 'canonical' AND p.id = c.page
+)
+SELECT a.feature AS item, a.accessible_name, a.platform,
+  'no component of the feature on ' || b.platform || ' has this accessible name, and no variant says why' AS problem
+FROM (SELECT DISTINCT feature, platform, accessible_name FROM cp WHERE written = feature AND COALESCE(accessible_name, '') != '') a
+JOIN (SELECT DISTINCT feature, platform FROM cp) b ON b.feature = a.feature AND b.platform != a.platform
+WHERE NOT EXISTS (SELECT 1 FROM cp x WHERE x.feature = a.feature AND x.platform = b.platform AND x.accessible_name = a.accessible_name)
+  AND NOT EXISTS (SELECT 1 FROM variants v JOIN variant_platforms vp ON vp.scope = v.scope AND vp.variant = v.id
+                  WHERE v.scope = 'canonical' AND v.feature = a.feature AND vp.platform IN (a.platform, b.platform))
+ORDER BY 1, 2, 3;
+
 -- check: L10-06
 -- title: Every column read or written exists, and a flow cited by the component carries its entity
 -- how: Query
@@ -569,6 +685,37 @@ WHERE NOT EXISTS (
           AND NOT EXISTS (SELECT 1 FROM variants v WHERE v.scope = 'canonical' AND v.id = c.feature AND v.own_access = 1))))
 ORDER BY 1, 4;
 
+-- check: L10-08
+-- title: Every condition tests a role, a state of an `SM-E-xx`, a flag or a column that exists
+-- how: Query
+-- severity: Major
+-- needs: page_contract
+-- A state model exists when a doc is named after it (SM-E-03.tla) or a doc other than a page contract cites it.
+SELECT r.source AS component, r.target AS tested, 'the condition tests ' || r.target || ', which does not exist' AS problem
+FROM refs r
+WHERE r.scope = 'canonical' AND r.rel = 'component_condition'
+  AND CASE WHEN r.target GLOB 'SM-E-*' THEN
+        NOT EXISTS (SELECT 1 FROM docs d WHERE d.path LIKE '%' || r.target || '%')
+        AND NOT EXISTS (SELECT 1 FROM mentions m WHERE m.id = r.target AND m.path NOT IN (SELECT path FROM page_contracts))
+      ELSE NOT EXISTS (SELECT 1 FROM defs d WHERE d.scope = 'canonical' AND d.id = r.target) END
+UNION ALL
+SELECT k.component, k.column_ref, 'the condition tests a column that is not in the data model'
+FROM condition_columns k
+WHERE NOT EXISTS (SELECT 1 FROM table_columns t WHERE t.table_id || '.' || t.name = k.column_ref)
+ORDER BY 1, 2;
+
+-- check: L10-09
+-- title: Every entry parameter of a page is provided by another page or a flow
+-- how: Query, then read
+-- severity: Major
+-- needs: page_contract, flows
+-- Each row is a parameter of a page no flow reaches: read which page or flow provides it.
+SELECT e.page, e.value AS parameter, 'no flow reaches this page: nothing shows where the parameter comes from' AS problem, e.path
+FROM page_entries e
+WHERE e.kind = 'parameter'
+  AND NOT EXISTS (SELECT 1 FROM refs r WHERE r.scope = 'canonical' AND r.rel = 'flow_page' AND (r.target = e.page OR r.target LIKE e.page || '.%'))
+ORDER BY 1, 2;
+
 -- check: L10-10
 -- title: Accessible names are unique on each page
 -- how: Query, then read
@@ -586,6 +733,159 @@ ORDER BY 1, 2;
 -- needs: page_contract
 SELECT path, line, text FROM missing ORDER BY 1, 2;
 
+-- check: L11-01
+-- title: Every spec belongs to a canonical feature and cites its `F`, `FL`, `E` and `D` IDs
+-- how: Query
+-- severity: Major
+-- needs: registry, specs
+-- Its IDs: the feature itself, the entities the feature lists, and the flows and decisions that cite the feature or a variant of it.
+WITH spec AS (
+  SELECT s.path, f.id AS feature FROM spec_files s
+  JOIN features f ON f.scope = 'canonical' AND idnum(f.id) = idnum(s.feature)
+  WHERE s.cross_cutting = 0
+), owed AS (
+  SELECT path, feature, feature AS id FROM spec
+  UNION SELECT s.path, s.feature, r.target FROM spec s
+    JOIN refs r ON r.scope = 'canonical' AND r.rel = 'feature_entity' AND r.source = s.feature
+  UNION SELECT s.path, s.feature, r.source FROM spec s
+    JOIN refs r ON r.scope = 'canonical' AND r.rel IN ('flow_feature', 'decision_cites')
+     AND (r.target = s.feature OR r.target LIKE s.feature || '.%')
+)
+SELECT s.path, s.feature AS id, 'the file is not named after a canonical feature (F-012-apply-coupon.md)' AS problem
+FROM spec_files s
+WHERE s.cross_cutting = 0 AND NOT EXISTS (SELECT 1 FROM spec WHERE spec.path = s.path)
+UNION ALL
+SELECT o.path, o.id, 'the spec of ' || o.feature || ' does not cite it'
+FROM owed o
+WHERE NOT EXISTS (SELECT 1 FROM mentions m WHERE m.path = o.path AND m.id = o.id)
+ORDER BY 1, 2 COLLATE idnum;
+
+-- check: L11-02
+-- title: Every rule (`BR`), criterion (`AC`) and requirement (`NFR`) has an ID in its format, unique
+-- how: Query
+-- severity: Major
+-- needs: specs
+-- The feature in an ID (BR-012-3) is the feature of the spec it starts a line in; X is for the cross-cutting page.
+WITH sl AS (
+  SELECT s.id, s.path, s.line, f.feature, f.cross_cutting,
+    substr(substr(s.id, instr(s.id, '-') + 1), 1, instr(substr(s.id, instr(s.id, '-') + 1), '-') - 1) AS owner
+  FROM spec_lines s JOIN spec_files f ON f.path = s.path
+)
+SELECT b.written AS id, 'not in its kind''s format (BR-012-3, AC-X-2, NFR-012-1)' AS problem, b.path, b.line
+FROM spec_bad_ids b
+UNION ALL
+SELECT MIN(id), 'starts a line in ' || COUNT(DISTINCT path) || ' specs: one ID, one spec', GROUP_CONCAT(DISTINCT path), MIN(line)
+FROM sl GROUP BY idnum(id) HAVING COUNT(DISTINCT path) > 1
+UNION ALL
+SELECT id, 'an ID of F-' || owner || ' in the spec of ' || feature, path, line
+FROM sl WHERE cross_cutting = 0 AND feature IS NOT NULL AND owner != 'X' AND idnum('F-' || owner) != idnum(feature)
+UNION ALL
+SELECT id, 'an app-wide ID in a feature spec: it belongs in the cross-cutting page', path, line
+FROM sl WHERE cross_cutting = 0 AND owner = 'X' AND id NOT GLOB 'NFR-*'
+ORDER BY 1 COLLATE idnum;
+
+-- check: L11-04
+-- title: Every criterion a user can see has a proof block (Reach, Do, Expect, Proof); a criterion with nothing on screen says so
+-- how: Query, then read
+-- severity: Major
+-- needs: specs
+-- Each row is a criterion to read: one with nothing on screen says so on its line or under it ("nothing on screen").
+SELECT d.id AS criterion, 'no proof block under it, and it does not say it has nothing on screen' AS problem, d.path, d.line
+FROM defs d
+LEFT JOIN proof_blocks b ON b.path = d.path AND b.line = d.line
+WHERE d.scope = 'canonical' AND d.expected_kind = 'criterion'
+  AND COALESCE(b.no_screen, 0) = 0 AND COALESCE(b.reach, b.act, b.expect, b.proof) IS NULL
+UNION ALL
+SELECT b.criterion, 'its proof block has no '
+  || TRIM((CASE WHEN b.reach IS NULL THEN 'Reach ' ELSE '' END) || (CASE WHEN b.act IS NULL THEN 'Do ' ELSE '' END)
+  || (CASE WHEN b.expect IS NULL THEN 'Expect ' ELSE '' END) || (CASE WHEN b.proof IS NULL THEN 'Proof' ELSE '' END)),
+  b.path, b.line
+FROM proof_blocks b
+WHERE b.no_screen = 0 AND COALESCE(b.reach, b.act, b.expect, b.proof) IS NOT NULL
+  AND (b.reach IS NULL OR b.act IS NULL OR b.expect IS NULL OR b.proof IS NULL)
+ORDER BY 1 COLLATE idnum;
+
+-- check: L11-05
+-- title: Proof blocks use only accessible names from the page contracts, follow an existing flow, and list one screenshot per platform the feature is on, named `<criterion>.<platform>.png`
+-- how: Query, then read
+-- severity: Major
+-- needs: specs, page_contract
+-- A name in Do is a quoted text, unless it is what is typed (type "OLD10" in "Coupon code"). Mobile is ios and android.
+WITH plat AS (
+  SELECT feature, CASE platform WHEN 'mobile' THEN 'ios' ELSE platform END AS platform FROM feature_platforms WHERE scope = 'canonical'
+  UNION SELECT feature, 'android' FROM feature_platforms WHERE scope = 'canonical' AND platform = 'mobile'
+), blocks AS (
+  SELECT b.*, s.feature FROM proof_blocks b LEFT JOIN spec_files s ON s.path = b.path
+  WHERE b.no_screen = 0 AND COALESCE(b.reach, b.act, b.expect, b.proof) IS NOT NULL
+)
+SELECT b.criterion, b.reach AS detail, 'Reach follows no flow (FL)' AS problem, b.path, b.line
+FROM blocks b WHERE b.reach IS NOT NULL AND b.reach NOT GLOB '*FL-[0-9][0-9]*'
+UNION ALL
+SELECT i.criterion, i.value, 'Do names something that is no accessible name of a page contract', i.path, i.line
+FROM proof_items i
+WHERE i.kind = 'name' AND NOT EXISTS (SELECT 1 FROM components c WHERE LOWER(c.accessible_name) = LOWER(i.value))
+UNION ALL
+SELECT b.criterion, b.criterion || '.' || p.platform || '.png', 'Proof lists no screenshot for this platform of ' || b.feature, b.path, b.line
+FROM blocks b JOIN plat p ON idnum(p.feature) = idnum(b.feature)
+WHERE NOT EXISTS (SELECT 1 FROM proof_items i WHERE i.path = b.path AND i.line = b.line AND i.kind = 'screenshot'
+                  AND i.platform = p.platform AND idnum(i.value) = idnum(b.criterion))
+UNION ALL
+SELECT i.criterion, i.value || '.' || i.platform || '.png', 'a screenshot named after another criterion', i.path, i.line
+FROM proof_items i WHERE i.kind = 'screenshot' AND idnum(i.value) != idnum(i.criterion)
+ORDER BY 1 COLLATE idnum, 2;
+
+-- check: L12-01
+-- title: Every backlog task has a `T` ID, its feature, and a `Serves` column that cites existing rules, criteria or decisions
+-- how: Query
+-- severity: Major
+-- needs: backlog
+SELECT COALESCE(NULLIF(t.id, ''), '(none)') AS task, 'its ID is not T-NNN' AS problem, t.path, t.line
+FROM tasks t WHERE COALESCE(t.id, '') NOT GLOB 'T-[0-9][0-9][0-9]*' OR substr(t.id, 3) GLOB '*[^0-9]*'
+UNION ALL
+SELECT t.id, 'its feature column cites no feature (F-NNN)', t.path, t.line
+FROM tasks t WHERE COALESCE(t.feature, '') NOT GLOB '*F-[0-9][0-9][0-9]*'
+UNION ALL
+SELECT t.id, 'Serves cites no rule, criterion or decision', t.path, t.line
+FROM tasks t
+WHERE COALESCE(t.serves, '') NOT GLOB '*BR-*' AND COALESCE(t.serves, '') NOT GLOB '*AC-*'
+  AND COALESCE(t.serves, '') NOT GLOB '*NFR-*' AND COALESCE(t.serves, '') NOT GLOB '*D-[0-9]*'
+UNION ALL
+SELECT r.source, 'Serves cites ' || r.target || ', which does not exist', t.path, t.line
+FROM refs r JOIN tasks t ON t.id = r.source
+WHERE r.scope = 'canonical' AND r.rel = 'task_serves'
+  AND NOT EXISTS (SELECT 1 FROM defs d WHERE d.scope = 'canonical' AND d.number = idnum(r.target))
+ORDER BY 1 COLLATE idnum, 2;
+
+-- check: L12-03
+-- title: Every open question sits in one place (the feature's `questions_ouvertes` or the register), and a settled one links to its decision
+-- how: Query, then read
+-- severity: Major
+-- needs: registry
+WITH feat AS (
+  SELECT id, path, data FROM defs WHERE scope = 'canonical' AND expected_kind IN ('feature', 'variant') AND json_valid(data)
+), open_q AS (
+  SELECT f.id AS feature, q.value AS question, f.path FROM feat f, json_each(f.data, '$.questions_ouvertes') q
+)
+SELECT n.id AS item, 'reads as settled but cites no decision (D-xx)' AS problem, n.path, n.line
+FROM notes n
+WHERE n.kind = 'question'
+  AND (LOWER(n.text) LIKE '%settled%' OR LOWER(n.text) LIKE '%resolved%' OR LOWER(n.text) LIKE '%closed%'
+    OR LOWER(n.text) LIKE '%tranch%' OR LOWER(n.text) LIKE '%résolu%' OR LOWER(n.text) LIKE '%réglé%')
+  AND NOT EXISTS (SELECT 1 FROM refs r WHERE r.scope = 'canonical' AND r.rel = 'note_cites' AND r.source = n.id AND r.target GLOB 'D-[0-9]*')
+UNION ALL
+SELECT m.id, 'cited, but the questions register does not hold it', m.path, MIN(m.line)
+FROM mentions m
+WHERE m.kind = 'question' AND m.scope = 'canonical'
+  AND NOT EXISTS (SELECT 1 FROM notes n WHERE n.kind = 'question' AND n.id = m.id)
+GROUP BY m.id, m.path
+UNION ALL
+SELECT o.feature, 'an open question of the feature cites a decision: settled, it leaves questions_ouvertes', o.path, NULL
+FROM open_q o WHERE o.question GLOB '*D-[0-9][0-9]*'
+UNION ALL
+SELECT o.feature, 'an open question of the feature is in the register too: one place only', o.path, NULL
+FROM open_q o WHERE o.question GLOB '*Q-[0-9][0-9]*'
+ORDER BY 1 COLLATE idnum, 2;
+
 -- check: B4-01
 -- title: Every canonical item has an alias in at least one per-platform registry, or a decision created it after the merge
 -- how: Query, then read
@@ -601,6 +901,63 @@ WHERE d.scope = 'canonical' AND d.expected_kind IN ('role', 'page', 'feature', '
                     AND NOT EXISTS (SELECT 1 FROM aliases a WHERE a.id = x.id))
 ORDER BY 1, 2;
 
+-- check: B4-02
+-- title: Every platform a feature lists is backed by a page of that platform in its per-platform registry
+-- how: Query
+-- severity: Major
+-- needs: registry, multi_platform
+-- old: each canonical feature's alias, in the archived registry of its platform.
+WITH fp AS (
+  SELECT feature, platform FROM feature_platforms
+  WHERE scope = 'canonical' AND platform IN (SELECT scope FROM docs WHERE scope != 'canonical')
+), old AS (
+  SELECT a.id AS feature, d.scope AS platform, d.id AS old_id
+  FROM aliases a JOIN defs d ON d.id = a.alias AND d.scope != 'canonical' AND d.expected_kind = 'feature'
+   AND (a.platform IS NULL OR a.platform = d.scope)
+  WHERE a.kind = 'feature'
+)
+SELECT fp.feature, fp.platform, 'no feature of the ' || fp.platform || ' registry is its alias' AS problem
+FROM fp
+WHERE NOT EXISTS (SELECT 1 FROM old o WHERE o.feature = fp.feature AND o.platform = fp.platform)
+UNION ALL
+SELECT fp.feature, fp.platform, 'its alias ' || o.old_id || ' is on no page of the ' || fp.platform || ' registry'
+FROM fp JOIN old o ON o.feature = fp.feature AND o.platform = fp.platform
+WHERE NOT EXISTS (SELECT 1 FROM refs r WHERE r.scope = o.platform
+                  AND ((r.rel = 'feature_page' AND r.source = o.old_id) OR (r.rel = 'page_feature' AND r.target = o.old_id)))
+ORDER BY 1, 2;
+
+-- check: B8-01
+-- title: Every table stores an entity, or is a link or technical table that a decision explains
+-- how: Query
+-- severity: Major
+-- needs: data_model
+-- A decision explains a table when its raison cites the decision, or the decision cites the table.
+SELECT t.id, 'stores no entity, and no decision (D-xx) explains it' AS problem, t.path
+FROM data_tables t
+WHERE COALESCE(t.entity, '') NOT GLOB 'E-[0-9]*'
+  AND COALESCE(t.reason, '') NOT GLOB '*D-[0-9][0-9]*'
+  AND NOT EXISTS (SELECT 1 FROM refs r WHERE r.scope = 'canonical' AND r.rel = 'decision_cites' AND r.target = t.id)
+ORDER BY 1 COLLATE idnum;
+
+-- check: B8-02
+-- title: Every column matches an entity field, a foreign key or a decision; no column is kept "for later"
+-- how: Query, then read
+-- severity: Major
+-- needs: registry, data_model
+-- Unlike L8-03, a raison is not enough here: it must cite a decision (D-xx), or a decision must cite the table.
+WITH f AS (
+  SELECT entity, LOWER(REPLACE(REPLACE(REPLACE(TRIM(field), '_', ''), '-', ''), ' ', '')) AS n
+  FROM entity_fields WHERE scope = 'canonical'
+)
+SELECT c.table_id, c.name AS column_name, 'matches no field of ' || t.entity || ', is no foreign key, and no decision explains it' AS problem
+FROM table_columns c JOIN data_tables t ON t.id = c.table_id
+WHERE t.entity GLOB 'E-[0-9]*'
+  AND LOWER(COALESCE(c.key, '')) NOT IN ('primaire', 'primary') AND COALESCE(c.reference, '') = ''
+  AND NOT EXISTS (SELECT 1 FROM f WHERE f.entity = t.entity AND f.n = LOWER(REPLACE(REPLACE(REPLACE(TRIM(c.name), '_', ''), '-', ''), ' ', '')))
+  AND COALESCE(t.reason, '') NOT GLOB '*D-[0-9][0-9]*'
+  AND NOT EXISTS (SELECT 1 FROM refs r WHERE r.scope = 'canonical' AND r.rel = 'decision_cites' AND r.target = t.id)
+ORDER BY 1 COLLATE idnum, 2;
+
 -- check: B8-03
 -- title: Every store is a node in the data-flow file
 -- how: Query
@@ -610,6 +967,44 @@ SELECT t.id, t.store, 'its store is not a stockage node' AS problem, t.path
 FROM data_tables t
 WHERE NOT EXISTS (SELECT 1 FROM nodes n WHERE n.id = t.store AND n.type = 'stockage')
 ORDER BY 1;
+
+-- check: B9-01
+-- title: Every flow is triggered by a feature or by a background flow (`FL`)
+-- how: Query
+-- severity: Major
+-- needs: registry, data_flows
+-- L9-02 finds a flow that cites no trigger; this finds one whose trigger is not a feature, a variant or a flow.
+SELECT r.source AS data_flow, r.target AS trigger, 'in features, but not a canonical feature or variant' AS problem, r.path
+FROM refs r
+WHERE r.scope = 'canonical' AND r.rel = 'data_flow_feature'
+  AND NOT EXISTS (SELECT 1 FROM features f WHERE f.scope = 'canonical' AND f.id = r.target)
+  AND NOT EXISTS (SELECT 1 FROM variants v WHERE v.scope = 'canonical' AND v.id = r.target)
+UNION ALL
+SELECT r.source, r.target, 'in flows, but not a flow (FL) of the docs', r.path
+FROM refs r
+WHERE r.scope = 'canonical' AND r.rel = 'data_flow_flow'
+  AND NOT EXISTS (SELECT 1 FROM flows f WHERE f.scope = 'canonical' AND f.id = r.target)
+ORDER BY 1 COLLATE idnum, 2;
+
+-- check: B9-02
+-- title: Every node has an origin: an actor is a role, an app is a platform of the registry, a store is in the data model, a third party is a decision
+-- how: Query
+-- severity: Major
+-- needs: registry, data_flows, data_model
+-- An infra node is an app or the server: the type does not tell them apart, so it is read, not queried.
+SELECT n.id, n.type, 'an actor whose role ' || COALESCE(n.role, '(none)') || ' is not a canonical role' AS problem, n.path
+FROM nodes n
+WHERE n.type = 'acteur' AND NOT EXISTS (SELECT 1 FROM roles o WHERE o.scope = 'canonical' AND o.id = n.role)
+UNION ALL
+SELECT n.id, n.type, 'a store no table of the data model uses (stockage)', n.path
+FROM nodes n
+WHERE n.type = 'stockage' AND NOT EXISTS (SELECT 1 FROM data_tables t WHERE t.store = n.id)
+UNION ALL
+SELECT n.id, n.type, 'a third party no decision cites', n.path
+FROM nodes n
+WHERE n.type = 'tiers'
+  AND NOT EXISTS (SELECT 1 FROM refs r WHERE r.scope = 'canonical' AND r.rel = 'decision_cites' AND r.target = n.id)
+ORDER BY 1 COLLATE idnum;
 
 -- check: B9-03
 -- title: Every entity a flow carries is used by one of that flow's features
@@ -624,6 +1019,19 @@ WHERE e.scope = 'canonical' AND e.rel = 'data_flow_entity'
                   WHERE f.scope = 'canonical' AND f.rel = 'data_flow_feature' AND f.source = e.source)
 ORDER BY 1, 2;
 
+-- check: B9-04
+-- title: Every threat-model finding concerns a node or a flow that exists
+-- how: Query, then read
+-- severity: Minor
+-- needs: threat_model, data_flows
+-- A finding is a top-level list item or a table row of the threat model; each row here cites no node or flow that exists.
+SELECT t.path, t.line, t.text, 'cites no node (N-xx) or data flow (DF-xx) of the data-flow file' AS problem
+FROM threat_findings t
+WHERE NOT EXISTS (SELECT 1 FROM mentions m
+                  WHERE m.path = t.path AND m.line = t.line AND m.kind IN ('node', 'data_flow')
+                    AND EXISTS (SELECT 1 FROM defs d WHERE d.scope = 'canonical' AND d.id = m.id))
+ORDER BY 1, 2;
+
 -- check: B10-02
 -- title: Every condition (visible_si, actif_si) tests a role, a state, a flag or a column
 -- how: Query, then read
@@ -633,6 +1041,50 @@ SELECT c.component, c.mode, c.condition, 'cites no ID: nothing says where it com
 FROM component_conditions c
 WHERE NOT EXISTS (SELECT 1 FROM refs r WHERE r.scope = 'canonical' AND r.rel = 'component_condition' AND r.source = c.component)
 ORDER BY 1;
+
+-- check: B10-03
+-- title: Every entry parameter and entry condition comes from a flow or another page
+-- how: Query
+-- severity: Minor
+-- needs: page_contract, flows
+-- A page that no flow reaches cannot show where what it needs to open comes from.
+SELECT e.page, e.kind, e.value, 'no flow reaches this page' AS problem, e.path
+FROM page_entries e
+WHERE NOT EXISTS (SELECT 1 FROM refs r WHERE r.scope = 'canonical' AND r.rel = 'flow_page' AND (r.target = e.page OR r.target LIKE e.page || '.%'))
+ORDER BY 1, 2, 3;
+
+-- check: B12-01
+-- title: Every backlog task serves a canonical feature and existing rules, criteria or decisions; no task builds something the registry does not hold
+-- how: Query
+-- severity: Major
+-- needs: backlog, registry
+SELECT r.source AS task, r.target AS feature, 'not a canonical feature or variant' AS problem, r.path
+FROM refs r
+WHERE r.scope = 'canonical' AND r.rel = 'task_feature'
+  AND NOT EXISTS (SELECT 1 FROM features f WHERE f.scope = 'canonical' AND f.id = r.target)
+  AND NOT EXISTS (SELECT 1 FROM variants v WHERE v.scope = 'canonical' AND v.id = r.target)
+UNION ALL
+SELECT r.source, r.target, 'Serves cites a rule, criterion or decision that does not exist', r.path
+FROM refs r
+WHERE r.scope = 'canonical' AND r.rel = 'task_serves'
+  AND (r.target GLOB 'BR-*' OR r.target GLOB 'AC-*' OR r.target GLOB 'NFR-*' OR r.target GLOB 'D-*')
+  AND NOT EXISTS (SELECT 1 FROM defs d WHERE d.scope = 'canonical' AND d.number = idnum(r.target))
+ORDER BY 1 COLLATE idnum, 2;
+
+-- check: B12-02
+-- title: Every open question and workaround concerns an existing ID
+-- how: Query
+-- severity: Minor
+-- needs: notes
+SELECT n.id, 'concerns no ID' AS problem, n.path, n.line
+FROM notes n
+WHERE NOT EXISTS (SELECT 1 FROM refs r WHERE r.scope = 'canonical' AND r.rel = 'note_cites' AND r.source = n.id)
+UNION ALL
+SELECT n.id, 'cites ' || r.target || ', which does not exist', n.path, n.line
+FROM notes n JOIN refs r ON r.scope = 'canonical' AND r.rel = 'note_cites' AND r.source = n.id
+WHERE NOT EXISTS (SELECT 1 FROM defs d WHERE d.scope = 'canonical' AND d.number = idnum(r.target))
+  AND NOT EXISTS (SELECT 1 FROM retired x WHERE x.id = r.target)
+ORDER BY 1 COLLATE idnum, 2;
 
 -- check: G-01
 -- title: Every ID of the system design and the page contracts has its kind's format and is unique
@@ -677,6 +1129,23 @@ WHERE p.number IS NOT NULL
   AND p.number NOT IN (SELECT idnum(alias) FROM main.aliases WHERE alias IS NOT NULL)
 GROUP BY p.number
 ORDER BY p.id COLLATE idnum;
+
+-- check: G-05
+-- title: Mode B: every query in the method's "Checks that run on every pull request" returns no rows, except those that read the code scan
+-- how: Query
+-- severity: Major
+-- needs: registry
+-- summarizes: L3-02, L3-03, L10-03, L10-06, L10-07, L10-08, L10-12, L12-01, B12-01
+-- The script adds one row per canonical finding of the checks it summarizes (the method's list, as queries:
+-- the leads of L10-10 and L11-04 are read, not counted), then these rows: a column nothing reads or writes.
+SELECT 'G-05' AS check_id, c.table_id || '.' || c.name AS item, 'no component reads or writes this column, and no condition tests it' AS problem,
+  t.path
+FROM table_columns c JOIN data_tables t ON t.id = c.table_id
+WHERE EXISTS (SELECT 1 FROM page_contracts)
+  AND LOWER(COALESCE(c.key, '')) NOT IN ('primaire', 'primary') AND COALESCE(c.reference, '') = ''
+  AND NOT EXISTS (SELECT 1 FROM component_columns k WHERE k.column_ref = c.table_id || '.' || c.name)
+  AND NOT EXISTS (SELECT 1 FROM condition_columns k WHERE k.column_ref = c.table_id || '.' || c.name)
+ORDER BY 2;
 
 -- check: CODE-01
 -- title: Every folder of src/ui/features/ and src/server/features/ is named after a feature of the registry (F-012-apply-coupon), one folder per feature on each side; a variant has no folder of its own

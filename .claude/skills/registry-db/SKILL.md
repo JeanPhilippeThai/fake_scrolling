@@ -9,7 +9,7 @@ The docs are the source of truth. The database is an index built from them, so t
 
 Script: `python3 .claude/skills/registry-db/registry_db.py <command>`, run from anywhere in the app repo. It needs PyYAML (`pip install pyyaml` if the import fails).
 
-It reads `docs/` and `claude_docs/`: every `*.yaml` file, the ```` ```yaml ```` blocks of every `*.md` file, the flows (`FL`) written as Markdown headings, the rules, criteria and requirements (`BR`, `AC`, `NFR`) of the feature specs and the cross-cutting page, and every ID cited in prose. An archived per-platform registry ("archive" in its file name or title) is loaded in its own scope, next to the `canonical` one. [reference.md](reference.md) says exactly how each doc is read: read it when a row looks wrong, or before querying `mentions`, `aliases` or a flow.
+It reads `docs/` and `claude_docs/`: every `*.yaml` file, the ```` ```yaml ```` blocks of every `*.md` file, the flows (`FL`) written as Markdown headings, the rules, criteria and requirements (`BR`, `AC`, `NFR`) of the feature specs and the cross-cutting page with their proof blocks, the rules the TLA+ models check, the backlog's tasks (`T`), the questions (`Q`) and workarounds (`W`), the threat model's findings, and every ID cited in prose. An archived per-platform registry ("archive" in its file name or title) is loaded in its own scope, next to the `canonical` one. [reference.md](reference.md) says exactly how each doc is read: read it when a row looks wrong, or before querying `mentions`, `aliases` or a flow.
 
 It also reads `src/` (another folder with `--code`), for its names only, never for what the code does: the feature folders, routes, test identifiers, contract files, job folders, test names and boundary tests that carry an ID land in the `code` table, which the CODE checks read.
 
@@ -37,7 +37,7 @@ Start with `schema` before writing a query. An ID is a number: `D-01` and `D-001
 - `mentions(scope, id, kind, path, line, written)`: every ID cited in any doc, prose included.
 - `aliases(kind, id, platform, alias, path, partial, retired)`: every old ID of a canonical item.
 - `code(kind, id, path, line, written, feature)`: every name in the code that carries an ID, or should.
-- Typed tables: `pages` (page states included), `features`, `variants`, `roles`, `entities`, `entity_fields`, `decisions`, `flows`, `data_tables`, `table_columns`, `nodes`, `data_flows`, `page_contracts`, `components`, `component_columns`, `component_conditions`, `missing` (every MANQUANT).
+- Typed tables: `pages` (page states included), `features`, `variants`, `roles`, `entities`, `entity_fields`, `decisions`, `flows`, `data_tables`, `table_columns`, `nodes`, `data_flows`, `page_contracts`, `page_entries`, `components`, `component_columns`, `component_conditions`, `condition_columns`, `missing` (every MANQUANT), `spec_files`, `spec_lines`, `spec_bad_ids`, `proof_blocks`, `proof_items`, `model_rules`, `tasks`, `notes`, `threat_findings`.
 
 ## The checks
 
@@ -50,7 +50,7 @@ Start with `schema` before writing a query. An ID is a number: `D-01` and `D-001
 - G-03 (an ID gone without being retired or kept as an alias) compares two versions of the docs: it runs with `check --since <git revision>` and in `diff`.
 - Rows from an archived per-platform registry never fail the build: archives are frozen.
 
-The checks the How column marks `Read` need judgment and have no query here. [reference.md](reference.md) gives the special cases: when L5-07 runs, how G-03 compares IDs, and which archive rows are shown.
+The checks the How column marks `Read` need judgment and have no query here. [reference.md](reference.md) gives the special cases: when L5-07 runs, how G-03 compares IDs, what G-05 sums up, and which archive rows are shown.
 
 ## Rules
 
