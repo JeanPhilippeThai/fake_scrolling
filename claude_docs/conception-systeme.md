@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 507, exported 2026-12-08 -->
+<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 508, exported 2026-12-09 -->
 # Conception système – Fake scrolling
 
 Nov 24, 2026 · @Jp
@@ -284,3 +284,62 @@ Fin du flow : la story n'existe plus sur le téléphone : ni rond, ni cercle, ni
 - Le cercle de « Ta story », la lecture de sa propre story avec « Vue par » et la liste des amis qui l'ont vue (P-37) sont dessinés (D-284, D-285).
 - E-12 n'a pas d'états (en cours, finie) : à poser avec son diagramme d'états (étape 6).
 - Réglé : voir sa propre story et qui l'a vue (D-282), et l'ordre des ronds de la rangée (D-283), les deux questions de F-036.
+
+## FL-23 Les cycles du minuteur de couleur
+
+Le Joueur (R-02) joue : appli ouverte et au premier plan, le minuteur de couleur (E-14) compte le temps passé, et à la fin de chaque cycle toute l'appli perd 10 % de couleur (F-024), jusqu'au noir et blanc après 10 cycles. Sur P-17, il suit le minuteur (F-059), règle la durée du cycle (F-060) et retrouve les couleurs avec « Réinitialiser » (F-061) ; après 4 h sans jouer, elles reviennent d'elles-mêmes (D-288). Tout se passe sur le téléphone, sans réseau (D-220, D-230). Mobile seulement. Décisions : D-009, D-075, D-076, D-077, D-114, D-130, D-226, D-227, D-230, D-243, D-253, D-259, D-261, D-278, D-286, D-287, D-288.
+
+### Entrées
+
+- « Commencer » sur P-27 (F-070) : le minuteur est créé, arrêté, sans cycle écoulé, avec un cycle de 2 min (D-114, D-243) ; il compte dès P-03 (FL-18).
+- Chaque ouverture de l'appli, et chaque retour au premier plan, avec un profil sur le téléphone.
+- Le joueur ouvre P-17 pour suivre le minuteur (F-059), changer la durée du cycle (F-060) ou réinitialiser (F-061).
+- Le temps passé loin de l'appli : 4 h d'affilée sans jouer rendent les couleurs (D-288).
+
+### Séquence
+
+| Étape | Page | Feature | Entités lues | Entités écrites |
+| --- | --- | --- | --- | --- |
+| 1. Le minuteur compte | Toute page de F-024 | F-024 | E-14 | E-14 (temps passé appli ouverte dans le cycle en cours, fenêtres du système comprises, D-075, D-287) |
+| 2. Fin d'un cycle | La page en cours | F-024 | E-14 (durée du cycle) | E-14 (un cycle écoulé de plus, 10 % de gris de plus, temps du cycle à zéro) |
+| 3. Suivre le minuteur | P-17 | F-059 | E-14 (cycles écoulés, pourcentage de gris, temps restant) | — |
+| 4. Changer la durée | P-17 | F-060 | — | E-14 (durée du cycle, appliquée tout de suite, D-076, D-077, D-286) |
+| 5. « Réinitialiser » | P-17 | F-061 | — | E-14 (aucun cycle écoulé, 0 % de gris, temps du cycle à zéro) |
+| 6. Départ en arrière-plan ou fermeture | Aucune | F-024 | — | E-14 (temps du cycle en cours ; moment où l'appli a quitté le premier plan, D-288) |
+| 7. Retour après 4 h sans jouer | La première page montrée | F-024 | E-14 (moment du départ) | E-14 (aucun cycle écoulé, 0 % de gris, temps du cycle à zéro ; la durée reste, D-288) |
+
+Suite simple : P-03 → le temps passe → fin du cycle 1 : toute l'appli perd 10 % de couleur, sans message → … → après 10 cycles, noir et blanc, et P-17 dit « Noir et blanc. Réinitialise pour retrouver les couleurs. » → « Réinitialiser » (F-061), ou 4 h sans jouer (D-288) → les couleurs reviennent partout, au cycle 1. Les entités suivent les `operations` des features : F-024 lit et écrit, F-059 lit, F-060 et F-061 écrivent.
+
+Le travail de fond de ce flow est le compte du minuteur. Appli ouverte et au premier plan, sur toute page de F-024, fenêtres du système comprises (D-287), le téléphone ajoute le temps passé au cycle en cours (E-14) ; à la fin du cycle, l'appli perd un cran de couleur. Appli en arrière-plan ou fermée, sur P-27, ou tant que P-36 est ouverte, rien ne compte (D-075, D-261, D-278). Le second travail se fait à chaque ouverture et à chaque retour au premier plan : si 4 h ou plus ont passé depuis le départ, le minuteur repart du cycle 1 avant que la première page se montre (D-288). Aucune notification du système.
+
+### Points de décision et erreurs
+
+| Où | Cas | Suite |
+| --- | --- | --- |
+| Page en cours | Un cycle se termine pendant que le joueur écrit, regarde une story ou fait défiler | Toute l'appli perd 10 % de couleur, sans message ni pause ; rien de ce qu'il fait n'est interrompu (F-024) |
+| Page en cours | 10 cycles sont écoulés | Noir et blanc ; le minuteur ne compte plus, et l'appli reste ainsi jusqu'à « Réinitialiser » ou 4 h sans jouer (F-059, D-288) |
+| P-17 | Le joueur change la durée en cours de cycle | Les cycles écoulés restent (D-076) ; le temps déjà passé dans le cycle compte : il reste la nouvelle durée moins ce temps (D-286) |
+| P-17 | La nouvelle durée est plus courte que le temps déjà passé dans le cycle | Le cycle se termine aussitôt : un cran de gris, jamais plus ; le suivant prend la nouvelle durée (D-286) |
+| P-17 | Flèche haut à 30 min, flèche bas à 1 min | Elle est grisée, rien ne change (F-060) |
+| P-17 | Le joueur change la durée en noir et blanc | La durée change ; le gris reste jusqu'à « Réinitialiser » ou 4 h sans jouer (D-288) |
+| P-17 | « Réinitialiser » | Tout de suite, sans confirmation ni message : cycle 1, 0 % de gris, couleurs partout ; la durée reste (F-061, D-077) |
+| Fenêtre du système : partage, photos, déverrouillage | Le temps passe | Il compte, comme sur les pages de l'appli (D-287) |
+| Appli en arrière-plan ou fermée, écran verrouillé | Le temps passe | Rien ne compte ; au retour, le cycle reprend où il en était (D-075) |
+| Ouverture ou retour au premier plan | 4 h ou plus sans jouer | Couleurs partout, cycle 1, avant que la première page se montre, sans message ; la durée reste (D-288) |
+| Ouverture ou retour au premier plan | Moins de 4 h sans jouer | Le gris et le cycle sont ceux du départ (D-075) |
+| P-27 | Avant « Commencer » | Pas encore de minuteur ; P-27 n'est jamais grisée (FL-18, D-261) |
+| P-36 ouverte | Le temps passe | Le minuteur s'arrête ; P-36 n'est jamais grisée (D-259, D-278) |
+| P-36 couvre l'appli | L'appli est quittée 4 h ou plus, puis rouverte | Les couleurs sont revenues : après l'achat, l'appli est en couleur (D-278, D-288) |
+| Heure du téléphone changée | Le joueur avance ou recule l'heure | Les cycles n'en dépendent pas : seul le temps passé appli ouverte compte (D-075). Avancer l'heure peut faire croire à 4 h sans jouer : les couleurs reviennent, comme avec « Réinitialiser » (D-288) |
+| P-21 | « Effacer mes données » (F-063) | Le minuteur est effacé avec le reste ; le nouveau profil en crée un neuf, au cycle 1, avec un cycle de 2 min (D-114, D-226) |
+| Nouveau téléphone ou réinstallation | La sauvegarde du téléphone rend les données (D-227) | Le minuteur revient tel qu'il était ; si 4 h ou plus ont passé depuis le départ, les couleurs reviennent (D-288). Sans sauvegarde, c'est une nouvelle partie (FL-18) |
+| Toute page de F-024 | Le téléphone grossit le texte ou réduit les animations | Le gris reste tel quel ; les textes gardent leur contraste à chaque niveau de gris (D-130) |
+
+Fin du flow : il ne finit pas, il tourne tant que le joueur joue. Un tour finit en noir et blanc, puis repart du cycle 1 avec « Réinitialiser » ou après 4 h sans jouer.
+
+### Manques du registre
+
+- Aucune feature ne porte le compte du minuteur ni le retour des couleurs après 4 h (étapes 1, 2, 6 et 7) : F-024 les décrit. Ce sont des travaux de fond, sans page, dont la forme revient à la conception système.
+- E-14 n'avait pas de champ pour le moment où l'appli quitte le premier plan : ajouté (D-288).
+- E-14 n'a pas de champ pour « arrêté » (FL-18 étape 3, D-114, D-278) : pour son diagramme d'états (étape 6).
+- La ligne « Les couleurs reviennent après 4 h sans jouer. » sous le minuteur de P-17 est à dessiner (D-288) : F-059 porte `design_a_mettre_a_jour`.
