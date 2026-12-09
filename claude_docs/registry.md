@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1043, exported 2026-12-09 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1048, exported 2026-12-09 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -877,6 +877,7 @@ features:
       - « Récents » par défaut
       - nom de l'album choisi
       - 'liste des albums ouverte : panneau P-38 qui monte du bas, chaque album avec sa vignette, son nom et son nombre de photos et vidéos, l''album choisi coché en vert ; un tap le choisit et ferme le panneau (D-298)'
+      - 'un album sans photo ni vidéo n''est pas dans la liste ; la liste s''affiche aussitôt, sans chargement ni erreur (D-300)'
     questions_ouvertes: []
 
   - id: F-046
@@ -893,7 +894,7 @@ features:
     entites: [E-04, E-03, E-12]
     operations: [écriture]
     etats_ui:
-      - sans effet
+      - 'ouvre l''appareil photo du téléphone (D-296)'
       - 'galerie vide : bouton « Ouvrir l''appareil photo » (F-046.a)'
       - 'accès à l''appareil photo refusé (P-12.d ; sur Android P-12.e) : bandeau gris entre les boutons et la grille, « Accès à l''appareil photo refusé » avec « Ouvrir les réglages » du téléphone (« Ouvrir les paramètres » sur Android, D-199) ; les photos restent choisissables, et le bandeau reste tant que P-12 est ouverte (D-296, D-298)'
     questions_ouvertes: []
@@ -956,8 +957,8 @@ features:
     plateformes: [mobile]
     acces: [R-02]
     variantes: []
-    entites: [E-03, E-12]
-    operations: [écriture]
+    entites: [E-03, E-12, E-09]
+    operations: [lecture, écriture]
     etats_ui:
       - choix coché
       - valeur affichée sur la ligne
@@ -1436,7 +1437,7 @@ entites:
       - compte (pseudo, identifiant, photo)
       - statut (en attente, demandé, ami, bloqué par l'un des deux, D-190)
       - ami proche (oui/non, D-060)
-    utilisee_par: [F-019, F-022, F-028, F-034, F-036, F-043, F-048, F-052, F-057, F-063, F-072, F-077, F-078, F-079]
+    utilisee_par: [F-019, F-022, F-028, F-034, F-036, F-043, F-048, F-050, F-052, F-057, F-063, F-072, F-077, F-078, F-079]
 
   - id: E-10
     nom: Conversation
@@ -3218,6 +3219,12 @@ decisions:
     choix: 'Précise D-259 et D-287. Quand les 30 min gratuites finissent pendant qu''une fenêtre du système est ouverte par-dessus l''appli (l''appareil photo, D-296 ; la fenêtre photo du téléphone, D-210 ; la feuille de partage, F-019.c ; le déverrouillage, D-176), l''appli ne la ferme pas : le joueur la finit, et ce qu''il y fait reste, par exemple la photo prise devient celle du post (D-296). À son retour dans l''appli, P-36 couvre déjà la page en cours ; après l''achat, la page revient telle qu''elle était, avec ce qu''il a fait dans la fenêtre (D-259). Le design ne change pas.'
     raison: 'Choix du propriétaire, le 2026-12-09 : le joueur garde ce qu''il était en train de faire, et rien n''est perdu.'
     impacte: [F-083, F-019, F-044, F-046, F-058, F-063, P-36, D-259, D-287, FL-21]
+
+  - id: D-300
+    sujet: 'Albums : seulement ceux qui ont des photos, et aussitôt'
+    choix: 'Précise D-295 et D-298. Le panneau P-38 ne liste que les albums du téléphone qui ont au moins une photo ou une vidéo, comme la galerie du téléphone : le joueur ne choisit jamais un album vide, et P-12 n''a pas d''état « album vide ». P-38 n''a ni état de chargement ni état d''erreur : comme la grille de P-12, il s''affiche aussitôt, car le téléphone donne ses albums sans attendre (D-254). Le design ne change pas.'
+    raison: 'Choix du propriétaire, le 2026-12-09 : comme sur le téléphone, et rien de plus à dessiner.'
+    impacte: [F-045, P-38, P-12, FL-24]
 ```
 
 ```yaml
