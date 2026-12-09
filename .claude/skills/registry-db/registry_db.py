@@ -106,6 +106,36 @@ NAME_TRIM = " \t\"'«»“”*:·–—-"
 # as a list item, a heading or a table row too.
 SPEC_ID_RE = re.compile(r"^\s*(?:[-*+]\s+|#{1,6}\s+|\|\s*)?(?:\*\*|`)?((BR|AC|NFR)-(?:\d{3,}|X)-\d+)(?![\w-])(.*)$")
 SPEC_KINDS = {"BR": "rule", "AC": "criterion", "NFR": "nfr"}
+# An NFR the infrastructure is sized from starts with its measure and number: "NFR-X-3: rpo ≤ 15 min, we lose…".
+# The value runs to the first comma, semicolon or dash followed by a space.
+MEASURE_RE = re.compile(r"^(charge|volume|disponibilit[eé]|rpo|rto|r[eé]sidence)(?![\w-])\s*(≤|<=|≥|>=|=|<|>|:)?\s*(.*)$", re.I)
+MEASURE_END_RE = re.compile(r"\s*(?:[,;—–]\s|\s-\s)")
+DURATION_RE = re.compile(r"^(\d+(?:[.,]\d+)?)\s*(s|sec|secondes?|seconds?|min|minutes?|mn|h|heures?|hours?|j|jours?|d|days?)?$", re.I)
+DURATION_UNITS = {"s": 1, "sec": 1, "seconde": 1, "secondes": 1, "second": 1, "seconds": 1, "min": 60, "minute": 60,
+                  "minutes": 60, "mn": 60, "h": 3600, "heure": 3600, "heures": 3600, "hour": 3600, "hours": 3600,
+                  "j": 86400, "jour": 86400, "jours": 86400, "d": 86400, "day": 86400, "days": 86400}
+MENTIONS_RPO_RTO_RE = re.compile(r"(?<![\w-])(rpo|rto)(?![\w-])", re.I)
+
+
+def duration_seconds(value):
+    """A duration as written in the docs (15 min, 2 h, 30 s, 0, continue) in seconds; None when unreadable."""
+    v = (value or "").strip().lower()
+    if v in ("continue", "continu", "continuous", "0"):
+        return 0
+    m = DURATION_RE.match(v)
+    if not m or not m.group(2):
+        return None
+    return float(m.group(1).replace(",", ".")) * DURATION_UNITS[m.group(2)]
+
+
+def nfr_measure(wording):
+    """(measure, operator, value) for an NFR whose wording starts with a measure the database knows, else None."""
+    m = MEASURE_RE.match(wording or "")
+    if not m:
+        return None
+    measure = m.group(1).lower().replace("é", "e")
+    value = MEASURE_END_RE.split(m.group(3), maxsplit=1)[0].strip().rstrip(".")
+    return measure, (m.group(2) or "").replace("<=", "≤").replace(">=", "≥"), value
 # The names in the code that carry an ID (the method's Reference part, "Where the IDs go").
 FEATURE_FOLDER_RE = re.compile(r"(F-\d{3,})(?:-|$)")
 JOB_FOLDER_RE = re.compile(r"(FL-\d{2,})(?:-|$)")
@@ -189,8 +219,13 @@ CREATE TABLE primitives(id TEXT, name TEXT, states TEXT, path TEXT);
 CREATE TABLE primitive_platforms(primitive TEXT, platform TEXT);
 CREATE TABLE infra_regions(name TEXT, usage TEXT, reason TEXT, path TEXT);
 -- One row per entry of `dimensionnement`: the server or a store, by its node. Empty when the entry does not say.
+-- backup_seconds and failover_seconds: the backup interval and the failover time (bascule_en) in seconds,
+-- empty when not written or not a duration the script reads.
 CREATE TABLE infra_sizing(node TEXT, instances TEXT, scaling TEXT, zones TEXT, behind TEXT, primaries TEXT,
-  replicas TEXT, failover TEXT, backup_frequency TEXT, backup_retention TEXT, reason TEXT, path TEXT);
+  replicas TEXT, failover TEXT, failover_time TEXT, backup_frequency TEXT, backup_retention TEXT, reason TEXT, path TEXT,
+  backup_seconds REAL, failover_seconds REAL);
+-- The measure and number an NFR starts with (rpo ≤ 15 min); seconds for an RPO or an RTO the script can read.
+CREATE TABLE nfr_measures(nfr TEXT, measure TEXT, op TEXT, value TEXT, seconds REAL, path TEXT, line INT);
 CREATE TABLE infra_resources(id TEXT, type TEXT, name TEXT, ordering TEXT, order_key TEXT, delivery TEXT,
   retries TEXT, dead_letter TEXT, instances TEXT, scaling TEXT, reason TEXT, path TEXT);
 CREATE TABLE component_columns(component TEXT, column_ref TEXT, mode TEXT);
@@ -801,7 +836,8 @@ class Builder:
                           else (backup, None))
             self.row("infra_sizing", node, text(e.get("instances")), text(e.get("mise_a_l_echelle")),
                      text(e.get("zones")), text(e.get("derriere")), text(e.get("primaires")), text(e.get("replicas")),
-                     text(e.get("bascule")), text(freq), text(keep), text(e.get("raison")), path)
+                     text(e.get("bascule")), text(e.get("bascule_en")), text(freq), text(keep), text(e.get("raison")), path,
+                     duration_seconds(text(freq)), duration_seconds(text(e.get("bascule_en"))))
             self.row("refs", s, node, "sizing_node", node, path)
             self.ref(s, node, "sizing_cites", cites(e.get("raison")), path)
             self.ref(s, node, "sizing_behind", e.get("derriere"), path)
@@ -895,6 +931,11 @@ class Builder:
             self.spec_ids.add(id_number(sid))
             wording = m.group(3).strip(NAME_TRIM + "|`") or None
             self.define(CANONICAL, sid, SPEC_KINDS[m.group(2)], path, wording, {"texte": wording}, n)
+            measured = nfr_measure(wording) if m.group(2) == "NFR" else None
+            if measured:
+                measure, op, value = measured
+                secs = duration_seconds(value) if measure in ("rpo", "rto") else None
+                self.row("nfr_measures", sid, measure, op, value, secs, path, n)
         close()
         if found:
             self.row("sources", path, "markdown", "specs", CANONICAL, None)
@@ -1149,6 +1190,8 @@ def prepare(con):
     con.create_collation("idnum", lambda a, b: (id_key(a) > id_key(b)) - (id_key(a) < id_key(b)))
     # idnum(id) is the ID as a number, as defs.number holds it: idnum('D-001') = 'D-1'.
     con.create_function("idnum", 1, lambda s: id_number(s) if s else None, deterministic=True)
+    # names_rpo_rto(text) is 1 when the text names the RPO or the RTO as a word (not "purpose").
+    con.create_function("names_rpo_rto", 1, lambda s: int(bool(MENTIONS_RPO_RTO_RE.search(s or ""))), deterministic=True)
     # The fingerprint of the docs as they are now; open_db knows it, a bare connection does not.
     con.create_function("docs_fingerprint", 0, lambda: None)
     return con

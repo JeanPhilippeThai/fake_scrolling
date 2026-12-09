@@ -1,6 +1,6 @@
 # Verification
 
-Part of [the method](../method.md). Snapshot of the "Verification" tab of the Claude Doc ["Building apps with Claude: the method"](https://claude.ai/artifact/CNNN4eUxaLSfQh2ohtNAP4), revision 42, taken on 2026-12-09.
+Part of [the method](../method.md). Snapshot of the "Verification" tab of the Claude Doc ["Building apps with Claude: the method"](https://claude.ai/artifact/CNNN4eUxaLSfQh2ohtNAP4), revision 43, taken on 2026-12-09.
 
 How Claude checks its own work before anything reaches users. TLA+ models check the design (step 6), runtime proofs check the running app (step 10), and a set of automated checks guards the code in CI. What happens once code reaches users is in [Release and watch](release.md). Read this part when writing a state model or a feature's proof blocks, and before shipping a feature.
 
@@ -156,6 +156,8 @@ Each of these is set up once, mostly in steps 8 and 9, then runs on its own.
 | Load and soak tests | The server failing at peak, or degrading over hours (leaks, growing queues) | The server, at the peak load the NFRs give and at the sizes the infrastructure file gives; soak tests also for the desktop app | Before each server release, against staging |
 | Restore and failover drills | A backup that cannot be restored, or a failover slower than the RTO, found on the day it is needed | Every store and every failover in `docs/system-design/infrastructure.yaml`: a backup restored into staging, a primary stopped; each drill timed against the RPO and the RTO | Before the first release, then on a schedule |
 | Token lint | A colour, font or size typed in a feature instead of taken from the design system | `ui/features/`: features use the primitives of `ui/primitives/` and their tokens | On each pull request |
+| Infra lint | A size typed in the infrastructure as code instead of read from the infrastructure file, so that the two drift apart | `infra/`: every instance count, replica count, zone count, retry count and backup interval is read from `docs/system-design/infrastructure.yaml` | On each pull request |
+| Infrastructure drift | The real infrastructure changed by hand, so that it no longer matches `infra/` | Staging, then production: the infrastructure tool's plan (terraform plan or its equivalent) must show no change | On each pull request, and daily |
 | Threat model | Attacks the design invites: who can do what, what leaks if one part is compromised | The whole app, written in step 8 from the data-flow graph (every flow marked sensitive is examined) and the entities (who owns each record, who else may read or change it), and updated with every design change | Its findings become security requirements (`NFR-X`) and auditing needs; each owner it names becomes a rule (BR) with its ownership test |
 | Penetration tests | What the threat model and the attacker agent missed | Server and apps | Before the first public release, then on a schedule |
 | One-way gate | A one-way door gone through without your decision: a destructive migration, an API contract changed or removed ("One-way doors" in [Build](build.md#one-way-doors)) | The database migrations and the API contracts in shared/, plus each kind of door added since | On each pull request; it fails unless the pull request cites an existing decision on a line "One-way door: D-NN" |

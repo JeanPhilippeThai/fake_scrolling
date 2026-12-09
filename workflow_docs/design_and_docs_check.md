@@ -1,6 +1,6 @@
 # Building apps with Claude: top to bottom check instruction
 
-Snapshot of the Claude Doc ["Building apps with Claude: top to bottom check instruction"](https://claude.ai/artifact/EstadEuPyWMhdta7gNjwiG), taken on 2026-12-09 (revision 68).
+Snapshot of the Claude Doc ["Building apps with Claude: top to bottom check instruction"](https://claude.ai/artifact/EstadEuPyWMhdta7gNjwiG), taken on 2026-12-09 (revision 70).
 For now the Claude Doc is the source of truth of this check and this file is a copy of it. An app's design is different: its source of truth is the app repo's `claude_design/`, not claude.ai.
 
 These are instructions for an agent. They tell it how to check, layer by layer from the screens of the repo's design down to the feature specs, that every document and every piece of data in a project built with the method is complete, consistent and traceable. It runs in two passes: top to bottom proves that everything in the design made it into the documents, and bottom to top proves that everything in the documents comes from the design or from a decision. Together they make the documents match the design exactly. The check stops before the code: a separate agent checks that the code matches these documents.
@@ -177,8 +177,9 @@ Only when the app has more than one version (web and mobile, desktop and mobile,
 | L7-02 | App-wide NFRs are in the cross-cutting page with `NFR-X` IDs; feature-level ones exist only where they are specific | Query, then read | Minor |
 | L7-03 | An app-wide NFR requires an accessible name on every interactive element, on every platform | Read | Major |
 | L7-04 | Every NFR that differs by platform (start time, offline behavior) names its platform | Read | Minor |
-| L7-05 | The cross-cutting page states, each as an `NFR-X` with a number: the peak load (users at once, requests per second), the data volume and its growth, the availability, the RPO (how much data may be lost), the RTO (how long the app may be down), and where the data may be stored | Read | Major |
+| L7-05 | The cross-cutting page states, each as an `NFR-X` with a number: the peak load (users at once, requests per second), the data volume and its growth, the availability, the RPO (how much data may be lost), the RTO (how long the app may be down), and where the data may be stored; each starts its line with its measure and number, which the database reads: rpo ≤ 15 min, rto ≤ 1 h, charge ≥ 200 req/s, volume = 50 Go, disponibilite ≥ 99,9 %, residence = UE | Read | Major |
 | L7-06 | An app-wide NFR sets the minimum contrast of text on its background and, on touch platforms, the minimum size of a touch target | Read | Minor |
+| L7-07 | Every requirement of L7-05 starts with a measure the database knows and a number it can read (rpo ≤ 15 min, a duration for the RPO and the RTO); once the infrastructure exists, an app-wide RPO and an app-wide RTO exist | Query | Major |
 
 ### L8 · Data model (prompt 11)
 
@@ -232,13 +233,14 @@ How the app holds its load and survives a failure: the regions, the size of the 
 | --- | --- | --- | --- |
 | INF-01 | The server and every store of the data-flow file have a sizing entry, and every entry's node exists and is the server or a store | Query | Major |
 | INF-02 | Every sizing entry and every resource (`IR-NN`) cites in `raison` the NFR or the decision its numbers come from, and each one exists | Query | Major |
-| INF-03 | Every store states its primary, its replicas, its failover and its backups (frequency, retention); the backup interval meets the RPO and the failover meets the RTO | Query, then read | Blocking |
+| INF-03 | Every store states its primary, its replicas, its failover with the time it takes (bascule_en) and its backups (frequency, retention) | Query | Blocking |
 | INF-04 | Every queue states its order, its delivery guarantee, its retries and where a message goes after the last retry, and a worker pool reads it, except a queue that only holds the messages another queue gave up on; every worker pool reads a queue; every load balancer stands in front of a node | Query | Major |
 | INF-05 | Every background flow (`FL`) that a data flow cites goes through a queue, or a decision says why it does not | Query, then read | Major |
 | INF-06 | A queue that may deliver a message twice names, for each flow it carries, the rule or the decision that makes handling it twice harmless, or an open question asks for one | Read | Major |
 | INF-07 | Every data flow read from a replica (`lecture_replica`) can show data a few seconds old: none reads what the same action just wrote, and none feeds a move of an `SM-E-xx` | Read | Major |
 | INF-08 | The regions, the hosting provider, the queue technology and each store's primary set-up (one primary or several) are decisions (`D`) with their reason | Read | Major |
 | INF-09 | Data carried by a flow marked `sensible: true` is stored and backed up only in the regions the data-residency NFR allows | Read | Blocking |
+| INF-10 | Every store's backup interval is at most the RPO, and its failover time (bascule_en) at most the RTO: every app-wide RPO and RTO, and those its sizing entry cites; a duration the database cannot read is a finding | Query | Blocking |
 
 ### L11 · Feature specs (step 10)
 
