@@ -9,9 +9,9 @@ The docs are the source of truth. The database is an index built from them, so t
 
 Script: `python3 .claude/skills/registry-db/registry_db.py <command>`, run from anywhere in the app repo. It needs PyYAML (`pip install pyyaml` if the import fails).
 
-It reads `docs/` and `claude_docs/`: every `*.yaml` file, the ```` ```yaml ```` blocks of every `*.md` file, the flows (`FL`) written as Markdown headings, the rules, criteria and requirements (`BR`, `AC`, `NFR`) of the feature specs and the cross-cutting page with their proof blocks, the rules the TLA+ models check, the backlog's tasks (`T`), the questions (`Q`) and workarounds (`W`), the threat model's findings, and every ID cited in prose. An archived per-platform registry ("archive" in its file name or title) is loaded in its own scope, next to the `canonical` one. [reference.md](reference.md) says exactly how each doc is read: read it when a row looks wrong, or before querying `mentions`, `aliases` or a flow.
+It reads `docs/` and `claude_docs/`: every `*.yaml` file, the ```` ```yaml ```` blocks of every `*.md` file, the flows (`FL`) written as Markdown headings, the rules, criteria and requirements (`BR`, `AC`, `NFR`) of the feature specs and the cross-cutting page with their proof blocks, the rules the TLA+ models check, the backlog's tasks (`T`), the questions (`Q`) and workarounds (`W`), the threat model's findings, the design system's tokens (`TK`) and primitives (`UI`), the infrastructure's sizing entries and resources (`IR`), and every ID cited in prose. An archived per-platform registry ("archive" in its file name or title) is loaded in its own scope, next to the `canonical` one. [reference.md](reference.md) says exactly how each doc is read: read it when a row looks wrong, or before querying `mentions`, `aliases` or a flow.
 
-It also reads `src/` (another folder with `--code`), for its names only, never for what the code does: the feature folders, routes, test identifiers, contract files, job folders, test names and boundary tests that carry an ID land in the `code` table, which the CODE checks read.
+It also reads `src/` (another folder with `--code`), for its names only, never for what the code does: the feature folders, primitive folders, routes, test identifiers, contract files, job folders, test names and boundary tests that carry an ID land in the `code` table, which the CODE checks read. With them, the names of `infra/`, the infrastructure as code at the repo's root.
 
 It lives in `.registry/registry.db`, outside git: the folder ignores itself. Each repo builds its own from its own docs.
 
@@ -41,9 +41,9 @@ Start with `schema` before writing a query. An ID is a number: `D-01` and `D-001
 
 ## The checks
 
-`checks.sql` holds one query per check of `workflow_docs/design_and_docs_check.md` that a query can answer, under that check's ID, then the checks of the code against the docs, under `CODE-01` to `CODE-10`. Each block's header gives its title, its How column (`Query`, or `Query, then read`) and its severity.
+`checks.sql` holds one query per check of `workflow_docs/design_and_docs_check.md` that a query can answer, under that check's ID, then the checks of the code against the docs, under `CODE-01` to `CODE-12`. Each block's header gives its title, its How column (`Query`, or `Query, then read`) and its severity.
 
-- The CODE checks compare the code with the docs: a route for each page of a built feature, a test identifier for each of its components, a test for each of its rules, a boundary test for each of its contract files. They are "not reached" until `src/` exists, and `test-code-conformity` reads their rows.
+- The CODE checks compare the code with the docs: a route for each page of a built feature, a test identifier for each of its components, a test for each of its rules, a boundary test for each of its contract files, a folder for each primitive and a file of `infra/` for each resource. They are "not reached" until `src/` exists, and `test-code-conformity` reads their rows.
 - A `Query` row is a finding.
 - A `Query, then read` row is a lead to read before it becomes a finding or not.
 - "not reached" means the docs do not hold that layer yet.

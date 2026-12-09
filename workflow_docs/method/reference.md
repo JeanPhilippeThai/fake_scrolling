@@ -1,6 +1,6 @@
 # Reference
 
-Part of [the method](../method.md). Snapshot of the "Reference" tab of the Claude Doc ["Building apps with Claude: the method"](https://claude.ai/artifact/CNNN4eUxaLSfQh2ohtNAP4), revision 35, taken on 2026-12-09.
+Part of [the method](../method.md). Snapshot of the "Reference" tab of the Claude Doc ["Building apps with Claude: the method"](https://claude.ai/artifact/CNNN4eUxaLSfQh2ohtNAP4), revision 39, taken on 2026-12-09.
 
 Where each fact lives, how it is named, and how any line of code traces back to it. Every other part relies on these rules: read this one once, then come back to look things up.
 
@@ -20,6 +20,8 @@ Each kind of fact has one home. Any other place that mentions it links there ins
 | Tables and collections, their columns and types, and whether each store is SQL or NoSQL | The data model | `docs/system-design/data-model.yaml` |
 | Which data moves between which nodes: user types, apps, server, stores, third parties | The data-flow file; the graph is drawn from it | `docs/system-design/data-flows.yaml` |
 | What each page holds: its components, the data each reads and writes, the flows that carry it, and the conditions to appear or be enabled | The page contract, one file per page | `docs/pages/P-D04.yaml` |
+| The tokens (colours, type, spacing) and the primitives the screens are drawn with, and their values per platform | The design system | `docs/design-system.yaml` |
+| Regions, the size of the server and of each store, replicas, failover, backups, load balancers, queues and workers | The infrastructure file | `docs/system-design/infrastructure.yaml` |
 | Which code may import which | The import rules | the lint config |
 | What to build and its progress | The backlog, `Status` column | `docs/backlog.md` |
 | Open questions about one feature | That feature's `questions_ouvertes` | `docs/registry.yaml` |
@@ -40,7 +42,7 @@ When the registry is not kept in the repo, it lives in a Claude Doc, never in a 
 2. Registry: pages, features, entities
 3. Feature specs
 4. Product brief
-5. System design
+5. System design, design system and infrastructure
 6. The repo's design
 
 The loser is fixed in the same pull request. A real conflict that needs a choice is put to you; your answer goes into the registry as a decision (`D`).
@@ -66,6 +68,9 @@ Every item someone may need to point at gets a short, stable ID. An ID is never 
 | Node: a user type, an app, the server, a store or a third party | `N-NN` | `N-05` | Data-flow file |
 | Data flow between two nodes | `DF-NN` | `DF-07` | Data-flow file |
 | Component on a page | `C-<page>-<n>` | `C-D04-03` | Page contract |
+| Token of the design system | `TK-NN` | `TK-04` "couleur-primaire" | Design system |
+| Primitive of the design system | `UI-NN` | `UI-03` "Button" | Design system |
+| Infrastructure resource: a load balancer, a queue, a worker pool, a cache | `IR-NN` | `IR-02` | Infrastructure file |
 | Business rule | `BR-<feature>-<n>` | `BR-012-3` | Feature spec |
 | Acceptance criterion | `AC-<feature>-<n>`, `AC-X-<n>` for app-wide | `AC-012-1`, `AC-X-2` | Feature spec, or the cross-cutting page |
 | Non-functional requirement | `NFR-<feature>-<n>`, `NFR-X-<n>` for app-wide | `NFR-012-1`, `NFR-X-3` | Feature spec, or the cross-cutting page |
@@ -100,6 +105,7 @@ Where the IDs go:
 - **Registry:** pages and features list each other, features list their entities, and entities list the features that use them. Features also list the roles that may use them. Prompt 3 checks these links both ways.
 - **Data model and data flows:** each table names the entity it stores and the node it lives on; each data flow names the entities it carries and the features that trigger it.
 - **Page contract:** each component names its feature, the columns (`TB`) it reads and writes, the flows (`DF`) that carry them, and the roles, states and flags it depends on. Prompt 14, and the CI check, verify every one of those links.
+- **Design system and infrastructure:** each primitive lists the tokens it uses, and each component of a page contract names its primitive. Each sizing entry of the infrastructure names its node, each resource the nodes, flows (`FL`) and resources it serves, and both cite the NFRs and decisions their numbers come from.
 - **Backlog row:** the task ID, its feature, plus the rules, criteria and decisions it serves (a `Serves` column).
 - **Model rule:** a rule checked in a TLA+ model is named after its business rule, e.g. `BR_007_2` for `BR-007-2`.
 - **Test name:** the criterion, rule or requirement (NFR) it checks, and a benchmark or a load scenario is named the same way, e.g. `it("BR-012-3: refuses an expired coupon")`; a boundary test is named after its data flow, e.g. `it("DF-07: refuses a malformed request")`.
@@ -108,6 +114,8 @@ Where the IDs go:
 - **Component:** each component of a page contract carries its ID as its test identifier, in its feature's UI folder, e.g. `data-testid="C-D04-03"`.
 - **API contract:** each data flow between an app and the server has the schema of what it carries, and the type derived from it, in a file named after it, e.g. `src/shared/api/DF-07-coupon-request.ts`.
 - **Job:** each background flow is one folder named after it, e.g. `src/server/jobs/FL-09-expire-coupons/`, or under `src/platform/` when it runs on the device.
+- **Primitive:** each primitive of the design system is one folder named after it, e.g. `src/ui/primitives/UI-03-button/`.
+- **Infrastructure as code:** each resource is one file or folder of `infra/` named after it, e.g. `infra/IR-02-jobs-queue.tf`.
 - **Code:** no comment, and an ID only in a name: a folder, a file, a route, a test identifier, a test, an event or a flag. The folder names carry the feature (`src/ui/features/F-012-apply-coupon/`, `src/server/features/F-012-apply-coupon/`), the test name and the commit title carry the rest, and the registry carries the why.
 - **Commit and pull request title:** the task ID and the main references, e.g. `T-041: apply a coupon (D-07, BR-012-3)`.
 - **Production:** the flag, events, traces and crash reports carry the feature ID, so a problem seen by users leads back to `F-012` and its rules.
@@ -125,16 +133,18 @@ Every ID above is a primary key and every link is a foreign key. From step 3, as
 | `docs/system-design/data-model.yaml` | Tables (`TB`) and their columns, each linked to its entity and its store |
 | `docs/system-design/data-flows.yaml` | Nodes (`N`) and flows (`DF`), each flow linked to its entities, features and background flows |
 | `docs/pages/*.yaml` | Components (`C`) and what they read, write, travel through and depend on (roles, states, flags, columns) |
+| `docs/design-system.yaml` | Tokens (`TK`) and primitives (`UI`), each primitive linked to its tokens |
+| `docs/system-design/infrastructure.yaml` | Sizing entries, each linked to its node, and resources (`IR`), each linked to the nodes, flows and resources it serves; both linked to the NFRs and decisions they cite |
 | `docs/features/*.md` | Rules (`BR`), criteria (`AC`) and requirements (`NFR`), read from the IDs that start their lines, with their proof blocks |
 | `docs/system-design/*.tla` | State models (`SM`) and the rules they check (`BR_007_2`) |
 | `docs/backlog.md`, `docs/questions.md`, `docs/workarounds.md` | Tasks (`T`) with their `Serves` column, questions (`Q`), workarounds (`W`) |
-| The code | Feature folders, route names, test identifiers, contract files, job folders and test names, scanned for the IDs they carry (proof screenshots and event names are not scanned yet); the code itself is not stored |
+| The code | Feature folders, primitive folders, route names, test identifiers, contract files, job folders, test names and the files of infra/, scanned for the IDs they carry (proof screenshots and event names are not scanned yet); the code itself is not stored |
 
 Rules:
 
 - Generated, never edited: a change made in the database is lost at the next build. Change the file instead.
 - Rebuilt whenever a doc changes: before every query, locally, and in CI on every push. A file that does not parse, or an ID that breaks its format, fails the build.
-- It lives in `.registry/registry.db`, outside git: each app repo builds its own from its own docs. The script is the shared skill `registry-db`, copied into every app with the method at `.claude/skills/registry-db/` and never edited there. It reads the YAML in `docs/` and in the Claude Docs as imported to `claude_docs/`, and its `checks.sql` holds one query per check of the design and docs check, under that check's ID, then the checks of the code against the docs, CODE-01 to CODE-10, which the shared skill test-code-conformity reports.
+- It lives in `.registry/registry.db`, outside git: each app repo builds its own from its own docs. The script is the shared skill `registry-db`, copied into every app with the method at `.claude/skills/registry-db/` and never edited there. It reads the YAML in `docs/` and in the Claude Docs as imported to `claude_docs/`, and its `checks.sql` holds one query per check of the design and docs check, under that check's ID, then the checks of the code against the docs, CODE-01 to CODE-12, which the shared skill test-code-conformity reports.
 - It holds IDs, links and file paths. The prose (reasons, rule wording), the TLA+ models and the code stay in their files.
 - Claude queries the database to find what is linked to what, then reads the files for what they say.
 - Every link also lands in one view, `links(source, target)`: a change to `source` can affect `target`. Impact is a walk through that view.
@@ -153,6 +163,7 @@ Each check is a query that must return no rows. Foreign keys catch the simplest 
 | A component visible to a role that has no access to its feature | Prompt 14 |
 | A condition on a state, flag or column that does not exist | Prompt 14 |
 | A MANQUANT left in a page contract | Prompt 14 |
+| A component with no primitive, or a primitive the design system lacks | Prompt 14 |
 | Two components with the same accessible name on one page | Prompt 14 |
 | A rule (`BR`) with no test; a visible criterion (`AC`) with no proof block | Traceability |
 | A test, task or feature folder that cites no rule or no registry feature | Traceability |

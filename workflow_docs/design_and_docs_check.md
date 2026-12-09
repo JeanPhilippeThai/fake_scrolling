@@ -1,6 +1,6 @@
 # Building apps with Claude: top to bottom check instruction
 
-Snapshot of the Claude Doc ["Building apps with Claude: top to bottom check instruction"](https://claude.ai/artifact/EstadEuPyWMhdta7gNjwiG), taken on 2026-12-09 (revision 61).
+Snapshot of the Claude Doc ["Building apps with Claude: top to bottom check instruction"](https://claude.ai/artifact/EstadEuPyWMhdta7gNjwiG), taken on 2026-12-09 (revision 68).
 For now the Claude Doc is the source of truth of this check and this file is a copy of it. An app's design is different: its source of truth is the app repo's `claude_design/`, not claude.ai.
 
 These are instructions for an agent. They tell it how to check, layer by layer from the screens of the repo's design down to the feature specs, that every document and every piece of data in a project built with the method is complete, consistent and traceable. It runs in two passes: top to bottom proves that everything in the design made it into the documents, and bottom to top proves that everything in the documents comes from the design or from a decision. Together they make the documents match the design exactly. The check stops before the code: a separate agent checks that the code matches these documents.
@@ -13,9 +13,11 @@ Read the method doc first, "Building apps with Claude: the method" ([method.md](
 | --- | --- |
 | The design's screens, one design per platform | `claude_design/` in the repo, its source of truth; never the canvases on claude.ai |
 | Raw extractions (prompt 1), one per platform | Kept with the registry's history |
+| Design system: tokens and primitives (prompt 15), one for every platform | `docs/design-system.yaml` |
 | Registry: roles, pages, features, variants, entities, decisions. One per platform first (those the app targets among web, desktop and mobile), then the canonical registry that prompt 10 merges from them; the per-platform ones are archived beside it | `docs/registry.yaml` |
 | Flows, state models and TLA+ models, threat model | `docs/system-design/` |
 | Data model and data flows | `docs/system-design/data-model.yaml`, `data-flows.yaml` |
+| Infrastructure: regions, sizing of the server and the stores, load balancers, queues and workers (prompt 16) | `docs/system-design/infrastructure.yaml` |
 | App-wide rules and NFRs | `docs/cross-cutting.md` |
 | Page contracts | `docs/pages/*.yaml` |
 | Feature specs | `docs/features/*.md` |
@@ -46,15 +48,16 @@ Read the method doc first, "Building apps with Claude: the method" ([method.md](
 ```mermaid
 flowchart TB
   L0["L0 Method and inputs"] --> L1D["L1 Design: desktop"] & L1M["L1 Design: mobile"]
-  L1D --> L2D["L2 Raw extraction: desktop"] --> L3D["L3 Registry: desktop"]
-  L1M --> L2M["L2 Raw extraction: mobile"] --> L3M["L3 Registry: mobile"]
+  L1D & L1M --> DS["DS Design system: every platform"]
+  DS --> L2D["L2 Raw extraction: desktop"] --> L3D["L3 Registry: desktop"]
+  DS --> L2M["L2 Raw extraction: mobile"] --> L3M["L3 Registry: mobile"]
   L3D & L3M --> L4["L4 Canonical registry (prompt 10)"]
   L4 --> L5["L5 Flows"] --> L6["L6 Entity states and TLA+"] --> L7["L7 NFRs"]
   L7 --> L8["L8 Data model"] --> L9["L9 Data flows and threat model"] --> L10["L10 Page contracts"]
-  L10 --> L11["L11 Feature specs"] --> L12["L12 Planning and agent documents"]
+  L10 --> INF["INF Infrastructure"] --> L11["L11 Feature specs"] --> L12["L12 Planning and agent documents"]
 ```
 
-Each layer is built from the one above it, so it is checked after it. Until the merge there is one column per app version (desktop and mobile here; web and mobile, or more, work the same way); from L4 on there is one canonical chain. After L12, the bottom-up pass walks back up from B12 to B1, then the cross-layer checks run over every layer.
+Each layer is built from the one above it, so it is checked after it. Until the merge there is one column per app version (desktop and mobile here; web and mobile, or more, work the same way); from L4 on there is one canonical chain. After L12, the bottom-up pass walks back up from B12 to B1, then the cross-layer checks run over every layer. Two layers carry letters instead of numbers, so that no check ID moves: DS, the design system, is named from every platform's design at once and checked right after L1; INF, the infrastructure, is built from the flows, the NFRs, the data model and the data flows, and checked right after L10. On the way up, BINF comes right after B11, and BDS right after B2.
 
 ## Checks per layer
 
@@ -78,6 +81,19 @@ Run the layers in this order. Each check has an ID; cite it in every finding. In
 | L1-02 | Every screen shows its empty, loading and error states, or a decision says it has none | Read | Major |
 | L1-03 | The design checked is the repo's `claude_design/`, never the canvases on claude.ai: claude.ai only drafts the next version (the method's design cycle). A screen or a copy seen only on claude.ai is not in the design until it is imported and promoted | Read | Major |
 | L1-04 | No feature is marked `design_a_mettre_a_jour: true`. A flagged feature is redrawn in the repo's `claude_design/` (step 4 of the design cycle), then prompt 9 clears the flag; a feature whose design already matches only has its flag cleared | Query, then read | Major |
+
+### DS · Design system (prompt 15)
+
+One design system for every platform, named from all the platform designs at once. A token or a primitive that differs by platform gives each platform's value. Until `docs/design-system.yaml` exists, these checks are "not reached".
+
+| ID | Check | How | If it fails |
+| --- | --- | --- | --- |
+| DS-01 | Every token has an ID (`TK-NN`), a code name, a type and a value; every primitive has an ID (`UI-NN`), a name, its states and the tokens it uses, and every token it cites exists | Query | Major |
+| DS-02 | Every colour, font, size, spacing, radius and shadow seen on a screen of the design is the value of a token, on every platform; a value that is no token is a design drift | Read | Major |
+| DS-03 | Spacing and type sizes each follow one scale; a value off the scale is explained by a decision | Read | Minor |
+| DS-04 | Every text and background pair a primitive uses meets the app-wide contrast requirement, and every interactive primitive meets the minimum touch target on touch platforms (L7-06); "not reached" until those NFRs exist | Read | Major |
+| DS-05 | Every primitive lists its states (focus, disabled, loading, error) and its platforms, and each state is drawn in the design | Query, then read | Minor |
+| DS-06 | Every element drawn on a screen is built from a primitive: an element with no primitive behind it is a missing primitive or a design drift | Read | Major |
 
 ### L2 · Raw extraction (prompt 1)
 
@@ -161,6 +177,8 @@ Only when the app has more than one version (web and mobile, desktop and mobile,
 | L7-02 | App-wide NFRs are in the cross-cutting page with `NFR-X` IDs; feature-level ones exist only where they are specific | Query, then read | Minor |
 | L7-03 | An app-wide NFR requires an accessible name on every interactive element, on every platform | Read | Major |
 | L7-04 | Every NFR that differs by platform (start time, offline behavior) names its platform | Read | Minor |
+| L7-05 | The cross-cutting page states, each as an `NFR-X` with a number: the peak load (users at once, requests per second), the data volume and its growth, the availability, the RPO (how much data may be lost), the RTO (how long the app may be down), and where the data may be stored | Read | Major |
+| L7-06 | An app-wide NFR sets the minimum contrast of text on its background and, on touch platforms, the minimum size of a touch target | Read | Minor |
 
 ### L8 · Data model (prompt 11)
 
@@ -204,6 +222,23 @@ Only when the app has more than one version (web and mobile, desktop and mobile,
 | L10-10 | Accessible names are unique on each page and match the labels in the design | Query, then read | Major |
 | L10-11 | Every component's states match the states drawn in the design (L1-02) | Read | Minor |
 | L10-12 | No MANQUANT is left | Query | Blocking |
+| L10-13 | Every component names the primitive that draws it (`primitive: UI-xx`), which exists in the design system and is on the platform of the component's page; "not reached" until the design system exists | Query | Major |
+
+### INF · Infrastructure (prompt 16)
+
+How the app holds its load and survives a failure: the regions, the size of the server and of each store, the load balancers, the queues and the workers. Every number comes from an NFR of L7 or from a decision. The choices that are hard to undo are made here, in step 8; the numbers are tuned before the first release (step 11). Until `docs/system-design/infrastructure.yaml` exists, these checks are "not reached".
+
+| ID | Check | How | If it fails |
+| --- | --- | --- | --- |
+| INF-01 | The server and every store of the data-flow file have a sizing entry, and every entry's node exists and is the server or a store | Query | Major |
+| INF-02 | Every sizing entry and every resource (`IR-NN`) cites in `raison` the NFR or the decision its numbers come from, and each one exists | Query | Major |
+| INF-03 | Every store states its primary, its replicas, its failover and its backups (frequency, retention); the backup interval meets the RPO and the failover meets the RTO | Query, then read | Blocking |
+| INF-04 | Every queue states its order, its delivery guarantee, its retries and where a message goes after the last retry, and a worker pool reads it, except a queue that only holds the messages another queue gave up on; every worker pool reads a queue; every load balancer stands in front of a node | Query | Major |
+| INF-05 | Every background flow (`FL`) that a data flow cites goes through a queue, or a decision says why it does not | Query, then read | Major |
+| INF-06 | A queue that may deliver a message twice names, for each flow it carries, the rule or the decision that makes handling it twice harmless, or an open question asks for one | Read | Major |
+| INF-07 | Every data flow read from a replica (`lecture_replica`) can show data a few seconds old: none reads what the same action just wrote, and none feeds a move of an `SM-E-xx` | Read | Major |
+| INF-08 | The regions, the hosting provider, the queue technology and each store's primary set-up (one primary or several) are decisions (`D`) with their reason | Read | Major |
+| INF-09 | Data carried by a flow marked `sensible: true` is stored and backed up only in the regions the data-residency NFR allows | Read | Blocking |
 
 ### L11 · Feature specs (step 10)
 
@@ -272,6 +307,13 @@ WHERE x.kind = 'component'
 | B11-02 | Every criterion (`AC`) comes from the feature's description, one of its components, a flow step or a decision | Read | Major |
 | B11-03 | Every behavior a spec describes (a message, a limit, an extra state, a confirmation step) is shown in the design or settled by a decision | Read | Major |
 | B11-04 | Every event has a reason: a criterion, a monitoring need or an A/B test decision | Read | Minor |
+
+### BINF · Infrastructure
+
+| ID | Check | How | If it fails |
+| --- | --- | --- | --- |
+| BINF-01 | Every resource (`IR`) serves a node of the data-flow file, a background flow (`FL`) or another resource | Query | Major |
+| BINF-02 | Every region, replica and worker pool is needed by an NFR (load, availability, RPO, RTO, data residency) or a decision; none is there "just in case" | Read | Minor |
 
 ### B10 · Page contracts
 
@@ -346,6 +388,14 @@ Only when the app has more than one version.
 | --- | --- | --- | --- |
 | B2-01 | Every extracted element is on its screen in the design; anything deduced rather than seen is marked "à confirmer" | Read | Major |
 
+### BDS · Design system
+
+| ID | Check | How | If it fails |
+| --- | --- | --- | --- |
+| BDS-01 | Every token is used by a primitive, or its `raison` says what uses it | Query | Minor |
+| BDS-02 | Every primitive is used by a component of a page contract; "not reached" until the contracts exist | Query | Minor |
+| BDS-03 | Every token and every primitive is seen in the design or comes from a decision | Read | Major |
+
 ### B1 · Design
 
 The design is the top: only the product brief and decisions sit above it.
@@ -376,6 +426,7 @@ Layer checks look at one document at a time. These follow a chain from end to en
 | T-02 | From a feature to its proof | Feature → its rules and criteria → proof blocks → accessible names in the page contracts → labels in the design, on each platform the feature is on |
 | T-03 | From a role to what it sees | Role → features it may use → pages it may open → components it sees → flows leaving its actor node |
 | T-04 | From a decision to what it changed | Decision → every document it should have changed → that document reflects it |
+| T-05 | From a requirement to the infrastructure | Load, availability, RPO, RTO or data-residency NFR → the sizing entries and resources that cite it → numbers that meet it |
 
 ### Traces from the bottom up
 
@@ -384,6 +435,7 @@ Layer checks look at one document at a time. These follow a chain from end to en
 | U-01 | From a column to a screen | Column → component or background job that uses it → feature → page → design screen. A column that reaches no screen and no job is a finding |
 | U-02 | From a flow to a reason | Flow → the features or background flow that trigger it → the registry |
 | U-03 | From a state to its trigger | State in an `SM-E-xx` → the feature or job that moves into it → a component or a flow step that triggers it |
+| U-04 | From a primitive to a screen | Token → primitive that uses it → component that names the primitive → page → design screen. A token or a primitive that reaches no screen is a finding |
 
 Where a trace breaks, record the finding at the layer where the link is missing, with the trace ID.
 
@@ -423,7 +475,7 @@ Ready for the code check | Not ready: <n> blocking findings (#3, #7, …)
 ## Layers
 | Layer | Status | Blocking | Major | Minor |
 | L0 Method and inputs | passed / findings / not reached / not run | 0 | 0 | 0 |
-| … one row per layer, L0 to L12, then B12 to B1, then G, T and U |
+| … one row per layer in check order (L0, L1, DS, L2 to L10, INF, L11, L12), then B12 to B1 (BINF after B11, BDS after B2), then G, T and U |
 
 ## Findings
 | # | Check | Severity | Class | IDs | Evidence | Caused by | Proposed fix |
@@ -466,6 +518,8 @@ This check ends where the code starts. Another agent checks that the code matche
 | Every event named in a spec | Feature specs | Events with those names are sent |
 | One flag per feature that is not fully released | Backlog, Release step | Flags named after the feature exist |
 | The import rules | Code structure, the lint config | The lint rules enforce them |
+| A folder for every primitive of the design system, and no look written outside the design system | Design system | A folder named after each primitive exists under `src/ui/primitives/`, e.g. `UI-03-button/`, and the token lint finds no raw colour, font or size in `src/ui/features/` |
+| The infrastructure as code: every resource, and every sized node at the size the infrastructure file gives | Infrastructure | A file or folder named after each resource exists under `infra/`, e.g. `IR-02-jobs-queue.tf` |
 
 Leave out of this check, for the code checker:
 

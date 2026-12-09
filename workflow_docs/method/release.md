@@ -1,6 +1,6 @@
 # Release and watch
 
-Part of [the method](../method.md). Snapshot of the "Release" tab of the Claude Doc ["Building apps with Claude: the method"](https://claude.ai/artifact/CNNN4eUxaLSfQh2ohtNAP4), revision 6, taken on 2026-11-26.
+Part of [the method](../method.md). Snapshot of the "Release" tab of the Claude Doc ["Building apps with Claude: the method"](https://claude.ai/artifact/CNNN4eUxaLSfQh2ohtNAP4), revision 7, taken on 2026-12-09.
 
 Step 11: getting a merged feature to users, then learning from real use. Merging is not releasing. A feature is deployed with its flag off, released to a growing share of users while someone watches, and only then is it done. Read this part when preparing a release or investigating a problem in production. Checks that run before this point are in [Verification](verification.md).
 
@@ -37,7 +37,7 @@ Two things make release matter more for the installed apps (iOS, Android, deskto
 | Real user monitoring | Start time, screen load time, crashes and freezes on real devices |
 | Profiling | Where time and memory go under real load, on the server and in `.hot.ts` code |
 | A/B tests | Only when a decision (`D`) needs data; the decision records the result |
-| Chaos testing | Server: instances killed, a slow database, a network cut. App: offline and flaky network. Run on staging first |
+| Chaos testing | Server: instances killed, a slow database, a network cut, and each failover the infrastructure file promises, timed against its RTO. App: offline and flaky network. Run on staging first |
 | Auditing | Who did what, for the sensitive actions the threat model names |
 | On-call | Every alert reaches a person and links to the feature it concerns and what to check first |
 

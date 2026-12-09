@@ -5,7 +5,9 @@ The details behind [SKILL.md](SKILL.md). Read this when a row looks wrong, or be
 ## What it reads
 
 - `docs/` (the method's paths) and `claude_docs/` (the Claude Docs as imported): every `*.yaml` file, and the ```` ```yaml ```` blocks of every `*.md` file, joined in order, because an exported doc often splits one YAML over several blocks.
-- By its sections, each YAML is a registry (`roles`, `pages`, `features`, `entites`, `decisions`), a data model (`tables`), data flows (`noeuds`, `flux`) or a page contract (`page`, `composants`).
+- By its sections, each YAML is a registry (`roles`, `pages`, `features`, `entites`, `decisions`), a data model (`tables`), data flows (`noeuds`, `flux`), a page contract (`page`, `composants`), the design system (`tokens`, `primitives`) or the infrastructure (`regions`, `dimensionnement`, `ressources`).
+- The design system gives `tokens`, `primitives` and `primitive_platforms`, and links each primitive to its tokens (`primitive_token`). A component's `primitive` is in `components.primitive`, linked by `component_primitive`.
+- The infrastructure gives `infra_regions`, `infra_sizing` (one row per entry of `dimensionnement`, by its node, with `sauvegarde` split into frequency and retention) and `infra_resources`. A sizing entry has no ID of its own: its links start from its node, `sizing_cites` (the NFRs and decisions of its `raison`), `sizing_behind` (`derriere`, a load balancer) and `sizing_read_replica` (`lecture_replica`). A resource links to the NFRs and decisions of its `raison` (`resource_cites`), its `flows` (`resource_flow`), the queue it reads (`lit`, `resource_reads`), its dead-letter queue (`echecs`, `resource_dead_letter`), and any other node, flow or resource it names (`resource_serves`). A MANQUANT in the file lands in `missing`, like a page contract's.
 - A flow (`FL`, prompt 5) is prose, not YAML. In any `*.md` file, a heading that starts with a flow's ID defines it (`## FL-01 Connexion`, or `## Flow FL-01 : Connexion`), and the rest of the heading is its name. Its section runs to the next heading of the same or a higher level, subsections included. Every ID cited in the section links to the flow, one link name per kind: `flow_page`, `flow_feature` (variants included), `flow_entity`, `flow_role`, `flow_decision`, `flow_flow`, and `flow_cites` for any other kind. A heading inside a fenced block is not a heading.
 - A rule, a criterion or a requirement (`BR`, `AC`, `NFR`) is defined by the first line that starts with its ID, in a feature spec (any `*.md` file of a `features/` folder) or the cross-cutting page (`cross-cutting*.md`). The line may be a list item, a heading or a table row, and the rest of the line is its wording. A later line that starts with the same ID cites it.
 - Specs, more closely:
@@ -35,6 +37,8 @@ Names only, from `src/`, as the method's Reference part names them ("Where the I
 | `job_folder` | Each folder of `src/server/jobs/`, and each folder of `src/platform/` named `FL-09-…` | Its background flow, or empty for a folder of `src/server/jobs/` whose name carries none |
 | `test_name` | Each test title that starts with a `BR`, `AC` or `NFR` ID and a colon, in a `.test.` file | The rule, criterion or requirement. `feature` is the feature folder it sits in |
 | `boundary_test` | Each test title that starts with a `DF` ID and a colon, in a `.test.` file (`it("DF-07: refuses a malformed request")`) | Its data flow. `feature` is the feature folder it sits in |
+| `primitive_folder` | Each folder of `src/ui/primitives/` whose name starts with `UI-` (`UI-03-button/`); the navigation shell and the tokens file carry no ID | Its primitive, or empty when the name breaks the format |
+| `infra_file` | Each file or folder right under `infra/`, at the repo's root, whose name starts with `IR-` (`IR-02-jobs-queue.tf`); `main.tf` and the like carry no ID | Its resource, or empty when the name breaks the format. Read even when `--code` names another folder |
 
 - `written` is the name as the code writes it, and `line` its line, empty for the name of a file or folder.
 - A `.test.` or `.fixture.` file gives no route and no test identifier: a test that looks a component up by its ID does not make the component exist.
@@ -65,4 +69,10 @@ Names only, from `src/`, as the method's Reference part names them ("Where the I
 - B9-02: a file store (`modele: fichiers`) holds no table. A decision explains a third party by citing its node, or by naming it: the start of the node's name, before a colon or a parenthesis.
 - B4-02, like B4-01, accepts a platform a feature gained after the merge when a decision taken since (one with no alias) cites the feature.
 - L10-04 and L10-05 compare a feature's components across its platforms, through the platform of each component's page. A variant of the feature on either platform explains a difference.
+- The letter layers keep every numbered check ID in place: the checks run DS right after L1 and INF right after L10, and on the way up BINF right after B11 and BDS right after B2.
+- L10-12 reads the MANQUANT of the page contracts only; those of the infrastructure file are INF-02's.
+- INF-01: the data-flow file cannot tell the server from an app, both `infra`, so one `infra` node with a sizing entry counts as the server.
+- INF-04: a queue that only holds the messages another queue gave up on (another queue's `echecs`) needs no worker pool, order, retries or dead-letter queue of its own. INF-05 leaves out a background flow that a decision cites, to read that the decision says why no queue carries it.
+- BINF-01: a resource serves what it carries (`flows`), reads (`lit`) or names besides its `raison`, the node whose sizing entry puts it in front (`derriere`), and the queue whose failed messages it holds.
+- CODE-12 lists the primitives and resources not built yet, once a first primitive folder, or a first resource file, exists.
 - L10-09 and B10-03 list what a page needs to open (`entree`) when no flow cites the page. L10-09 is a lead, to read which page or flow provides it.
