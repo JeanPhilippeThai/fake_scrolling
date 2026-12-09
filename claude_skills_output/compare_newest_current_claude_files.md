@@ -1,18 +1,20 @@
 # Design and docs: newest vs current
 
-Compared on 2026-12-09. Prompt 8 on findings #69, #70 and #71: watching a story can now delete it and its notifications (F-036), the player rewatching their own story is written down (FL-22, D-284), and a blocked account's posts are left out of the post search (F-052, F-078, D-276).
+Compared on 2026-12-09. Prompt 5 on FL-24 « Publier un post »: the new flow is written, and six owner choices settle the open questions of the post creation (D-291 to D-296). Four features now wait for a redraw: the album list (F-045), the camera access refused state (F-046), and the greyed « Amis proches » line (F-050, F-072).
 
 ## Docs
 
-### Registre canonique – Fake scrolling (`registry.md`, rev 1010 -> 1015)
-- F-036 « Voir une story »: `entites` adds E-08 and `operations` adds « suppression »: when a story ends, its images, text, « vue par » and the notifications that lead to it are erased (#69).
-- E-08 « Notification »: `utilisee_par` adds F-036, the other side of the same link.
-- F-052 « Rechercher des posts »: the description ends « ; jamais ceux d'un compte bloqué (D-276) » (#71).
-- F-078 « Bloquer un compte »: the description adds « ses posts et ses stories n'apparaissent plus chez la personne (D-276) »; its open question on the post search is removed, D-276 answered it (#71).
+### Registre canonique – Fake scrolling (`registry.md`, rev 1015 -> 1025)
+- D-291: publishing never waits nor fails; the fade on P-13.c waits for the art, and when drawing fails there is no fade, the feed or P-10 draws it later. F-051 `etats_ui` says so.
+- D-292: « Amis proches » is greyed on P-26 while the close friends list is empty, and the audience goes back to « Amis » when the list is emptied on P-28. F-050 and F-072 get it in `etats_ui`, carry `design_a_mettre_a_jour: true`, and F-072's open question is closed.
+- D-293: the tag panel P-24 lists all the player's friends and only them; a tagged bot gets no notification and reacts like any other friend. F-048's description says so and its two open questions are closed.
+- D-294: a caption is 500 characters at most, input stops, no counter. F-047 `etats_ui` adds it; its open question is closed.
+- D-295: « Récents » opens the list of the phone's albums. F-045 gets a description and states, `design_a_mettre_a_jour: true`; its open question is closed.
+- D-296: the camera button opens the phone's own camera; refused access shows « Accès à l'appareil photo refusé » with a button to the phone's settings. F-046 adds that state, carries `design_a_mettre_a_jour: true`; its two open questions are closed.
 
-### Conception système – Fake scrolling (`conception-systeme.md`, rev 509 -> 513)
-- FL-22 « Fin d'une story »: D-284 joins the decision list; step 3 now writes « E-12 (revue par le joueur, à la fermeture de P-10, D-284 ; il ne compte pas dans « vue par », D-282) » instead of « — (D-282) » (#70, and #74's D-284 part); the prose says « F-051 lit et écrit, F-036 lit, écrit et supprime » (#69); « Manques du registre » adds that E-12 has no field yet for « revue par le joueur » (D-284), for step 6.
+### Conception système – Fake scrolling (`conception-systeme.md`, rev 513 -> 515)
+- New section FL-24 « Publier un post »: entries (the + button, « Ta story »), 12 steps from P-12 to P-03.d or P-08.b, 26 decision points, and 5 registry gaps (the draft lives in no entity, E-01's post count, E-03's publication moment, the three things to draw, the settled questions).
 
-## Unchanged
+## Not imported
 
-Design canvas « Fake scrolling — app » (every `project/` file has the same hash; only the claude.ai viewer runtime `dc-runtime.js` is newer); « Fake scrolling — inventaire des écrans » (rev 238).
+The design canvas was not imported this round: only the docs changed on claude.ai. « Fake scrolling — inventaire des écrans » is unchanged (rev 238).

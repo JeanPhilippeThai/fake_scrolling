@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 513, exported 2026-12-09 -->
+<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 515, exported 2026-12-09 -->
 # Conception système – Fake scrolling
 
 Nov 24, 2026 · @Jp
@@ -343,3 +343,76 @@ Fin du flow : il ne finit pas, il tourne tant que le joueur joue. Un tour finit 
 - E-14 n'avait pas de champ pour le moment où l'appli quitte le premier plan : ajouté (D-288).
 - E-14 n'a pas de champ pour « arrêté » (FL-18 étape 3, D-114, D-278) : pour son diagramme d'états (étape 6).
 - La ligne « Les couleurs reviennent après 4 h sans jouer. » sous le minuteur de P-17 est dessinée (D-288, D-289). F-059 ne porte plus `design_a_mettre_a_jour`.
+
+## FL-24 Publier un post
+
+Le Joueur (R-02) choisit des photos ou des vidéos sur P-12, ou en prend une, écrit sa légende et règle ses options sur P-13, puis publie dans le fil ou en story (F-051). Le post arrive aussitôt en haut de l'Accueil (P-03.d) et dans ses posts du Profil (F-062), ou la story dans Messages (P-08.b). Tout se passe sur le téléphone, sans réseau (D-220) ; la vraie photo et la vraie légende ne quittent jamais le brouillon (D-118, D-224). Mobile seulement. Décisions : D-031, D-034, D-035, D-043, D-045, D-059, D-060, D-062, D-067, D-068, D-075, D-079, D-080, D-081, D-088, D-090, D-118, D-120, D-135, D-146, D-157, D-165, D-167, D-169, D-197, D-199, D-200, D-224, D-232, D-239, D-253, D-254, D-269, D-271, D-282, D-287, D-288, D-291, D-292, D-293, D-294, D-295, D-296.
+
+### Entrées
+
+- Le + noir du menu du bas (F-026) sur P-03, P-08, P-14 à P-17, ou « Créer un post » de l'état vide P-17.a (D-035) → P-12, avec « Fil d'actualité » choisi (F-068).
+- Le petit + du rond « Ta story » de P-08, ou le rond entier sans story en cours (F-026.a, D-282) → P-12, avec « Story » présélectionnée (F-068).
+
+### Séquence
+
+| Étape | Page | Feature | Entités lues | Entités écrites |
+| --- | --- | --- | --- | --- |
+| 1. Ouverture de la création | P-03, P-08, P-14 à P-17 → P-12 | F-026, F-026.a | — | — |
+| 2. Accès à la galerie | P-12 ; P-12.a, P-12.b ou P-12.c | F-044 | La galerie du téléphone (D-254) | — |
+| 3. Choix d'un album | P-12 | F-045 | La galerie du téléphone (D-295) | — |
+| 4. Choix des photos et des vidéos | P-12 | F-044 | — | E-04 (graine, algorithme, durée d'une vidéo, rang ; l'art se prépare en arrière-plan, D-224, D-232) ; une photo retirée de la sélection efface son média |
+| 4 bis. Prise d'une photo | P-12 ou P-12.a → appareil photo du téléphone → P-12 | F-046, F-046.a | — | E-04 (la photo prise, D-296) |
+| 5. « Suivant » | P-12 → P-13 | F-044 | — | — |
+| 6. Légende, 500 caractères au plus | P-13 | F-047 | — | Le brouillon, en mémoire (D-135, D-294) |
+| 7. Où publier | P-13 | F-068 | — | Le brouillon |
+| 8. Identifier des personnes | P-13 → P-24 → P-13 | F-048 | E-09 (les amis, D-293) ; E-01 et E-04 (pseudo, @ et photo de chacun) | Le brouillon |
+| 9. Lieu | P-13 → P-25 → P-13 | F-049 | — | Le brouillon (60 caractères au plus, D-157) |
+| 10. Audience | P-13 → P-26 → P-13 | F-050 | E-09 (y a-t-il un ami proche ? D-292) | Le brouillon (« Tout le monde » au départ, comme le dessine P-26) |
+| 10 bis. Liste d'amis proches | P-26 → P-28 → P-26 | F-072 | E-09, E-01, E-04 | E-09 (« ami proche », gardé dès la case cochée, D-060) |
+| 11. « Partager dans le fil » ou « Partager en story » | P-13 → P-13.c | F-051 | E-04 (l'art de chaque média) | E-03 (post : médias, légende en charabia, audience, personnes identifiées, lieu) ou E-12 (story : images, texte en charabia, audience, personnes identifiées, lieu, fin 24 h après, D-079) |
+| 12. Arrivée | P-03.d ou P-08.b | F-051, F-009, F-036 | E-03 (F-009) ; E-12 et E-09 (F-036) | — |
+
+Suite simple : + (F-026) → P-12 → une photo (F-044) → « Suivant » → P-13 → légende (F-047) → « Partager dans le fil » (F-051) → P-13.c : la vraie photo et la vraie légende s'effacent en fondu pour l'art généré et le charabia → P-03.d : le post en haut du fil, avec « Post publié. » (D-031). Pour une story : « Ta story » (F-026.a) → … → « Partager en story » → P-08.b, « Story publiée. », et « Ta story » porte un cercle (D-282). Les entités suivent les `operations` des features : F-044 et F-049 lisent, écrivent et suppriment ; F-046, F-047, F-050 et F-068 écrivent ; F-045 lit ; F-048, F-051 et F-072 lisent et écrivent.
+
+Le travail de fond de ce flow est la préparation de l'art. Dès qu'une photo ou une vidéo est choisie ou prise, le téléphone en tire la graine, choisit l'algorithme et dessine l'art en arrière-plan, pendant que le joueur écrit (D-224, D-232). La publication n'attend rien et ne peut pas échouer (D-239, D-291). Aucune notification du système.
+
+### Points de décision et erreurs
+
+| Où | Cas | Suite |
+| --- | --- | --- |
+| P-12 | Première ouverture | Le téléphone demande l'accès aux photos par sa propre fenêtre (D-197) ; accepté, la grille montre la galerie (D-254) |
+| P-12.b, P-12.c | Accès aux photos refusé | Message avec un bouton qui ouvre les réglages du téléphone ; « paramètres » sur Android (D-034, D-199) |
+| P-12.a | Galerie vide | « Ouvrir l'appareil photo » (F-046.a) : seule une photo prise mène à P-13 |
+| P-12 | Accès à l'appareil photo refusé | « Accès à l'appareil photo refusé » avec un bouton vers les réglages du téléphone, à dessiner (D-296) |
+| Appareil photo du téléphone | Le joueur annule | Retour à P-12, rien ne change (D-296) |
+| P-12 | Vidéo de plus d'1 min | Pas choisie ; « Vidéo trop longue (1 min max). » pendant 2,5 s (D-169) |
+| P-12 | Sélection multiple : 10 déjà choisies | Une onzième ne se choisit pas ; photos et vidéos se mêlent (F-044, D-167) |
+| P-12 | Album choisi | La grille ne montre que ses photos et ses vidéos ; la sélection reste (D-295) |
+| P-12 | Croix « Fermer », ou geste retour d'Android | Brouillon abandonné, sans confirmation, et ses médias effacés (F-005.a, D-045, D-200) ; retour à la page d'où la création a été ouverte (D-062), ou à P-14 depuis la Recherche (D-090) |
+| P-13 | Flèche retour, ou geste retour d'Android | P-12, avec la sélection, la légende et les options gardées (F-005, D-200) |
+| P-13 | La légende atteint 500 caractères | La saisie s'arrête, sans message (D-294) |
+| P-24 | Le joueur n'a aucun ami, ou la recherche ne trouve rien | « Aucun ami trouvé. » (D-293) |
+| P-24, P-28 | Dessiner les photos des amis prend du temps ou échoue (D-224) | Anneau centré, puis message sur place avec « Réessayer » (D-043, D-067) |
+| P-25 | Le lieu atteint 60 caractères | La saisie s'arrête ; « Retirer le lieu » l'enlève (D-157) |
+| P-26 | La liste d'amis proches est vide | « Amis proches » est grisé ; « Modifier la liste » ouvre P-28 (D-292) |
+| P-28 | Le joueur décoche tous ses amis proches alors que « Amis proches » est choisi | À la fermeture de P-28, l'audience repasse à « Amis » (D-292) |
+| P-13 | Story avec l'audience « Tout le monde » ou « Amis » | Tous les amis du joueur la voient ; « Amis proches », seulement ceux de la liste (D-080) |
+| « Partager » | L'art n'est pas encore prêt | Le post est déjà enregistré ; P-13.c fait le fondu dès que l'art est prêt (D-291) |
+| « Partager » | Le dessin de l'art échoue | Pas de fondu : l'Accueil ou Messages s'ouvre avec son toast ; le fil dessine le post avec ses propres états (P-03.a, P-03.b), P-10 la story (P-10.a, P-10.b) (D-291) |
+| Création en cours | Appli en arrière-plan, puis de retour | Le brouillon est là (D-135) |
+| Création en cours | Appli fermée | Le brouillon est perdu ; la prochaine création repart de zéro (D-045, D-135) |
+| Création en cours | Le temps gratuit finit (F-083) | P-36 couvre la page ; le brouillon revient tel quel au déblocage, sauf si l'appli est fermée entre-temps (D-135, FL-21) |
+| P-12, P-13, P-24 à P-26, P-28 | Le minuteur de couleur | Ces pages se grisent comme les autres (F-024, FL-23). La fenêtre d'accès aux photos et l'appareil photo comptent comme le jeu (D-287) ; les réglages du téléphone mettent l'appli en arrière-plan, et rien ne compte (D-075) ; après 4 h sans jouer, les couleurs reviennent (D-288) |
+| Post publié | Audience « Amis » ou « Amis proches » sans ami qui puisse le voir | Seul le joueur le voit ; aucune réaction (D-088, D-146, D-271) |
+| Post publié | Des amis sont identifiés | Leur @ est sur le post ; aucune notification pour eux ; ils réagissent comme les autres amis (D-271, D-293) |
+| Story publiée | Le joueur a déjà une story en cours | Elle s'ajoute ; P-10 les lit de la plus ancienne à la plus récente (D-081, D-282) |
+
+Fin du flow : le post est en haut du fil (P-03.d) et dans ses posts du Profil (F-062), ou la story est en cours sur P-08.b. Les réactions des bots sont le flow FL-20 « La vie des bots » ; la fin de la story, FL-22 « Fin d'une story ».
+
+### Manques du registre
+
+- Le brouillon (sélection, légende lisible, destination, personnes, lieu, audience) n'est dans aucune entité : il reste en mémoire (D-135). F-047, F-048, F-049, F-050 et F-068 listent E-03 et E-12 en écriture, mais seul F-051 les écrit, à la publication : à revoir avec les diagrammes d'états de E-03 et E-12 (étape 6).
+- Le nombre de posts du profil (E-01) grandit à chaque post publié, mais F-051 ne liste pas E-01 : compté à partir de E-03 ou gardé dans E-01, à voir à l'étape 6, comme le nombre d'amis (FL-19).
+- E-03 n'a pas de champ pour le moment de sa publication, dont le fil (D-269), les réactions des bots (D-271) et ses posts du Profil (F-062) ont besoin : à ajouter à l'étape 6.
+- À dessiner : la liste des albums de P-12 (D-295), l'état accès à l'appareil photo refusé (D-296) et la ligne « Amis proches » grisée de P-26 (D-292). F-045, F-046, F-050 et F-072 portent `design_a_mettre_a_jour`.
+- Réglé : les questions de F-045 (D-295), F-046 (D-296), F-047 (D-294), F-048 (D-293) et F-072 (D-292).
