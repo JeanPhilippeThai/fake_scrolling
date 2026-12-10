@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1109, exported 2026-12-10 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1140, exported 2026-12-10 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -73,6 +73,10 @@ pages:
     nom: Panneau Partager
     plateforme: mobile
     features: [F-019.a, F-019.c, F-024, F-027]
+  - id: P-07.b
+    nom: Partager sans ami
+    plateforme: mobile
+    features: [F-019.c, F-024, F-027]
   - id: P-08
     nom: Messages — liste des discussions
     plateforme: mobile
@@ -196,7 +200,7 @@ pages:
   - id: P-17
     nom: Profil
     plateforme: mobile
-    features: [F-024, F-025, F-026, F-055, F-056, F-057, F-058, F-059, F-060, F-061, F-062]
+    features: [F-024, F-025, F-026, F-055, F-056, F-057, F-058, F-059, F-060, F-061, F-062, F-085]
   - id: P-17.a
     nom: Aucun post
     plateforme: mobile
@@ -317,6 +321,30 @@ pages:
     nom: Profil — post ouvert
     plateforme: mobile
     features: [F-005, F-009.b, F-010.b, F-016, F-016.a, F-017, F-018, F-019, F-020, F-021, F-024, F-025, F-026, F-062]
+  - id: P-40
+    nom: Profil — collection
+    plateforme: mobile
+    features: [F-005, F-024, F-025, F-026, F-085, F-086]
+  - id: P-40.a
+    nom: Aucun post dans la collection
+    plateforme: mobile
+    features: [F-085]
+  - id: P-40.b
+    nom: 'Collection : chargement'
+    plateforme: mobile
+    features: [F-085]
+  - id: P-40.c
+    nom: 'Collection : erreur'
+    plateforme: mobile
+    features: [F-085]
+  - id: P-41
+    nom: Profil — panneau Collection
+    plateforme: mobile
+    features: [F-024, F-027, F-086]
+  - id: P-42
+    nom: Profil — post enregistré ouvert
+    plateforme: mobile
+    features: [F-005, F-009.c, F-010.c, F-016, F-016.a, F-017, F-018, F-019, F-020, F-021, F-024, F-025, F-026, F-085]
 ```
 
 ```yaml
@@ -344,7 +372,7 @@ features:
   - id: F-005
     nom: Revenir à l'écran précédent
     description: Flèche retour en haut à gauche ; sur Android, aussi le geste ou le bouton retour du système, sur toute page (D-200).
-    pages: [P-09, P-11, P-12, P-13, P-16, P-19, P-21, P-23, P-30, P-32, P-39]
+    pages: [P-09, P-11, P-12, P-13, P-16, P-19, P-21, P-23, P-30, P-32, P-39, P-40, P-42]
     plateformes: [mobile]
     acces: [R-02]
     variantes:
@@ -364,7 +392,7 @@ features:
   - id: F-009
     nom: Faire défiler le fil
     description: 'Un post plein écran à la fois, par glisser, molette ou clavier ; 8 posts chargés près de la fin. Les posts des amis, du joueur et de comptes fictifs, du plus récent au plus ancien ; le fil ne finit jamais (D-269) ; jamais ceux d''un compte bloqué (D-276).'
-    pages: [P-03, P-03.a, P-03.b, P-16, P-39]
+    pages: [P-03, P-03.a, P-03.b, P-16, P-39, P-42]
     plateformes: [mobile]
     acces: [R-02]
     variantes:
@@ -376,6 +404,10 @@ features:
         pages: [P-39]
         plateforme: mobile
         difference: 'Ses posts, ouverts depuis le Profil : du plus récent au plus ancien, à partir de celui qu''on a touché ; les suivants chargés par lots, avec le chargement et l''erreur de posts suivants du fil (D-316, D-317)'
+      - id: F-009.c
+        pages: [P-42]
+        plateforme: mobile
+        difference: 'Posts d''une collection, ouverts depuis P-40 : du dernier enregistré au premier, à partir de celui qu''on a touché ; les suivants chargés par lots, avec le chargement et l''erreur de posts suivants du fil (D-327)'
     entites: [E-03]
     operations: [lecture]
     etats_ui:
@@ -388,7 +420,7 @@ features:
   - id: F-010
     nom: Voir un post en plein écran
     description: Image du post sur tout l'écran.
-    pages: [P-03, P-16, P-39]
+    pages: [P-03, P-16, P-39, P-42]
     plateformes: [mobile]
     acces: [R-02]
     variantes:
@@ -400,6 +432,10 @@ features:
         pages: [P-39]
         plateforme: mobile
         difference: 'Post du Profil : par-dessus la grille de P-17, flèche retour vers P-17, la grille telle quelle ; se comporte comme un post du fil, avec les mêmes actions (D-316, D-318)'
+      - id: F-010.c
+        pages: [P-42]
+        plateforme: mobile
+        difference: 'Post enregistré : par-dessus la grille de P-40, flèche retour vers P-40, la grille telle quelle ; se comporte comme un post du fil, avec les mêmes actions ; retiré de sa collection, il reste affiché jusqu''au retour sur P-40 (D-327)'
     entites: [E-03, E-04]
     operations: [lecture]
     etats_ui:
@@ -462,12 +498,12 @@ features:
   - id: F-016
     nom: Liker un contenu
     description: Cœur qui ajoute ou retire un like et met à jour le compteur.
-    pages: [P-03, P-05, P-16, P-30, P-39]
+    pages: [P-03, P-05, P-16, P-30, P-39, P-42]
     plateformes: [mobile]
     acces: [R-02]
     variantes:
       - id: F-016.a
-        pages: [P-03, P-16, P-39]
+        pages: [P-03, P-16, P-39, P-42]
         plateforme: mobile
         difference: 'Double tap sur l''image : grand cœur animé, ne retire jamais le like'
       - id: F-016.b
@@ -484,7 +520,7 @@ features:
   - id: F-017
     nom: Consulter les commentaires
     description: Bulle du post puis panneau listant les commentaires.
-    pages: [P-03, P-05, P-05.a, P-05.b, P-05.d, P-16, P-30, P-39]
+    pages: [P-03, P-05, P-05.a, P-05.b, P-05.d, P-16, P-30, P-39, P-42]
     plateformes: [mobile]
     acces: [R-02]
     variantes: []
@@ -499,8 +535,8 @@ features:
 
   - id: F-018
     nom: Enregistrer un post dans une collection
-    description: 'Signet du post puis choix d''une collection, une seule par post ; signet plein : P-06 se rouvre sur la collection choisie, un tap la retire, un tap sur une autre y déplace le post (D-057). Le joueur revoit ses collections et leurs posts dans la partie « Enregistrés » de son Profil (D-319).'
-    pages: [P-03, P-06, P-16, P-30, P-39]
+    description: 'Signet du post puis choix d''une collection, une seule par post ; signet plein : P-06 se rouvre sur la collection choisie, un tap la retire, un tap sur une autre y déplace le post (D-057). Le joueur revoit ses collections et leurs posts dans l''onglet « Enregistrés » de son Profil (F-085, D-319, D-324).'
+    pages: [P-03, P-06, P-16, P-30, P-39, P-42]
     plateformes: [mobile]
     acces: [R-02]
     variantes: []
@@ -511,15 +547,12 @@ features:
       - signet plein
       - collection choisie encadrée « enregistré »
       - message « Enregistré dans … » ou « Retiré de … » en bas du fil pendant 2 s
-    questions_ouvertes:
-      - 'Renommer ou supprimer une collection, ou en retirer un post depuis la partie « Enregistrés » du Profil : rien ne le permet encore, alors que D-160 parle de collections supprimées (D-319)'
-      - 'Un post enregistré dont l''auteur est ensuite bloqué (D-276) : reste-t-il dans sa collection ?'
-    design_a_mettre_a_jour: true
+    questions_ouvertes: []
 
   - id: F-019
     nom: Partager un post
     description: Flèche du post puis panneau de partage.
-    pages: [P-03, P-07, P-16, P-30, P-39]
+    pages: [P-03, P-07, P-07.b, P-16, P-30, P-39, P-42]
     plateformes: [mobile]
     acces: [R-02]
     variantes:
@@ -528,7 +561,7 @@ features:
         plateforme: mobile
         difference: 'Envoyer à un ami : rangée d''amis en tête du panneau, un tap envoie le post à cet ami'
       - id: F-019.c
-        pages: [P-07]
+        pages: [P-07, P-07.b]
         plateforme: mobile
         difference: 'Partager ailleurs : la feuille de partage du téléphone, avec l''image générée du post (D-242)'
     entites: [E-03, E-11, E-10, E-01, E-04, E-09]
@@ -541,12 +574,11 @@ features:
       - '« Partager ailleurs » : l''image à l''écran, image en cours d''un carrousel ou instant d''une vidéo (D-323) ; feuille fermée sans appli choisie : ni message ni partage compté (D-322)'
     questions_ouvertes:
       - '« Partager ailleurs » quand l''art du post n''est pas encore dessiné, ou que son dessin a échoué (D-224)'
-    design_a_mettre_a_jour: true
 
   - id: F-020
     nom: Lire l'auteur et la légende d'un post
     description: Photo, pseudo et légende en blanc en bas du post.
-    pages: [P-03, P-16, P-30, P-39]
+    pages: [P-03, P-16, P-30, P-39, P-42]
     plateformes: [mobile]
     acces: [R-02]
     variantes: []
@@ -559,7 +591,7 @@ features:
   - id: F-021
     nom: Déplier la légende
     description: Lien « plus » ou « moins » au-delà d'environ 80 caractères.
-    pages: [P-03, P-16, P-39]
+    pages: [P-03, P-16, P-39, P-42]
     plateformes: [mobile]
     acces: [R-02]
     variantes: []
@@ -592,7 +624,7 @@ features:
   - id: F-024
     nom: Voir l'app se griser
     description: Toute l'interface perd 10 % de couleur par cycle, noir et blanc après 10 cycles, sans message. Seul le temps passé dans l'appli ouverte compte (D-075), sur ce téléphone (D-230), et jamais pendant que P-36 est ouverte (D-278). Après 4 h d'affilée sans jouer, les couleurs reviennent d'elles-mêmes (D-288).
-    pages: [P-03, P-04, P-05, P-06, P-07, P-08, P-09, P-10, P-11, P-12, P-13, P-14, P-15, P-16, P-17, P-18, P-19, P-20, P-21, P-23, P-24, P-25, P-26, P-28, P-30, P-31, P-32, P-37, P-38, P-39]
+    pages: [P-03, P-04, P-05, P-06, P-07, P-07.b, P-08, P-09, P-10, P-11, P-12, P-13, P-14, P-15, P-16, P-17, P-18, P-19, P-20, P-21, P-23, P-24, P-25, P-26, P-28, P-30, P-31, P-32, P-37, P-38, P-39, P-40, P-41, P-42]
     plateformes: [mobile]
     acces: [R-02]
     variantes: []
@@ -605,7 +637,7 @@ features:
   - id: F-025
     nom: Naviguer entre les sections
     description: 'Menu du bas : Accueil, Messages, Recherche, Profil.'
-    pages: [P-03, P-08, P-14, P-15, P-16, P-17, P-39]
+    pages: [P-03, P-08, P-14, P-15, P-16, P-17, P-39, P-40, P-42]
     plateformes: [mobile]
     acces: [R-02]
     variantes: []
@@ -619,7 +651,7 @@ features:
   - id: F-026
     nom: Ouvrir la création d'un post
     description: Bouton + noir au centre du menu du bas. Aussi depuis « Créer un post » de l'état vide de P-17 (D-035).
-    pages: [P-03, P-08, P-14, P-15, P-16, P-17, P-17.a, P-39]
+    pages: [P-03, P-08, P-14, P-15, P-16, P-17, P-17.a, P-39, P-40, P-42]
     plateformes: [mobile]
     acces: [R-02]
     variantes:
@@ -635,7 +667,7 @@ features:
   - id: F-027
     nom: Fermer un panneau
     description: Croix, « OK » ou tap sur le fond assombri autour du panneau.
-    pages: [P-04, P-05, P-06, P-07, P-18, P-20, P-24, P-25, P-26, P-28, P-31, P-37, P-38]
+    pages: [P-04, P-05, P-06, P-07, P-07.b, P-18, P-20, P-24, P-25, P-26, P-28, P-31, P-37, P-38, P-41]
     plateformes: [mobile]
     acces: [R-02]
     variantes:
@@ -697,9 +729,8 @@ features:
       - 'champ du nom ; le bouton pour créer reste gris tant que le nom est vide ou fait seulement d''espaces (D-320)'
       - 'nom tapé changé en charabia à la création, émojis gardés (D-320)'
       - message « Enregistré dans … » en bas du fil pendant 2 s
-    questions_ouvertes:
-      - Longueur maximale du nom d'une collection
-    design_a_mettre_a_jour: true
+      - 'nom de 24 caractères au plus, compteur « n/24 » sous le champ (D-326)'
+    questions_ouvertes: []
 
   - id: F-033
     nom: Rechercher une discussion
@@ -1370,6 +1401,40 @@ features:
       - 'échec (P-36.b) : le même message que pour l''achat, et « Réessayer » relance la restauration'
     questions_ouvertes: []
 
+  - id: F-085
+    nom: Revoir ses posts enregistrés
+    description: 'Onglet « Enregistrés » du Profil, à côté de « Tes posts » : une carte par collection, avec sa couleur (D-160), son nom, son nombre de posts et ses 4 derniers posts floutés. Un tap ouvre la collection sur P-40 : ses posts en grille, du dernier enregistré au premier, chargés par lots ; un post touché s''ouvre en plein écran sur P-42 (D-319, D-324, D-327).'
+    pages: [P-17, P-40, P-40.a, P-40.b, P-40.c, P-42]
+    plateformes: [mobile]
+    acces: [R-02]
+    variantes: []
+    entites: [E-07, E-03, E-04, E-09]
+    operations: [lecture]
+    etats_ui:
+      - 'onglets « Tes posts » et « Enregistrés » ; « Tes posts » choisi à l''ouverture du Profil'
+      - 'collection sans post : carte à sa couleur avec un signet, « Aucun post »'
+      - 'vide (P-40.a) : « Aucun post ici » · « Touche le signet d’un post pour l’enregistrer dans cette collection. »'
+      - 'chargement (P-40.b) : anneau centré'
+      - 'erreur (P-40.c) : « Les posts n’ont pas pu être chargés. » avec « Réessayer »'
+      - 'post d''un compte bloqué : caché tant que le compte est bloqué (D-325)'
+    questions_ouvertes: []
+
+  - id: F-086
+    nom: Renommer ou supprimer une collection
+    description: 'Bouton « ⋯ » de P-40, qui ouvre P-41. « Renommer » ouvre un champ prérempli avec le nom ; le nouveau nom devient du charabia, émojis gardés (D-320, D-326). « Supprimer la collection » demande une confirmation ; ses posts ne sont alors plus enregistrés, et P-17 revient sur « Enregistrés ». « Favoris » se renomme mais ne se supprime pas (D-324).'
+    pages: [P-40, P-41]
+    plateformes: [mobile]
+    acces: [R-02]
+    variantes: []
+    entites: [E-07, E-03]
+    operations: [écriture, suppression]
+    etats_ui:
+      - 'bouton « Renommer » gris tant que le nom est vide ou fait seulement d''espaces ; compteur « n/24 » (D-326)'
+      - 'confirmation : « Supprimer « … » ? » · « Les N posts qu’elle contient ne seront plus enregistrés. », bouton rouge « Supprimer » et « Annuler »'
+      - '« Favoris » : pas de « Supprimer la collection », mais « « Favoris » ne peut pas être supprimée. » (D-324)'
+      - 'message « Collection renommée. » ou « Collection supprimée. » pendant 2 s'
+    questions_ouvertes: []
+
 ```
 
 ```yaml
@@ -1401,7 +1466,7 @@ entites:
       - lien
       - personnes identifiées
       - lieu
-    utilisee_par: [F-009, F-010, F-011, F-012, F-014, F-016, F-017, F-018, F-019, F-020, F-021, F-030, F-038, F-044, F-046, F-047, F-048, F-049, F-050, F-051, F-052, F-053, F-054, F-057, F-062, F-063, F-068, F-075, F-078]
+    utilisee_par: [F-009, F-010, F-011, F-012, F-014, F-016, F-017, F-018, F-019, F-020, F-021, F-030, F-038, F-044, F-046, F-047, F-048, F-049, F-050, F-051, F-052, F-053, F-054, F-057, F-062, F-063, F-068, F-075, F-078, F-085, F-086]
 
   - id: E-04
     nom: Média
@@ -1410,7 +1475,7 @@ entites:
       - algorithme qui dessine l'art généré, choisi par le téléphone (D-224)
       - durée de la vidéo
       - rang dans le carrousel
-    utilisee_par: [F-005, F-010, F-011, F-012, F-017, F-019, F-020, F-022, F-030, F-036, F-037, F-038, F-042, F-043, F-044, F-045, F-046, F-048, F-051, F-052, F-053, F-058, F-062, F-063, F-070, F-072, F-075, F-077, F-078, F-079]
+    utilisee_par: [F-005, F-010, F-011, F-012, F-017, F-019, F-020, F-022, F-030, F-036, F-037, F-038, F-042, F-043, F-044, F-045, F-046, F-048, F-051, F-052, F-053, F-058, F-062, F-063, F-070, F-072, F-075, F-077, F-078, F-079, F-085]
 
   - id: E-05
     nom: Commentaire
@@ -1435,7 +1500,7 @@ entites:
       - nom
       - couleur
       - posts enregistrés
-    utilisee_par: [F-018, F-031, F-063, F-070]
+    utilisee_par: [F-018, F-031, F-063, F-070, F-085, F-086]
 
   - id: E-08
     nom: Notification
@@ -1453,7 +1518,7 @@ entites:
       - compte (pseudo, identifiant, photo)
       - statut (en attente, demandé, ami, bloqué par l'un des deux, D-190)
       - ami proche (oui/non, D-060)
-    utilisee_par: [F-019, F-022, F-028, F-034, F-036, F-043, F-048, F-050, F-052, F-057, F-063, F-072, F-077, F-078, F-079]
+    utilisee_par: [F-019, F-022, F-028, F-034, F-036, F-043, F-048, F-050, F-052, F-057, F-063, F-072, F-077, F-078, F-079, F-085]
 
   - id: E-10
     nom: Conversation
@@ -3368,6 +3433,26 @@ decisions:
     choix: 'Précise D-242. « Partager ailleurs » (F-019.c) envoie une seule image fixe, en art généré (D-224) : celle que le joueur voit au moment du toucher, l''image en cours d''un carrousel ou l''instant d''une vidéo. Le design ne change pas.'
     raison: 'Choix du propriétaire (prompt 5, FL-27) : une image fixe se prépare vite, et c''est celle qu''il regardait.'
     impacte: [F-019, F-019.c, E-04, D-242]
+  - id: D-324
+    sujet: 'Revoir, renommer et supprimer ses collections'
+    choix: 'Précise D-319 et règle la première question de F-018. Le Profil (P-17) a deux onglets, « Tes posts » et « Enregistrés » ; « Enregistrés » montre une carte par collection, et un tap ouvre ses posts en grille (F-085). Sur une collection, « ⋯ » propose « Renommer » et « Supprimer la collection », avec une confirmation (F-086) ; ses posts ne sont alors plus enregistrés. « Favoris » se renomme mais ne se supprime jamais : P-06 a toujours au moins une collection (D-161). Un post se retire de sa collection en l''ouvrant, par son signet, comme partout (D-057). Une collection renommée garde sa couleur (D-160).'
+    raison: 'Choix du propriétaire (prompt 9) : des onglets comme dans les applis connues, et des collections qu''on peut ranger.'
+    impacte: [F-018, F-085, F-086, P-17, P-40, P-41, E-07, D-160, D-161]
+  - id: D-325
+    sujet: 'Un post enregistré dont l''auteur est bloqué'
+    choix: 'Règle la deuxième question de F-018 et complète D-276. Tant que le joueur bloque un compte (F-078), les posts de ce compte qu''il avait enregistrés sont cachés de leur collection (F-085), de sa carte et de son nombre de posts ; ils restent enregistrés et reviennent s''il le débloque (F-079). Le design ne change pas.'
+    raison: 'Choix du propriétaire : un compte bloqué disparaît, comme s''il n''existait plus (D-276), sans rien perdre si le joueur change d''avis.'
+    impacte: [F-018, F-085, F-078, F-079, E-07, D-276]
+  - id: D-326
+    sujet: 'Longueur du nom d''une collection'
+    choix: 'Règle la question de F-031. Le nom tapé d''une collection fait 24 caractères au plus, à la création (F-031) comme au renommage (F-086) ; un compteur « n/24 » est sous le champ, comme celui du pseudo sur P-19, et on ne peut pas taper plus.'
+    raison: 'Choix du propriétaire : assez pour un nom court, qui tient sur une carte.'
+    impacte: [F-031, F-086, E-07]
+  - id: D-327
+    sujet: 'Prompt 9 : les collections du Profil, le nom d''une collection, la rangée « Envoyer à »'
+    choix: 'Le design montre D-319 à D-321, D-324 et D-326. Nouvelles pages : P-40 « Profil — collection » (ses posts en grille, avec P-40.a vide, P-40.b chargement et P-40.c erreur), P-41 « Profil — panneau Collection » (Renommer, Supprimer la collection et sa confirmation), P-42 « Profil — post enregistré ouvert », et P-07.b « Partager sans ami », la rangée « Envoyer à » cachée. Nouvelles features F-085 « Revoir ses posts enregistrés » et F-086 « Renommer ou supprimer une collection » ; nouvelles variantes F-009.c et F-010.c. Choix du propriétaire : P-42 est une page à part, et non P-39 ouverte depuis une collection ; une collection se charge comme « Tes posts » : anneau, erreur avec « Réessayer », lots au défilement. Dans la maquette, « Favoris » a déjà 5 posts enregistrés, et la rangée « Envoyer à » commence par l''ami de la discussion la plus récente de P-08. F-018, F-019 et F-031 ne portent plus design_a_mettre_a_jour.'
+    raison: 'Le design correspond au registre (prompt 9). Une page à part garde son retour vers P-40 et peut changer sans toucher les posts du joueur.'
+    impacte: [F-018, F-019, F-031, F-085, F-086, F-009, F-010, P-07, P-17, P-40, P-41, P-42]
 ```
 
 ```yaml
