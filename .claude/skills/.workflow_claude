@@ -9,6 +9,7 @@ promote-newest-claude-files
 publish-claude-design
 registry-db
 review-auto-decisions
+shared_scripts
 tackle-first-docs-prompt
 tackle-next-build-task
 test-code-conformity

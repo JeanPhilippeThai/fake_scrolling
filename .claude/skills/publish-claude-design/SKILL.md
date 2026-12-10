@@ -9,7 +9,7 @@ The repo's `claude_design/` is the official design: the method has checked it, a
 
 Docs are not published: a doc is always edited in its Claude Doc first, then imported. A changed file under `claude_docs/` is a mistake to redo in the Claude Doc.
 
-Script: `python3 .claude/skills/publish-claude-design/claude_sync.py`. Each canvas folder holds `.claude-ai.json`, written by the import: the canvas URL and the hash of every `project/` file as claude.ai held it.
+Script: `python3 .claude/skills/shared_scripts/claude_sync.py`. Each canvas folder holds `.claude-ai.json`, written by the import: the canvas URL and the hash of every `project/` file as claude.ai held it.
 
 `<scratchpad>` below is the session's scratchpad directory, given in Claude Code's system prompt: the Artifact tool saves and publishes there without asking the user, unlike `$TMPDIR` or any other folder outside the working directory.
 
