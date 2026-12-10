@@ -1,7 +1,7 @@
 {
  "url": "https://claude.ai/artifact/9fxJvdH8dPEDrrLKNWerJT",
  "format": 2,
- "synced": "2026-12-10T12:35:17+00:00",
+ "synced": "2026-12-10T12:42:52+00:00",
  "files": {
   "project/Chat.dc.html": "f5f22d0d116c28c19ca7d59212f546009d37c344d54e9d058893cb271f1f19d6",
   "project/Compose.dc.html": "3f254f261c93659ee7e4c92a3155b6ae801812d8236dbbfbcad72083e4c96942",
@@ -50,11 +50,14 @@
   "project/Etat-P36-achat-en-cours.dc.html": "389e8033d87998548ce3e6859cc64f9b3d21bf1557707d18ecf9e6a7af1c8d7f",
   "project/Etat-P36-aucun-achat.dc.html": "5038cc8615a354160e923dca36fe674a5208d64e1c31864ce3d9dde421ec2c53",
   "project/Etat-P36-paiement-en-attente.dc.html": "52015712da70c03fe16c6f3c562b1593be99cddf31fb5858b27cebb14a57ea3d",
+  "project/Etat-P40-collection-chargement.dc.html": "175bfa02f8248dd4e9eb4656b0a276c9fc6d9a004763ee287050b97d8af20824",
+  "project/Etat-P40-collection-erreur.dc.html": "a9c239156624737739a0435e6f529fc1a690787056af7a471a2859976effa075",
+  "project/Etat-P40-collection-vide.dc.html": "2badeead49ae2ea41301c6186c73fe66f5553d9723fd115084a54d0ba64b41fe",
   "project/Inscription.dc.html": "fed29991d97fe9c84cfafc85ec8edf50a0799577df443d4fafa018a0244d13eb",
   "project/Main.dc.html": "1d7e1d9bde039f76cfb4665d8392a113bd8c6d0cb6568a436206a0d666688fea",
   "project/Profile.dc.html": "12dcbc04a73b652164e5700ed0781a741f76bea4849b19c0a29afeca10c67cee",
   "project/Search.dc.html": "f1948bc44f276d8e93d28f7dc7f386efbc3f9799cbe9121f279acb91c83c9d04",
-  "project/canvas.json": "998e3e27d31ed1c516fc65a871712fea5090091ba3d58fc4b6e13406f0e114f6"
+  "project/canvas.json": "07c0ef2867beee24fd734335891b752429ff64f3ddb634ec4b0ea019795ebd29"
  },
  "round": {
   "project/Chat.dc.html": "changed",
@@ -82,6 +85,9 @@
   "project/Etat-P17-posts-erreur.dc.html": "changed",
   "project/Etat-P17-posts-vide.dc.html": "changed",
   "project/Etat-P26-amis-proches-vide.dc.html": "added",
+  "project/Etat-P40-collection-chargement.dc.html": "added",
+  "project/Etat-P40-collection-erreur.dc.html": "added",
+  "project/Etat-P40-collection-vide.dc.html": "added",
   "project/Inscription.dc.html": "changed",
   "project/Main.dc.html": "changed",
   "project/Profile.dc.html": "changed",
