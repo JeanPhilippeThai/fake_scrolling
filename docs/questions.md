@@ -65,6 +65,6 @@ Le jeu imite un réseau social (D-220). Apple refuse les applis qui copient une 
 
 ## Q-07 : brancher le jeu sur une réserve de vidéos en ligne
 
-Ouverte le 2026-12-10 par le propriétaire, en répondant sur la recherche (FL-25). À trancher avant de construire le fil et la recherche.
+Ouverte le 2026-12-10 par le propriétaire, en répondant sur la recherche (FL-25). Réglée le 2026-12-10 par D-311 : pas de vidéos en ligne dans la première version ; le jeu reste hors ligne, et la question pourra être revue après la sortie.
 
 Le propriétaire envisage de relier le jeu à internet pour télécharger des vidéos, comme les reels de TikTok ou d'Instagram, depuis une réserve de vidéos. Chaque vidéo aurait sa place sur une ligne, pas encore choisie ; une recherche placerait un point sur cette ligne et montrerait les vidéos proches de ce point (D-307). Aujourd'hui le jeu n'utilise pas le réseau (D-220) et ne montre aucune vraie photo ni vidéo : tout est de l'art généré par le téléphone (D-086, D-224). Brancher le jeu sur une réserve en ligne changerait donc tout le jeu, pas seulement la recherche : réseau, service ou serveur de vidéos, droits sur les vidéos, données qui quittent le téléphone, hors-ligne. En attendant, la recherche suit D-307 sur les posts que le jeu dessine lui-même.

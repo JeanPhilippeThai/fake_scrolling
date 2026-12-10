@@ -303,6 +303,7 @@ class Component extends DCLogic {
       ['#7F4F24', '#CC7722', '#FFD166', '#D8C3A5', '#FFF3C4']
     ];
   }
+  simple(q) { return q.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
   paletteIndex(q) {
     var sum = 0;
     for (var i = 0; i < q.length; i++) sum += q.charCodeAt(i);
@@ -429,7 +430,7 @@ class Component extends DCLogic {
   renderVals() {
     var s = this.state;
     var q = s.query.trim();
-    var raw = q ? this.palettePosts(this.paletteIndex(q)) : [];
+    var raw = q ? this.palettePosts(this.paletteIndex(this.simple(q))) : [];
     this.total = raw.length;
     var results = raw.map((p, k) => this.decorate(p, k));
     var setQ = (q) => () => this.setState({ query: q, viewIdx: null, sheet: null });
@@ -437,7 +438,7 @@ class Component extends DCLogic {
     var TR = [['skolun bari', '24,1 k'], ['tévo lirka', '18,7 k'], ['arpé noushi', '15,2 k'], ['lomi zavé', '11,9 k'], ['kasé tumbo', '9,4 k'], ['renvo kilé', '6,8 k']];
     var suggestions = SUG.map((l) => ({ label: l, pick: setQ(l) }));
     var trends = TR.map((x, k) => {
-      var pp = this.palettes()[this.paletteIndex(x[0])];
+      var pp = this.palettes()[this.paletteIndex(this.simple(x[0]))];
       return { rank: k + 1, label: x[0], count: x[1], c0: pp[0], c1: pp[1], c2: pp[2], pick: setQ(x[0]) };
     });
     var viewing = s.viewIdx !== null && !!results[s.viewIdx];
