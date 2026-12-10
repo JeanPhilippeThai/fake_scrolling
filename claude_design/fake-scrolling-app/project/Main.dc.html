@@ -234,26 +234,40 @@ button:focus-visible,a:focus-visible{outline:2px solid #2F4F9E;outline-offset:2p
                 <span style="font: 500 12px 'IBM Plex Mono', monospace; color: #1F6B4A">{{c.mark}}</span>
               </button>
             </sc-for>
-            <button type="button" onClick="{{newCollection}}" style="display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 14px; border-radius: 14px; border: 1px dashed #8A8A86; background: #FFFFFF; color: #1C1C1C; font: 600 16px 'IBM Plex Sans', sans-serif; text-align: left; cursor: pointer">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
-              Nouvelle collection
-            </button>
+            <sc-if value="{{namingOff}}" hint-placeholder-val="{{ true }}">
+              <button type="button" onClick="{{newCollection}}" style="display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 14px; border-radius: 14px; border: 1px dashed #8A8A86; background: #FFFFFF; color: #1C1C1C; font: 600 16px 'IBM Plex Sans', sans-serif; text-align: left; cursor: pointer">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+                Nouvelle collection
+              </button>
+            </sc-if>
+            <sc-if value="{{namingOn}}" hint-placeholder-val="{{ false }}">
+              <form onSubmit="{{createCollection}}" style="margin: 0; display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; border-radius: 14px; border: 1px solid #1C1C1C; background: #FFFFFF">
+                <label for="coll-name" style="font-size: 13px; font-weight: 600; color: #5E5E5B">Nom de la nouvelle collection</label>
+                <div style="display: flex; align-items: center; gap: 8px">
+                  <input id="coll-name" ref="{{collNameRef}}" type="text" maxlength="24" autocomplete="off" value="{{collDraft}}" onChange="{{onCollDraft}}" placeholder="Nom" style="flex: 1; min-width: 0; height: 44px; box-sizing: border-box; border: 1px solid #DEDEDA; border-radius: 12px; padding: 0 12px; font: 400 16px 'IBM Plex Sans', sans-serif; color: #1C1C1C; background: #FFFFFF">
+                  <button type="submit" disabled="{{collDraftEmpty}}" style="min-height: 44px; padding: 0 16px; border: 0; border-radius: 12px; background: {{collBtnBg}}; color: {{collBtnFg}}; font: 600 15px 'IBM Plex Sans', sans-serif; cursor: pointer">Créer</button>
+                </div>
+                <span style="align-self: flex-end; font: 400 12px 'IBM Plex Mono', monospace; color: #5E5E5B">{{collDraftCount}}/24</span>
+              </form>
+            </sc-if>
           </div>
         </sc-if>
 
         <sc-if value="{{sheetShare}}" hint-placeholder-val="{{ false }}">
           <div style="display: flex; flex-direction: column; gap: 8px">
-            <div style="display: flex; flex-direction: column; gap: 8px">
-              <span style="font-size: 13px; font-weight: 600; color: #5E5E5B">Envoyer à</span>
-              <div role="list" style="display: flex; gap: 12px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none">
-                <sc-for list="{{shareFriends}}" as="sf" hint-placeholder-count="5">
-                  <button type="button" role="listitem" onClick="{{sf.send}}" aria-label="Envoyer à {{sf.first}}" style="display: flex; flex-direction: column; align-items: center; gap: 4px; width: 60px; flex-shrink: 0; padding: 0; border: 0; background: transparent; color: #1C1C1C; cursor: pointer">
-                    <span aria-hidden="true" style="width: 52px; height: 52px; border-radius: 50%; background: {{sf.avatar}}; filter: blur(1.5px)"></span>
-                    <span style="max-width: 60px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px">{{sf.first}}</span>
-                  </button>
-                </sc-for>
+            <sc-if value="{{hasFriends}}" hint-placeholder-val="{{ true }}">
+              <div style="display: flex; flex-direction: column; gap: 8px">
+                <span style="font-size: 13px; font-weight: 600; color: #5E5E5B">Envoyer à</span>
+                <div role="list" style="display: flex; gap: 12px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none">
+                  <sc-for list="{{shareFriends}}" as="sf" hint-placeholder-count="5">
+                    <button type="button" role="listitem" onClick="{{sf.send}}" aria-label="Envoyer à {{sf.first}}" style="display: flex; flex-direction: column; align-items: center; gap: 4px; width: 60px; flex-shrink: 0; padding: 0; border: 0; background: transparent; color: #1C1C1C; cursor: pointer">
+                      <span aria-hidden="true" style="width: 52px; height: 52px; border-radius: 50%; background: {{sf.avatar}}; filter: blur(1.5px)"></span>
+                      <span style="max-width: 60px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px">{{sf.first}}</span>
+                    </button>
+                  </sc-for>
+                </div>
               </div>
-            </div>
+            </sc-if>
             <button type="button" onClick="{{shareElsewhere}}" style="display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 14px; border-radius: 14px; border: 1px solid #DEDEDA; background: #FFFFFF; color: #1C1C1C; font: 500 16px 'IBM Plex Sans', sans-serif; text-align: left; cursor: pointer">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5"></path><path d="M5 14v5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5"></path></svg>
               Partager ailleurs
@@ -298,7 +312,8 @@ class Component extends DCLogic {
     this.state = {
       grey: 0, count: 8, dismissed: false,
       page: 0, liked: {}, commentLikes: {}, myComments: {}, commentDraft: '', saved: {}, slides: {}, expanded: {}, burst: null, sheet: null, toast: '', notifOpen: false, notifSeen: false, requests: {},
-      collections: ['Favoris']
+      collections: ['Favoris'],
+      naming: null, collDraft: ''
     };
     this.feed = 'pourtoi';
     this.scrollEl = null;
@@ -481,6 +496,14 @@ class Component extends DCLogic {
         }
       }
     }, this.capFields(id, fullCaption));
+  }
+  charabia(text, max) {
+    var emojis = (text.match(/\p{Extended_Pictographic}/gu) || []).join('');
+    var words = text.replace(/\p{Extended_Pictographic}/gu, ' ').trim().split(/\s+/).filter(Boolean).length;
+    var g = words ? this.gib(this.hash(text), words) : '';
+    var room = max - (emojis ? Array.from(emojis).length + 1 : 0);
+    if (g.length > room) { var cut = g.slice(0, Math.max(3, room)); var sp = cut.lastIndexOf(' '); g = sp > 3 ? cut.slice(0, sp) : cut; }
+    return (g + (emojis ? (g ? ' ' : '') + emojis : '')).trim();
   }
   hash(s) {
     var h = 2166136261;
@@ -711,16 +734,31 @@ class Component extends DCLogic {
       sheetComments: !!(sheet && sheet.type === 'comments'),
       closeSheet: () => this.setState({ sheet: null }),
       collections: collections,
-      newCollection: () => {
-        var name = 'Collection ' + (this.state.collections.length + 1);
+      // « Nouvelle collection » opens a name field; the name becomes gibberish, emojis kept (D-320).
+      namingOn: !!(sheet && s.naming === sheet),
+      namingOff: !(sheet && s.naming === sheet),
+      newCollection: () => this.setState({ naming: sheet, collDraft: '' }),
+      collNameRef: (el) => { if (el && el !== this.collNameEl) { try { el.focus({ preventScroll: true }); } catch (x) {} } this.collNameEl = el; },
+      collDraft: s.collDraft,
+      collDraftCount: s.collDraft.length,
+      collDraftEmpty: !s.collDraft.trim(),
+      collBtnBg: s.collDraft.trim() ? '#1F6B4A' : '#ECECEA',
+      collBtnFg: s.collDraft.trim() ? '#FFFFFF' : '#8A8A86',
+      onCollDraft: (e) => this.setState({ collDraft: e.target.value.slice(0, 24) }),
+      createCollection: (e) => {
+        if (e && e.preventDefault) e.preventDefault();
+        var text = this.state.collDraft.trim();
+        if (!text || !sheet) return;
+        var name = this.charabia(text, 24);
         var id = sheet.id;
-        this.setState((st) => { var sv = Object.assign({}, st.saved); sv[id] = name; return { collections: st.collections.concat([name]), saved: sv, sheet: null }; });
+        this.setState((st) => { var sv = Object.assign({}, st.saved); sv[id] = name; return { collections: st.collections.indexOf(name) === -1 ? st.collections.concat([name]) : st.collections, saved: sv, sheet: null, naming: null, collDraft: '' }; });
         this.showToast('Enregistré dans « ' + name + ' »');
       },
-      shareFriends: [0, 1, 2, 3, 4, 5, 6, 7].map((i) => {
-        var PALS = ['#EF476F','#FFD166','#06D6A0','#118AB2','#8338EC','#3A86FF','#FB5607','#2EC4B6'];
-        var first = this.gib(5000 + i * 131, 2).split(' ')[0];
-        return { first: first, avatar: PALS[i], send: () => { this.setState({ sheet: null }); this.showToast('Envoyé à ' + first + '.'); } };
+      // Friends by latest exchange, in the order of the discussions of P-08 (D-321); the row is hidden with no friend.
+      hasFriends: true,
+      shareFriends: [{ seed: this.hash('camille.d'), avatar: '#F7AEF8' }].concat([0, 1, 2, 3, 4, 5, 6, 7].map((i) => ({ seed: 5000 + i * 131, avatar: ['#EF476F','#FFD166','#06D6A0','#118AB2','#8338EC','#3A86FF','#FB5607','#2EC4B6'][i] }))).map((f) => {
+        var first = this.gib(f.seed, 2).split(' ')[0];
+        return { first: first, avatar: f.avatar, send: () => { this.setState({ sheet: null }); this.showToast('Envoyé à ' + first + '.'); } };
       }),
       shareElsewhere: () => { this.setState({ sheet: null }); this.showToast('Partagé.'); },
       commentList: commentList,

@@ -103,29 +103,111 @@ input::placeholder{color:#5E5E5B;opacity:1}
       </div>
     </section>
 
-    <section style="display: flex; flex-direction: column; gap: 10px">
-      <h2 style="margin: 0; font-size: 14px; font-weight: 600; color: #5E5E5B">Tes posts</h2>
-      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
-        <sc-for list="{{tiles}}" as="t" hint-placeholder-count="9">
-          <button type="button" onClick="{{t.open}}" aria-label="{{t.label}}" style="position: relative; padding: 0; border: 0; cursor: pointer; aspect-ratio: 4 / 5; border-radius: 10px; overflow: hidden; background: {{t.bg}}">
-            <div style="position: absolute; inset: 0; filter: blur(9px)">
-              <sc-for list="{{t.blobs}}" as="b" hint-placeholder-count="2">
-                <div style="position: absolute; left: {{b.x}}%; top: {{b.y}}%; width: {{b.s}}%; aspect-ratio: 1; border-radius: 50%; background: {{b.c}}"></div>
-              </sc-for>
-            </button>
-          </div>
-        </sc-for>
+    <section style="display: flex; flex-direction: column; gap: 12px">
+      <div role="tablist" aria-label="Posts du profil" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 12px; background: #ECECEA">
+        <button type="button" role="tab" id="tab-posts" aria-selected="{{onPostsTab}}" aria-controls="panel-posts" onClick="{{showPostsTab}}" style="display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; padding: 0 8px; border: 0; border-radius: 9px; background: {{postsTabBg}}; color: {{postsTabFg}}; font: 600 14px 'IBM Plex Sans', sans-serif; box-shadow: {{postsTabShadow}}; cursor: pointer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1"></rect><rect x="13" y="4" width="7" height="7" rx="1"></rect><rect x="4" y="13" width="7" height="7" rx="1"></rect><rect x="13" y="13" width="7" height="7" rx="1"></rect></svg>
+          Tes posts
+        </button>
+        <button type="button" role="tab" id="tab-saved" aria-selected="{{onSavedTab}}" aria-controls="panel-saved" onClick="{{showSavedTab}}" style="display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; padding: 0 8px; border: 0; border-radius: 9px; background: {{savedTabBg}}; color: {{savedTabFg}}; font: 600 14px 'IBM Plex Sans', sans-serif; box-shadow: {{savedTabShadow}}; cursor: pointer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v17l-6-4-6 4z"></path></svg>
+          Enregistrés
+        </button>
       </div>
+      <sc-if value="{{onPostsTab}}" hint-placeholder-val="{{ true }}">
+        <div id="panel-posts" role="tabpanel" aria-labelledby="tab-posts" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
+          <sc-for list="{{tiles}}" as="t" hint-placeholder-count="9">
+            <button type="button" onClick="{{t.open}}" aria-label="{{t.label}}" style="position: relative; padding: 0; border: 0; cursor: pointer; aspect-ratio: 4 / 5; border-radius: 10px; overflow: hidden; background: {{t.bg}}">
+              <div style="position: absolute; inset: 0; filter: blur(9px)">
+                <sc-for list="{{t.blobs}}" as="b" hint-placeholder-count="2">
+                  <div style="position: absolute; left: {{b.x}}%; top: {{b.y}}%; width: {{b.s}}%; aspect-ratio: 1; border-radius: 50%; background: {{b.c}}"></div>
+                </sc-for>
+              </div>
+            </button>
+          </sc-for>
+        </div>
+      </sc-if>
+      <sc-if value="{{onSavedTab}}" hint-placeholder-val="{{ false }}">
+        <div id="panel-saved" role="tabpanel" aria-labelledby="tab-saved" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+          <sc-for list="{{collCards}}" as="cc" hint-placeholder-count="1">
+            <button type="button" onClick="{{cc.open}}" aria-label="{{cc.label}}" style="display: flex; flex-direction: column; gap: 6px; padding: 0; border: 0; background: transparent; color: #1C1C1C; text-align: left; cursor: pointer">
+              <span style="position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 2px; width: 100%; aspect-ratio: 1; border-radius: 14px; overflow: hidden; background: {{cc.color}}">
+                <sc-for list="{{cc.cover}}" as="cv" hint-placeholder-count="4">
+                  <span style="position: relative; overflow: hidden; background: {{cv.bg}}">
+                    <span style="position: absolute; inset: 0; filter: blur(7px)">
+                      <sc-for list="{{cv.blobs}}" as="b" hint-placeholder-count="2">
+                        <span style="position: absolute; left: {{b.x}}%; top: {{b.y}}%; width: {{b.s}}%; aspect-ratio: 1; border-radius: 50%; background: {{b.c}}"></span>
+                      </sc-for>
+                    </span>
+                  </span>
+                </sc-for>
+                <sc-if value="{{cc.empty}}" hint-placeholder-val="{{ false }}">
+                  <span aria-hidden="true" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #FFFFFF">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12v17l-6-4-6 4z"></path></svg>
+                  </span>
+                </sc-if>
+              </span>
+              <span style="display: flex; align-items: center; gap: 6px; min-width: 0">
+                <span aria-hidden="true" style="width: 10px; height: 10px; flex-shrink: 0; border-radius: 50%; background: {{cc.color}}"></span>
+                <span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; font-weight: 600">{{cc.name}}</span>
+              </span>
+              <span style="margin-top: -4px; font-size: 13px; color: #5E5E5B">{{cc.count}}</span>
+            </button>
+          </sc-for>
+        </div>
+        <p style="margin: 0; font-size: 13px; line-height: 1.45; color: #5E5E5B">Touche le signet d’un post pour l’enregistrer dans une collection.</p>
+      </sc-if>
     </section>
 
   </div>
 
+    <sc-if value="{{collOn}}" hint-placeholder-val="{{ false }}">
+      <div role="region" aria-labelledby="coll-title" style="position: absolute; inset: 0; background: #F5F5F4; display: flex; flex-direction: column">
+        <header style="display: flex; align-items: center; gap: 4px; padding: 10px 4px 8px 4px">
+          <button type="button" onClick="{{closeColl}}" aria-label="Retour à Enregistrés" style="width: 44px; height: 44px; flex-shrink: 0; padding: 0; border: 0; background: transparent; color: #1C1C1C; display: flex; align-items: center; justify-content: center; cursor: pointer">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
+          </button>
+          <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px">
+            <h2 id="coll-title" style="margin: 0; display: flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 600; min-width: 0">
+              <span aria-hidden="true" style="width: 12px; height: 12px; flex-shrink: 0; border-radius: 50%; background: {{coll.color}}"></span>
+              <span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{coll.name}}</span>
+            </h2>
+            <span style="font-size: 13px; color: #5E5E5B">{{coll.count}}</span>
+          </div>
+          <button type="button" onClick="{{openCollMenu}}" aria-label="Options de la collection" style="width: 44px; height: 44px; flex-shrink: 0; padding: 0; border: 0; background: transparent; color: #1C1C1C; display: flex; align-items: center; justify-content: center; cursor: pointer">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"></circle><circle cx="12" cy="12" r="1.8"></circle><circle cx="19" cy="12" r="1.8"></circle></svg>
+          </button>
+        </header>
+        <div style="flex: 1; min-height: 0; overflow-y: auto; padding: 4px 16px 24px">
+          <sc-if value="{{collHasPosts}}" hint-placeholder-val="{{ true }}">
+            <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
+              <sc-for list="{{collTiles}}" as="t" hint-placeholder-count="6">
+                <button type="button" onClick="{{t.open}}" aria-label="{{t.label}}" style="position: relative; padding: 0; border: 0; cursor: pointer; aspect-ratio: 4 / 5; border-radius: 10px; overflow: hidden; background: {{t.bg}}">
+                  <div style="position: absolute; inset: 0; filter: blur(9px)">
+                    <sc-for list="{{t.blobs}}" as="b" hint-placeholder-count="2">
+                      <div style="position: absolute; left: {{b.x}}%; top: {{b.y}}%; width: {{b.s}}%; aspect-ratio: 1; border-radius: 50%; background: {{b.c}}"></div>
+                    </sc-for>
+                  </div>
+                </button>
+              </sc-for>
+            </div>
+          </sc-if>
+          <sc-if value="{{collEmpty}}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 96px 24px 0; text-align: center">
+              <h3 style="margin: 0; font-size: 17px; font-weight: 600">Aucun post ici</h3>
+              <p style="margin: 0; font-size: 15px; line-height: 1.45; color: #5E5E5B">Touche le signet d’un post pour l’enregistrer dans cette collection.</p>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+    </sc-if>
+
     <sc-if value="{{viewing}}" hint-placeholder-val="{{ false }}">
-      <div role="dialog" aria-modal="true" aria-label="Tes posts" style="position: absolute; inset: 0; background: #1C1C1C">
+      <div role="dialog" aria-modal="true" aria-label="{{viewTitle}}" style="position: absolute; inset: 0; background: #1C1C1C">
         <div ref="{{scrollRef}}" onWheel="{{onWheel}}" onPointerDown="{{onDragStart}}" onPointerMove="{{onDragMove}}" onPointerUp="{{onDragEnd}}" onPointerCancel="{{onDragEnd}}" onKeyDown="{{onKey}}" tabIndex="0" aria-label="Post {{pageNum}} sur {{total}}" style="position: absolute; inset: 0; overflow: hidden; touch-action: none; container-type: size; outline: none">
           <div ref="{{trackRef}}" style="height: 100%; transform: translateY(calc({{negIdx}} * 100cqh)); transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1)">
             <sc-for list="{{posts}}" as="it" hint-placeholder-count="2">
-              <article aria-label="Ton post" style="position: relative; height: 100cqh; overflow: hidden">
+              <article aria-label="{{it.kind}}" style="position: relative; height: 100cqh; overflow: hidden">
                 <div role="img" aria-label="{{it.alt}}" onClick="{{it.onTap}}" style="position: absolute; inset: 0; overflow: hidden; background: {{it.bg}}; cursor: pointer">
                   <div style="position: absolute; inset: 0; filter: blur(40px); transform: scale(1.1)">
                     <sc-for list="{{it.blobs}}" as="b" hint-placeholder-count="3">
@@ -179,7 +261,7 @@ input::placeholder{color:#5E5E5B;opacity:1}
             </sc-for>
           </div>
         </div>
-        <button type="button" onClick="{{closeView}}" aria-label="Retour au profil" style="position: absolute; top: 12px; left: 4px; width: 44px; height: 44px; padding: 0; border: 0; background: transparent; color: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.6))">
+        <button type="button" onClick="{{closeView}}" aria-label="{{backLabel}}" style="position: absolute; top: 12px; left: 4px; width: 44px; height: 44px; padding: 0; border: 0; background: transparent; color: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.6))">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
         </button>
       </div>
@@ -393,6 +475,59 @@ input::placeholder{color:#5E5E5B;opacity:1}
     </div>
   </sc-if>
 
+  <sc-if value="{{collMenuOn}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0">
+      <button type="button" onClick="{{closeCollMenu}}" aria-label="Fermer" style="position: absolute; inset: 0; width: 100%; border: 0; padding: 0; background: rgba(28, 28, 28, 0.5); cursor: pointer"></button>
+      <div role="dialog" aria-modal="true" aria-labelledby="coll-menu-title" style="position: absolute; left: 0; right: 0; bottom: 0; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px; padding: 10px 16px 28px; border-radius: 24px 24px 0 0; background: #FFFFFF">
+        <span aria-hidden="true" style="align-self: center; width: 40px; height: 4px; border-radius: 999px; background: #DEDEDA"></span>
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+          <h2 id="coll-menu-title" style="margin: 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: 'Bricolage Grotesque', 'Helvetica Neue', Arial, sans-serif; font-weight: 800; font-size: 22px">{{coll.name}}</h2>
+          <button type="button" onClick="{{closeCollMenu}}" aria-label="Fermer" style="width: 44px; height: 44px; flex-shrink: 0; margin-right: -8px; padding: 0; border: 0; background: transparent; color: #1C1C1C; display: flex; align-items: center; justify-content: center; cursor: pointer">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+          </button>
+        </div>
+        <sc-if value="{{collMenuMain}}" hint-placeholder-val="{{ true }}">
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <button type="button" onClick="{{startRename}}" style="display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 14px; border-radius: 14px; border: 1px solid #DEDEDA; background: #FFFFFF; color: #1C1C1C; font: 500 16px 'IBM Plex Sans', sans-serif; text-align: left; cursor: pointer">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"></path><path d="M13.5 6.5l4 4"></path></svg>
+              Renommer
+            </button>
+            <sc-if value="{{collDeletable}}" hint-placeholder-val="{{ true }}">
+              <button type="button" onClick="{{askCollDelete}}" style="display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 14px; border-radius: 14px; border: 1px solid #DEDEDA; background: #FFFFFF; color: #B42318; font: 500 16px 'IBM Plex Sans', sans-serif; text-align: left; cursor: pointer">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14M10 7V5h4v2M7 7l1 13h8l1-13"></path></svg>
+                Supprimer la collection
+              </button>
+            </sc-if>
+            <sc-if value="{{collIsFavoris}}" hint-placeholder-val="{{ false }}">
+              <p style="margin: 0; padding: 2px 2px 0; font-size: 13px; line-height: 1.45; color: #5E5E5B">« Favoris » ne peut pas être supprimée.</p>
+            </sc-if>
+          </div>
+        </sc-if>
+        <sc-if value="{{renaming}}" hint-placeholder-val="{{ false }}">
+          <form onSubmit="{{saveRename}}" style="margin: 0; display: flex; flex-direction: column; gap: 6px">
+            <label for="coll-rename" style="font-size: 13px; font-weight: 600; color: #5E5E5B">Nouveau nom</label>
+            <div style="display: flex; align-items: center; gap: 8px">
+              <input id="coll-rename" ref="{{renameRef}}" type="text" maxlength="24" autocomplete="off" value="{{renameDraft}}" onChange="{{onRenameDraft}}" style="flex: 1; min-width: 0; height: 48px; box-sizing: border-box; border: 1px solid #DEDEDA; border-radius: 12px; padding: 0 14px; font: 400 16px 'IBM Plex Sans', sans-serif; color: #1C1C1C; background: #FFFFFF">
+              <button type="submit" disabled="{{renameEmpty}}" style="min-height: 48px; padding: 0 16px; border: 0; border-radius: 12px; background: {{renameBtnBg}}; color: {{renameBtnFg}}; font: 600 15px 'IBM Plex Sans', sans-serif; cursor: pointer">Renommer</button>
+            </div>
+            <span style="align-self: flex-end; font: 400 12px 'IBM Plex Mono', monospace; color: #5E5E5B">{{renameCount}}/24</span>
+          </form>
+        </sc-if>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{collDeleteOn}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; background: rgba(28, 28, 28, 0.5); display: flex; align-items: center; justify-content: center; padding: 24px">
+      <div role="alertdialog" aria-modal="true" aria-labelledby="coll-del-title" aria-describedby="coll-del-desc" style="width: 100%; box-sizing: border-box; background: #FFFFFF; border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 12px">
+        <h3 id="coll-del-title" style="margin: 0; font-size: 19px; font-weight: 600">Supprimer « {{coll.name}} » ?</h3>
+        <p id="coll-del-desc" style="margin: 0; font-size: 15px; line-height: 1.5; color: #5E5E5B">{{collDeleteText}}</p>
+        <button type="button" onClick="{{confirmCollDelete}}" style="min-height: 48px; border: 0; border-radius: 12px; background: #B42318; color: #FFFFFF; font: 600 16px 'IBM Plex Sans', sans-serif; cursor: pointer">Supprimer</button>
+        <button type="button" onClick="{{cancelCollDelete}}" style="min-height: 48px; border: 1px solid #DEDEDA; border-radius: 12px; background: #FFFFFF; color: #1C1C1C; font: 600 16px 'IBM Plex Sans', sans-serif; cursor: pointer">Annuler</button>
+      </div>
+    </div>
+  </sc-if>
+
   <sc-if value="{{toastOn}}" hint-placeholder-val="{{ false }}">
     <p role="status" style="position: absolute; left: 50%; bottom: 92px; transform: translateX(-50%); margin: 0; width: max-content; max-width: 330px; padding: 10px 16px; border-radius: 999px; background: #1C1C1C; color: #FFFFFF; font-size: 14px; text-align: center; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25)">{{toast}}</p>
   </sc-if>
@@ -418,26 +553,40 @@ input::placeholder{color:#5E5E5B;opacity:1}
                 <span style="font: 500 12px 'IBM Plex Mono', monospace; color: #1F6B4A">{{c.mark}}</span>
               </button>
             </sc-for>
-            <button type="button" onClick="{{newCollection}}" style="display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 14px; border-radius: 14px; border: 1px dashed #8A8A86; background: #FFFFFF; color: #1C1C1C; font: 600 16px 'IBM Plex Sans', sans-serif; text-align: left; cursor: pointer">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
-              Nouvelle collection
-            </button>
+            <sc-if value="{{namingOff}}" hint-placeholder-val="{{ true }}">
+              <button type="button" onClick="{{newCollection}}" style="display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 14px; border-radius: 14px; border: 1px dashed #8A8A86; background: #FFFFFF; color: #1C1C1C; font: 600 16px 'IBM Plex Sans', sans-serif; text-align: left; cursor: pointer">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+                Nouvelle collection
+              </button>
+            </sc-if>
+            <sc-if value="{{namingOn}}" hint-placeholder-val="{{ false }}">
+              <form onSubmit="{{createCollection}}" style="margin: 0; display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; border-radius: 14px; border: 1px solid #1C1C1C; background: #FFFFFF">
+                <label for="coll-name" style="font-size: 13px; font-weight: 600; color: #5E5E5B">Nom de la nouvelle collection</label>
+                <div style="display: flex; align-items: center; gap: 8px">
+                  <input id="coll-name" ref="{{collNameRef}}" type="text" maxlength="24" autocomplete="off" value="{{collDraft}}" onChange="{{onCollDraft}}" placeholder="Nom" style="flex: 1; min-width: 0; height: 44px; box-sizing: border-box; border: 1px solid #DEDEDA; border-radius: 12px; padding: 0 12px; font: 400 16px 'IBM Plex Sans', sans-serif; color: #1C1C1C; background: #FFFFFF">
+                  <button type="submit" disabled="{{collDraftEmpty}}" style="min-height: 44px; padding: 0 16px; border: 0; border-radius: 12px; background: {{collBtnBg}}; color: {{collBtnFg}}; font: 600 15px 'IBM Plex Sans', sans-serif; cursor: pointer">Créer</button>
+                </div>
+                <span style="align-self: flex-end; font: 400 12px 'IBM Plex Mono', monospace; color: #5E5E5B">{{collDraftCount}}/24</span>
+              </form>
+            </sc-if>
           </div>
         </sc-if>
 
         <sc-if value="{{sheetShare}}" hint-placeholder-val="{{ false }}">
           <div style="display: flex; flex-direction: column; gap: 8px">
-            <div style="display: flex; flex-direction: column; gap: 8px">
-              <span style="font-size: 13px; font-weight: 600; color: #5E5E5B">Envoyer à</span>
-              <div role="list" style="display: flex; gap: 12px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none">
-                <sc-for list="{{shareFriends}}" as="sf" hint-placeholder-count="5">
-                  <button type="button" role="listitem" onClick="{{sf.send}}" aria-label="Envoyer à {{sf.first}}" style="display: flex; flex-direction: column; align-items: center; gap: 4px; width: 60px; flex-shrink: 0; padding: 0; border: 0; background: transparent; color: #1C1C1C; cursor: pointer">
-                    <span aria-hidden="true" style="width: 52px; height: 52px; border-radius: 50%; background: {{sf.avatar}}; filter: blur(1.5px)"></span>
-                    <span style="max-width: 60px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px">{{sf.first}}</span>
-                  </button>
-                </sc-for>
+            <sc-if value="{{hasFriends}}" hint-placeholder-val="{{ true }}">
+              <div style="display: flex; flex-direction: column; gap: 8px">
+                <span style="font-size: 13px; font-weight: 600; color: #5E5E5B">Envoyer à</span>
+                <div role="list" style="display: flex; gap: 12px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none">
+                  <sc-for list="{{shareFriends}}" as="sf" hint-placeholder-count="5">
+                    <button type="button" role="listitem" onClick="{{sf.send}}" aria-label="Envoyer à {{sf.first}}" style="display: flex; flex-direction: column; align-items: center; gap: 4px; width: 60px; flex-shrink: 0; padding: 0; border: 0; background: transparent; color: #1C1C1C; cursor: pointer">
+                      <span aria-hidden="true" style="width: 52px; height: 52px; border-radius: 50%; background: {{sf.avatar}}; filter: blur(1.5px)"></span>
+                      <span style="max-width: 60px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px">{{sf.first}}</span>
+                    </button>
+                  </sc-for>
+                </div>
               </div>
-            </div>
+            </sc-if>
             <button type="button" onClick="{{shareElsewhere}}" style="display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 14px; border-radius: 14px; border: 1px solid #DEDEDA; background: #FFFFFF; color: #1C1C1C; font: 500 16px 'IBM Plex Sans', sans-serif; text-align: left; cursor: pointer">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5"></path><path d="M5 14v5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5"></path></svg>
               Partager ailleurs
@@ -479,7 +628,7 @@ input::placeholder{color:#5E5E5B;opacity:1}
 class Component extends DCLogic {
   constructor(...a) {
     super(...a);
-    this.state = { grey: 0, now: Date.now(), theme: this.loadTheme(), page: 'profile', drawerClosing: false, pseudo: { seed: 41, words: 2, emoji: '✨', original: '' }, bio: { seed: 977, words: 6, emoji: '🌿', original: '' }, draftPseudo: '', draftBio: '', fresh: false, confirmDelete: false, iface: { pauses: this.loadPauses() }, pauses: true, avatar: 3, avatarUrl: null, sharp: false, sheet: false, unblocked: {}, viewIdx: null, liked: {}, saved: {}, expanded: {}, burst: null, postSheet: null, toast: '', commentLikes: {}, myComments: {}, commentDraft: '', collections: ['Favoris'] };
+    this.state = { grey: 0, now: Date.now(), theme: this.loadTheme(), page: 'profile', drawerClosing: false, pseudo: { seed: 41, words: 2, emoji: '✨', original: '' }, bio: { seed: 977, words: 6, emoji: '🌿', original: '' }, draftPseudo: '', draftBio: '', fresh: false, confirmDelete: false, iface: { pauses: this.loadPauses() }, pauses: true, avatar: 3, avatarUrl: null, sharp: false, sheet: false, unblocked: {}, viewIdx: null, viewIds: [], viewFrom: 'posts', liked: {}, saved: { 'sv-0': 'fav', 'sv-1': 'fav', 'sv-2': 'fav', 'sv-3': 'fav', 'sv-4': 'fav' }, savedAt: { 'sv-0': 5, 'sv-1': 4, 'sv-2': 3, 'sv-3': 2, 'sv-4': 1 }, seq: 5, expanded: {}, burst: null, postSheet: null, toast: '', commentLikes: {}, myComments: {}, commentDraft: '', colls: [{ id: 'fav', name: 'Favoris', color: '#FFD166', fixed: true }], colorSeq: 1, naming: null, collDraft: '', tab: 'posts', collOpen: null, collMenu: false, renaming: false, renameDraft: '', collDelete: false };
     this.timers = [];
     this.lastTap = {};
     this.total = 0;
@@ -625,6 +774,20 @@ class Component extends DCLogic {
     }
     if (p !== this.state.viewIdx) this.setState({ viewIdx: p });
   }
+  others(PAL, BG) {
+    var out = [];
+    var AV = ['#EF476F', '#118AB2', '#8338EC', '#06D6A0', '#FB5607'];
+    for (var i = 0; i < 5; i++) {
+      var seed = 8300 + i * 59;
+      var r = this.rng(seed);
+      var blobs = [];
+      for (var j = 0; j < 3; j++) blobs.push({ x: Math.round(r() * 70 - 15), y: Math.round(r() * 70 - 10), s: Math.round(45 + r() * 45), c: PAL[Math.floor(r() * PAL.length)] });
+      out.push({ id: 'sv-' + i, seed: seed, bg: BG[Math.floor(r() * BG.length)], blobs: blobs, avatar: AV[i], author: this.gib(seed + 11, 2), mine: false,
+        caption: this.gib(seed + 23, 3 + (i * 4) % 11) + (i % 2 ? ' 🌙' : ''), likes: 40 + (i * 83) % 400 });
+    }
+    return out;
+  }
+  openView(ids, k, from) { this.setState({ viewIds: ids, viewIdx: k, viewFrom: from, postSheet: null }); }
   decoratePost(p, k) {
     var s = this.state;
     var id = p.id;
@@ -633,6 +796,7 @@ class Component extends DCLogic {
     var isSaved = !!s.saved[id];
     return Object.assign({}, p, {
       alt: 'Post flouté ' + (k + 1),
+      kind: p.mine === false ? 'Post de ' + p.author : 'Ton post',
       likes: p.likes + (liked ? 1 : 0),
       comments: 3 + Math.floor(r() * 40) + (s.myComments[id] || []).length,
       saves: Math.floor(r() * 120) + (isSaved ? 1 : 0),
@@ -685,25 +849,43 @@ class Component extends DCLogic {
         avatar: s.avatarUrl ? '#DEDEDA' : PRE[s.avatar].bg, author: this.shown(s.pseudo, s.fresh, 16),
         caption: this.gib(7100 + i * 53, 2 + (i * 5) % 14) + (i % 3 === 0 ? ' ✨' : ''), likes: 12 + (i * 47) % 180 });
     }
-    this.total = tiles.length;
-    var posts = tiles.map((p, k) => this.decoratePost(p, k));
-    tiles.forEach((t, k) => { t.open = () => this.setState({ viewIdx: k, postSheet: null }); });
+    var byId = {};
+    tiles.concat(this.others(PAL, BG)).forEach((p) => { byId[p.id] = p; });
+    var mineIds = tiles.map((t) => t.id);
+    tiles.forEach((t, k) => { t.open = () => this.openView(mineIds, k, 'posts'); });
+    var posts = s.viewIds.map((id) => byId[id]).filter(Boolean).map((p, k) => this.decoratePost(p, k));
+    this.total = posts.length;
     var viewing = s.viewIdx !== null && !!posts[s.viewIdx];
     var sheet = s.postSheet;
     var SW = ['#FFD166', '#06D6A0', '#3A86FF', '#EF476F', '#8338EC', '#FB5607'];
-    var collections = s.collections.map((name, k) => {
-      var picked = !!(sheet && s.saved[sheet.id] === name);
+    // « Enregistrés » (D-319): each collection with the posts saved in it, the last saved first.
+    var collIds = (cid) => Object.keys(s.saved).filter((id) => s.saved[id] === cid && byId[id]).sort((a, b) => (s.savedAt[b] || 0) - (s.savedAt[a] || 0));
+    var countLabel = (n) => n === 0 ? 'Aucun post' : n === 1 ? '1 post' : n + ' posts';
+    var collCards = s.colls.map((c) => {
+      var ids = collIds(c.id);
       return {
-        name: name, on: picked,
+        name: c.name, color: c.color, count: countLabel(ids.length), empty: ids.length === 0,
+        label: 'Ouvrir la collection ' + c.name + ', ' + countLabel(ids.length),
+        cover: ids.slice(0, 4).map((id) => ({ bg: byId[id].bg, blobs: byId[id].blobs.slice(0, 2) })),
+        open: () => this.setState({ collOpen: c.id, collMenu: false, renaming: false, collDelete: false })
+      };
+    });
+    var coll = s.colls.filter((c) => c.id === s.collOpen)[0] || null;
+    var openIds = coll ? collIds(coll.id) : [];
+    var collTiles = openIds.map((id, k) => ({ bg: byId[id].bg, blobs: byId[id].blobs, label: 'Ouvrir le post ' + (k + 1) + ' de ' + coll.name, open: () => this.openView(openIds, k, 'coll') }));
+    var collections = s.colls.map((c) => {
+      var picked = !!(sheet && s.saved[sheet.id] === c.id);
+      return {
+        name: c.name, on: picked,
         mark: picked ? 'enregistré' : '',
         ring: picked ? '#1F6B4A' : '#DEDEDA',
         bg: picked ? '#DDF3E9' : '#FFFFFF',
-        swatch: SW[k % SW.length],
+        swatch: c.color,
         pick: () => {
           var id = sheet.id;
-          var already = this.state.saved[id] === name;
-          this.setState((st) => { var sv = Object.assign({}, st.saved); if (already) delete sv[id]; else sv[id] = name; return { saved: sv, postSheet: null }; });
-          this.showToast(already ? 'Retiré de « ' + name + ' »' : 'Enregistré dans « ' + name + ' »');
+          var already = this.state.saved[id] === c.id;
+          this.setState((st) => { var sv = Object.assign({}, st.saved); var at = Object.assign({}, st.savedAt); if (already) delete sv[id]; else { sv[id] = c.id; at[id] = st.seq + 1; } return { saved: sv, savedAt: at, seq: st.seq + 1, postSheet: null }; });
+          this.showToast(already ? 'Retiré de « ' + c.name + ' »' : 'Enregistré dans « ' + c.name + ' »');
         }
       };
     });
@@ -779,6 +961,58 @@ class Component extends DCLogic {
       pageNum: (s.viewIdx || 0) + 1,
       negIdx: -(s.viewIdx || 0),
       closeView: () => this.setState({ viewIdx: null, postSheet: null }),
+      backLabel: s.viewFrom === 'coll' ? 'Retour à la collection' : 'Retour au profil',
+      viewTitle: s.viewFrom === 'coll' && coll ? coll.name : 'Tes posts',
+      onPostsTab: s.tab === 'posts',
+      onSavedTab: s.tab === 'saved',
+      showPostsTab: () => this.setState({ tab: 'posts' }),
+      showSavedTab: () => this.setState({ tab: 'saved' }),
+      postsTabBg: s.tab === 'posts' ? '#FFFFFF' : 'transparent',
+      postsTabFg: s.tab === 'posts' ? '#1C1C1C' : '#5E5E5B',
+      postsTabShadow: s.tab === 'posts' ? '0 1px 3px rgba(0, 0, 0, 0.12)' : 'none',
+      savedTabBg: s.tab === 'saved' ? '#FFFFFF' : 'transparent',
+      savedTabFg: s.tab === 'saved' ? '#1C1C1C' : '#5E5E5B',
+      savedTabShadow: s.tab === 'saved' ? '0 1px 3px rgba(0, 0, 0, 0.12)' : 'none',
+      collCards: collCards,
+      collOn: !!coll,
+      coll: coll ? { name: coll.name, color: coll.color, count: countLabel(openIds.length) } : { name: '', color: '#DEDEDA', count: '' },
+      collTiles: collTiles,
+      collHasPosts: openIds.length > 0,
+      collEmpty: !!coll && openIds.length === 0,
+      closeColl: () => this.setState({ collOpen: null, collMenu: false, renaming: false }),
+      // Rename or delete a collection; « Favoris » can be renamed, never deleted.
+      openCollMenu: () => this.setState({ collMenu: true, renaming: false }),
+      closeCollMenu: () => this.setState({ collMenu: false, renaming: false }),
+      collMenuOn: !!coll && s.collMenu,
+      collMenuMain: !s.renaming,
+      collDeletable: !!coll && !coll.fixed,
+      collIsFavoris: !!coll && !!coll.fixed,
+      startRename: () => this.setState({ renaming: true, renameDraft: coll ? coll.name.slice(0, 24) : '' }),
+      renaming: s.renaming,
+      renameRef: (el) => { if (el && el !== this.renameEl) { try { el.focus({ preventScroll: true }); el.select(); } catch (x) {} } this.renameEl = el; },
+      renameDraft: s.renameDraft,
+      renameCount: s.renameDraft.length,
+      renameEmpty: !s.renameDraft.trim(),
+      renameBtnBg: s.renameDraft.trim() ? '#1F6B4A' : '#ECECEA',
+      renameBtnFg: s.renameDraft.trim() ? '#FFFFFF' : '#8A8A86',
+      onRenameDraft: (e) => this.setState({ renameDraft: e.target.value.slice(0, 24) }),
+      saveRename: (e) => {
+        if (e && e.preventDefault) e.preventDefault();
+        var text = this.state.renameDraft.trim();
+        if (!text || !coll) return;
+        var name = text === coll.name ? coll.name : this.shown(this.encode(text), false, 24);
+        this.setState((st) => ({ colls: st.colls.map((c) => c.id === coll.id ? Object.assign({}, c, { name: name }) : c), collMenu: false, renaming: false }));
+        this.showToast('Collection renommée.');
+      },
+      askCollDelete: () => this.setState({ collMenu: false, collDelete: true }),
+      collDeleteOn: !!coll && s.collDelete,
+      collDeleteText: openIds.length === 0 ? 'Elle ne contient aucun post.' : openIds.length === 1 ? 'Le post qu’elle contient ne sera plus enregistré.' : 'Les ' + openIds.length + ' posts qu’elle contient ne seront plus enregistrés.',
+      cancelCollDelete: () => this.setState({ collDelete: false }),
+      confirmCollDelete: () => {
+        if (!coll) return;
+        this.setState((st) => { var sv = {}; Object.keys(st.saved).forEach((id) => { if (st.saved[id] !== coll.id) sv[id] = st.saved[id]; }); return { colls: st.colls.filter((c) => c.id !== coll.id), saved: sv, collDelete: false, collOpen: null }; });
+        this.showToast('Collection supprimée.');
+      },
       scrollRef: (el) => {
         this.scrollEl = el;
         if (el && !this.viewFocused) { this.viewFocused = true; try { el.focus({ preventScroll: true }); } catch (x) {} }
@@ -843,16 +1077,36 @@ class Component extends DCLogic {
       sheetComments: !!(sheet && sheet.type === 'comments'),
       closePostSheet: () => this.setState({ postSheet: null }),
       collections: collections,
-      newCollection: () => {
-        var name = 'Collection ' + (this.state.collections.length + 1);
+      // « Nouvelle collection » opens a name field; the name becomes gibberish, emojis kept (D-320); the app picks its colour (D-160).
+      namingOn: !!(sheet && s.naming === sheet),
+      namingOff: !(sheet && s.naming === sheet),
+      newCollection: () => this.setState({ naming: sheet, collDraft: '' }),
+      collNameRef: (el) => { if (el && el !== this.collNameEl) { try { el.focus({ preventScroll: true }); } catch (x) {} } this.collNameEl = el; },
+      collDraft: s.collDraft,
+      collDraftCount: s.collDraft.length,
+      collDraftEmpty: !s.collDraft.trim(),
+      collBtnBg: s.collDraft.trim() ? '#1F6B4A' : '#ECECEA',
+      collBtnFg: s.collDraft.trim() ? '#FFFFFF' : '#8A8A86',
+      onCollDraft: (e) => this.setState({ collDraft: e.target.value.slice(0, 24) }),
+      createCollection: (e) => {
+        if (e && e.preventDefault) e.preventDefault();
+        var text = this.state.collDraft.trim();
+        if (!text || !sheet) return;
+        var name = this.shown(this.encode(text), false, 24);
         var id = sheet.id;
-        this.setState((st) => { var sv = Object.assign({}, st.saved); sv[id] = name; return { collections: st.collections.concat([name]), saved: sv, postSheet: null }; });
+        var cid = 'c' + Date.now();
+        this.setState((st) => {
+          var sv = Object.assign({}, st.saved); var at = Object.assign({}, st.savedAt);
+          sv[id] = cid; at[id] = st.seq + 1;
+          return { colls: st.colls.concat([{ id: cid, name: name, color: SW[st.colorSeq % SW.length] }]), colorSeq: st.colorSeq + 1, saved: sv, savedAt: at, seq: st.seq + 1, postSheet: null, naming: null, collDraft: '' };
+        });
         this.showToast('Enregistré dans « ' + name + ' »');
       },
-      shareFriends: [0, 1, 2, 3, 4, 5, 6, 7].map((i) => {
-        var PALS = ['#EF476F','#FFD166','#06D6A0','#118AB2','#8338EC','#3A86FF','#FB5607','#2EC4B6'];
-        var first = this.gib(5000 + i * 131, 2).split(' ')[0];
-        return { first: first, avatar: PALS[i], send: () => { this.setState({ postSheet: null }); this.showToast('Envoyé à ' + first + '.'); } };
+      // Friends by latest exchange, in the order of the discussions of P-08 (D-321); the row is hidden with no friend.
+      hasFriends: true,
+      shareFriends: [{ seed: this.hash('camille.d'), avatar: '#F7AEF8' }].concat([0, 1, 2, 3, 4, 5, 6, 7].map((i) => ({ seed: 5000 + i * 131, avatar: ['#EF476F','#FFD166','#06D6A0','#118AB2','#8338EC','#3A86FF','#FB5607','#2EC4B6'][i] }))).map((f) => {
+        var first = this.gib(f.seed, 2).split(' ')[0];
+        return { first: first, avatar: f.avatar, send: () => { this.setState({ postSheet: null }); this.showToast('Envoyé à ' + first + '.'); } };
       }),
       shareElsewhere: () => { this.setState({ postSheet: null }); this.showToast('Partagé.'); },
       commentList: commentList,

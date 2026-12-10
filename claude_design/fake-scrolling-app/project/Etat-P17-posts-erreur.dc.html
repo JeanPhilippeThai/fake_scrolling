@@ -57,7 +57,10 @@ button:focus-visible,a:focus-visible{outline:2px solid #2F4F9E;outline-offset:2p
     </section>
 
     <section style="flex: 1; display: flex; flex-direction: column; gap: 10px">
-      <h2 style="margin: 0; font-size: 14px; font-weight: 600; color: #5E5E5B">Tes posts</h2>
+      <div role="tablist" aria-label="Posts du profil" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 12px; background: #ECECEA">
+        <span role="tab" aria-selected="true" style="display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; border-radius: 9px; background: #FFFFFF; color: #1C1C1C; font: 600 14px 'IBM Plex Sans', sans-serif; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1"></rect><rect x="13" y="4" width="7" height="7" rx="1"></rect><rect x="4" y="13" width="7" height="7" rx="1"></rect><rect x="13" y="13" width="7" height="7" rx="1"></rect></svg>Tes posts</span>
+        <span role="tab" aria-selected="false" style="display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; border-radius: 9px; color: #5E5E5B; font: 600 14px 'IBM Plex Sans', sans-serif"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v17l-6-4-6 4z"></path></svg>Enregistrés</span>
+      </div>
       <div style="flex: 1; display: flex; align-items: center; justify-content: center; padding: 0 16px">
         <div role="alert" style="display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; color: #B42318; font-size: 14px; line-height: 1.4">
           <p style="margin: 0; display: flex; align-items: flex-start; gap: 6px; text-align: left">
