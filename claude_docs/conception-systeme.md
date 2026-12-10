@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 556, exported 2026-12-10 -->
+<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 559, exported 2026-12-10 -->
 # Conception système – Fake scrolling
 
 Nov 24, 2026 · @Jp
@@ -445,10 +445,10 @@ Le Joueur (R-02) ouvre la Recherche (P-14), tape un mot ou touche une suggestion
 | 7. Défilement des 18 résultats | P-16 | F-009.a, F-010, F-020, F-021 | E-03, E-04, E-01 | — |
 | 8. Like | P-16 | F-016, F-016.a | E-06, E-03 | E-06 ; le compteur de E-03 |
 | 9. Commentaires | P-16 → P-05 → P-16 | F-017, F-030 | E-05, E-03, E-01, E-04 | E-05 (en charabia, D-118) |
-| 10. Enregistrement | P-16 → P-06 → P-16 | F-018 | E-07, E-03 | E-07 (D-057) ; le détail sera dans le flow « Enregistrer et partager un post », à écrire |
+| 10. Enregistrement | P-16 → P-06 → P-16 | F-018 | E-07, E-03 | E-07 (D-057) ; le détail est dans FL-27 |
 | 11. Retour | P-16 → P-15 → P-14 | F-005, F-052 | — | — |
 
-Suite simple : loupe (F-025) → P-14, 8 suggestions et 6 tendances → « vralo » tapé (F-052) → P-15, 18 tuiles → une tuile touchée (F-054) → P-16 sur ce post → glisser vers le haut pour le suivant (F-009.a) → double tap (F-016.a) → flèche retour → P-15 → champ vidé → P-14, les mêmes suggestions (D-309). Le partage d'un résultat (F-019, P-07) sera dans le flow « Enregistrer et partager un post », à écrire. Les entités suivent les `operations` des features : F-052, F-053, F-054, F-009, F-010, F-017, F-020 et F-021 lisent ; F-016 et F-018 lisent, écrivent et suppriment ; F-030 écrit.
+Suite simple : loupe (F-025) → P-14, 8 suggestions et 6 tendances → « vralo » tapé (F-052) → P-15, 18 tuiles → une tuile touchée (F-054) → P-16 sur ce post → glisser vers le haut pour le suivant (F-009.a) → double tap (F-016.a) → flèche retour → P-15 → champ vidé → P-14, les mêmes suggestions (D-309). Le partage d'un résultat (F-019, P-07) est dans le flow FL-27 « Enregistrer et partager un post ». Les entités suivent les `operations` des features : F-052, F-053, F-054, F-009, F-010, F-017, F-020 et F-021 lisent ; F-016 et F-018 lisent, écrivent et suppriment ; F-030 écrit.
 
 Le travail de fond de ce flow est le dessin de l'art des 18 tuiles et des posts inventés pour un mot (D-224). Aucune notification du système.
 
@@ -480,7 +480,7 @@ Le travail de fond de ce flow est le dessin de l'art des 18 tuiles et des posts 
 | Recherche en cours | Le temps gratuit finit (F-083) | P-36 couvre la page (FL-21) |
 | P-14 à P-16, P-05, P-06 | Le minuteur de couleur | Ces pages se grisent comme les autres (F-024, FL-23) ; après 4 h sans jouer, les couleurs reviennent (D-288) |
 
-Fin du flow : le joueur quitte la Recherche par le menu du bas, et la prochaine ouverture repart de P-14, champ vide (D-309). L'enregistrement et le partage d'un résultat seront dans le flow « Enregistrer et partager un post », à écrire.
+Fin du flow : le joueur quitte la Recherche par le menu du bas, et la prochaine ouverture repart de P-14, champ vide (D-309). L'enregistrement et le partage d'un résultat sont dans le flow FL-27 « Enregistrer et partager un post ».
 
 ### Manques du registre
 
@@ -555,3 +555,73 @@ Fin du flow : P-17, avec le nouveau pseudo et la nouvelle description en charabi
 - F-058 ne liste que l'écriture, mais il lit E-01 et E-04 pour remettre l'ancienne photo quand l'art échoue (D-315) : à revoir à l'étape 6.
 - D-063 et la description de F-070 disent que la photo de profil se règle sur P-19 ; elle se règle sur P-18 (F-058) : une précision à porter dans le registre.
 - Réglé : la question de F-062 (D-316) ; la page du post ouvert depuis le Profil, dessinée : P-39, avec F-009.b et F-010.b (D-317, D-318) ; la photo de départ (D-314) ; le charabia d'un champ non modifié (D-313) ; l'art lent ou raté de la photo (D-315).
+
+## FL-27 Enregistrer et partager un post
+
+Le Joueur (R-02) touche le signet d'un post pour le ranger dans une collection sur P-06 (F-018, F-031), ou sa flèche pour l'envoyer à un ami ou à une autre appli sur P-07 (F-019), puis revient au post. Tout se passe sur le téléphone, sans réseau ni échec d'envoi (D-220, D-239) ; seule l'image envoyée par « Partager ailleurs » quitte le jeu, en art généré (D-224, D-242). Mobile seulement. Décisions : D-043, D-044, D-050, D-057, D-058, D-098, D-118, D-153, D-160, D-161, D-162, D-163, D-200, D-220, D-224, D-239, D-242, D-245, D-246, D-259, D-269, D-270, D-276, D-287, D-299, D-307, D-319, D-320, D-321, D-322, D-323.
+
+### Entrées
+
+- Le signet (F-018) ou la flèche (F-019) d'un post du fil (P-03), d'un résultat de recherche (P-16, D-050), d'un post reçu dans une conversation (P-30, D-163) ou d'un de ses posts ouvert depuis le Profil (P-39, D-318).
+
+### Séquence
+
+| Étape | Page | Feature | Entités lues | Entités écrites |
+| --- | --- | --- | --- | --- |
+| 1. Signet touché | P-03, P-16, P-30, P-39 → P-06 | F-018 | E-07 (les collections, chacune avec sa pastille de couleur, D-160 ; celle du post encadrée « enregistré », D-057) ; E-03 | — |
+| 2. Une collection touchée | P-06 → la page du post | F-018 | E-07 | E-07 : le post y est rangé, une collection au plus (D-057) ; E-03 (nombre d'enregistrements) |
+| 2 bis. La collection déjà choisie touchée | P-06 → la page du post | F-018 | E-07 | E-07 : le post en est retiré ; E-03 (nombre d'enregistrements) |
+| 3. « Nouvelle collection » | P-06 | F-031 | — | La saisie du nom, en mémoire (D-320) |
+| 4. Le bouton pour créer | P-06 → la page du post | F-031, F-018 | E-07 | E-07 : la collection, nom en charabia (D-320), couleur choisie par l'appli (D-160), le post rangé ou déplacé (D-057) ; E-03 (nombre d'enregistrements) |
+| 5. Croix ou fond assombri | P-06 → la page du post | F-027 | — | — |
+| 6. Flèche touchée | P-03, P-16, P-30, P-39 → P-07 | F-019 | E-09 (les amis, D-246) ; E-10 (l'ordre des derniers échanges, D-321) ; E-01 et E-04 (pseudo et photo de chaque ami) | — |
+| 7. Un ami touché | P-07 → la page du post | F-019.a | E-03, E-10 | E-11 (un message avec le post partagé, D-044, D-162) ; E-10 (dernier message et heure) ; E-03 (nombre de partages, D-058) |
+| 8. « Partager ailleurs » | P-07 → feuille de partage du téléphone → la page du post | F-019.c | E-03 ; E-04 (l'image à l'écran, D-323) | E-03 (nombre de partages, seulement si une appli est choisie, D-322) |
+| 9. Croix ou fond assombri | P-07 → la page du post | F-027 | — | — |
+| 10. L'ami répond | P-09, ou aucune | F-041 (le bot) | E-11, E-10 | Comme FL-20, étape 2 (D-270) |
+
+Suite simple : signet d'un post du fil (F-018) → P-06, « Favoris » seule (D-161) → « Favoris » touchée → P-03, signet plein, « Enregistré dans « Favoris » » 2 s → signet plein touché → P-06, « Favoris » encadrée → « Nouvelle collection » (F-031) → « Chats 🐱 » tapé → le bouton pour créer → P-03, « Enregistré dans « Kazu 🐱 » » : le post a quitté « Favoris » (D-057, D-320). Puis la flèche (F-019) → P-07, « Envoyer à » avec ses amis, le dernier à qui il a parlé d'abord (D-321) → un ami touché (F-019.a) → P-03, « Envoyé à … » 2 s ; la conversation passe en haut de P-08 avec la carte du post (D-162) ; l'ami répond environ 3 fois sur 4 (D-270). Les entités suivent les `operations` des features : F-018 lit, écrit et supprime ; F-031 écrit ; F-019 lit et écrit ; F-027 lit.
+
+Le travail de fond de ce flow est le dessin des photos des amis de la rangée et de l'image envoyée par « Partager ailleurs » (D-224). Aucune notification du système ; les bots ne réagissent pas à un enregistrement.
+
+### Points de décision et erreurs
+
+| Où | Cas | Suite |
+| --- | --- | --- |
+| P-06 | Premier enregistrement | Seule « Favoris », créée avec le profil (D-161, FL-18) |
+| P-06 | Le post est déjà dans une collection | Signet plein ; P-06 s'ouvre sur la collection encadrée « enregistré » ; un tap dessus le retire, « Retiré de … » ; un tap sur une autre l'y déplace, « Enregistré dans … » (D-057) |
+| P-06 | « Nouvelle collection » alors que le post est déjà rangé | La collection est créée et le post y est déplacé (D-057, D-320) |
+| P-06 | Nom vide, ou fait seulement d'espaces | Le bouton pour créer reste gris : rien ne se crée (D-320) |
+| P-06 | Des émojis dans le nom | Gardés tels quels dans le charabia (D-098, D-320) |
+| P-06 | Le joueur ferme le panneau pendant la saisie du nom | Rien n'est créé ; le post reste comme il était |
+| P-06 | Enregistrer, retirer, créer | Tout de suite, sans anneau ni échec (D-239) ; P-06 n'a ni chargement ni erreur, ses pastilles sont des couleurs, pas de l'art (D-160) |
+| P-06 | Un post inventé pour un mot de recherche (D-307) ou par le fil (D-269) | Enregistré comme les autres ; il doit alors être gardé : voir les manques |
+| Profil | Revoir ce qu'il a enregistré | La partie « Enregistrés » de P-17 : ses collections et leurs posts (D-319), à dessiner |
+| P-07 | Le joueur n'a aucun ami | La rangée « Envoyer à » est cachée ; seul « Partager ailleurs » reste (D-321) |
+| P-07 | Un compte à qui il a seulement demandé d'être ami | Pas dans la rangée (D-246) |
+| P-07 | Un post « Amis proches » | Se partage comme les autres (D-245) |
+| P-07 | Dessiner les photos des amis prend du temps, ou échoue (D-224) | Anneau centré dans la rangée, puis message sur place avec « Réessayer » (D-043, F-019) |
+| P-07 | Un ami touché | P-07 se ferme ; « Envoyé à … » en bas du post 2 s ; envoyé tout de suite, sans échec (D-239) |
+| P-09 | L'ami reçoit le post | Une carte : la photo ronde, le pseudo et le @ de l'auteur, puis l'image du post ; un tap l'ouvre sur P-30 (D-162, D-163) |
+| P-09 | Le bot répond, ou non | Environ 3 fois sur 4, de 5 s à 2 min plus tard, après « en train d'écrire » (D-270, FL-20) |
+| P-09 | Le joueur bloque ensuite l'auteur du post envoyé (D-276) | La carte devient la case grise « Ce post n’est plus disponible. » (D-153) |
+| Feuille de partage | Une appli choisie | « Partagé. » en bas du post 2 s ; un partage de plus (D-058, D-322) |
+| Feuille de partage | Fermée sans choisir d'appli | Rien : ni message, ni partage compté (D-322) |
+| Feuille de partage | Un carrousel ou une vidéo | Une seule image fixe : celle à l'écran, l'image en cours ou l'instant de la vidéo (D-323) |
+| Feuille de partage | L'art du post n'est pas prêt, ou son dessin a échoué | Question ouverte de F-019 |
+| Feuille de partage | Elle est ouverte par-dessus le jeu | Le minuteur de couleur et le temps gratuit continuent (D-287) ; si le temps gratuit finit, le joueur la finit, puis P-36 couvre la page (D-299) |
+| P-06, P-07 | Geste retour d'Android | Le panneau se ferme, comme sa croix (D-200) |
+| P-06, P-07 | Le temps gratuit finit (F-083) | P-36 couvre la page ; après l'achat, elle revient telle quelle (D-259, FL-21) |
+| P-06, P-07 | Le minuteur de couleur | Ces pages se grisent comme les autres (F-024, FL-23) |
+| Panneau ouvert | Appli en arrière-plan, puis de retour | Le panneau est tel quel ; appli fermée, le nom en cours de saisie est perdu |
+
+Fin du flow : la page du post, le signet plein ou vide et les compteurs à jour ; un post envoyé est dans la conversation de l'ami, dont la réponse est le flow FL-20 « La vie des bots ».
+
+### Manques du registre
+
+- La partie « Enregistrés » du Profil (D-319) n'a encore ni page ni feature : elles viennent avec son dessin (prompt 9). Renommer ou supprimer une collection, ou en retirer un post depuis cette partie : question ouverte de F-018, alors que D-160 parle de collections supprimées. Un post enregistré dont l'auteur est ensuite bloqué (D-276) : question ouverte de F-018.
+- F-031 ne liste que l'écriture de E-07, mais il lit E-07 et déplace le post (D-057), et il change le nombre d'enregistrements de E-03 : à revoir à l'étape 6. La longueur maximale du nom d'une collection : question ouverte de F-031.
+- Le nombre d'enregistrements et le nombre de partages de E-03 : comptés à partir de E-07 et de E-11, ou gardés dans E-03, à voir à l'étape 6. Un partage par « Partager ailleurs » n'écrit rien d'autre : un champ ou une entité pour le compter, à voir à l'étape 6.
+- Un post inventé pour un mot (D-307) ou par le fil (D-269), une fois enregistré ou envoyé, doit être gardé : à voir à l'étape 6 avec E-03, comme dans FL-25.
+- « Partager ailleurs » quand l'art du post n'est pas prêt ou a échoué : question ouverte de F-019.
+- Réglé : la question de F-031 (D-320) ; la partie « Enregistrés » du Profil (D-319) ; la rangée « Envoyer à » (D-321) ; le partage annulé (D-322) ; l'image partagée (D-323).
