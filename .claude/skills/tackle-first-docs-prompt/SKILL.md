@@ -23,7 +23,7 @@ Run as `/tackle-first-docs-prompt autopilot`, the skill goes on without the owne
   - A fact only the owner knows, outside the docs (a price, a legal duty, who the users are, a name, an account, a date): leave it open, as step 3 says.
   - Any other: take your recommended option, and record it in `decisions` as an owner's choice would be, with the `auto` marker below.
 - A helper that replies `QUESTIONS` anyway gets this answer from the manager: "Autopilot: take your recommended option for each question, and mark it."
-- Before its step 5, the manager sends one more helper, with this prompt: "In `<absolute repo path>`, follow `.claude/skills/review-auto-decisions/SKILL.md` in its `doc` mode, exactly. Reply with the review doc's link and how many decisions wait for review." It applies the verdicts the owner wrote in the review doc, and shows there the decisions this run chose.
+- In its step 5, once the refreshed copy is landed, the manager sends one more helper, with this prompt: "In `<absolute repo path>`, follow `.claude/skills/review-auto-decisions/SKILL.md` in its `doc` mode, exactly. Reply with the review doc's link and how many decisions wait for review." It applies the verdicts the owner wrote in the review doc, and shows there the decisions this run chose.
 - Step 5 also says how many decisions were chosen on autopilot in this run, how many wait for review in all, and the review doc's link. When the list says "The docs are clean", they are reviewed before `/tackle-next-build-task`.
 
 The marker, on each decision chosen on autopilot, in the owner's everyday words of the helper's step 3:
@@ -34,12 +34,12 @@ The marker, on each decision chosen on autopilot, in the owner's everyday words 
     choix: ...
     raison: ...                 # why you recommended it
     auto:
-      statut: a_revoir          # review-auto-decisions sets it to revue
+      statut: a_revoir          # review-auto-decisions sets it to revue; the list's fingerprint ignores that change
       question: <the question you would have asked the owner>
       options: [<the option you took>, <each other option>]   # each "label: what it changes for the person"
 ```
 
-`autopilot.sh`, in this folder, runs `claude -p "/tackle-first-docs-prompt autopilot"` again and again, a fresh session each time, until the list says "The docs are clean", a run leaves the list as it was (every item left is blocked), a run fails (a usage limit, for example), or it has made its number of runs. From the app repo: `bash .claude/skills/tackle-first-docs-prompt/autopilot.sh [runs, default 20] [claude options]`, for example `… autopilot.sh 10 --permission-mode acceptEdits`. The session cannot ask for a permission: give it the ones the items, the import and the landing need, the Claude Docs connector's tools included (`--allowedTools "mcp__claude_ai_Claude_Docs__*"`), and `git` and `gh`. A run cut short may leave an item half done: the next helper finds its result partly in the docs and finishes it.
+`autopilot.sh`, in this folder, runs `claude -p "/tackle-first-docs-prompt autopilot"` again and again, a fresh session each time, until the list says "The docs are clean", a run leaves the list as it was (every item left is blocked), a run fails (a usage limit, for example), or it has made its number of runs. From the app repo: `bash .claude/skills/tackle-first-docs-prompt/autopilot.sh [runs, default 20] [claude options]`. The session cannot ask for a permission, and a tool it is refused does not make it fail: give it every one the items, the import and the landing need, for example `… autopilot.sh 10 --permission-mode acceptEdits --allowedTools "Bash(git:*)" "Bash(gh:*)" "Bash(python3:*)" "Bash(bash:*)" "mcp__claude_ai_Claude_Docs__*"`. After each run the script names the tools the session was refused, and stops when the run changed nothing. A run cut short may leave an item half done: the next helper finds its result partly in the docs and finishes it.
 
 ## The manager
 
@@ -72,9 +72,9 @@ If the owner asks to stop, send that to the helper as it is: it finishes with wh
 
 #### Refresh the repo's copy of the Claude Docs
 
-Only when the app's `CLAUDE.md` says its docs live in Claude Docs. A helper then writes them on claude.ai, while the next helper, the registry database and the doc tests read the repo's copy, `claude_docs/`: until it is imported, they would work from docs that miss the last item, and could give out its new IDs again. Spawn one general-purpose subagent with this prompt, then wait for its reply:
+Only when the app's `CLAUDE.md` says its docs live in Claude Docs. A helper then writes them on claude.ai, while the next helper, the registry database and the doc tests read the repo's copy, `claude_docs/`: until it is imported, they would work from docs that miss the last item, and could give out its new IDs again. They need the copy on disk, not on `main`: each refresh only commits it on the branch `tackle-docs-refresh`, and step 5 lands that branch once. Spawn one general-purpose subagent with this prompt, then wait for its reply:
 
-> In `<absolute repo path>`, follow `.claude/skills/import-compare-promote-claude-files/SKILL.md` exactly for the app `<the app's name, from its CLAUDE.md>`, asking nothing. If it promoted, land `claude_docs/` and `claude_design/` as the app's `CLAUDE.md` says to land a task. Then, if a helper's report follows, every change the comparison found is among those it lists, and the landing brought nothing else into `main`, replace the fingerprint in the header of `claude_skills_output/what_are_the_next_docs_prompts_output.md` with the new output of `bash .claude/skills/what-are-the-next-docs-prompts/docs_fingerprint.sh`, so that the list does not look outdated for that helper's own changes. Reply `PROMOTED`, or `STOPPED: <where it stopped and why, in a line for the owner>`. <the helper's DONE report, if any>
+> In `<absolute repo path>`, follow `.claude/skills/import-compare-promote-claude-files/SKILL.md` exactly for the app `<the app's name, from its CLAUDE.md>`, asking nothing. If it promoted and `claude_docs/` or `claude_design/` changed, commit those two folders, and nothing else, on the branch `tackle-docs-refresh`: if the repo is not on it, check it out, creating it from an up-to-date `main` when it does not exist. Push nothing: the manager lands the branch at the end of its run. Then, if a helper's report follows and every change the comparison found is among those it lists, replace the fingerprint in the header of `claude_skills_output/what_are_the_next_docs_prompts_output.md` with the new output of `bash .claude/skills/what-are-the-next-docs-prompts/docs_fingerprint.sh`, so that the list does not look outdated for that helper's own changes. Reply `PROMOTED`, or `STOPPED: <where it stopped and why, in a line for the owner>`. <the helper's DONE report, if any>
 
 - `PROMOTED`: go on.
 - `STOPPED`: write its line to the owner as it is, then go to step 5, and end with "Type `/import-compare-promote-claude-files`, then `/tackle-first-docs-prompt`." The next items must not run on a stale copy.
@@ -86,10 +86,11 @@ Only when the app's `CLAUDE.md` says its docs live in Claude Docs. A helper then
 
 ### 5. Stop
 
-One line per item done in this run, and the questions left open. Then end with:
-
-- The list says "The docs are clean": give the owner that line as it is: steps 1 to 8 are done, and step 9, Walking skeleton, comes next. Then: "Type `/clear`, then `/tackle-next-build-task`."
-- Otherwise: "Type `/clear`, then `/tackle-first-docs-prompt`, for the next items."
+1. If the branch `tackle-docs-refresh` exists (the refreshes of step 3 committed there, in this run or in a run cut short), land it as the app's `CLAUDE.md` says to land a task, its commits as they are. The list's fingerprint stays right, unless `main` brought other changes to the docs: then the list is outdated, as it should be.
+2. On autopilot, send the review helper (see "Autopilot").
+3. One line per item done in this run, and the questions left open. Then end with:
+   - The list says "The docs are clean": give the owner that line as it is: steps 1 to 8 are done, and step 9, Walking skeleton, comes next. Then: "Type `/clear`, then `/tackle-next-build-task`."
+   - Otherwise: "Type `/clear`, then `/tackle-first-docs-prompt`, for the next items."
 
 ## The helper
 
@@ -112,6 +113,8 @@ If it is outdated, change nothing and reply `OUTDATED`. If the list says "The do
 Take the first item without a `Blocked:` line, in "Fix first", then in "Changes to follow", then in "Next prompts". Never take a line of "For the build": the code is `tackle-next-build-task`'s. Open your first reply with one line for the owner: what it is and why it comes first.
 
 ### 3. Do it with the owner
+
+If the manager's prompt ends with "Autopilot.", the owner is away: never reply `QUESTIONS`, and settle each question you would have asked as the part "Autopilot" says, with its marker.
 
 Whatever the item, first read the open questions it can settle: those the item lists, the `questions_ouvertes` of the IDs it touches (`where <ID>` finds them), and the questions in `docs/questions.md` on its subject. Ask them along with the item's own questions. A settled one becomes a decision in `decisions`, and the question links to it (`workflow_docs/method/reference.md`).
 
