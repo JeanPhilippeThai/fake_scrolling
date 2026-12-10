@@ -1,7 +1,7 @@
 {
  "url": "https://claude.ai/artifact/9fxJvdH8dPEDrrLKNWerJT",
  "format": 2,
- "synced": "2026-12-10T08:38:06+00:00",
+ "synced": "2026-12-10T09:57:36+00:00",
  "files": {
   "project/Chat.dc.html": "f5f22d0d116c28c19ca7d59212f546009d37c344d54e9d058893cb271f1f19d6",
   "project/Compose.dc.html": "3f254f261c93659ee7e4c92a3155b6ae801812d8236dbbfbcad72083e4c96942",
@@ -36,7 +36,6 @@
   "project/Etat-P14-suggestions-erreur.dc.html": "097f61ee87471a1c32c557fe589bccbaa7d73e1bf7cfc2bc658f3ecdbbade313",
   "project/Etat-P15-recherche-chargement.dc.html": "f9b33b2387cdab231e5e98887bbcc219860ecd884cac79476818e69e596b04b5",
   "project/Etat-P15-recherche-erreur.dc.html": "7cfb4f40d111d2ce615071871e8104d30fab6978a46d40a09eb08d6921488079",
-  "project/Etat-P15-recherche-vide.dc.html": "7dbeadd86155ec640087383baf68c419f53e128c30415a697bf66f701ad0dd63",
   "project/Etat-P17-posts-chargement.dc.html": "a4a99d65f89a962e62852353b2ab2ecf61cba745e8b3d8b308c0f8dbd36ae730",
   "project/Etat-P17-posts-erreur.dc.html": "a73ed45fd050ae1719cf8bae57038fd4ef255c62054020c99695a1ec13395d89",
   "project/Etat-P17-posts-vide.dc.html": "b48b2649460c43d9bcdba7c6e93c1a8f797462d1b6ebca8548bfa54f6b4a328f",
@@ -53,8 +52,8 @@
   "project/Inscription.dc.html": "fed29991d97fe9c84cfafc85ec8edf50a0799577df443d4fafa018a0244d13eb",
   "project/Main.dc.html": "740b86e61941c31887e1f9d7984f3c33298aa8174e42d4537b34df427016b94a",
   "project/Profile.dc.html": "1be8e71f5760715bbb531ba8657ffd3aa3b1df57c6039e589b35c92fad875465",
-  "project/Search.dc.html": "8ef5c1be0aa4288f83eb4ee591e54fa8e9dd178ad6e84b4df998e385cb30db14",
-  "project/canvas.json": "567a1aade64d53be617426b3632652d6129fdb12cb8c88b11b74a492075c9428"
+  "project/Search.dc.html": "bb405459ed24875996fbe81a2e5ad031c8a419721d9520838f7b7070aff22038",
+  "project/canvas.json": "a5fcd508bb3ce28c749316d9f8c3511c4d13526680d7f1e6c9ea2e91d4785ada"
  },
  "round": {
   "project/Chat.dc.html": "changed",
@@ -76,6 +75,7 @@
   "project/Etat-P13-publication-succes.dc.html": "changed",
   "project/Etat-P14-suggestions-chargement.dc.html": "changed",
   "project/Etat-P14-suggestions-erreur.dc.html": "changed",
+  "project/Etat-P15-recherche-vide.dc.html": "removed",
   "project/Etat-P26-amis-proches-vide.dc.html": "added",
   "project/Inscription.dc.html": "changed",
   "project/Main.dc.html": "changed",

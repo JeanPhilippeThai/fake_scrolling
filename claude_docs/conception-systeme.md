@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 547, exported 2026-12-10 -->
+<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 550, exported 2026-12-10 -->
 # Conception système – Fake scrolling
 
 Nov 24, 2026 · @Jp
@@ -462,7 +462,7 @@ Le travail de fond de ce flow est le dessin de l'art des 18 tuiles et des posts 
 | P-14 | Le champ ne contient que des espaces | Rien à chercher : P-14 reste (D-307) |
 | P-15 | « Vralo », « vralo » et « vralo » suivi d'un espace | Les mêmes résultats : majuscules, accents et espaces aux deux bouts ne comptent pas (D-307) |
 | P-15 | Le même mot, plus tard | Les mêmes 18 posts (D-307) |
-| P-15 | Moins de 18 posts du jeu assez proches du point | Des posts de comptes fictifs inconnus, inventés pour ce mot, complètent jusqu'à 18 ; « Aucun résultat » n'arrive jamais (D-307) |
+| P-15 | Moins de 18 posts du jeu de couleur très proche de celle du mot (D-310) | Des posts de comptes fictifs inconnus, inventés pour ce mot, complètent jusqu'à 18 ; « Aucun résultat » n'arrive jamais (D-307) |
 | P-15 | Un post qu'il ne peut pas voir, ou d'un compte bloqué | Jamais dans les résultats (D-088, D-276) |
 | P-15.a | Dessiner l'art des tuiles prend du temps (D-224) | Grille vide avec un anneau (D-028) |
 | P-15.c | Le dessin de l'art échoue | « La recherche n’a pas abouti. » avec « Réessayer » ; le mot reste dans le champ (D-027, D-243) |
@@ -484,8 +484,6 @@ Fin du flow : le joueur quitte la Recherche par le menu du bas, et la prochaine 
 
 ### Manques du registre
 
-- La ligne : ce qui range les posts sur la ligne, et la distance au-delà de laquelle un post du jeu est trop loin et laisse sa place à un post inventé, restent ouverts dans F-052 (D-307).
 - Les posts inventés pour un mot (D-307) : F-052 ne fait que lire, mais ce que le joueur y fait (like, commentaire, enregistrement) doit se retrouver à la même recherche. Ils sont gardés dès qu'on y touche, ou recréés à l'identique à partir du mot : à voir à l'étape 6 (E-03), comme les posts que le fil invente (D-269).
 - Les tendances du jour (D-308) restent les mêmes toute la journée, appli fermée comprise : gardées dans E-13, ou tirées de la date, à voir à l'étape 6. E-13 ne garde rien d'autre : le texte saisi et les suggestions restent en mémoire (D-309). F-052 et F-053 ne listent que la lecture, alors qu'ils remplissent E-13 en mémoire : à revoir avec E-13 à l'étape 6.
-- L'état « Aucun résultat » de P-15 est retiré (D-307) : l'artboard Etat-P15-recherche-vide est à retirer du design, et F-052 porte `design_a_mettre_a_jour`.
-- Réglé : les questions de F-052 (D-307) et de F-053 (D-308). Brancher le jeu sur une réserve de vidéos en ligne, dont chacune aurait sa place sur la ligne, est la question Q-07.
+- Réglé : les questions de F-052 (D-307 ; la couleur du mot range les posts, surtout des comptes inconnus, D-310) et de F-053 (D-308). L'état « Aucun résultat » de P-15 est retiré du design (D-312). Pas de réserve de vidéos en ligne dans la première version (Q-07, D-311).

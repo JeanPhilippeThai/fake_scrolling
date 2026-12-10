@@ -1,6 +1,6 @@
 # Next docs prompts
 
-2026-12-09 · commit c98e30f · fingerprint 3c7c7bd55f12
+2026-12-09 · commit c98e30f · fingerprint 7841bf788fe7
 Changes read up to: commit c98e30f
 
 Doc tests: all passed (0 blocking, 3 Major, 14 Minor). The docs are at step 1, Design: the new albums panel P-38 has no empty state (#79, class B, a question for the owner). Step 2 comes next: the design system (prompt 15), with no `docs/design-system.yaml` yet. Steps 3 and 4 are done; step 5 is in progress (FL-18 to FL-24 written).
@@ -22,6 +22,5 @@ Doc tests: all passed (0 blocking, 3 Major, 14 Minor). The docs are at step 1, D
 | 8 System design | Not done | L8 to L10, INF, B8 to B10, BINF not reached (D-220) |
 
 ## Next prompts
-1. **Redraw: F-052** (step 1, design cycle step 4). Remove from `claude_design/fake-scrolling-app/` the board `Etat-P15-recherche-vide.dc.html`: D-307 retires P-15.b « Aucun résultat », since a search always shows 18 posts. Then prompt 9 on F-052 (it clears the flag) and `publish-claude-design`.
-2. **Prompt 5: flow FL-26 « Modifier son profil »** (step 5). Give it: P-17 → F-056 → P-19, and P-17 → F-058 → P-18 (state P-18.a), back to P-17 (F-057, F-062). It produces: the flow, its cases and the registry's gaps.
-3. **Prompt 5: flow FL-27 « Enregistrer et partager un post »** (step 5). Give it: P-03, P-16 or P-30 → F-018 → P-06 (F-031 to create a collection, F-027 to close), and → F-019 (variants F-019.a, F-019.c) → P-07, then back to the post; D-224 for the generated art. It produces: the flow, its cases and the registry's gaps. Open questions: F-031: saisie du nom de la collection.
+1. **Prompt 5: flow FL-26 « Modifier son profil »** (step 5). Give it: P-17 → F-056 → P-19, and P-17 → F-058 → P-18 (state P-18.a), back to P-17 (F-057, F-062). It produces: the flow, its cases and the registry's gaps.
+2. **Prompt 5: flow FL-27 « Enregistrer et partager un post »** (step 5). Give it: P-03, P-16 or P-30 → F-018 → P-06 (F-031 to create a collection, F-027 to close), and → F-019 (variants F-019.a, F-019.c) → P-07, then back to the post; D-224 for the generated art. It produces: the flow, its cases and the registry's gaps. Open questions: F-031: saisie du nom de la collection.

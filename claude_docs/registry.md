@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1065, exported 2026-12-10 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1070, exported 2026-12-10 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -979,7 +979,7 @@ features:
 
   - id: F-052
     nom: Rechercher des posts
-    description: Le téléphone change la saisie en une graine ; toujours 18 posts, les plus proches de cette graine d'abord, s'affichent, trouvés et générés sur le téléphone (D-088, D-139, D-224, D-307) ; jamais ceux d'un compte bloqué (D-276).
+    description: Le téléphone change la saisie en une graine ; toujours 18 posts, les plus proches de cette graine d'abord, s'affichent, trouvés et générés sur le téléphone (D-088, D-139, D-224, D-307, D-310) ; jamais ceux d'un compte bloqué (D-276).
     pages: [P-14, P-15, P-15.a, P-15.c]
     plateformes: [mobile]
     acces: [R-02]
@@ -991,9 +991,7 @@ features:
       - 'champ rempli : résultats'
       - 'chargement : anneau centré (P-15)'
       - 'erreur : « La recherche n’a pas abouti. » avec « Réessayer » (P-15)'
-    questions_ouvertes:
-      - 'Recherche (D-307) : ce qui range les posts sur la ligne, et à partir de quelle distance un post du jeu est trop loin et laisse sa place à un post inventé ?'
-    design_a_mettre_a_jour: true
+    questions_ouvertes: []
 ```
 
 ```yaml
@@ -3274,6 +3272,24 @@ decisions:
     choix: 'Précise D-089. Quitter la Recherche par le menu du bas (F-025) puis y revenir rouvre P-14 avec un champ vide : rien de la dernière recherche n''est gardé. Vider le champ ramène sur P-14 les mêmes 8 suggestions qu''avant ; de nouvelles ne sont tirées qu''à la prochaine ouverture de la Recherche. Le texte saisi (E-13) reste en mémoire et n''est jamais écrit. Le design ne change pas.'
     raison: 'Choix du propriétaire, le 2026-12-10.'
     impacte: [F-052, F-053, E-13, P-14, P-15, D-089]
+
+  - id: D-310
+    sujet: 'Recherche : la couleur du mot range les posts, surtout des comptes inconnus'
+    choix: 'Règle la question de F-052 et précise D-307. La ligne de D-307 est celle des couleurs : la graine du mot lui donne une couleur, et chaque post a sa place sur la ligne d''après la couleur principale de son art, tirée de la graine de ses médias (E-04). Les posts dont l''art est surtout de la couleur du mot viennent d''abord : une recherche de « vralo » montre une grille d''images aux couleurs proches. Un post du jeu n''entre dans les résultats que si sa couleur principale est très proche de celle du mot, souvent quelques-uns seulement ; des posts de comptes fictifs inconnus, inventés pour ce mot (D-307), complètent les 18. Chercher, c''est surtout découvrir de nouveaux comptes, comme sur un vrai réseau. L''écart de couleur exact se règle à la construction. Le design ne change pas.'
+    raison: 'Choix du propriétaire, le 2026-12-10 : des résultats qui vont ensemble, et une recherche qui fait découvrir des comptes. Tous ces comptes sont des bots et le téléphone dessine tout l''art (D-220, D-224).'
+    impacte: [F-052, E-04, P-15, D-307, D-308]
+
+  - id: D-311
+    sujet: 'Pas de vidéos en ligne dans la première version'
+    choix: 'Règle la question Q-07. La première version ne télécharge ni vidéo ni photo d''internet : le jeu reste hors ligne (D-220) et le téléphone dessine tout l''art (D-224). La recherche suit D-307 et D-310 sur les posts que le jeu dessine. Brancher le jeu sur une réserve de vidéos en ligne pourra être revu après la sortie.'
+    raison: 'Choix du propriétaire, le 2026-12-10 : une réserve en ligne changerait tout le jeu (réseau, serveur, droits sur les vidéos, données qui quittent le téléphone).'
+    impacte: [D-220, D-224, D-307, F-052]
+
+  - id: D-312
+    sujet: 'Prompt 9 : la recherche sans état « Aucun résultat »'
+    choix: 'Le design montre D-307. La planche Etat-P15-recherche-vide (P-15.b, retiré) est retirée du design, et les planches suivantes du canevas remontent d''une place. Sur la planche Recherche (Search.dc.html), le mot saisi est ramené à sa forme simple avant de choisir les résultats : « Vralo », « vralo » et « vrâlo » donnent les mêmes 18 posts. Les 3 bandes de chaque tendance de P-14 suivent la même forme simple, et ont donc les couleurs de ses résultats (D-308). P-15 garde son chargement (P-15.a) et son erreur (P-15.c). F-052 ne porte plus design_a_mettre_a_jour.'
+    raison: 'Le design correspond au registre (prompt 9).'
+    impacte: [F-052, F-053, P-14, P-15, D-307, D-308]
 ```
 
 ```yaml
