@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/JrVRgnJKXnwGC28FuPVUwz, tab "Tab 1", rev 251, exported 2026-12-09 -->
+<!-- Source: https://claude.ai/artifact/JrVRgnJKXnwGC28FuPVUwz, tab "Tab 1", rev 260, exported 2026-12-10 -->
 # Fake scrolling — inventaire des écrans
 
 Nov 15, 2026 · @Jp
@@ -283,8 +283,8 @@ Champ de recherche vide : suggestions puis tendances.
 | Élément | Description | Données | États visibles |
 | --- | --- | --- | --- |
 | Saisir une recherche | Champ « Rechercher » en haut, ouvre P-15 dès qu'on tape | Texte saisi | Vide (cet écran) |
-| Lancer une suggestion | 8 lignes empilées : loupe, texte, flèche en diagonale | Recherches en charabia (« vralo mizé »…) ; origine des suggestions : à confirmer | Remplit le champ et ouvre P-15 ; chargement (P-14.a) ; erreur (P-14.b) |
-| Lancer une tendance | 6 lignes classées : rang, texte, nombre de posts, 3 bandes de couleur | Recherche en charabia, « 24,1 k posts » (chiffres de démo), palette d'arrivée | Remplit le champ et ouvre P-15 |
+| Lancer une suggestion | 8 lignes empilées : loupe, texte, flèche en diagonale | Recherches en charabia (« vralo mizé »…), tirées au hasard à chaque ouverture parmi les mots des posts du téléphone (D-089, D-158) | Remplit le champ et ouvre P-15 ; chargement (P-14.a) ; erreur (P-14.b) |
+| Lancer une tendance | 6 lignes classées : rang, texte, nombre de posts, 3 bandes de couleur | 6 mots du jour en charabia, nombre de posts inventé (« 24,1 k posts »), 3 couleurs des premiers résultats (D-308) | Remplit le champ et ouvre P-15 |
 | Voir l'app se griser | Toute la page perd 10 % de couleur par cycle | Cycles écoulés | De couleur à noir et blanc |
 | Ouvrir l'Accueil | Icône maison du menu du bas, ouvre P-03 | Aucune | Inactive (grise) |
 | Ouvrir Messages | Icône bulle du menu du bas, ouvre P-08 | Aucune | Inactive (grise) |
@@ -301,13 +301,13 @@ Champ de recherche vide : suggestions puis tendances.
 
 ## P-15 Recherche — résultats
 
-Toute recherche non vide donne une grille de posts dans l'une des 5 palettes.
+Toute recherche non vide donne une grille de 18 posts, les plus proches du point que le mot place sur une ligne (D-307).
 
 | Élément | Description | Données | États visibles |
 | --- | --- | --- | --- |
-| Modifier la recherche | Champ « Rechercher » en haut | Texte saisi ; palette = somme des codes des caractères modulo 5 | Les résultats changent à chaque frappe |
-| Revenir aux suggestions | Vider le champ, retour à P-14 | Aucune | — |
-| Parcourir les résultats | Grille de 3 colonnes, tuiles verticales | 18 posts de la palette (soleil, océan, forêt, lavande ou terre), nombre de likes | Toujours 18 ; chargement (P-15.a) ; aucun résultat (P-15.b) ; erreur (P-15.c) |
+| Modifier la recherche | Champ « Rechercher » en haut | Texte saisi ; sa graine, un point sur une ligne (D-307) | Les résultats changent à chaque frappe |
+| Revenir aux suggestions | Vider le champ, retour à P-14 avec les mêmes suggestions (D-309) | Aucune | — |
+| Parcourir les résultats | Grille de 3 colonnes, tuiles verticales | 18 posts, les plus proches du point (D-307), nombre de likes | Toujours 18 ; chargement (P-15.a) ; erreur (P-15.c) |
 | Ouvrir un résultat | Tap sur une tuile, ouvre P-16 | Post choisi | — |
 | Voir l'app se griser | Toute la page perd 10 % de couleur par cycle | Cycles écoulés | De couleur à noir et blanc |
 | Ouvrir l'Accueil | Icône maison du menu du bas, ouvre P-03 | Aucune | Inactive (grise) |
@@ -321,7 +321,6 @@ Toute recherche non vide donne une grille de posts dans l'une des 5 palettes.
 | État | Nom | Ce qu'il montre | Artboard |
 | --- | --- | --- | --- |
 | P-15.a | Recherche : chargement | Grille vide, indicateur de recherche en cours | `Etat-P15-recherche-chargement.dc.html` |
-| P-15.b | Aucun résultat | « Aucun résultat » · « Aucun post ne correspond à « xkqzw ». Essaie un autre mot. » | `Etat-P15-recherche-vide.dc.html` |
 | P-15.c | Recherche : erreur | « La recherche n’a pas abouti. » avec « Réessayer » | `Etat-P15-recherche-erreur.dc.html` |
 
 ## P-16 Recherche — post ouvert
@@ -332,7 +331,7 @@ Les 18 résultats en plein écran, un post à la fois à partir de celui qu'on a
 | --- | --- | --- | --- |
 | Revenir aux résultats | Flèche blanche en haut à gauche ou touche Échap, ouvre P-15 | Aucune | — |
 | Passer au résultat suivant ou précédent | Glisser vers le haut ou le bas, molette, flèches du clavier ; un post entier à la fois | Position parmi les 18 résultats | En cours de glisser ; retour en place si glisser trop court ; résistance au premier et au dernier résultat ; pas de posts suivants à charger (D-049) |
-| Voir le post | Image plein écran aux couleurs de la palette | Formes du post | Couleur ou grisage selon les cycles |
+| Voir le post | Art généré du post en plein écran (D-139) | Formes du post | Couleur ou grisage selon les cycles |
 | Liker un post par double tap | Double tap sur l'image : grand cœur animé | Like du post (+1) | Animation du cœur, sans animation si l'appareil réduit les animations ; ne retire jamais le like |
 | Liker ou retirer son like | Cœur blanc dans la colonne de droite | Nombre de likes | Vide blanc ; plein rose quand liké |
 | Ouvrir les commentaires | Bulle dans la colonne de droite, ouvre P-05 (D-050) | Nombre de commentaires (+ les miens) | — |
