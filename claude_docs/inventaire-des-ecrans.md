@@ -1,9 +1,9 @@
-<!-- Source: https://claude.ai/artifact/JrVRgnJKXnwGC28FuPVUwz, tab "Tab 1", rev 269, exported 2026-12-10 -->
+<!-- Source: https://claude.ai/artifact/JrVRgnJKXnwGC28FuPVUwz, tab "Tab 1", rev 282, exported 2026-12-10 -->
 # Fake scrolling — inventaire des écrans
 
 Nov 15, 2026 · @Jp
 
-Le design compte 32 écrans, de P-03 à P-39, plus 44 états de page dessinés à part (D-040, D-041). Ils suivent l'ordre du parcours : Accueil, Messages, Nouveau post, Recherche, Profil. Les panneaux de la création d'un post, ajoutés ensuite, sont à la fin (P-24 à P-26), suivis de la création du profil (P-27), premier écran au premier lancement (D-225), du panneau Amis proches (P-28), du post ouvert depuis Messages (P-30), du panneau Retirer ou bloquer (P-31), de la page Comptes bloqués (P-32) et de la page Débloquer le jeu (P-36), qui couvre l'appli après 30 min de jeu gratuit (D-253), du panneau Vue par (P-37), ouvert depuis sa propre story (D-282), et du panneau Albums (P-38), ouvert par « Récents » de P-12 (D-295), puis du post ouvert depuis le Profil (P-39, D-316). P-01, P-02, P-22, P-29, P-33, P-34 et P-35 sont retirés (D-220, D-225, D-228).
+Le design compte 35 écrans, de P-03 à P-42, plus 48 états de page dessinés à part (D-040, D-041). Ils suivent l'ordre du parcours : Accueil, Messages, Nouveau post, Recherche, Profil. Les panneaux de la création d'un post, ajoutés ensuite, sont à la fin (P-24 à P-26), suivis de la création du profil (P-27), premier écran au premier lancement (D-225), du panneau Amis proches (P-28), du post ouvert depuis Messages (P-30), du panneau Retirer ou bloquer (P-31), de la page Comptes bloqués (P-32) et de la page Débloquer le jeu (P-36), qui couvre l'appli après 30 min de jeu gratuit (D-253), du panneau Vue par (P-37), ouvert depuis sa propre story (D-282), et du panneau Albums (P-38), ouvert par « Récents » de P-12 (D-295), puis du post ouvert depuis le Profil (P-39, D-316), et de l'onglet « Enregistrés » du Profil : une collection (P-40), son panneau (P-41) et un post enregistré ouvert (P-42, D-324, D-327). P-01, P-02, P-22, P-29, P-33, P-34 et P-35 sont retirés (D-220, D-225, D-228).
 
 - **Écran** : toute vue distincte, y compris un panneau qui se superpose à une autre page (notifications, commentaires, options…).
 - **Pas de regroupement** : un même élément présent sur plusieurs pages (menu du bas, grisage) est relisté sur chacune.
@@ -80,7 +80,7 @@ Panneau centré sous la cloche, par-dessus le fil : invitations d'amis puis acti
 
 ## P-05 Panneau Commentaires
 
-Panneau qui monte du bas sur un post du fil (P-03) ou un résultat de recherche (P-16, D-050) ou un de ses posts (P-39, D-318) : on lit, on like et on publie des commentaires.
+Panneau qui monte du bas sur un post du fil (P-03) ou un résultat de recherche (P-16, D-050) ou un de ses posts (P-39, D-318) ou un post enregistré (P-42, D-327) : on lit, on like et on publie des commentaires.
 
 | Élément | Description | Données | États visibles |
 | --- | --- | --- | --- |
@@ -101,26 +101,32 @@ Panneau qui monte du bas sur un post du fil (P-03) ou un résultat de recherche 
 
 ## P-06 Panneau Enregistrer dans une collection
 
-Panneau qui monte du bas sur un post du fil (P-03) ou un résultat de recherche (P-16, D-050) ou un de ses posts (P-39, D-318) : on range le post dans une collection.
+Panneau qui monte du bas sur un post du fil (P-03) ou un résultat de recherche (P-16, D-050) ou un de ses posts (P-39, D-318) ou un post enregistré (P-42, D-327) : on range le post dans une collection.
 
 | Élément | Description | Données | États visibles |
 | --- | --- | --- | --- |
 | Fermer le panneau | Croix ou tap sur le fond assombri | Aucune | — |
 | Enregistrer dans une collection | Ligne par collection avec pastille de couleur et nom | 1 collection au départ : Favoris, créée avec le compte (D-161) | Collection choisie encadrée en vert avec « enregistré » ; le panneau se ferme |
 | Retirer d'une collection | Tap sur la collection déjà choisie | Enregistrement du post | Message « Retiré de … » |
-| Créer une collection | Ligne en pointillé « Nouvelle collection » | Nouvelle collection nommée automatiquement « Collection 4 »… (saisie du nom : à confirmer) | Le post y est enregistré aussitôt |
+| Créer une collection | Ligne en pointillé « Nouvelle collection » ; un tap la remplace par le champ « Nom de la nouvelle collection » et le bouton « Créer » (D-320) | Nom tapé, 24 caractères au plus, avec le compteur « n/24 » (D-326) ; il devient du charabia, émojis gardés (D-320) | « Créer » gris tant que le nom est vide ou fait seulement d'espaces ; le post y est enregistré aussitôt, avec « Enregistré dans … » (D-320) |
 | Voir l'app se griser | Toute la page perd 10 % de couleur par cycle | Cycles écoulés | De couleur à noir et blanc |
 
 ## P-07 Panneau Partager
 
-Panneau qui monte du bas sur un post du fil (P-03) ou un résultat de recherche (P-16, D-050) ou un de ses posts (P-39, D-318) : deux façons de partager le post (D-242).
+Panneau qui monte du bas sur un post du fil (P-03) ou un résultat de recherche (P-16, D-050) ou un de ses posts (P-39, D-318) ou un post enregistré (P-42, D-327) : deux façons de partager le post (D-242).
 
 | Élément | Description | Données | États visibles |
 | --- | --- | --- | --- |
 | Fermer le panneau | Croix ou tap sur le fond assombri | Aucune | — |
-| Envoyer à un ami | Rangée d'amis en tête du panneau ; un tap envoie le post à cet ami | Post envoyé en message (reçu dans la conversation de l'ami, D-044) ; message « Envoyé à … » sur P-03, P-16 ou P-39 | Chargement de la rangée : anneau centré ; erreur : message sur place avec « Réessayer » (D-043, non dessinés) |
-| Partager ailleurs | Ligne vers d'autres apps | Image générée du post, via la feuille de partage du téléphone (D-242) | Message « Partagé. » sur P-03, P-16 et P-39 (D-051) |
+| Envoyer à un ami | Rangée « Envoyer à » en tête du panneau, ses amis du plus récent échange au plus ancien, dans l'ordre des discussions de P-08 (D-321) ; un tap envoie le post à cet ami ; cachée tant que le joueur n'a aucun ami (P-07.b) | Post envoyé en message (reçu dans la conversation de l'ami, D-044) ; message « Envoyé à … » sur P-03, P-16, P-39 ou P-42 | Chargement de la rangée : anneau centré ; erreur : message sur place avec « Réessayer » (D-043, non dessinés) |
+| Partager ailleurs | Ligne vers d'autres apps | Image générée du post, via la feuille de partage du téléphone (D-242) | Message « Partagé. » sur P-03, P-16, P-39 et P-42 (D-051) |
 | Voir l'app se griser | Toute la page perd 10 % de couleur par cycle | Cycles écoulés | De couleur à noir et blanc |
+
+**États dessinés à part**
+
+| État | Nom | Ce qu'il montre | Artboard |
+| --- | --- | --- | --- |
+| P-07.b | Partager sans ami | Le joueur n'a aucun ami : la rangée « Envoyer à » est cachée, seul « Partager ailleurs » reste (D-321) | `Etat-P07-partager-sans-ami.dc.html` |
 
 ## P-08 Messages — liste des discussions
 
@@ -351,7 +357,7 @@ Les 18 résultats en plein écran, un post à la fois à partir de celui qu'on a
 
 ## P-17 Profil
 
-Son propre profil : identité, minuteur de couleur, puis ses posts.
+Son propre profil : identité, minuteur de couleur, puis ses posts et ses collections, en deux onglets (D-324).
 
 | Élément | Description | Données | États visibles |
 | --- | --- | --- | --- |
@@ -367,7 +373,8 @@ Son propre profil : identité, minuteur de couleur, puis ses posts.
 | Allonger le cycle | Petite flèche haut dans la case « 2 min », à droite | Durée : 1, 2, 3, 5, 10, 15, 20 ou 30 min (2 par défaut) | Flèche grisée à 30 min |
 | Raccourcir le cycle | Petite flèche bas dans la même case | Durée du cycle | Flèche grisée à 1 min |
 | Réinitialiser les cycles | Bouton « Réinitialiser » sous la case, à droite | Repart du cycle 1, couleurs revenues partout | — |
-| Voir ses posts | Titre « Tes posts » (D-051) et grille de 3 colonnes ; un tap sur une tuile ouvre ce post sur P-39 (D-316, D-318) | 9 posts floutés, sans jours restants : un post n’expire pas (D-097) | Vide (P-17.a) ; chargement (P-17.b) ; erreur (P-17.c) |
+| Voir ses posts | Onglet « Tes posts » (D-051, D-324), choisi à l'ouverture du Profil, et grille de 3 colonnes ; un tap sur une tuile ouvre ce post sur P-39 (D-316, D-318) | 9 posts floutés, sans jours restants : un post n’expire pas (D-097) | Vide (P-17.a) ; chargement (P-17.b) ; erreur (P-17.c) |
+| Voir ses collections | Onglet « Enregistrés » à côté de « Tes posts » (F-085, D-324) : une carte par collection, avec ses 4 derniers posts floutés, sa pastille de couleur, son nom et son nombre de posts ; un tap ouvre P-40 ; dessous, « Touche le signet d’un post pour l’enregistrer dans une collection. » | Collections du joueur (E-07) ; dans la maquette, « Favoris » avec 5 posts enregistrés (D-327) | Collection sans post : carte à sa couleur avec un signet, « Aucun post » ; posts d'un compte bloqué cachés (D-325, non dessiné) |
 | Voir l'app se griser | Toute la page perd 10 % de couleur par cycle | Cycles écoulés | De couleur à noir et blanc |
 | Ouvrir l'Accueil | Icône maison du menu du bas, ouvre P-03 | Aucune | Inactive (grise) |
 | Ouvrir Messages | Icône bulle du menu du bas, ouvre P-08 | Aucune | Inactive (grise) |
@@ -632,6 +639,71 @@ Ses posts en plein écran, un à la fois, à partir de celui qu'on a touché dan
 | Partager un post | Flèche dans la colonne de droite, ouvre P-07 | Nombre de partages | — |
 | Voir sa photo | Rond en haut de la colonne de droite | Photo de profil du joueur, floue | Non cliquable |
 | Lire son pseudo | Nom en blanc au-dessus de la légende | Pseudo du joueur en charabia | — |
+| Lire la légende | Texte blanc en bas, sans fond | Légende en charabia + émojis | Tronquée au-delà d'environ 80 caractères (D-049) |
+| Déplier ou replier la légende | Lien « plus » ou « moins » à la fin du texte | Légende complète | Repliée ; dépliée |
+| Lire une confirmation | Message noir en bas, au-dessus du menu, après une action | Texte de l'action (enregistré, retiré, partagé, envoyé à un ami) | Visible 2 s puis disparaît |
+| Voir l'app se griser | Toute la page perd 10 % de couleur par cycle | Cycles écoulés | De couleur à noir et blanc |
+| Ouvrir l'Accueil | Icône maison du menu du bas, ouvre P-03 | Aucune | Inactive (grise) |
+| Ouvrir Messages | Icône bulle du menu du bas, ouvre P-08 | Aucune | Inactive (grise) |
+| Publier un post | Bouton + noir au centre du menu, ouvre P-12 | Aucune | — |
+| Ouvrir la Recherche | Icône loupe du menu du bas, ouvre P-14 | Aucune | Inactive (grise) |
+| Ouvrir le Profil | Icône silhouette du menu du bas, ouvre P-17 | Aucune | Active (verte) sur cette page |
+
+## P-40 Profil — collection
+
+Les posts d'une collection, ouverte par sa carte dans l'onglet « Enregistrés » de P-17, en grille ; le menu du bas reste visible (F-085, D-324). Dans la maquette, elle s'ouvre par-dessus P-17, dans l'artboard `Profile.dc.html`.
+
+| Élément | Description | Données | États visibles |
+| --- | --- | --- | --- |
+| Revenir à Enregistrés | Flèche en haut à gauche, rouvre l'onglet « Enregistrés » de P-17 | Aucune | — |
+| Lire le nom de la collection | Titre en haut, avec sa pastille de couleur, et le nombre de posts dessous | Nom en charabia, émojis gardés (D-320) ; « 5 posts », « 1 post » ou « Aucun post » | Le nouveau nom après un renommage (P-41) |
+| Ouvrir les options de la collection | Bouton « ⋯ » en haut à droite, ouvre P-41 | Aucune | — |
+| Voir les posts de la collection | Grille de 3 colonnes, du dernier enregistré au premier ; un tap sur une tuile ouvre ce post sur P-42 (D-327) | Posts enregistrés dans la collection, floutés, chargés par lots au défilement (D-327) | Vide (P-40.a) ; chargement (P-40.b) ; erreur (P-40.c) ; posts d'un compte bloqué cachés (D-325, non dessiné) |
+| Lire une confirmation | Message noir en bas, au-dessus du menu | « Collection renommée. » | Visible 2 s puis disparaît |
+| Voir l'app se griser | Toute la page perd 10 % de couleur par cycle | Cycles écoulés | De couleur à noir et blanc |
+| Ouvrir l'Accueil | Icône maison du menu du bas, ouvre P-03 | Aucune | Inactive (grise) |
+| Ouvrir Messages | Icône bulle du menu du bas, ouvre P-08 | Aucune | Inactive (grise) |
+| Publier un post | Bouton + noir au centre du menu, ouvre P-12 | Aucune | — |
+| Ouvrir la Recherche | Icône loupe du menu du bas, ouvre P-14 | Aucune | Inactive (grise) |
+| Ouvrir le Profil | Icône silhouette du menu du bas, ouvre P-17 | Aucune | Active (verte) sur cette page |
+
+**États dessinés à part**
+
+| État | Nom | Ce qu'il montre | Artboard |
+| --- | --- | --- | --- |
+| P-40.a | Aucun post dans la collection | « Aucun post ici » · « Touche le signet d’un post pour l’enregistrer dans cette collection. » | `Etat-P40-collection-vide.dc.html` |
+| P-40.b | Collection : chargement | Grille remplacée par un anneau centré | `Etat-P40-collection-chargement.dc.html` |
+| P-40.c | Collection : erreur | « Les posts n’ont pas pu être chargés. » avec « Réessayer » | `Etat-P40-collection-erreur.dc.html` |
+
+## P-41 Profil — panneau Collection
+
+Panneau qui monte du bas sur P-40 par « ⋯ » : renommer ou supprimer la collection (F-086, D-324). Dans la maquette, il s'ouvre par-dessus P-40, dans l'artboard `Profile.dc.html`.
+
+| Élément | Description | Données | États visibles |
+| --- | --- | --- | --- |
+| Fermer le panneau | Croix ou tap sur le fond assombri, revient à P-40 | Aucune | — |
+| Lire le nom | Titre du panneau | Nom de la collection en charabia | — |
+| Renommer la collection | Ligne « Renommer » ; un tap la remplace par le champ « Nouveau nom », prérempli avec le nom, et le bouton « Renommer » | Nom tapé, 24 caractères au plus, compteur « n/24 » (D-326) ; il devient du charabia, émojis gardés (D-320) ; la couleur ne change pas (D-324) | « Renommer » gris tant que le nom est vide ou fait seulement d'espaces ; le panneau se ferme et P-40 montre « Collection renommée. » |
+| Supprimer la collection | Ligne rouge « Supprimer la collection », ouvre une confirmation | Aucune | Absente pour « Favoris », remplacée par « « Favoris » ne peut pas être supprimée. » (D-324) |
+| Confirmer la suppression | Fenêtre « Supprimer « … » ? », bouton rouge « Supprimer » et « Annuler » | « Les N posts qu’elle contient ne seront plus enregistrés. », « Le post qu’elle contient ne sera plus enregistré. » ou « Elle ne contient aucun post. » ; la collection et l'enregistrement de ses posts | « Supprimer » : P-17 revient sur « Enregistrés » avec « Collection supprimée. » ; « Annuler » : revient à P-40 |
+| Voir l'app se griser | Toute la page perd 10 % de couleur par cycle | Cycles écoulés | De couleur à noir et blanc |
+
+## P-42 Profil — post enregistré ouvert
+
+Les posts d'une collection en plein écran, un à la fois, à partir de celui qu'on a touché dans la grille de P-40, du dernier enregistré au premier ; le menu du bas reste visible. Chaque post se comporte comme un post de P-16 (F-009.c, F-010.c, D-327). Dans la maquette, il s'ouvre par-dessus P-40, dans l'artboard `Profile.dc.html`.
+
+| Élément | Description | Données | États visibles |
+| --- | --- | --- | --- |
+| Revenir à la collection | Flèche blanche en haut à gauche, touche Échap ou geste retour d'Android, ouvre P-40 | Aucune | La grille telle quelle ; un post retiré de la collection n'y est plus |
+| Passer au post suivant ou précédent | Glisser vers le haut ou le bas, molette, flèches du clavier ; un post entier à la fois | Position parmi les posts de la collection, du dernier enregistré au premier (D-327) | En cours de glisser ; retour en place si glisser trop court ; résistance au premier et au dernier post ; posts suivants comme sur P-03 : anneau et « Chargement des posts suivants… », erreur « Les posts suivants n’ont pas pu être chargés. » avec « Réessayer » (D-317, D-327, non dessinés ici) |
+| Voir le post | Art généré du post en plein écran (D-224) ; dans la maquette, flouté comme sa tuile | Formes du post | Couleur ou grisage selon les cycles |
+| Liker un post par double tap | Double tap sur l'image : grand cœur animé | Like du post (+1) | Animation du cœur, sans animation si l'appareil réduit les animations ; ne retire jamais le like |
+| Liker ou retirer son like | Cœur blanc dans la colonne de droite | Nombre de likes | Vide blanc ; plein rose quand liké |
+| Ouvrir les commentaires | Bulle dans la colonne de droite, ouvre P-05 | Nombre de commentaires (+ les miens) | — |
+| Enregistrer un post | Signet dans la colonne de droite, ouvre P-06 | Nombre d'enregistrements | Plein ; retiré de sa collection, le post reste affiché jusqu'au retour sur P-40 (D-327) |
+| Partager un post | Flèche dans la colonne de droite, ouvre P-07 | Nombre de partages | — |
+| Voir la photo de l'auteur | Rond en haut de la colonne de droite | Photo de profil de l'auteur, floue | Non cliquable |
+| Lire le pseudo de l'auteur | Nom en blanc au-dessus de la légende | Pseudo de l'auteur en charabia | — |
 | Lire la légende | Texte blanc en bas, sans fond | Légende en charabia + émojis | Tronquée au-delà d'environ 80 caractères (D-049) |
 | Déplier ou replier la légende | Lien « plus » ou « moins » à la fin du texte | Légende complète | Repliée ; dépliée |
 | Lire une confirmation | Message noir en bas, au-dessus du menu, après une action | Texte de l'action (enregistré, retiré, partagé, envoyé à un ami) | Visible 2 s puis disparaît |
