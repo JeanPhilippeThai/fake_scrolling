@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1052, exported 2026-12-09 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1056, exported 2026-12-10 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -539,7 +539,6 @@ features:
     etats_ui:
       - pseudo et légende en charabia
     questions_ouvertes: []
-    design_a_mettre_a_jour: true
 
   - id: F-021
     nom: Déplier la légende
@@ -743,7 +742,6 @@ features:
       - 'erreur : « La story n’a pas pu être chargée. » avec « Réessayer »'
       - 'liste « Vue par » (P-37) en chargement : anneau centré dans la liste ; en échec : message sur place avec « Réessayer » (D-290)'
     questions_ouvertes: []
-    design_a_mettre_a_jour: true
 ```
 
 ```yaml
@@ -917,7 +915,6 @@ features:
       - 'une seule vidéo : sa durée sur la miniature (D-165)'
       - '500 caractères au plus : la saisie s''arrête, sans compteur (D-294)'
     questions_ouvertes: []
-    design_a_mettre_a_jour: true
 
   - id: F-048
     nom: Identifier des personnes
@@ -3252,6 +3249,18 @@ decisions:
     choix: 'Précise D-130 et D-086. Un dégradé sombre monte du bas de chaque post plein écran (P-03, P-16, P-30) et de chaque story (P-10), derrière le pseudo, la légende, les compteurs et le texte écrits en blanc : ce texte reste lisible sur tout art généré, même clair. Le reste de l''image n''est pas assombri. F-020 et F-036 portent design_a_mettre_a_jour: true jusqu''à ce que le prompt 9 constate que le design le montre ; le prompt 15 lui donne alors son token.'
     raison: 'Choix du propriétaire, le 2026-12-09 : le texte de l''appli garde son contraste (D-130) quel que soit l''art.'
     impacte: [D-130, D-086, F-020, F-036, P-03, P-16, P-30, P-10]
+
+  - id: D-305
+    sujet: 'Le texte blanc d''une story : dégradé en haut, mots en bas'
+    choix: 'Précise D-304 pour la story (P-10). Le pseudo, l''heure et la croix sont en haut : un dégradé sombre descend du haut derrière eux, aussi sombre que celui du bas. Les mots d''une story quittent le milieu de l''image et descendent en bas, sur le dégradé du bas, comme la légende d''un post ; sur sa propre story, « Vue par » ou « Pas encore vue » est dessous. Le milieu de l''image n''est pas assombri.'
+    raison: 'Choix du propriétaire, le 2026-12-10 : le texte blanc de la story se lit sur tout art (D-130), et la story suit la même règle que le post.'
+    impacte: [D-304, D-130, F-036, P-10]
+
+  - id: D-306
+    sujet: 'Prompt 9 : dégradé sous le texte blanc et texte d''aide redessinés'
+    choix: 'Le design montre D-302, D-304 et D-305. Un dégradé sombre (TK-94) monte du bas de chaque post plein écran, derrière les compteurs, le pseudo et la légende : P-03 (Main.dc.html et les planches Etat-P03-fil-chargement, Etat-P03-fil-erreur, Etat-P13-publication-succes), P-16 (Search.dc.html), P-30 (Chat.dc.html). Sur la story P-10 (Chat.dc.html, Etat-P10-story-chargement, Etat-P10-story-erreur), un dégradé descend du haut derrière le pseudo et l''heure, et celui du bas porte les mots de la story et « Vue par ». Le texte d''aide d''un champ vide est en TK-03 sur tous les écrans, dont « Écris une légende… » (planche Etat-P26-amis-proches-vide) ; celui d''un champ désactivé reste en TK-11. F-020, F-036 et F-047 ne portent plus design_a_mettre_a_jour.'
+    raison: 'Le design correspond au registre (prompt 9).'
+    impacte: [F-020, F-036, F-047, P-03, P-10, P-16, P-30, D-302, D-304, D-305]
 ```
 
 ```yaml
