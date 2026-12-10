@@ -43,6 +43,6 @@ One short block:
 
 - For each step: green, or where it stopped and why.
 - What is waiting for the owner, and which skill settles it: `compare-newest-current-claude-files` for an answer, `publish-claude-design` for a repo drawing never published, a hand merge when both sides changed.
-- When promoted: the most important change from the comparison report, and that `what-are-the-next-docs-prompts` (or `tackle-first-docs-prompt`, which sees the new fingerprint) now lists what the change calls for.
+- When promoted: the most important change from the comparison report, and that `what-are-the-next-docs-prompts` (or `tackle-first-docs-prompt`, which rebuilds it at the start of each run) now lists what the change calls for.
 
 Do not commit: the owner decides when the new current version is committed, as with the three skills.
