@@ -18,6 +18,7 @@ The session that runs this skill is the **manager**, and never does an item itse
 Run as `/tackle-first-docs-prompt autopilot`, the skill goes on without the owner: they review its choices afterwards in the review doc of `review-auto-decisions`. Everything in this file holds, except:
 
 - The manager never asks the owner anything. In step 1 it keeps every `Blocked:` line, and it adds "Autopilot." at the end of each helper's prompt.
+- Before its step 1, the manager refreshes the repo's copy of the Claude Docs (step 3), with no helper's report: the owner's edits and the last run's review may have changed them since. `STOPPED` ends the run there, and the next run stops there too until the owner settles it.
 - A helper on autopilot never replies `QUESTIONS`. Each question it would have asked (its step 3) it settles itself:
   - A fact only the owner knows, outside the docs (a price, a legal duty, who the users are, a name, an account, a date): leave it open, as step 3 says.
   - Any other: take your recommended option, and record it in `decisions` as an owner's choice would be, with the `auto` marker below.
@@ -38,7 +39,7 @@ The marker, on each decision chosen on autopilot, in the owner's everyday words 
       options: [<the option you took>, <each other option>]   # each "label: what it changes for the person"
 ```
 
-`autopilot.sh`, in this folder, runs `claude -p "/tackle-first-docs-prompt autopilot"` again and again, a fresh session each time, until the list says "The docs are clean", a run leaves the list as it was (every item left is blocked), a run fails (a usage limit, for example), or it has made its number of runs. From the app repo: `bash .claude/skills/tackle-first-docs-prompt/autopilot.sh [runs, default 20] [claude options]`, for example `… autopilot.sh 10 --permission-mode acceptEdits`. The session cannot ask for a permission: give it the ones the items need, the Claude Docs connector's tools included (`--allowedTools "mcp__claude_ai_Claude_Docs__*"`). A run cut short may leave an item half done: the next helper finds its result partly in the docs and finishes it.
+`autopilot.sh`, in this folder, runs `claude -p "/tackle-first-docs-prompt autopilot"` again and again, a fresh session each time, until the list says "The docs are clean", a run leaves the list as it was (every item left is blocked), a run fails (a usage limit, for example), or it has made its number of runs. From the app repo: `bash .claude/skills/tackle-first-docs-prompt/autopilot.sh [runs, default 20] [claude options]`, for example `… autopilot.sh 10 --permission-mode acceptEdits`. The session cannot ask for a permission: give it the ones the items, the import and the landing need, the Claude Docs connector's tools included (`--allowedTools "mcp__claude_ai_Claude_Docs__*"`), and `git` and `gh`. A run cut short may leave an item half done: the next helper finds its result partly in the docs and finishes it.
 
 ## The manager
 
@@ -63,11 +64,20 @@ One helper at a time, never two.
 Each helper reply ends with one block (see "The helper's replies"). Pass what it says to the owner, and what the owner says to the helper, word for word: copy and paste, never translate, summarize, reword, reorder, add or drop anything. The helper already wrote its text for the owner.
 
 - `QUESTIONS`: write its text to the owner as it is, then call AskUserQuestion with its JSON as `questions`, as it is. Send the tool's result, as it came back, to the same helper with SendMessage (load SendMessage with ToolSearch if it is deferred), and wait for its next reply.
-- `DONE`: write its report to the owner as it is, then go to step 4.
+- `DONE`: write its report to the owner as it is, refresh the repo's copy of the Claude Docs with that report (below), then go to step 4.
 - `OUTDATED`: rebuild the list as step 1 says, then go back to step 1. That helper does not count toward the 5.
 - `BLOCKED`: write its text to the owner as it is, then go back to step 1. That helper does not count toward the 5.
 
 If the owner asks to stop, send that to the helper as it is: it finishes with what is settled, records the rest as open, and replies `DONE`. Then go to step 5.
+
+#### Refresh the repo's copy of the Claude Docs
+
+Only when the app's `CLAUDE.md` says its docs live in Claude Docs. A helper then writes them on claude.ai, while the next helper, the registry database and the doc tests read the repo's copy, `claude_docs/`: until it is imported, they would work from docs that miss the last item, and could give out its new IDs again. Spawn one general-purpose subagent with this prompt, then wait for its reply:
+
+> In `<absolute repo path>`, follow `.claude/skills/import-compare-promote-claude-files/SKILL.md` exactly for the app `<the app's name, from its CLAUDE.md>`, asking nothing. If it promoted, land `claude_docs/` and `claude_design/` as the app's `CLAUDE.md` says to land a task. Then, if a helper's report follows, every change the comparison found is among those it lists, and the landing brought nothing else into `main`, replace the fingerprint in the header of `claude_skills_output/what_are_the_next_docs_prompts_output.md` with the new output of `bash .claude/skills/what-are-the-next-docs-prompts/docs_fingerprint.sh`, so that the list does not look outdated for that helper's own changes. Reply `PROMOTED`, or `STOPPED: <where it stopped and why, in a line for the owner>`. <the helper's DONE report, if any>
+
+- `PROMOTED`: go on.
+- `STOPPED`: write its line to the owner as it is, then go to step 5, and end with "Type `/import-compare-promote-claude-files`, then `/tackle-first-docs-prompt`." The next items must not run on a stale copy.
 
 ### 4. Next item
 
