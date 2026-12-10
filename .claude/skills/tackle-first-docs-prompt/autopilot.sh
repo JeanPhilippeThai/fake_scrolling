@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Run tackle-first-docs-prompt on autopilot: one fresh Claude session per run of up to 5 items, until the docs are
-# clean, a run leaves the list as it was (every item left is blocked, or the session was refused a tool it needs), a
-# run fails (a usage limit, for example), or the number of runs is reached. Each run updates the review doc of
+# clean, a run does no item (its last line says `Items done: 0`: every item left is blocked, or the session was refused
+# a tool it needs), a run fails (a usage limit, for example), or the number of runs is reached. Each run updates the review doc of
 # review-auto-decisions, where the owner reviews the choices.
 #
 # The session cannot ask for a permission, and a refused tool does not make it fail: pass every one the runs need.
@@ -21,8 +21,6 @@ if [[ ${1:-} =~ ^[0-9]+$ ]]; then
 fi
 out=$(mktemp)
 trap 'rm -f "$out"' EXIT
-
-state() { cat "$list" 2>/dev/null; git rev-parse HEAD; }
 
 # The session's JSON result: "result" prints its last message, "denied" the tools it was refused, one per line, as
 # --allowedTools takes them. Output that is not JSON is printed as it is.
@@ -50,11 +48,11 @@ for ((run = 1; run <= runs; run++)); do
     echo "The docs are clean. Next: review the decisions in the review doc (/review-auto-decisions), then /tackle-next-build-task."
     exit 0
   fi
-  before=$(state)
   echo "=== Autopilot run $run of $runs ==="
   claude -p "/tackle-first-docs-prompt autopilot" "$@" --output-format json >"$out"
   code=$?
-  read_result result
+  result=$(read_result result)
+  echo "$result"
   denied=$(read_result denied)
   if [[ -n $denied ]]; then
     echo "The session was refused these tools (allow them with --allowedTools if the run needs them):"
@@ -64,12 +62,12 @@ for ((run = 1; run <= runs; run++)); do
     echo "Run $run failed: stopping. The next run, or /tackle-first-docs-prompt, picks up from the list."
     exit 1
   fi
-  if [[ $(state) == "$before" ]]; then
+  if [[ $(tail -n 1 <<<"$result") =~ ^Items\ done:\ 0[[:space:]]*$ ]]; then
     if [[ -n $denied ]]; then
-      echo "Run $run left the list as it was, and was refused the tools above: allow them, then run again. Stopping."
+      echo "Run $run did no item, and was refused the tools above: allow them, then run again. Stopping."
       exit 1
     fi
-    echo "Run $run left the list as it was: every item left is blocked, or waits for the owner. Stopping."
+    echo "Run $run did no item: every item left is blocked, or waits for the owner. Stopping."
     exit 0
   fi
 done
