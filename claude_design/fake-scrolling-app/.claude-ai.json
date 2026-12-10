@@ -1,7 +1,7 @@
 {
  "url": "https://claude.ai/artifact/9fxJvdH8dPEDrrLKNWerJT",
  "format": 2,
- "synced": "2026-12-10T09:57:36+00:00",
+ "synced": "2026-12-10T10:36:12+00:00",
  "files": {
   "project/Chat.dc.html": "f5f22d0d116c28c19ca7d59212f546009d37c344d54e9d058893cb271f1f19d6",
   "project/Compose.dc.html": "3f254f261c93659ee7e4c92a3155b6ae801812d8236dbbfbcad72083e4c96942",
@@ -51,7 +51,7 @@
   "project/Etat-P36-paiement-en-attente.dc.html": "52015712da70c03fe16c6f3c562b1593be99cddf31fb5858b27cebb14a57ea3d",
   "project/Inscription.dc.html": "fed29991d97fe9c84cfafc85ec8edf50a0799577df443d4fafa018a0244d13eb",
   "project/Main.dc.html": "740b86e61941c31887e1f9d7984f3c33298aa8174e42d4537b34df427016b94a",
-  "project/Profile.dc.html": "1be8e71f5760715bbb531ba8657ffd3aa3b1df57c6039e589b35c92fad875465",
+  "project/Profile.dc.html": "3f7a16e10121fe75dfa2b648f96482141a54fffe954fcedb0340792e3e0aa60b",
   "project/Search.dc.html": "bb405459ed24875996fbe81a2e5ad031c8a419721d9520838f7b7070aff22038",
   "project/canvas.json": "a5fcd508bb3ce28c749316d9f8c3511c4d13526680d7f1e6c9ea2e91d4785ada"
  },
@@ -79,6 +79,7 @@
   "project/Etat-P26-amis-proches-vide.dc.html": "added",
   "project/Inscription.dc.html": "changed",
   "project/Main.dc.html": "changed",
+  "project/Profile.dc.html": "changed",
   "project/Search.dc.html": "changed",
   "project/canvas.json": "changed"
  }
