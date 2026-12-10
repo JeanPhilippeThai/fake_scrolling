@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1070, exported 2026-12-10 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1083, exported 2026-12-10 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -1053,6 +1053,7 @@ features:
       - compteurs 0/16 et 0/80
       - texte tapé visible moins d'1 s, sur ce téléphone seulement, puis charabia (D-098)
       - 'pseudo vide : l''ancien est gardé, sans message ; description vidable (D-099)'
+      - 'champ non modifié : son charabia reste (D-313)'
     questions_ouvertes: []
 
   - id: F-057
@@ -1074,7 +1075,7 @@ features:
 
   - id: F-058
     nom: Changer sa photo de profil
-    description: Photo ronde avec badge puis panneau de choix ; la galerie s'ouvre dans la fenêtre photo du téléphone, sans demande d'accès (D-210) ; la photo se floute.
+    description: Photo ronde avec badge puis panneau de choix ; la galerie s'ouvre dans la fenêtre photo du téléphone, sans demande d'accès (D-210) ; la photo se floute. Avant tout choix, une image inventée au hasard dès la création du profil (D-314).
     pages: [P-17, P-18, P-18.a]
     plateformes: [mobile]
     acces: [R-02]
@@ -1082,10 +1083,11 @@ features:
     entites: [E-01, E-04]
     operations: [écriture]
     etats_ui:
-      - nette environ 1 s, sur son seul téléphone, puis art généré (D-091)
+      - nette environ 1 s, et tant que son art n'est pas prêt, puis art généré (D-091, D-315)
       - floutée
       - 'erreur de fichier : « Cette image n’a pas pu être utilisée. Choisis-en une autre. » (P-18)'
       - 'enregistrement : appliqué tout de suite (D-224)'
+      - 'art raté : l''ancienne photo revient, P-18 se rouvre sur P-18.a (D-315)'
     questions_ouvertes: []
 
   - id: F-059
@@ -1133,7 +1135,7 @@ features:
 
   - id: F-062
     nom: Voir ses posts
-    description: Grille de tous ses posts floutés, du plus récent au plus ancien, chargés par lots au défilement (D-155).
+    description: Grille de tous ses posts floutés, du plus récent au plus ancien, chargés par lots au défilement (D-155). Un post touché s'ouvre en plein écran, comme un résultat de recherche (D-316).
     pages: [P-17, P-17.a, P-17.b, P-17.c]
     plateformes: [mobile]
     acces: [R-02]
@@ -1141,12 +1143,12 @@ features:
     entites: [E-03, E-04]
     operations: [lecture]
     etats_ui:
-      - non cliquables
+      - 'touché : ouvert en plein écran, puis ses autres posts en glissant (D-316)'
       - 'vide : « Aucun post pour l’instant » · « Tes posts s’affichent ici. » avec « Créer un post » (F-026, D-035, D-097)'
       - 'chargement : anneau centré'
       - 'erreur : « Tes posts n’ont pas pu être chargés. » avec « Réessayer »'
-    questions_ouvertes:
-      - Ouvrir un de ses posts
+    questions_ouvertes: []
+    design_a_mettre_a_jour: true
 
   - id: F-063
     nom: Effacer ses données
@@ -1207,12 +1209,12 @@ features:
 
   - id: F-070
     nom: Créer son profil
-    description: 'Au premier lancement, choix du pseudo et de l''identifiant (@), gardés sur le téléphone, le pseudo en charabia (D-249), puis ouverture de l''Accueil (D-225). Seulement ces deux champs : photo et description plus tard sur P-19 (D-063). Crée aussi le minuteur (D-114) et la collection « Favoris » (D-161).'
+    description: 'Au premier lancement, choix du pseudo et de l''identifiant (@), gardés sur le téléphone, le pseudo en charabia (D-249), puis ouverture de l''Accueil (D-225). Seulement ces deux champs : photo et description plus tard sur P-19 (D-063). Crée aussi le minuteur (D-114), la collection « Favoris » (D-161) et une photo de profil en art généré, tirée au hasard (D-314).'
     pages: [P-27]
     plateformes: [mobile]
     acces: [R-01]
     variantes: []
-    entites: [E-01, E-14, E-07]
+    entites: [E-01, E-14, E-07, E-04]
     operations: [lecture, écriture]
     etats_ui:
       - 'titre « Crée ton profil », sans flèche retour (D-225, D-235)'
@@ -1358,7 +1360,7 @@ entites:
       - pseudo, en charabia (D-098)
       - identifiant (@), en minuscules, unique (D-145)
       - description, en charabia (D-098)
-      - photo de profil
+      - photo de profil (art généré, tirée au hasard à la création du profil, D-314)
       - nombre de posts
       - nombre d'amis
       - nombre de likes reçus
@@ -1387,7 +1389,7 @@ entites:
       - algorithme qui dessine l'art généré, choisi par le téléphone (D-224)
       - durée de la vidéo
       - rang dans le carrousel
-    utilisee_par: [F-005, F-010, F-011, F-012, F-017, F-019, F-020, F-022, F-030, F-036, F-037, F-038, F-042, F-043, F-044, F-045, F-046, F-048, F-051, F-052, F-053, F-058, F-062, F-063, F-072, F-075, F-077, F-078, F-079]
+    utilisee_par: [F-005, F-010, F-011, F-012, F-017, F-019, F-020, F-022, F-030, F-036, F-037, F-038, F-042, F-043, F-044, F-045, F-046, F-048, F-051, F-052, F-053, F-058, F-062, F-063, F-070, F-072, F-075, F-077, F-078, F-079]
 
   - id: E-05
     nom: Commentaire
@@ -3290,6 +3292,26 @@ decisions:
     choix: 'Le design montre D-307. La planche Etat-P15-recherche-vide (P-15.b, retiré) est retirée du design, et les planches suivantes du canevas remontent d''une place. Sur la planche Recherche (Search.dc.html), le mot saisi est ramené à sa forme simple avant de choisir les résultats : « Vralo », « vralo » et « vrâlo » donnent les mêmes 18 posts. Les 3 bandes de chaque tendance de P-14 suivent la même forme simple, et ont donc les couleurs de ses résultats (D-308). P-15 garde son chargement (P-15.a) et son erreur (P-15.c). F-052 ne porte plus design_a_mettre_a_jour.'
     raison: 'Le design correspond au registre (prompt 9).'
     impacte: [F-052, F-053, P-14, P-15, D-307, D-308]
+  - id: D-313
+    sujet: 'FL-26 : un champ du profil non modifié garde son charabia'
+    choix: 'Précise D-098. Sur P-19, « Enregistrer » ne change en un nouveau charabia que le pseudo ou la description que le joueur a modifiés ; un champ laissé tel qu''il était prérempli garde son charabia. Par exemple, le joueur change seulement sa description : son pseudo reste « Vralo mizé ». Le design ne change pas.'
+    raison: 'Choix du propriétaire (prompt 5, FL-26) : le pseudo ne change pas sans que le joueur y touche.'
+    impacte: [F-056, P-19, E-01, D-098]
+  - id: D-314
+    sujet: 'FL-26 : la photo de profil de départ'
+    choix: 'À la création du profil (F-070), le téléphone tire une graine au hasard et dessine la photo de profil du joueur en art généré (E-04, D-224), unique, comme celles des comptes fictifs. Le rond de sa photo n''est donc jamais vide, sur P-17 comme sur ses posts, ses commentaires et ses messages. Le joueur la change quand il veut sur P-18 (F-058). Le design ne change pas : il montre déjà une image au départ.'
+    raison: 'Choix du propriétaire (prompt 5, FL-26) : chaque joueur a une photo unique dès le début, sans rien de neuf à dessiner.'
+    impacte: [F-070, F-058, E-01, E-04, P-17, FL-18]
+  - id: D-315
+    sujet: 'FL-26 : la nouvelle photo de profil attend son art'
+    choix: 'Précise D-091 et D-232. Après le choix d''une photo dans la fenêtre photo du téléphone (F-058, D-210), P-18 se ferme et P-17 montre la vraie photo nette environ 1 s, et plus longtemps tant que son art n''est pas prêt ; puis l''art la remplace, comme sur P-13.c (D-291). Si le dessin de l''art échoue, l''ancienne photo de profil revient et P-18 se rouvre sur P-18.a, « Cette image n’a pas pu être utilisée. Choisis-en une autre. » ; rien n''est gardé de la photo choisie. Le design ne change pas.'
+    raison: 'Choix du propriétaire (prompt 5, FL-26) : le rond n''est jamais vide, et l''échec réutilise l''état déjà dessiné.'
+    impacte: [F-058, P-17, P-18, P-18.a, E-01, E-04, D-091]
+  - id: D-316
+    sujet: 'FL-26 : ouvrir un de ses posts depuis le Profil'
+    choix: 'Règle la question de F-062. Toucher un post de la grille « Tes posts » de P-17 l''ouvre en plein écran, comme un résultat de recherche sur P-16 (D-049) : like, commentaires, enregistrement et partage comme dans le fil, et glisser vers le haut ou le bas passe à ses autres posts, du plus récent au plus ancien, les suivants chargés par lots (D-155). La flèche retour, ou le geste retour d''Android, ramène à P-17, la grille telle quelle. Les tuiles ne sont plus « non cliquables ». À dessiner : la page du post ouvert depuis le Profil ; sa page et sa feature ou sa variante viennent avec le dessin (prompt 9). F-062 porte design_a_mettre_a_jour: true jusqu''à ce que le prompt 9 constate que le design correspond.'
+    raison: 'Choix du propriétaire (prompt 5, FL-26) : le joueur peut revoir ses posts, leurs likes et les commentaires des bots.'
+    impacte: [F-062, P-17, P-16, F-009, D-049, D-155]
 ```
 
 ```yaml
