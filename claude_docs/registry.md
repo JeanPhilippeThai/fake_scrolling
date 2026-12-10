@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1083, exported 2026-12-10 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1103, exported 2026-12-10 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -313,6 +313,10 @@ pages:
     nom: Nouveau post — panneau Albums
     plateforme: mobile
     features: [F-024, F-027, F-045]
+  - id: P-39
+    nom: Profil — post ouvert
+    plateforme: mobile
+    features: [F-005, F-009.b, F-010.b, F-016, F-016.a, F-017, F-018, F-019, F-020, F-021, F-024, F-025, F-026, F-062]
 ```
 
 ```yaml
@@ -340,7 +344,7 @@ features:
   - id: F-005
     nom: Revenir à l'écran précédent
     description: Flèche retour en haut à gauche ; sur Android, aussi le geste ou le bouton retour du système, sur toute page (D-200).
-    pages: [P-09, P-11, P-12, P-13, P-16, P-19, P-21, P-23, P-30, P-32]
+    pages: [P-09, P-11, P-12, P-13, P-16, P-19, P-21, P-23, P-30, P-32, P-39]
     plateformes: [mobile]
     acces: [R-02]
     variantes:
@@ -360,7 +364,7 @@ features:
   - id: F-009
     nom: Faire défiler le fil
     description: 'Un post plein écran à la fois, par glisser, molette ou clavier ; 8 posts chargés près de la fin. Les posts des amis, du joueur et de comptes fictifs, du plus récent au plus ancien ; le fil ne finit jamais (D-269) ; jamais ceux d''un compte bloqué (D-276).'
-    pages: [P-03, P-03.a, P-03.b, P-16]
+    pages: [P-03, P-03.a, P-03.b, P-16, P-39]
     plateformes: [mobile]
     acces: [R-02]
     variantes:
@@ -368,6 +372,10 @@ features:
         pages: [P-16]
         plateforme: mobile
         difference: 'Résultats de recherche : les 18 résultats, à partir de celui qu''on a touché ; ni chargement ni erreur de posts suivants (D-049)'
+      - id: F-009.b
+        pages: [P-39]
+        plateforme: mobile
+        difference: 'Ses posts, ouverts depuis le Profil : du plus récent au plus ancien, à partir de celui qu''on a touché ; les suivants chargés par lots, avec le chargement et l''erreur de posts suivants du fil (D-316, D-317)'
     entites: [E-03]
     operations: [lecture]
     etats_ui:
@@ -380,7 +388,7 @@ features:
   - id: F-010
     nom: Voir un post en plein écran
     description: Image du post sur tout l'écran.
-    pages: [P-03, P-16]
+    pages: [P-03, P-16, P-39]
     plateformes: [mobile]
     acces: [R-02]
     variantes:
@@ -388,6 +396,10 @@ features:
         pages: [P-16]
         plateforme: mobile
         difference: 'Résultat de recherche : par-dessus la grille, flèche retour vers P-15 ; se comporte comme un post du fil, avec les mêmes actions (D-046, D-049)'
+      - id: F-010.b
+        pages: [P-39]
+        plateforme: mobile
+        difference: 'Post du Profil : par-dessus la grille de P-17, flèche retour vers P-17, la grille telle quelle ; se comporte comme un post du fil, avec les mêmes actions (D-316, D-318)'
     entites: [E-03, E-04]
     operations: [lecture]
     etats_ui:
@@ -450,12 +462,12 @@ features:
   - id: F-016
     nom: Liker un contenu
     description: Cœur qui ajoute ou retire un like et met à jour le compteur.
-    pages: [P-03, P-05, P-16, P-30]
+    pages: [P-03, P-05, P-16, P-30, P-39]
     plateformes: [mobile]
     acces: [R-02]
     variantes:
       - id: F-016.a
-        pages: [P-03, P-16]
+        pages: [P-03, P-16, P-39]
         plateforme: mobile
         difference: 'Double tap sur l''image : grand cœur animé, ne retire jamais le like'
       - id: F-016.b
@@ -472,7 +484,7 @@ features:
   - id: F-017
     nom: Consulter les commentaires
     description: Bulle du post puis panneau listant les commentaires.
-    pages: [P-03, P-05, P-05.a, P-05.b, P-05.d, P-16, P-30]
+    pages: [P-03, P-05, P-05.a, P-05.b, P-05.d, P-16, P-30, P-39]
     plateformes: [mobile]
     acces: [R-02]
     variantes: []
@@ -488,7 +500,7 @@ features:
   - id: F-018
     nom: Enregistrer un post dans une collection
     description: 'Signet du post puis choix d''une collection, une seule par post ; signet plein : P-06 se rouvre sur la collection choisie, un tap la retire, un tap sur une autre y déplace le post (D-057).'
-    pages: [P-03, P-06, P-16, P-30]
+    pages: [P-03, P-06, P-16, P-30, P-39]
     plateformes: [mobile]
     acces: [R-02]
     variantes: []
@@ -504,7 +516,7 @@ features:
   - id: F-019
     nom: Partager un post
     description: Flèche du post puis panneau de partage.
-    pages: [P-03, P-07, P-16, P-30]
+    pages: [P-03, P-07, P-16, P-30, P-39]
     plateformes: [mobile]
     acces: [R-02]
     variantes:
@@ -526,7 +538,7 @@ features:
   - id: F-020
     nom: Lire l'auteur et la légende d'un post
     description: Photo, pseudo et légende en blanc en bas du post.
-    pages: [P-03, P-16, P-30]
+    pages: [P-03, P-16, P-30, P-39]
     plateformes: [mobile]
     acces: [R-02]
     variantes: []
@@ -539,7 +551,7 @@ features:
   - id: F-021
     nom: Déplier la légende
     description: Lien « plus » ou « moins » au-delà d'environ 80 caractères.
-    pages: [P-03, P-16]
+    pages: [P-03, P-16, P-39]
     plateformes: [mobile]
     acces: [R-02]
     variantes: []
@@ -572,7 +584,7 @@ features:
   - id: F-024
     nom: Voir l'app se griser
     description: Toute l'interface perd 10 % de couleur par cycle, noir et blanc après 10 cycles, sans message. Seul le temps passé dans l'appli ouverte compte (D-075), sur ce téléphone (D-230), et jamais pendant que P-36 est ouverte (D-278). Après 4 h d'affilée sans jouer, les couleurs reviennent d'elles-mêmes (D-288).
-    pages: [P-03, P-04, P-05, P-06, P-07, P-08, P-09, P-10, P-11, P-12, P-13, P-14, P-15, P-16, P-17, P-18, P-19, P-20, P-21, P-23, P-24, P-25, P-26, P-28, P-30, P-31, P-32, P-37, P-38]
+    pages: [P-03, P-04, P-05, P-06, P-07, P-08, P-09, P-10, P-11, P-12, P-13, P-14, P-15, P-16, P-17, P-18, P-19, P-20, P-21, P-23, P-24, P-25, P-26, P-28, P-30, P-31, P-32, P-37, P-38, P-39]
     plateformes: [mobile]
     acces: [R-02]
     variantes: []
@@ -585,7 +597,7 @@ features:
   - id: F-025
     nom: Naviguer entre les sections
     description: 'Menu du bas : Accueil, Messages, Recherche, Profil.'
-    pages: [P-03, P-08, P-14, P-15, P-16, P-17]
+    pages: [P-03, P-08, P-14, P-15, P-16, P-17, P-39]
     plateformes: [mobile]
     acces: [R-02]
     variantes: []
@@ -599,7 +611,7 @@ features:
   - id: F-026
     nom: Ouvrir la création d'un post
     description: Bouton + noir au centre du menu du bas. Aussi depuis « Créer un post » de l'état vide de P-17 (D-035).
-    pages: [P-03, P-08, P-14, P-15, P-16, P-17, P-17.a]
+    pages: [P-03, P-08, P-14, P-15, P-16, P-17, P-17.a, P-39]
     plateformes: [mobile]
     acces: [R-02]
     variantes:
@@ -1136,19 +1148,18 @@ features:
   - id: F-062
     nom: Voir ses posts
     description: Grille de tous ses posts floutés, du plus récent au plus ancien, chargés par lots au défilement (D-155). Un post touché s'ouvre en plein écran, comme un résultat de recherche (D-316).
-    pages: [P-17, P-17.a, P-17.b, P-17.c]
+    pages: [P-17, P-17.a, P-17.b, P-17.c, P-39]
     plateformes: [mobile]
     acces: [R-02]
     variantes: []
     entites: [E-03, E-04]
     operations: [lecture]
     etats_ui:
-      - 'touché : ouvert en plein écran, puis ses autres posts en glissant (D-316)'
+      - 'touché : ouvert en plein écran sur P-39, puis ses autres posts en glissant (D-316, D-318)'
       - 'vide : « Aucun post pour l’instant » · « Tes posts s’affichent ici. » avec « Créer un post » (F-026, D-035, D-097)'
       - 'chargement : anneau centré'
       - 'erreur : « Tes posts n’ont pas pu être chargés. » avec « Réessayer »'
     questions_ouvertes: []
-    design_a_mettre_a_jour: true
 
   - id: F-063
     nom: Effacer ses données
@@ -3312,6 +3323,16 @@ decisions:
     choix: 'Règle la question de F-062. Toucher un post de la grille « Tes posts » de P-17 l''ouvre en plein écran, comme un résultat de recherche sur P-16 (D-049) : like, commentaires, enregistrement et partage comme dans le fil, et glisser vers le haut ou le bas passe à ses autres posts, du plus récent au plus ancien, les suivants chargés par lots (D-155). La flèche retour, ou le geste retour d''Android, ramène à P-17, la grille telle quelle. Les tuiles ne sont plus « non cliquables ». À dessiner : la page du post ouvert depuis le Profil ; sa page et sa feature ou sa variante viennent avec le dessin (prompt 9). F-062 porte design_a_mettre_a_jour: true jusqu''à ce que le prompt 9 constate que le design correspond.'
     raison: 'Choix du propriétaire (prompt 5, FL-26) : le joueur peut revoir ses posts, leurs likes et les commentaires des bots.'
     impacte: [F-062, P-17, P-16, F-009, D-049, D-155]
+  - id: D-317
+    sujet: 'Prompt 9 : les posts suivants du post ouvert depuis le Profil'
+    choix: 'Précise D-316. Sur P-39, quand le joueur glisse au-delà du dernier de ses posts déjà chargés, les suivants se chargent comme dans le fil (F-009) : anneau et « Chargement des posts suivants… » en bas, puis ses posts suivants ; s''ils ne peuvent pas être lus, « Les posts suivants n’ont pas pu être chargés. » avec « Réessayer » (D-032). Ce sont les mots et les états du fil : rien de neuf à dessiner.'
+    raison: 'Choix du propriétaire (prompt 9) : le même comportement et les mêmes mots que le fil.'
+    impacte: [F-009, F-009.b, F-062, P-39, D-155]
+  - id: D-318
+    sujet: 'Prompt 9 : le post ouvert depuis le Profil'
+    choix: 'Le design montre D-316. Sur la planche Profil (Profile.dc.html), un tap sur une tuile de « Tes posts » ouvre ce post en plein écran par-dessus P-17, le menu du bas restant visible : l''image du post, la photo et le pseudo du joueur, la légende, le like (et le double tap), les commentaires, l''enregistrement et le partage, avec les panneaux P-05, P-06 et P-07, comme sur P-16. Glisser, la molette ou les flèches du clavier passent à ses autres posts, avec une résistance au premier et au dernier ; la flèche retour ou la touche Échap ramènent à P-17, la grille telle quelle. Choix du propriétaire : c''est une page à part, P-39 « Profil — post ouvert », et non P-16 ouverte depuis le Profil. Nouvelles variantes F-009.b (ses posts, à partir de celui qu''on a touché, D-317) et F-010.b (par-dessus la grille, retour vers P-17). Dans la maquette, l''image du post est floutée comme sa tuile, à la place de son art (D-224). F-062 ne porte plus design_a_mettre_a_jour.'
+    raison: 'Le design correspond au registre (prompt 9). Une page à part garde son retour vers P-17 et peut changer sans toucher la Recherche.'
+    impacte: [F-062, F-009, F-010, P-17, P-39, D-316]
 ```
 
 ```yaml
