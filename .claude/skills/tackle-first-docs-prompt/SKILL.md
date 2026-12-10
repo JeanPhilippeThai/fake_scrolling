@@ -23,7 +23,7 @@ Run as `/tackle-first-docs-prompt autopilot`, the skill goes on without the owne
   - A fact only the owner knows, outside the docs (a price, a legal duty, who the users are, a name, an account, a date): leave it open, as step 3 says.
   - Any other: take your recommended option, and record it in `decisions` as an owner's choice would be, with the `auto` marker below.
 - A helper that replies `QUESTIONS` anyway gets this answer from the manager: "Autopilot: take your recommended option for each question, and mark it."
-- In its step 5, once the refreshed copy is landed, the manager sends one more helper, with this prompt: "In `<absolute repo path>`, follow `.claude/skills/review-auto-decisions/SKILL.md` in its `doc` mode, exactly. Reply with the review doc's link and how many decisions wait for review." It applies the verdicts the owner wrote in the review doc, and shows there the decisions this run chose.
+- In step 5, once the refreshed copy is landed, the manager sends one more helper, with this prompt: "In `<absolute repo path>`, follow `.claude/skills/review-auto-decisions/SKILL.md` in its `doc` mode, exactly. Reply with the review doc's link and how many decisions wait for review." It applies the verdicts the owner wrote in the review doc, and shows there the decisions this run chose.
 - Step 5 also says how many decisions were chosen on autopilot in this run, how many wait for review in all, and the review doc's link. When the list says "The docs are clean", they are reviewed before `/tackle-next-build-task`.
 
 The marker, on each decision chosen on autopilot, in the owner's everyday words of the helper's step 3:
@@ -151,7 +151,7 @@ The item is done when its result is written and each question is answered or rec
 In the list file:
 
 1. Delete the item and renumber the rest of its section. Leave the `Changes read up to` line as it is.
-2. If your work flagged a feature `design_a_mettre_a_jour` (`registry_db.py check L1-04` lists it) or added to `claude_design/` something the registry lacks (an L3-14 finding), put first the redraw item that `.claude/skills/what-are-the-next-docs-prompts/SKILL.md` puts first for them (section 6), naming each feature and the decision that says what to redraw. If the list already starts with one, add them to it. Renumber, and drop the last item if there are more than 5.
+2. If your work flagged a feature `design_a_mettre_a_jour` (`registry_db.py check L1-04` lists it) or added to `claude_design/` something the registry lacks (an L3-14 finding), put first the redraw item that `what-are-the-next-docs-prompts` puts first for them ([List the next prompts](../what-are-the-next-docs-prompts/SKILL.md#6-list-the-next-prompts)), naming each feature and the decision that says what to redraw. If the list already starts with one, add them to it. Renumber, and drop the last item if there are more than 5.
 3. Replace the header's fingerprint with the script's new output, so that your own changes do not make the list look outdated.
 
 Change nothing else. Then reply `DONE`.
