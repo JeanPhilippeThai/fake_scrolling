@@ -5,7 +5,7 @@ description: Run every doc test in .claude/skills/doc_tests/; read what changed 
 
 # What are the next docs prompts
 
-Output: `claude_skills_output/what_are_the_next_docs_prompts_output.md`. Create the folder if missing; overwrite the file, but first note from the old file:
+Output: `claude_skills_output/what_are_the_next_docs_prompts_output.md`, the list. [list.md](list.md) says what it holds and what other skills change in it. Create the folder if missing; overwrite the file, but first note from the old file:
 
 - each `Blocked:` line and its item, to put back under the same item in the new list if it is still there;
 - its `Changes read up to` commit (section 2);

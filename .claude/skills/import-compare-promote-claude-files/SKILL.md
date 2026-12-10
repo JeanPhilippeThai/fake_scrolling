@@ -25,7 +25,7 @@ Green: every canvas, doc and page it matched came in, and its report lists nothi
 
 Follow the comparison skill from [Get the raw diff](../compare-newest-current-claude-files/SKILL.md#1-get-the-raw-diff) to [Write the report](../compare-newest-current-claude-files/SKILL.md#3-write-the-report): it writes `claude_skills_output/compare_newest_current_claude_files.md`. Skip its [Ask, then report](../compare-newest-current-claude-files/SKILL.md#4-ask-then-report): do not ask the questions here.
 
-Green: "Needs your answer" is empty, or each item in it is marked "on purpose, <decision ID>" by the comparison's [Write the report](../compare-newest-current-claude-files/SKILL.md#3-write-the-report) (a decision of the newest registry covers it); and `registry_db.py diff claude_docs newest_claude_docs` exits 0, or 2 because a side has no registry yet.
+Green: each item of "Needs your answer" is answered as the comparison's [Find what undoes the last round](../compare-newest-current-claude-files/SKILL.md#2-find-what-undoes-the-last-round) says. Since this skill asks nothing, only the items a decision of the newest registry covers can be answered: each one marked "on purpose, <decision ID>" by its [Write the report](../compare-newest-current-claude-files/SKILL.md#3-write-the-report), and each ID gone already retired.
 
 When it is not green, the owner answers through `compare-newest-current-claude-files`. Each answer means an edit on claude.ai (a decision in the registry's Claude Doc, or a drawing restored), so the import has to run again: after answering, the owner calls this skill again.
 
@@ -33,7 +33,7 @@ When it is not green, the owner answers through `compare-newest-current-claude-f
 
 Follow the promotion skill's [Check](../promote-newest-claude-files/SKILL.md#1-check). Show the user what is about to change (its `diff_report.py` item), then go on without waiting for an OK: this call is the request.
 
-Green: every one of its checks passes without a question to the owner. No uncommitted change in `claude_design/` or `claude_docs/`; `claude_sync.py check-promote` accepts without `--first-sync`, which needs the owner's confirmation; nothing listed by `claude_sync.py undone` is left without an answer.
+Green: every one of its checks passes without a question to the owner. `check-promote` with `--first-sync` needs the owner's confirmation, so it is not green.
 
 When it is green, run its [Replace](../promote-newest-claude-files/SKILL.md#2-replace) and [Verify](../promote-newest-claude-files/SKILL.md#3-verify). Otherwise show what the check found.
 
