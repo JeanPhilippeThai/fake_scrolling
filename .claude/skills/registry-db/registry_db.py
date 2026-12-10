@@ -1575,7 +1575,12 @@ def id_contents(con):
     """What each canonical ID says, to compare two versions: its definition, and a table's columns too."""
     out = {}
     for id_, kind, name, data in con.execute("SELECT id, kind, name, data FROM defs WHERE scope = 'canonical'"):
-        out.setdefault(id_, (kind, name, json.loads(data) if data else {}))
+        content = json.loads(data) if data else {}
+        if kind == "decision" and isinstance(content, dict):
+            # `auto` only says who chose it and whether the owner reviewed it (tackle-first-docs-prompt's autopilot,
+            # review-auto-decisions): marking it reviewed changes nothing the next layers read.
+            content.pop("auto", None)
+        out.setdefault(id_, (kind, name, content))
     for row in con.execute("SELECT table_id, name, type, key, reference, required, reason FROM table_columns"):
         if row[0] in out:
             out[row[0]][2].setdefault("colonnes", []).append(list(row[1:]))

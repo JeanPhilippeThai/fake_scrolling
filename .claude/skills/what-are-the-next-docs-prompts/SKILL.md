@@ -152,3 +152,5 @@ Leave out "Changes to follow" or "For the build" when it has nothing.
 ## 7. Report
 
 Two or three lines: the output file, then the first item to do (a fix, a change to follow, or a prompt), or that the docs are clean, and how many lines wait for the build.
+
+If decisions chosen on autopilot wait for the owner's review (`registry_db.py query "SELECT count(*) FROM defs WHERE kind = 'decision' AND json_extract(data, '$.auto.statut') = 'a_revoir'"`), add how many, and "`/review-auto-decisions` goes over them". Do it before the build.
