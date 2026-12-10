@@ -1,8 +1,11 @@
 # Design system de Fake scrolling (prompt 15, étape 2).
 # Lu dans claude_design/fake-scrolling-app/ : les 5 écrans (Main, Chat, Compose, Search, Profile),
-# Inscription, Debloquer et les 43 planches d'état. Une seule plateforme : mobile (iPhone et Android).
+# Inscription, Debloquer et les 47 planches d'état. Une seule plateforme : mobile (iPhone et Android).
+# Refait le 2026-12-10 après les dessins de #188, #190 et #192 (onglets du Profil, collections, P-39 à P-42).
 # Les couleurs de l'art généré et des avatars (les palettes PAL, BG, RAIN… du design) n'y sont pas :
 # elles tiennent lieu de l'art que dessinent les algorithmes de l'appli (D-086, D-224) et appartiennent à ces algorithmes.
+# Les six couleurs des collections (SW du design), elles, sont des tokens (TK-96 à TK-101) : l'appli en donne une à
+# chaque collection à sa création (D-160), et elles se voient comme couleurs d'interface (point, carte, ligne de P-06).
 # Le « F » des icônes de l'appli (26, 46 et 68 px) suit la taille de l'icône (UI-27) : il n'est pas sur l'échelle des textes.
 # Les décalages de mise en page calculés d'après un élément (76 px à droite d'une légende pour la colonne d'actions,
 # 60 à 90 px en haut d'une page pleine) ne sont pas des espacements.
@@ -363,6 +366,11 @@ tokens:
     valeur: "44pt"
     par_plateforme: {}
     raison: "D-130 : 44 × 44 pt sur iOS, 48 × 48 dp sur Android, pour toute zone à toucher, même quand le dessin est plus petit."
+  - id: TK-102
+    nom: point-couleur
+    type: taille
+    valeur: "10px"
+    par_plateforme: {}
   - id: TK-68
     nom: hauteur-bouton-petit
     type: taille
@@ -502,6 +510,45 @@ tokens:
     valeur: "linear-gradient(rgba(28, 28, 28, 0), rgba(28, 28, 28, 0.62) 120px, rgba(28, 28, 28, 0.72))"
     par_plateforme: {}
 
+  # Fond d'une ligne choisie : la collection où le post est enregistré, dans « Enregistrer dans une collection » (P-06)
+  - id: TK-95
+    nom: couleur-fond-choisi
+    type: couleur
+    valeur: "#DDF3E9"
+    par_plateforme: {}
+
+  # Couleurs des collections (D-160) : point, carte et ligne d'une collection (UI-11, UI-21, UI-32)
+  - id: TK-96
+    nom: couleur-collection-1
+    type: couleur
+    valeur: "#FFD166"
+    par_plateforme: {}
+  - id: TK-97
+    nom: couleur-collection-2
+    type: couleur
+    valeur: "#06D6A0"
+    par_plateforme: {}
+  - id: TK-98
+    nom: couleur-collection-3
+    type: couleur
+    valeur: "#3A86FF"
+    par_plateforme: {}
+  - id: TK-99
+    nom: couleur-collection-4
+    type: couleur
+    valeur: "#EF476F"
+    par_plateforme: {}
+  - id: TK-100
+    nom: couleur-collection-5
+    type: couleur
+    valeur: "#8338EC"
+    par_plateforme: {}
+  - id: TK-101
+    nom: couleur-collection-6
+    type: couleur
+    valeur: "#FB5607"
+    par_plateforme: {}
+
 primitives:
   - id: UI-01
     nom: barre-navigation
@@ -509,11 +556,11 @@ primitives:
     etats: [repos, courant, focus, "desactive : sans objet", "chargement : sans objet", "erreur : sans objet"]
     tokens: [TK-02, TK-07, TK-03, TK-04, TK-01, TK-22, TK-24, TK-76, TK-55, TK-41, TK-46, TK-06]
     plateformes: [mobile]
-  - id: UI-02
+  - id: UI-02  # un bouton principal éteint (« Créer », « Renommer » d'un nom vide, P-06, P-41) est en TK-11 sur TK-08
     nom: bouton
     variantes: [principal, sombre, secondaire, danger, danger-contour, texte, texte-neutre]
     etats: [repos, focus, desactive, chargement, "erreur : sans objet (le message d'erreur est UI-20)"]
-    tokens: [TK-04, TK-05, TK-01, TK-02, TK-07, TK-13, TK-11, TK-03, TK-22, TK-28, TK-29, TK-26, TK-55, TK-54, TK-59, TK-68, TK-69, TK-70, TK-67, TK-45, TK-06]
+    tokens: [TK-04, TK-05, TK-01, TK-02, TK-07, TK-08, TK-13, TK-11, TK-03, TK-22, TK-28, TK-29, TK-26, TK-55, TK-54, TK-59, TK-68, TK-69, TK-70, TK-67, TK-45, TK-06]
     plateformes: [mobile]
   - id: UI-03
     nom: bouton-icone
@@ -531,7 +578,7 @@ primitives:
     nom: champ-texte
     variantes: [contour, rempli, pilule, zone-texte]
     etats: [repos, focus, desactive, erreur, "chargement : sans objet"]
-    tokens: [TK-01, TK-02, TK-03, TK-07, TK-09, TK-13, TK-22, TK-28, TK-29, TK-35, TK-55, TK-59, TK-46, TK-69, TK-70, TK-06]
+    tokens: [TK-01, TK-02, TK-03, TK-07, TK-09, TK-13, TK-22, TK-28, TK-29, TK-35, TK-55, TK-59, TK-46, TK-67, TK-69, TK-70, TK-06]
     plateformes: [mobile]
   - id: UI-06
     nom: avatar
@@ -563,11 +610,11 @@ primitives:
     etats: [visible, "focus : sans objet", "desactive : sans objet", "chargement : sans objet", "erreur : sans objet"]
     tokens: [TK-01, TK-02, TK-27, TK-59, TK-62, TK-44, TK-47]
     plateformes: [mobile]
-  - id: UI-11
+  - id: UI-11  # « ajout » : bordure en pointillés TK-11 (« Nouvelle collection », P-06) ; la ligne d'une collection porte sa couleur (TK-96 à TK-101)
     nom: ligne-liste
-    variantes: [navigation, action, personne, choix, carte]
+    variantes: [navigation, action, ajout, personne, choix, carte]
     etats: [repos, focus, selectionnee, desactivee, "chargement : sans objet", "erreur : sans objet"]
-    tokens: [TK-01, TK-03, TK-08, TK-07, TK-11, TK-04, TK-22, TK-23, TK-28, TK-29, TK-25, TK-71, TK-72, TK-56, TK-40, TK-46, TK-47, TK-45, TK-06]
+    tokens: [TK-01, TK-03, TK-08, TK-07, TK-11, TK-04, TK-95, TK-96, TK-97, TK-98, TK-99, TK-100, TK-101, TK-22, TK-23, TK-28, TK-29, TK-25, TK-71, TK-72, TK-56, TK-54, TK-40, TK-46, TK-47, TK-45, TK-06]
     plateformes: [mobile]
   - id: UI-12
     nom: interrupteur
@@ -581,11 +628,11 @@ primitives:
     etats: [coche, vide, focus, desactive, "chargement : sans objet", "erreur : sans objet"]
     tokens: [TK-04, TK-12, TK-10, TK-07, TK-02, TK-60, TK-06]
     plateformes: [mobile]
-  - id: UI-14
+  - id: UI-14  # aussi les onglets « Tes posts » et « Enregistrés » de P-17, avec une icône devant le libellé (D-332)
     nom: controle-segmente
-    variantes: [standard]
+    variantes: [standard, avec-icone]
     etats: [choisi, repos, focus, "desactive : sans objet", "chargement : sans objet", "erreur : sans objet"]
-    tokens: [TK-09, TK-02, TK-01, TK-03, TK-61, TK-55, TK-53, TK-28, TK-41, TK-06]
+    tokens: [TK-09, TK-02, TK-01, TK-03, TK-61, TK-55, TK-53, TK-28, TK-41, TK-42, TK-73, TK-67, TK-06]
     plateformes: [mobile]
   - id: UI-15
     nom: tuile-choix
@@ -623,11 +670,11 @@ primitives:
     etats: [erreur, "focus : celui de « Réessayer »", "desactive : sans objet", "chargement : sans objet"]
     tokens: [TK-13, TK-02, TK-01, TK-27, TK-35, TK-42, TK-44, TK-47, TK-67]
     plateformes: [mobile]
-  - id: UI-21
+  - id: UI-21  # « couleur » : le point de la couleur d'une collection, sans chiffre (carte d'UI-32, titre de P-40)
     nom: pastille
-    variantes: [compteur]
+    variantes: [compteur, couleur]
     etats: [visible, "focus : sans objet", "desactive : sans objet", "chargement : sans objet", "erreur : sans objet"]
-    tokens: [TK-15, TK-02, TK-24, TK-59]
+    tokens: [TK-15, TK-02, TK-24, TK-59, TK-60, TK-102, TK-96, TK-97, TK-98, TK-99, TK-100, TK-101]
     plateformes: [mobile]
   - id: UI-22
     nom: points-carrousel
@@ -683,11 +730,17 @@ primitives:
     etats: [repos, appuye, focus, "desactive : sans objet", "chargement : sans objet", "erreur : sans objet"]
     tokens: [TK-04, TK-05, TK-06]
     plateformes: [mobile]
-  - id: UI-31  # le dégradé sous le texte blanc posé sur l'art est en TK-94 (D-304, D-305)
+  - id: UI-31  # le dégradé sous le texte blanc posé sur l'art est en TK-94 (D-304, D-305) ; « bandes-tendance » : les 3 couleurs principales de l'art des premiers résultats d'une tendance (P-14, D-308)
     nom: art-genere
-    variantes: [image, video, texte, respiration]
+    variantes: [image, video, texte, respiration, bandes-tendance]
     etats: [repos, lecture, chargement, erreur, "focus : sans objet", "desactive : sans objet"]
     tokens: [TK-01, TK-10, TK-21, TK-33, TK-34, TK-36, TK-39, TK-85, TK-88, TK-91, TK-94]
+    plateformes: [mobile]
+  - id: UI-32  # une collection dans « Enregistrés » (P-17, F-085) : l'art de ses 4 derniers posts en 2 × 2 sur sa couleur, son point (UI-21), son nom et son nombre de posts
+    nom: carte-collection
+    variantes: [standard]
+    etats: [repos, "vide : la couleur seule et un signet blanc", "chargement : chaque tuile reste à la couleur de la collection (D-331)", "erreur : la tuile garde la couleur de la collection (D-331)", focus, "desactive : sans objet"]
+    tokens: [TK-96, TK-97, TK-98, TK-99, TK-100, TK-101, TK-02, TK-01, TK-03, TK-22, TK-28, TK-26, TK-56, TK-40, TK-42, TK-06]
     plateformes: [mobile]
 
 # Après le YAML (prompt 15) : écarts du design, éléments sans primitive, contrastes sous 4,5:1.
@@ -707,8 +760,8 @@ ecarts:
   - {valeur: "espacement 22px", ecran: "dialogue de confirmation, P-17 (chiffres du profil), états vides", token_proche: "TK-48 ou TK-49"}
   - {valeur: "espacement 26px et 36px", ecran: "Chat (champ de message), P-04 (notifications vides)", token_proche: "TK-50, TK-51"}
   - {valeur: "rayon 2px", ecran: "Chat, P-10 (barres de la story)", token_proche: TK-52}
-  - {valeur: "rayon 6px", ecran: "Main (vignette d'une notification)", token_proche: TK-52}
-  - {valeur: "rayon 9px", ecran: "Compose (choix Post / Story)", token_proche: TK-53}
+  - {valeur: "rayon 6px", ecran: "Main (vignette d'une notification), Search, P-14 (bandes d'une tendance)", token_proche: TK-52}
+  - {valeur: "rayon 9px", ecran: "Compose (choix Post / Story), Profile, P-17 (onglets)", token_proche: TK-53}
   - {valeur: "rayon 13px", ecran: "barre de navigation (bouton Publier)", token_proche: TK-55}
   - {valeur: "rayon 16px", ecran: "Profile, P-17 (carte Minuteur)", token_proche: TK-56}
   - {valeur: "rayon 20px", ecran: "dialogue de confirmation (Chat, Profile, P-21)", token_proche: TK-57}
@@ -721,17 +774,21 @@ ecarts:
   - {valeur: "ombre 0 1px 2px rgba(0,0,0,0.25)", ecran: "Profile", token_proche: TK-61}
   - {valeur: "hauteur 42px", ecran: "champ de commentaire et Publier (Main, Search, P-05), Chat (Envoyer)", token_proche: TK-67}
   - {valeur: "hauteur 60px et 68px", ecran: "Chat (discussions), Compose (personnes, albums)", token_proche: TK-72}
-  - {valeur: "icône 26px", ecran: "Main, P-04 (cloche)", token_proche: TK-76}
-  - {valeur: "icônes 29px et 32px", ecran: "colonne d'actions d'un post (Main, Search, Chat)", token_proche: TK-77}
+  - {valeur: "icône 26px", ecran: "Main, P-04 (cloche), Profile, P-39 (retour)", token_proche: TK-76}
+  - {valeur: "icônes 29px et 32px", ecran: "colonne d'actions d'un post (Main, Search, Chat, Profile, P-39)", token_proche: TK-77}
+  - {valeur: "icône 16px", ecran: "Profile, P-17 (onglets « Tes posts » et « Enregistrés »)", token_proche: TK-73}
+  - {valeur: "fond #ECECEA (TK-08), texte 14px (TK-27), hauteur 40px", ecran: "Profile, P-17 (onglets « Tes posts » et « Enregistrés »)", token_proche: "TK-09, TK-28, TK-67 : ceux d'UI-14 (D-332)"}
+  - {valeur: "icône 40px", ecran: "Profile, P-17 (signet d'une collection vide)", token_proche: TK-77}
+  - {valeur: "point 12px", ecran: "Profile, P-40 (point de la collection à côté de son titre)", token_proche: TK-102}
   - {valeur: "avatar 44px et 58px", ecran: "Chat (en-tête d'une discussion, ta story)", token_proche: "TK-80, TK-82"}
   - {valeur: "chargement 20px et 18px", ecran: "P-03 (posts suivants), Debloquer, P-36 (dans le bouton)", token_proche: "TK-74, TK-73"}
   - {valeur: "durée 0.8s (gris) et 0.2s", ecran: "Chat, Profile", token_proche: "TK-88, TK-87"}
   - {valeur: "durée 4.5s (fondu)", ecran: "P-13 (transformation)", token_proche: TK-91}
 
 elements_sans_primitive:
-  - "Les 3 bandes de couleur d'une tendance (Search, P-14) : ce qu'elles montrent est une question ouverte de F-053 ; sans primitive tant qu'elle n'est pas tranchée."
   - "Les flèches ▲ ▼ de la durée du minuteur (Profile, P-17) : 30 × 22 px, des bouton-icone (UI-03) plus petits que tous les autres."
   - "La rangée des stories (Chat, P-08) et la colonne d'actions d'un post : des compositions d'UI-06 et d'UI-04, pas des primitives."
+  - "Le nom d'une collection, nouvelle (P-06) ou renommée (P-41), avec son compteur « n/24 » : une composition d'UI-05, d'UI-02 et d'UI-17 (chiffres), comme le pseudo et la bio de P-21, pas une primitive."
 
 zones_tactiles_sous_le_minimum:  # D-130 : la zone à toucher grandit jusqu'à TK-67 autour du même dessin
   - "flèches du minuteur 30 × 22 (Profile)"
@@ -741,4 +798,5 @@ zones_tactiles_sous_le_minimum:  # D-130 : la zone à toucher grandit jusqu'à T
 
 contrastes_sous_4_5:
   - {texte: "#8A8A86 (TK-11)", fond: "#FFFFFF", ratio: "3,47:1", ou: "« Publier » grisé (P-05), « Suivant » grisé (P-12), « Amis proches » grisé et sa ligne d'aide (P-26)", suite: "D-302 : éléments éteints, gardés pâles"}
+  - {texte: "#8A8A86 (TK-11)", fond: "#ECECEA (TK-08)", ratio: "2,93:1", ou: "« Créer » d'une nouvelle collection (P-06) et « Renommer » (P-41) tant que le nom est vide", suite: "D-302 : éléments éteints, gardés pâles"}
   - {texte: "#B5B5B1", fond: "#FFFFFF", ratio: "2,06:1", ou: "« Restaurer l'achat » grisé pendant un achat (P-36)", suite: "D-302 : élément éteint ; D-303 : l'appli prend TK-11"}

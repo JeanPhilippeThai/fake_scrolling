@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1147, exported 2026-12-10 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1148, exported 2026-12-10 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -3472,6 +3472,11 @@ decisions:
     choix: 'Règle le constat #80 du contrôle. Sur l''onglet « Enregistrés » de P-17 (F-085), les cartes des collections s''affichent tout de suite : leur couleur (D-160), leur nom et leur nombre de posts sont sur le téléphone (D-239). Seules leurs 4 tuiles attendent l''art de leurs posts (D-224) : chacune reste à la couleur de la collection tant que son art n''est pas prêt, et la garde si son dessin échoue. L''onglet n''a ni anneau ni message d''erreur ; P-17.b et P-17.c restent les états de « Tes posts » (F-062). Le design ne change pas.'
     raison: 'Choix du propriétaire : ce qui est déjà sur le téléphone s''affiche sans attendre ; seule l''image peut tarder ou échouer.'
     impacte: [F-085, P-17]
+  - id: D-332
+    sujet: 'Les onglets du Profil sont le sélecteur de Publier'
+    choix: 'Règle le constat #81 du contrôle et précise D-303 et D-324. Les deux onglets de P-17, « Tes posts » et « Enregistrés », sont le même sélecteur que « Fil d''actualité / Story » de Publier (UI-14) : son fond gris clair (TK-09), ses mots de 15 px (TK-28), sa hauteur d''au moins 44 pt (TK-67), avec en plus une petite icône devant chaque mot (variante « avec-icone » d''UI-14). Le gris un peu plus foncé, les mots de 14 px et la hauteur de 40 px du dessin sont des écarts (docs/design-system.yaml) : ils ne sont pas redessinés. Le design ne change pas.'
+    raison: 'Choix du propriétaire : un seul sélecteur dans toute l''appli, et la différence ne se voit pas.'
+    impacte: [P-17, F-062, F-085, D-303, D-324]
 ```
 
 ```yaml
