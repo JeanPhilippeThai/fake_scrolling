@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 550, exported 2026-12-10 -->
+<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 551, exported 2026-12-10 -->
 # Conception système – Fake scrolling
 
 Nov 24, 2026 · @Jp
@@ -22,7 +22,7 @@ Le Nouveau joueur (R-01) ouvre l'appli sans profil sur le téléphone, crée son
 | --- | --- | --- | --- | --- |
 | 1. Ouverture : profil présent ? | — | — | E-01 | — |
 | 2. Choix du pseudo et de l'identifiant | P-27 | F-070 | — | — |
-| 3. « Commencer » | P-27 | F-070 | — | E-01 (pseudo en charabia, D-249 ; identifiant, D-236 ; nombres de posts, d'amis et de likes à 0), E-14 (arrêté, aucun cycle écoulé, D-114, D-243), E-07 (« Favoris », seule collection, D-161) |
+| 3. « Commencer » | P-27 | F-070 | — | E-01 (pseudo en charabia, D-249 ; identifiant, D-236 ; nombres de posts, d'amis et de likes à 0 ; photo de profil en art généré, D-314), E-04 (graine tirée au hasard et algorithme de cette photo, D-314), E-14 (arrêté, aucun cycle écoulé, D-114, D-243), E-07 (« Favoris », seule collection, D-161) |
 | 4. Arrivée sur le fil | P-03.a → P-03 | F-009, F-010, F-020 | E-03 (F-009) ; E-03 et E-04, l'image (F-010) ; E-03, E-01 et E-04, l'auteur (F-020) : ceux des comptes fictifs (D-248) | — |
 
 Suite simple : ouverture sans profil → P-27 → F-070 → P-03.a → P-03. Le joueur passe de R-01 à R-02 au toucher de « Commencer ». Il n'a aucun ami ; le fil montre déjà des posts de comptes fictifs (D-248). P-27 n'est pas grisée (elle n'est pas dans les pages de F-024). À partir de P-03, le grisage (F-024) s'applique, et le minuteur (E-14) compte le temps passé appli ouverte et au premier plan (D-075, D-230). Le temps gratuit (E-19) se compte de même à partir de P-03, jamais sur P-27, que P-36 ne couvre jamais (D-253, D-261). Les entités suivent les `operations` des features : F-070 lit et écrit ; F-009, F-010 et F-020 lisent.
@@ -487,3 +487,72 @@ Fin du flow : le joueur quitte la Recherche par le menu du bas, et la prochaine 
 - Les posts inventés pour un mot (D-307) : F-052 ne fait que lire, mais ce que le joueur y fait (like, commentaire, enregistrement) doit se retrouver à la même recherche. Ils sont gardés dès qu'on y touche, ou recréés à l'identique à partir du mot : à voir à l'étape 6 (E-03), comme les posts que le fil invente (D-269).
 - Les tendances du jour (D-308) restent les mêmes toute la journée, appli fermée comprise : gardées dans E-13, ou tirées de la date, à voir à l'étape 6. E-13 ne garde rien d'autre : le texte saisi et les suggestions restent en mémoire (D-309). F-052 et F-053 ne listent que la lecture, alors qu'ils remplissent E-13 en mémoire : à revoir avec E-13 à l'étape 6.
 - Réglé : les questions de F-052 (D-307 ; la couleur du mot range les posts, surtout des comptes inconnus, D-310) et de F-053 (D-308). L'état « Aucun résultat » de P-15 est retiré du design (D-312). Pas de réserve de vidéos en ligne dans la première version (Q-07, D-311).
+
+## FL-26 Modifier son profil
+
+Le Joueur (R-02) ouvre son Profil (P-17), touche « Modifier » pour changer son pseudo et sa description sur P-19 (F-056), ou touche sa photo ronde pour en choisir une autre sur P-18 (F-058), puis revient sur P-17 (F-057, F-062). Le pseudo et la description deviennent du charabia, émojis gardés ; la photo devient de l'art généré (D-098, D-118, D-224). Tout se passe sur le téléphone, sans réseau (D-220) ; le vrai texte et la vraie photo ne sont gardés nulle part (D-098, D-232). Mobile seulement. Décisions : D-024, D-028, D-035, D-049, D-063, D-075, D-086, D-091, D-097, D-098, D-099, D-118, D-155, D-159, D-200, D-210, D-220, D-224, D-232, D-239, D-249, D-259, D-287, D-288, D-291, D-299, D-313, D-314, D-315, D-316.
+
+### Entrées
+
+- La silhouette du menu du bas (F-025) sur P-03, P-08, P-14, P-15 ou P-16 → P-17.
+
+### Séquence
+
+| Étape | Page | Feature | Entités lues | Entités écrites |
+| --- | --- | --- | --- | --- |
+| 1. Ouverture du Profil | P-03, P-08, P-14 à P-16 → P-17 | F-025 | — | — |
+| 2. Le profil | P-17 ; P-17.a, P-17.b, P-17.c | F-057, F-062 | E-01 (pseudo et description en charabia, @ en clair, photo, D-098) ; E-03, E-06, E-09 (les compteurs, D-159) ; E-03 et E-04 (la grille, du plus récent au plus ancien, D-155) | — |
+| 3. « Modifier » | P-17 → P-19 | F-056 | E-01 (pseudo et description préremplis en charabia, D-098) | — |
+| 4. Saisie du pseudo (16 caractères au plus) et de la description (80 au plus) | P-19 | F-056 | — | La saisie, en mémoire |
+| 5. « Enregistrer » | P-19 → P-17 | F-056 | E-01 | E-01 : le pseudo ou la description modifiés, en charabia (D-098) ; un champ non modifié garde son charabia (D-313) |
+| 5 bis. « Annuler » | P-19 → P-17 | F-005.b | — | — (la saisie est abandonnée) |
+| 6. Le texte tapé, puis le charabia | P-17 | F-056, F-057 | E-01 | — |
+| 7. Photo ronde | P-17 → P-18 | F-058 | — | — |
+| 8. « Choisir dans ta galerie » | P-18 → fenêtre photo du téléphone → P-17 | F-058 | La photo choisie (D-210) | E-04 (graine et algorithme, D-224, D-232) ; E-01 (photo de profil) |
+| 8 bis. Croix ou fond assombri | P-18 → P-17 | F-027 | — | — |
+| 9. La vraie photo, puis son art | P-17 | F-058 | E-04 | — |
+| 10. Un de ses posts touché | P-17 → le post en plein écran (à dessiner, D-316) → P-17 | F-062 | E-03, E-04, E-01 | Comme sur P-16 : E-06, E-05, E-07 (FL-25, étapes 8 à 10) |
+
+Suite simple : silhouette (F-025) → P-17 → « Modifier » (F-056) → P-19, pseudo « Vralo mizé » et description préremplis en charabia → description « J'aime les chats 🐱 » tapée → « Enregistrer » → P-17 : « J'aime les chats 🐱 » moins d'1 s, puis son charabia, « Kazu poli rené 🐱 » ; le pseudo reste « Vralo mizé » (D-313). Puis la photo ronde (F-058) → P-18 → « Choisir dans ta galerie » → fenêtre photo du téléphone → une photo → P-17 : la photo nette environ 1 s, puis son art (D-091, D-315). Les entités suivent les `operations` des features : F-056 lit et écrit ; F-058 écrit ; F-057 et F-062 lisent ; F-005 lit et supprime.
+
+Le travail de fond de ce flow est le dessin de l'art de la nouvelle photo (D-224, D-232). Aucune notification du système, et les bots ne réagissent pas à un changement du profil : il n'est pas dans les entrées de FL-20.
+
+### Points de décision et erreurs
+
+| Où | Cas | Suite |
+| --- | --- | --- |
+| P-17.a | Le joueur n'a aucun post | « Aucun post pour l’instant » · « Tes posts s’affichent ici. », avec « Créer un post » (F-026, D-035, D-097) : la création d'un post (FL-24) |
+| P-17.b | Dessiner l'art de la grille prend du temps (D-224) | Anneau centré (D-028) |
+| P-17.c | Le dessin de la grille échoue | « Tes posts n’ont pas pu être chargés. » avec « Réessayer » (F-062) |
+| P-17 | Le joueur descend dans la grille | Les posts suivants se chargent par lots (D-155) |
+| P-17 | Le joueur touche un de ses posts | Le post s'ouvre en plein écran, comme un résultat de recherche ; glisser passe à ses autres posts ; la flèche retour ramène à P-17, la grille telle quelle (D-316). À dessiner |
+| P-17 | Geste retour d'Android | P-03, comme sur toute page principale sans flèche retour (D-200) |
+| P-19 | Pseudo vidé, ou fait seulement d'espaces | L'ancien pseudo est gardé, sans message (D-099) |
+| P-19 | Description vidée | La description est vide sur P-17 (D-099) |
+| P-19 | Le pseudo atteint 16 caractères, la description 80 | La saisie s'arrête, sans message (F-056) |
+| P-19 | Un champ laissé tel qu'il était prérempli | Il garde son charabia ; seul un champ modifié devient un nouveau charabia, en entier (D-313) |
+| P-19 | Des émojis dans la saisie | Gardés tels quels dans le charabia (D-098) |
+| P-19 | « Annuler », ou geste retour d'Android | P-17, sans confirmation ; rien ne change (F-005.b, D-200) |
+| P-17 | Après « Enregistrer » | Le texte tapé reste visible moins d'1 s, puis le charabia ; personne, le joueur compris, ne peut le relire ensuite (D-098) |
+| Partout | Le pseudo ou la photo ont changé | Le nouveau pseudo et la nouvelle photo se voient partout où le joueur paraît (D-249) : voir les manques |
+| Fenêtre photo du téléphone | Elle ne demande pas l'accès aux photos | Aucun refus possible ; P-18 n'a pas d'état « accès refusé » (D-210) |
+| Fenêtre photo du téléphone | Le joueur annule | Retour à P-18, rien ne change |
+| P-18.a | La photo choisie ne peut pas être utilisée | « Cette image n’a pas pu être utilisée. Choisis-en une autre. » ; l'ancienne photo reste (F-058) |
+| P-17 | L'art de la nouvelle photo n'est pas prêt après environ 1 s | La vraie photo reste nette jusqu'à ce que l'art soit prêt (D-315) |
+| P-17 | Le dessin de l'art échoue | L'ancienne photo revient et P-18 se rouvre sur P-18.a ; rien n'est gardé de la photo choisie (D-315) |
+| P-17 | Le joueur n'a encore jamais choisi de photo | Il a déjà une photo en art généré, tirée au hasard à la création du profil (D-314, FL-18) |
+| Modification en cours | Appli en arrière-plan, puis de retour | La page est telle quelle ; appli fermée, la saisie non enregistrée de P-19 est perdue |
+| Modification en cours | Le temps gratuit finit (F-083) | P-36 couvre la page ; après l'achat, elle revient telle quelle (D-259, FL-21) |
+| Fenêtre photo du téléphone | Le temps gratuit finit pendant qu'elle est ouverte | Le joueur la finit ; à son retour, P-36 couvre la page, et après l'achat la photo choisie est appliquée (D-299) |
+| P-17 à P-19 | Le minuteur de couleur | Ces pages se grisent comme les autres (F-024, FL-23). La fenêtre photo du téléphone compte comme le jeu (D-287) ; après 4 h sans jouer, les couleurs reviennent (D-288) |
+
+Fin du flow : P-17, avec le nouveau pseudo et la nouvelle description en charabia, et la nouvelle photo en art généré. Le minuteur de P-17 est le flow FL-23 « Les cycles du minuteur de couleur » ; les options (P-20), un flow à écrire.
+
+### Manques du registre
+
+- La page du post ouvert depuis le Profil (D-316) n'existe pas encore : à dessiner, puis le prompt 9 lui donne sa page et sa feature ou sa variante. F-062 porte `design_a_mettre_a_jour`.
+- E-03 garde « auteur (pseudo, photo) » : un nouveau pseudo ou une nouvelle photo doit se voir sur les anciens posts, commentaires, messages et stories du joueur (D-249). E-03, E-05, E-11 et E-12 renvoient à E-01 plutôt que d'en copier le pseudo et la photo : à voir à l'étape 6.
+- La graine de l'ancienne photo de profil : D-125 l'effaçait sur le serveur, qui n'existe plus (D-220, D-232). Le téléphone ne garde qu'une graine de photo de profil par compte, ou les garde toutes : à voir à l'étape 6 avec E-04.
+- F-058 ne liste que l'écriture, mais il lit E-01 et E-04 pour remettre l'ancienne photo quand l'art échoue (D-315) : à revoir à l'étape 6.
+- D-063 et la description de F-070 disent que la photo de profil se règle sur P-19 ; elle se règle sur P-18 (F-058) : une précision à porter dans le registre.
+- Réglé : la question de F-062 (D-316) ; la photo de départ (D-314) ; le charabia d'un champ non modifié (D-313) ; l'art lent ou raté de la photo (D-315).
