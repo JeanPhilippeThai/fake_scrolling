@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/JrVRgnJKXnwGC28FuPVUwz, tab "Tab 1", rev 282, exported 2026-12-10 -->
+<!-- Source: https://claude.ai/artifact/JrVRgnJKXnwGC28FuPVUwz, tab "Tab 1", rev 283, exported 2026-12-10 -->
 # Fake scrolling — inventaire des écrans
 
 Nov 15, 2026 · @Jp
@@ -374,7 +374,7 @@ Son propre profil : identité, minuteur de couleur, puis ses posts et ses collec
 | Raccourcir le cycle | Petite flèche bas dans la même case | Durée du cycle | Flèche grisée à 1 min |
 | Réinitialiser les cycles | Bouton « Réinitialiser » sous la case, à droite | Repart du cycle 1, couleurs revenues partout | — |
 | Voir ses posts | Onglet « Tes posts » (D-051, D-324), choisi à l'ouverture du Profil, et grille de 3 colonnes ; un tap sur une tuile ouvre ce post sur P-39 (D-316, D-318) | 9 posts floutés, sans jours restants : un post n’expire pas (D-097) | Vide (P-17.a) ; chargement (P-17.b) ; erreur (P-17.c) |
-| Voir ses collections | Onglet « Enregistrés » à côté de « Tes posts » (F-085, D-324) : une carte par collection, avec ses 4 derniers posts floutés, sa pastille de couleur, son nom et son nombre de posts ; un tap ouvre P-40 ; dessous, « Touche le signet d’un post pour l’enregistrer dans une collection. » | Collections du joueur (E-07) ; dans la maquette, « Favoris » avec 5 posts enregistrés (D-327) | Collection sans post : carte à sa couleur avec un signet, « Aucun post » ; posts d'un compte bloqué cachés (D-325, non dessiné) |
+| Voir ses collections | Onglet « Enregistrés » à côté de « Tes posts » (F-085, D-324) : une carte par collection, avec ses 4 derniers posts floutés, sa pastille de couleur, son nom et son nombre de posts ; un tap ouvre P-40 ; dessous, « Touche le signet d’un post pour l’enregistrer dans une collection. » | Collections du joueur (E-07) ; dans la maquette, « Favoris » avec 5 posts enregistrés (D-327) | Collection sans post : carte à sa couleur avec un signet, « Aucun post » ; cartes affichées tout de suite, chaque tuile à la couleur de la collection tant que son art n'est pas prêt ou si son dessin échoue, sans anneau ni erreur (D-331) ; posts d'un compte bloqué cachés (D-325, non dessiné) |
 | Voir l'app se griser | Toute la page perd 10 % de couleur par cycle | Cycles écoulés | De couleur à noir et blanc |
 | Ouvrir l'Accueil | Icône maison du menu du bas, ouvre P-03 | Aucune | Inactive (grise) |
 | Ouvrir Messages | Icône bulle du menu du bas, ouvre P-08 | Aucune | Inactive (grise) |
