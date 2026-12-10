@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1140, exported 2026-12-10 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1145, exported 2026-12-10 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -572,6 +572,7 @@ features:
       - 'aucun ami : la rangée « Envoyer à » est cachée, seul « Partager ailleurs » reste (D-321)'
       - 'rangée d''amis : les derniers échanges d''abord, dans l''ordre des discussions de P-08 (D-321)'
       - '« Partager ailleurs » : l''image à l''écran, image en cours d''un carrousel ou instant d''une vidéo (D-323) ; feuille fermée sans appli choisie : ni message ni partage compté (D-322)'
+      - 'rangée « Envoyer à » figée tant que le panneau est ouvert : le nouvel ordre et un nouvel ami se voient à la prochaine ouverture (D-328)'
     questions_ouvertes:
       - '« Partager ailleurs » quand l''art du post n''est pas encore dessiné, ou que son dessin a échoué (D-224)'
 
@@ -618,8 +619,7 @@ features:
       - 'vide : « Aucune notification » · « Les invitations, les likes, les commentaires et les identifications reçus s’affichent ici. » (D-066)'
       - 'chargement : anneau centré'
       - 'erreur : « Les notifications n’ont pas pu être chargées. » avec « Réessayer »'
-    questions_ouvertes:
-      - 'Accès supposé : seulement les invitations reçues et en attente (statut de la demande, E-09)'
+    questions_ouvertes: []
 
   - id: F-024
     nom: Voir l'app se griser
@@ -699,8 +699,7 @@ features:
     operations: [écriture, suppression]
     etats_ui:
       - 'Accepter : devient « Ami » en vert'
-    questions_ouvertes:
-      - 'Accès supposé : seulement les invitations reçues et en attente (statut de la demande, E-09)'
+    questions_ouvertes: []
 
   - id: F-030
     nom: Publier un commentaire
@@ -1324,8 +1323,7 @@ features:
       - 'panneau : photo, pseudo et @ de l''ami, « Retirer de mes amis », « Bloquer » en rouge, « Annuler »'
       - 'confirmation : « Retirer … de tes amis ? » · « Votre discussion sera effacée pour vous deux. … n’en sera pas prévenu·e. », bouton rouge « Retirer » et « Annuler »'
       - 'fait : le panneau se ferme ; depuis P-09, retour à P-08 sans la conversation ; dans P-11, le bouton redevient « Ajouter »'
-    questions_ouvertes:
-      - 'L''autre ami a la conversation ouverte (P-09) au moment du retrait : que voit-il ?'
+    questions_ouvertes: []
 
   - id: F-078
     nom: Bloquer un compte
@@ -3453,6 +3451,21 @@ decisions:
     choix: 'Le design montre D-319 à D-321, D-324 et D-326. Nouvelles pages : P-40 « Profil — collection » (ses posts en grille, avec P-40.a vide, P-40.b chargement et P-40.c erreur), P-41 « Profil — panneau Collection » (Renommer, Supprimer la collection et sa confirmation), P-42 « Profil — post enregistré ouvert », et P-07.b « Partager sans ami », la rangée « Envoyer à » cachée. Nouvelles features F-085 « Revoir ses posts enregistrés » et F-086 « Renommer ou supprimer une collection » ; nouvelles variantes F-009.c et F-010.c. Choix du propriétaire : P-42 est une page à part, et non P-39 ouverte depuis une collection ; une collection se charge comme « Tes posts » : anneau, erreur avec « Réessayer », lots au défilement. Dans la maquette, « Favoris » a déjà 5 posts enregistrés, et la rangée « Envoyer à » commence par l''ami de la discussion la plus récente de P-08. F-018, F-019 et F-031 ne portent plus design_a_mettre_a_jour.'
     raison: 'Le design correspond au registre (prompt 9). Une page à part garde son retour vers P-40 et peut changer sans toucher les posts du joueur.'
     impacte: [F-018, F-019, F-031, F-085, F-086, F-009, F-010, P-07, P-17, P-40, P-41, P-42]
+  - id: D-328
+    sujet: 'Rangée « Envoyer à » figée tant que le panneau Partager est ouvert'
+    choix: 'Précise D-321. Pendant que P-07 est ouvert, la rangée « Envoyer à » (F-019.a) ne change pas : un ami qui écrit au joueur (FL-20) n''y remonte pas, et un bot qui accepte une invitation (FL-19) n''y entre pas ; sur P-07.b, elle reste cachée. Le nouvel ordre et le nouvel ami se voient à la prochaine ouverture du panneau. Le design ne change pas.'
+    raison: 'Choix du propriétaire (prompt 5 relancé sur FL-19 et FL-20) : un tap envoie tout de suite ; rien ne bouge sous le doigt, et le joueur n''envoie jamais à un autre ami que celui qu''il visait.'
+    impacte: [F-019, F-019.a, P-07, P-07.b, D-321, FL-19, FL-20]
+  - id: D-329
+    sujet: 'Retirer un ami : rien à prévoir de son côté'
+    choix: 'Règle la question de F-077. Un ami est toujours un compte fictif joué par le téléphone (D-220, D-225) : il n''a pas d''écran, et rien n''est à prévoir pour ce qu''il verrait si sa conversation était ouverte au moment du retrait. Seul compte ce que voit le joueur (F-077, D-186). Le design ne change pas.'
+    raison: 'Choix du propriétaire (prompt 5 relancé sur FL-20) : la question venait de l''appli en ligne, avec de vraies personnes des deux côtés.'
+    impacte: [F-077, D-186, D-220, FL-20]
+  - id: D-330
+    sujet: 'Accepter ou refuser : seulement les invitations reçues qui attendent'
+    choix: 'Règle la question de F-022 et de F-028. Dans « Activité » (P-04), « Accepter » et « Refuser » ne sont que sur les invitations que le joueur a reçues et qui attendent encore (E-09 « en attente »). Une invitation déjà acceptée ou refusée n''a plus ces boutons, et une demande que le joueur a envoyée (E-09 « demandé ») ne les a jamais. Le design ne change pas.'
+    raison: 'Choix du propriétaire (prompt 5 relancé sur FL-19 et FL-20) : c''est déjà ce que fait l''appli, qui n''a qu''un joueur (D-225).'
+    impacte: [F-022, F-028, E-09, P-04, FL-19, FL-20]
 ```
 
 ```yaml

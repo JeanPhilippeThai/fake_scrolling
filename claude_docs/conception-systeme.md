@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 569, exported 2026-12-10 -->
+<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 581, exported 2026-12-10 -->
 # Conception système – Fake scrolling
 
 Nov 24, 2026 · @Jp
@@ -55,7 +55,7 @@ Restent ouverts, dans les `questions_ouvertes` des features :
 
 ## FL-19 Un bot accepte une invitation
 
-Le Joueur (R-02) cherche un compte fictif sur P-11 et lui envoie une demande d'ami (F-034). Le bot l'accepte après un délai tiré au hasard, même appli fermée, et devient son ami : une notification sur P-04 (F-022) et une conversation vide en haut de P-08 (F-037). Tout se passe sur le téléphone, sans réseau (D-220). Mobile seulement. Décisions : D-035, D-071, D-073, D-106, D-190, D-191, D-221, D-224, D-226, D-233, D-236, D-238, D-253, D-255, D-256, D-257, D-258, D-259, D-263, D-264, D-265, D-266.
+Le Joueur (R-02) cherche un compte fictif sur P-11 et lui envoie une demande d'ami (F-034). Le bot l'accepte après un délai tiré au hasard, même appli fermée, et devient son ami : une notification sur P-04 (F-022) et une conversation vide en haut de P-08 (F-037). Tout se passe sur le téléphone, sans réseau (D-220). Mobile seulement. Décisions : D-035, D-071, D-073, D-106, D-190, D-191, D-221, D-224, D-226, D-233, D-236, D-238, D-253, D-255, D-256, D-257, D-258, D-259, D-263, D-264, D-265, D-266, D-321, D-328, D-330.
 
 ### Entrées
 
@@ -70,9 +70,9 @@ Le Joueur (R-02) cherche un compte fictif sur P-11 et lui envoie une demande d'a
 | 2. Saisie du début d'un @ | P-11 → P-11.a → P-11 | F-043 | E-09 (statut de chaque compte trouvé) ; E-01 et E-04 (pseudo et photo en art généré des comptes fictifs, les mêmes pour les mêmes lettres, D-221, D-258) | — |
 | 3. « Ajouter » | P-11 | F-034 | E-09 | E-09 (statut « demandé », avec le moment de la demande et le délai tiré entre 5 s et 5 min, D-264) ; le bouton devient « Demandé » |
 | 4. Délai écoulé : le bot accepte | Aucune : la page en cours, ou appli en arrière-plan ou fermée | F-034 | E-09 | E-09 (statut « ami ») ; E-10 (conversation vide, datée de l'acceptation, D-071, D-255) ; E-08 (notification « invitation acceptée », non vue, datée de l'acceptation, D-238) |
-| 5. Le joueur le voit | P-03 (pastille de la cloche), P-04, P-08, P-11 | F-022, F-037, F-043 | E-08 (F-022) ; E-10 (F-037) ; E-09 (F-043) | E-08 (vue, à l'ouverture de P-04, D-106) |
+| 5. Le joueur le voit | P-03 (pastille de la cloche), P-04, P-08, P-11, P-07 (rangée « Envoyer à ») | F-022, F-037, F-043, F-019.a | E-08 (F-022) ; E-10 (F-037) ; E-09 (F-043) ; E-09 et E-10 (F-019.a : le nouvel ami en tête, sa conversation étant la plus récente, D-321) | E-08 (vue, à l'ouverture de P-04, D-106) |
 
-Suite simple : P-08 → F-034 → P-11 → F-043 → « Ajouter » (F-034) → « Demandé » → délai (D-264) → le bot accepte → pastille de la cloche (P-03), ligne « … a accepté ton invitation » (P-04, F-022), « Nouvel ami » en haut de P-08 (F-037, D-263), « Ami » sur P-11 (F-043). Un tap sur la conversation l'ouvre en P-09.b « Aucun message » (D-071). Les entités suivent les `operations` des features : F-034 lit, écrit et supprime ; F-043 lit ; F-022 et F-037 lisent et écrivent.
+Suite simple : P-08 → F-034 → P-11 → F-043 → « Ajouter » (F-034) → « Demandé » → délai (D-264) → le bot accepte → pastille de la cloche (P-03), ligne « … a accepté ton invitation » (P-04, F-022), « Nouvel ami » en haut de P-08 (F-037, D-263), « Ami » sur P-11 (F-043). Un tap sur la conversation l'ouvre en P-09.b « Aucun message » (D-071). Le nouvel ami entre aussi dans la rangée « Envoyer à » du panneau Partager (P-07, F-019.a), en tête, car sa conversation est la plus récente (D-321) ; si c'est le premier ami, la rangée apparaît : le panneau n'est plus P-07.b. Les entités suivent les `operations` des features : F-034 lit, écrit et supprime ; F-043 lit ; F-022 et F-037 lisent et écrivent.
 
 Le travail de fond de ce flow est l'acceptation par le bot. Pour chaque demande en attente, le téléphone garde le moment où le bot accepte : celui de la demande plus le délai. Appli ouverte, il accepte à ce moment-là, et tout change aussitôt (D-265). Appli en arrière-plan ou fermée, rien ne tourne : au retour au premier plan ou à la prochaine ouverture, le téléphone accepte d'un coup toutes les demandes dont le moment est passé, chacune datée de son propre moment (D-255). Aucune notification du système (D-255).
 
@@ -93,12 +93,13 @@ Le travail de fond de ce flow est l'acceptation par le bot. Pour chaque demande 
 | Délai écoulé | Appli ouverte | Tout change aussitôt : « Ami » sur P-11, pastille de la cloche, ligne en haut de « Activité » si P-04 est ouvert, conversation en haut de P-08 (D-265) |
 | Délai écoulé | Appli en arrière-plan ou fermée | Au retour, la notification et la conversation sont là, datées de l'acceptation (D-255) |
 | Délai écoulé | Plusieurs bots acceptent pendant que l'appli est fermée | Une notification et une conversation par bot, chacune à son heure ; la plus récente en haut de P-08 (D-257) |
+| Délai écoulé | Le panneau Partager (P-07 ou P-07.b) est ouvert | La rangée « Envoyer à » ne change pas : le nouvel ami y entre, en tête, à la prochaine ouverture du panneau ; si c'est le premier ami, P-07.b reste sans rangée jusque-là (D-321, D-328) |
 | Délai écoulé | P-36 couvre l'appli, le temps gratuit fini (F-083) | Le délai court quand même (D-255) ; rien n'est perdu, et l'ami est là au déblocage (D-253, D-259) |
 | P-21 | « Effacer mes données » (F-063) avec des demandes en attente | Elles sont effacées avec le reste : aucun bot ne les accepte (D-226) |
 | P-08 | La conversation du nouvel ami n'a encore aucun message | Ligne « Nouvel ami · 1 min », le temps écoulé depuis l'acceptation (D-267), sans gras ni point bleu (D-257, D-263) ; un tap ouvre P-09.b (D-071) |
 | P-04 | Tap sur la ligne « … a accepté ton invitation » | Rien (D-238) |
 
-Fin du flow : le bot est l'ami du joueur (E-09 « ami ») : « Ami » sur P-11, une notification sur P-04, une conversation vide en haut de P-08. Ce que le bot fait ensuite (premier message, réponses, stories que voient ses amis) est le flow FL-20 « La vie des bots ».
+Fin du flow : le bot est l'ami du joueur (E-09 « ami ») : « Ami » sur P-11, une notification sur P-04, une conversation vide en haut de P-08, et le nouvel ami en tête de la rangée « Envoyer à » de P-07 à la prochaine ouverture du panneau (D-321, D-328). Ce que le bot fait ensuite (premier message, réponses, stories que voient ses amis) est le flow FL-20 « La vie des bots ».
 
 ### Manques du registre
 
@@ -109,7 +110,7 @@ Fin du flow : le bot est l'ami du joueur (E-09 « ami ») : « Ami » sur P-11, 
 
 ## FL-20 La vie des bots
 
-Les comptes fictifs font vivre le réseau du Joueur (R-02) sans qu'il demande rien : le fil se remplit, les amis répondent, likent, commentent, invitent, écrivent et publient des posts et des stories. Tout se passe sur le téléphone, sans réseau (D-220), à l'heure réelle, même appli fermée (D-272). Mobile seulement. Décisions : D-061, D-071, D-073, D-078, D-079, D-080, D-085, D-088, D-106, D-146, D-186, D-190, D-221, D-222, D-223, D-224, D-226, D-234, D-238, D-247, D-248, D-253, D-255, D-258, D-265, D-269, D-270, D-271, D-272, D-273, D-274, D-275, D-276, D-277, D-291, D-292, D-293.
+Les comptes fictifs font vivre le réseau du Joueur (R-02) sans qu'il demande rien : le fil se remplit, les amis répondent, likent, commentent, invitent, écrivent et publient des posts et des stories. Tout se passe sur le téléphone, sans réseau (D-220), à l'heure réelle, même appli fermée (D-272). Mobile seulement. Décisions : D-061, D-071, D-073, D-078, D-079, D-080, D-085, D-088, D-106, D-146, D-186, D-190, D-221, D-222, D-223, D-224, D-226, D-234, D-238, D-247, D-248, D-253, D-255, D-258, D-265, D-269, D-270, D-271, D-272, D-273, D-274, D-275, D-276, D-277, D-291, D-292, D-293, D-316, D-321, D-325, D-328, D-329, D-330.
 
 ### Entrées
 
@@ -133,7 +134,7 @@ Chaque geste d'un bot passe par la feature du joueur qui fait le même geste, jo
 | 7. Un ami écrit le premier | P-08, P-09 | F-041 (le bot), F-037, F-038 | E-10 (F-037) ; E-11 (F-038) | E-11, E-10 (non lu) : un nouvel ami 1 fois sur 2 dans les 10 min, puis un ami environ une fois par jour (D-273) |
 | 8. Un ami publie un post ou une story | P-03, P-08, P-09 | F-051 (le bot), F-009, F-036 | E-03 (F-009) ; E-12, E-09 (F-036) | E-03, E-04, E-12 (F-051 : environ un post et une story par jour et par ami, D-273) |
 | 9. Un ami identifie le joueur | P-03 (pastille), P-04 | F-048 et F-051 (le bot), F-022 | E-09 (F-048) | E-03 (personnes identifiées, F-048) ; E-08 (« identification », F-051, D-061 : seulement quand un bot identifie le joueur, D-293) : environ une fois par semaine (D-273) |
-| 10. Le joueur voit tout cela | P-03, P-04, P-05, P-08, P-09, P-10 | F-009, F-022, F-036, F-037, F-038 | E-03 (F-009) ; E-08 (F-022) ; E-12 (F-036) ; E-10 (F-037) ; E-11 (F-038) | E-08 (vues à l'ouverture de P-04, F-022, D-106) ; E-10 (lu à l'ouverture, F-037, D-085) ; E-12 (« vue par », F-036, D-078) |
+| 10. Le joueur voit tout cela | P-03, P-04, P-05, P-07, P-08, P-09, P-10, P-39 | F-009, F-009.b, F-019.a, F-022, F-036, F-037, F-038 | E-03 (F-009 ; F-009.b : ses posts, avec les likes et les commentaires des bots, D-316) ; E-08 (F-022) ; E-12 (F-036) ; E-10 (F-037) ; E-11 (F-038) ; E-09 et E-10 (F-019.a : les amis rangés par derniers échanges, D-321) | E-08 (vues à l'ouverture de P-04, F-022, D-106) ; E-10 (lu à l'ouverture, F-037, D-085) ; E-12 (« vue par », F-036, D-078) |
 
 Suite simple : « Commencer » (FL-18) → P-03 : F-009 montre des posts de comptes fictifs, et le téléphone invente les suivants (F-051) → P-11 : le joueur ajoute des amis (FL-19), ou accepte leurs invitations sur P-04 (F-028) → ses amis lui répondent (F-038), réagissent à ses posts et à ses stories (F-022), lui écrivent (F-037) et publient (F-009, F-036). Les entités suivent les `operations` des features : F-051, F-034, F-048 et F-036 lisent et écrivent ; F-016 lit, écrit et supprime ; F-030 et F-041 écrivent ; F-009 lit ; F-022, F-037 et F-038 lisent et écrivent.
 
@@ -149,17 +150,20 @@ Le travail de fond de ce flow est la vie des bots. Pour chaque geste attendu d'u
 | P-09 | Le bot ne répond pas (environ 1 fois sur 4) | Rien ne s'affiche, ni « en train d'écrire » ni message (D-247, D-270) |
 | P-09 | P-09 est ouverte quand le bot écrit | « En train d'écrire » quelques secondes, puis la bulle grise ; la conversation reste lue (D-085, D-270) |
 | Hors de P-09 | Un message du bot arrive | La conversation passe en haut de P-08, en gras avec le point bleu (F-037, D-085) ; aucune notification dans P-04 |
+| P-07 | Un ami écrit au joueur pendant que le panneau Partager est ouvert | La rangée « Envoyer à » ne bouge pas ; l'ami y remonte en tête, comme sa conversation sur P-08, à la prochaine ouverture du panneau (D-321, D-328) |
 | P-09 | Le joueur envoie plusieurs messages de suite | Le bot attend le dernier envoi et répond une seule fois, ou pas du tout (D-270, D-277) |
 | Post du joueur | Audience « Amis » ou « Amis proches » sans ami qui puisse le voir | Aucune réaction (D-088, D-271). « Amis proches » ne se choisit pas avec une liste d'amis proches vide (D-292), mais la liste peut se vider après la publication : le post suit la liste du moment (D-146) |
 | Post du joueur | Des amis y sont identifiés (F-048) | Ils réagissent comme les autres amis qui peuvent le voir, ni plus ni moins ; aucune notification n'est écrite pour eux : seul le joueur en a (D-271, D-293) |
 | Post du joueur | Son art n'est pas encore prêt, ou son dessin a échoué (D-224) | Les réactions partent quand même du toucher de « Partager » : le post existe déjà (D-291). Le fil le dessine avec ses propres états (P-03.a, P-03.b) |
+| P-39 | Des bots likent ou commentent le post du joueur ouvert depuis son Profil | Les compteurs et les commentaires changent aussitôt, comme dans le fil (D-272, D-316) |
 | P-04 | Déjà 3 invitations en attente | Aucune nouvelle invitation tant que le joueur n'en a pas accepté ou refusé une (F-028, D-273) |
 | P-04 | Le joueur accepte l'invitation d'un bot | « Ami » et conversation vide (F-028, D-071) ; le nouvel ami écrit le premier environ 1 fois sur 2 (D-273) |
 | P-04 | Le joueur refuse l'invitation d'un bot | La ligne disparaît (F-028.a) |
+| P-04 | Une invitation déjà acceptée ou refusée, ou une demande envoyée par le joueur | Pas de « Accepter » ni de « Refuser » : ces boutons ne sont que sur les invitations reçues qui attendent (F-028, D-330) |
 | P-11 | Le joueur ajoute un compte qui l'a déjà invité | Ami tout de suite (D-073, FL-19) |
 | P-04 | Tap sur une ligne ou sur la miniature d'un post | Rien (D-238, D-274) |
-| P-31 | Le joueur retire un ami (F-077) | Plus de messages ni de stories de ce bot ; il ne voit plus que les posts « Tout le monde » du joueur et peut encore y réagir (D-186) |
-| P-31 | Le joueur bloque un compte (F-078) | Ce compte ne réagit plus, n'invite plus et n'écrit plus ; ses likes, commentaires, identifications et invitations sont effacés (D-190). Ses posts et ses stories n'apparaissent plus chez le joueur : ni dans le fil, ni dans la recherche de posts, ni dans la rangée de stories (D-276) |
+| P-31 | Le joueur retire un ami (F-077) | Plus de messages ni de stories de ce bot ; il ne voit plus que les posts « Tout le monde » du joueur et peut encore y réagir (D-186). Les posts de ce bot que le joueur a enregistrés restent dans leur collection : seul le blocage les cache (D-325). Rien n'est à prévoir du côté du bot (D-329) |
+| P-31 | Le joueur bloque un compte (F-078) | Ce compte ne réagit plus, n'invite plus et n'écrit plus ; ses likes, commentaires, identifications et invitations sont effacés (D-190). Ses posts et ses stories n'apparaissent plus chez le joueur : ni dans le fil, ni dans la recherche de posts, ni dans la rangée de stories (D-276). Ceux qu'il avait enregistrés sont cachés de leur collection, de sa carte et de son nombre de posts, et reviennent s'il le débloque (D-325) |
 | Appli en arrière-plan ou fermée | Des gestes de bots devaient arriver | Au retour, ils sont tous là, chacun daté de son moment ; la pastille de la cloche et les points bleus comptent ce qui est nouveau (D-272) |
 | P-36 | Le temps gratuit est fini sans achat (F-083) | Les bots continuent ; tout est là au déblocage (D-253, D-272) |
 | P-08, P-10 | Une story d'un ami a 24 h | Elle disparaît aussitôt (D-079, D-234, D-281) : flow FL-22 « Fin d'une story » |
