@@ -38,7 +38,7 @@ In the list file, changing only what [next-docs-prompts-list.md](../shared_scrip
 
 1. Delete the item and renumber the rest of its section. Leave the `Changes read up to` line as it is.
 2. If your work flagged a feature `design_a_mettre_a_jour` (`registry_db.py check L1-04` lists it) or added to `claude_design/` something the registry lacks (an L3-14 finding), put first the redraw item that `what-are-the-next-docs-prompts` puts first for them ([List the next prompts](../what-are-the-next-docs-prompts/SKILL.md#6-list-the-next-prompts)), naming each feature and the decision that says what to redraw. If the list already starts with one, add them to it. Renumber, and drop the last item if there are more than 5.
-3. Replace the header's fingerprint with the script's new output, so that your own changes do not make the list look outdated.
+3. Run `bash .claude/skills/shared_scripts/docs_fingerprint.sh restamp <each file or folder you changed under docs/, design/, claude_docs/ and claude_design/>` (none, when you changed only Claude Docs on claude.ai). It puts the new fingerprint in the header, so that your own changes do not make the list look outdated. If it refuses, something else changed the docs since the list was made: leave the header as it is, and say so in your `DONE` report. The list is then rebuilt, as it should be.
 
 Change nothing else. Then reply `DONE`.
 
