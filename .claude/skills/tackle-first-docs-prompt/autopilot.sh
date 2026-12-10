@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Run tackle-first-docs-prompt on autopilot: one fresh Claude session per run of up to 5 items, until the docs are
 # clean, a run leaves the list as it was (every item left is blocked), a run fails (a usage limit, for example), or
-# the number of runs is reached. The owner reviews the choices afterwards with /review-auto-decisions.
+# the number of runs is reached. Each run updates the review doc of review-auto-decisions, where the owner reviews
+# the choices. The session asks no permission: pass the ones the items need, the Claude Docs tools included.
 #
 # From the app repo: bash .claude/skills/tackle-first-docs-prompt/autopilot.sh [runs, default 20] [claude options]
 # e.g.               bash .claude/skills/tackle-first-docs-prompt/autopilot.sh 10 --permission-mode acceptEdits
@@ -19,7 +20,7 @@ state() { cat "$list" 2>/dev/null; git rev-parse HEAD; }
 
 for ((run = 1; run <= runs; run++)); do
   if [[ -f $list ]] && grep -q "The docs are clean" "$list"; then
-    echo "The docs are clean. Next: /review-auto-decisions, then /tackle-next-build-task."
+    echo "The docs are clean. Next: review the decisions in the review doc (/review-auto-decisions), then /tackle-next-build-task."
     exit 0
   fi
   before=$(state)
