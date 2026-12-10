@@ -84,14 +84,13 @@ Apply each answer as step 5 says: "Keep it" is `kept`, "Change to" is `changed t
 
 Make the doc hold one section per decision still waiting, and change nothing else: the owner may be reading it, or writing in it.
 
-- No decision waiting and no review doc: nothing to do.
-- No review doc: create it (one `batch`: the title, the byline, the lead, then one section per decision waiting). Write its URL in `.claude/review-auto-decisions-doc.txt`, and add it to `.claude/import-exclude.txt` with the comment `# the review doc of review-auto-decisions: not part of the docs`. Land both files as the app's `CLAUDE.md` says.
+- No review doc: create it, even with no decision waiting, so that the owner has its link from the start (one `batch`: the title `<Decisions to review, in the app's language> — <the app's name>`, the byline, the lead, then one section per decision waiting; with none, the lead says that nothing waits for review). Write its URL in `.claude/review-auto-decisions-doc.txt`, and add it to `.claude/import-exclude.txt` with the comment `# the review doc of review-auto-decisions: not part of the docs`. Land both files as the app's `CLAUDE.md` says.
 - Otherwise, from your read of step 2 (read again what changed since its `rev` if you go on from step 3):
   1. Delete the section of each decision no longer waiting, its heading to its Review line, guarded by your read.
   2. A section whose `question` you applied: replace its Review line with `Review: waiting (your question is written down: <the doubt>)`.
   3. A section answered in the terminal `later`: set its Review line to `Review: later`.
   4. Add a section at the end for each decision waiting that the doc lacks.
-  5. Update the lead: the count, and the date to today.
+  5. Update the lead: the count (or that nothing waits), and the date to today.
 
 An edit refused because the owner changed that block since your read: read it again and go back to step 2 for that section. Their edit wins.
 
