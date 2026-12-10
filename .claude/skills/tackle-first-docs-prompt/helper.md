@@ -58,7 +58,7 @@ If something only the owner can do stops you (a secret, a permission, a change o
 
 The item is done when its result is written and each question is answered or recorded as open. The owner's answers are their go-ahead: do not wait for another.
 
-In the list file:
+In the list file, changing only what [list.md](../what-are-the-next-docs-prompts/list.md) gives the helper:
 
 1. Delete the item and renumber the rest of its section. Leave the `Changes read up to` line as it is.
 2. If your work flagged a feature `design_a_mettre_a_jour` (`registry_db.py check L1-04` lists it) or added to `claude_design/` something the registry lacks (an L3-14 finding), put first the redraw item that `what-are-the-next-docs-prompts` puts first for them ([List the next prompts](../what-are-the-next-docs-prompts/SKILL.md#6-list-the-next-prompts)), naming each feature and the decision that says what to redraw. If the list already starts with one, add them to it. Renumber, and drop the last item if there are more than 5.
