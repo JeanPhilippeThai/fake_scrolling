@@ -13,6 +13,8 @@ the file, and the next command rebuilds it.
     registry_db.py schema            list the tables and views with their columns
     registry_db.py diff BASE HEAD    IDs and links added, removed or changed between two docs folders,
                                      then G-03: exits 1 when an ID is gone without being retired
+    registry_db.py changes REV       what changed in the docs since git revision REV, and the prompts to run again
+    registry_db.py auto-decisions    the decisions chosen on autopilot that wait for review (--count: how many)
 
 Every command except build and diff first rebuilds the database when a doc changed since it was built.
 Docs are read from docs/ and claude_docs/ at the repo root: *.yaml files, and the ```yaml blocks of
@@ -1483,6 +1485,20 @@ def cmd_query(args):
     return 0
 
 
+AUTO_DECISIONS = ("SELECT id, path, line, data FROM defs WHERE scope = 'canonical' AND kind = 'decision' "
+                  "AND json_extract(data, '$.auto.statut') = 'a_revoir' ORDER BY id COLLATE idnum")
+
+
+def cmd_auto_decisions(args):
+    """The decisions chosen on autopilot that wait for the owner's review. An archived registry is frozen: left out."""
+    rows = open_db(args).execute(AUTO_DECISIONS).fetchall()
+    if args.count:
+        print(len(rows))
+    else:
+        print(md_table(rows), end="")
+    return 0
+
+
 def cmd_schema(args):
     con = open_db(args)
     for name, typ in con.execute("SELECT name, type FROM sqlite_master WHERE type IN ('table','view') ORDER BY type, name"):
@@ -1741,10 +1757,13 @@ def main():
     d.add_argument("head")
     ch = sub.add_parser("changes")
     ch.add_argument("rev", help="git revision of the docs to compare with, e.g. the commit of the last docs list")
+    a = sub.add_parser("auto-decisions")
+    a.add_argument("--count", action="store_true", help="print only how many")
     args = ap.parse_args()
     args.root = (args.root or repo_root()).resolve()
     cmds = {"build": cmd_build, "check": cmd_check, "impact": cmd_impact, "where": cmd_where,
-            "query": cmd_query, "schema": cmd_schema, "diff": cmd_diff, "changes": cmd_changes}
+            "query": cmd_query, "schema": cmd_schema, "diff": cmd_diff, "changes": cmd_changes,
+            "auto-decisions": cmd_auto_decisions}
     return cmds[args.cmd](args)
 
 

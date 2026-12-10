@@ -59,7 +59,7 @@ The owner fills them in the doc, by hand or by talking it through with claude.ai
 The decisions are in the registry, where the "Sources of truth" table of `workflow_docs/method/reference.md` puts it. If the app's `CLAUDE.md` says the registry lives in a Claude Doc, read that doc and take every decision whose `auto` has `statut: a_revoir`: the repo's copy may be older. Otherwise:
 
 ```bash
-python3 .claude/skills/registry-db/registry_db.py query "SELECT id, path, line, data FROM defs WHERE scope = 'canonical' AND kind = 'decision' AND json_extract(data, '\$.auto.statut') = 'a_revoir' ORDER BY id COLLATE idnum"
+python3 .claude/skills/registry-db/registry_db.py auto-decisions
 ```
 
 ## 2. Apply the verdicts in the review doc
