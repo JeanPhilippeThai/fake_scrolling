@@ -1,9 +1,9 @@
-<!-- Source: https://claude.ai/artifact/JrVRgnJKXnwGC28FuPVUwz, tab "Tab 1", rev 260, exported 2026-12-10 -->
+<!-- Source: https://claude.ai/artifact/JrVRgnJKXnwGC28FuPVUwz, tab "Tab 1", rev 269, exported 2026-12-10 -->
 # Fake scrolling — inventaire des écrans
 
 Nov 15, 2026 · @Jp
 
-Le design compte 31 écrans, de P-03 à P-38, plus 44 états de page dessinés à part (D-040, D-041). Ils suivent l'ordre du parcours : Accueil, Messages, Nouveau post, Recherche, Profil. Les panneaux de la création d'un post, ajoutés ensuite, sont à la fin (P-24 à P-26), suivis de la création du profil (P-27), premier écran au premier lancement (D-225), du panneau Amis proches (P-28), du post ouvert depuis Messages (P-30), du panneau Retirer ou bloquer (P-31), de la page Comptes bloqués (P-32) et de la page Débloquer le jeu (P-36), qui couvre l'appli après 30 min de jeu gratuit (D-253), du panneau Vue par (P-37), ouvert depuis sa propre story (D-282), et du panneau Albums (P-38), ouvert par « Récents » de P-12 (D-295). P-01, P-02, P-22, P-29, P-33, P-34 et P-35 sont retirés (D-220, D-225, D-228).
+Le design compte 32 écrans, de P-03 à P-39, plus 44 états de page dessinés à part (D-040, D-041). Ils suivent l'ordre du parcours : Accueil, Messages, Nouveau post, Recherche, Profil. Les panneaux de la création d'un post, ajoutés ensuite, sont à la fin (P-24 à P-26), suivis de la création du profil (P-27), premier écran au premier lancement (D-225), du panneau Amis proches (P-28), du post ouvert depuis Messages (P-30), du panneau Retirer ou bloquer (P-31), de la page Comptes bloqués (P-32) et de la page Débloquer le jeu (P-36), qui couvre l'appli après 30 min de jeu gratuit (D-253), du panneau Vue par (P-37), ouvert depuis sa propre story (D-282), et du panneau Albums (P-38), ouvert par « Récents » de P-12 (D-295), puis du post ouvert depuis le Profil (P-39, D-316). P-01, P-02, P-22, P-29, P-33, P-34 et P-35 sont retirés (D-220, D-225, D-228).
 
 - **Écran** : toute vue distincte, y compris un panneau qui se superpose à une autre page (notifications, commentaires, options…).
 - **Pas de regroupement** : un même élément présent sur plusieurs pages (menu du bas, grisage) est relisté sur chacune.
@@ -80,7 +80,7 @@ Panneau centré sous la cloche, par-dessus le fil : invitations d'amis puis acti
 
 ## P-05 Panneau Commentaires
 
-Panneau qui monte du bas sur un post du fil (P-03) ou un résultat de recherche (P-16, D-050) : on lit, on like et on publie des commentaires.
+Panneau qui monte du bas sur un post du fil (P-03) ou un résultat de recherche (P-16, D-050) ou un de ses posts (P-39, D-318) : on lit, on like et on publie des commentaires.
 
 | Élément | Description | Données | États visibles |
 | --- | --- | --- | --- |
@@ -101,7 +101,7 @@ Panneau qui monte du bas sur un post du fil (P-03) ou un résultat de recherche 
 
 ## P-06 Panneau Enregistrer dans une collection
 
-Panneau qui monte du bas sur un post du fil (P-03) ou un résultat de recherche (P-16, D-050) : on range le post dans une collection.
+Panneau qui monte du bas sur un post du fil (P-03) ou un résultat de recherche (P-16, D-050) ou un de ses posts (P-39, D-318) : on range le post dans une collection.
 
 | Élément | Description | Données | États visibles |
 | --- | --- | --- | --- |
@@ -113,13 +113,13 @@ Panneau qui monte du bas sur un post du fil (P-03) ou un résultat de recherche 
 
 ## P-07 Panneau Partager
 
-Panneau qui monte du bas sur un post du fil (P-03) ou un résultat de recherche (P-16, D-050) : deux façons de partager le post (D-242).
+Panneau qui monte du bas sur un post du fil (P-03) ou un résultat de recherche (P-16, D-050) ou un de ses posts (P-39, D-318) : deux façons de partager le post (D-242).
 
 | Élément | Description | Données | États visibles |
 | --- | --- | --- | --- |
 | Fermer le panneau | Croix ou tap sur le fond assombri | Aucune | — |
-| Envoyer à un ami | Rangée d'amis en tête du panneau ; un tap envoie le post à cet ami | Post envoyé en message (reçu dans la conversation de l'ami, D-044) ; message « Envoyé à … » sur P-03 ou P-16 | Chargement de la rangée : anneau centré ; erreur : message sur place avec « Réessayer » (D-043, non dessinés) |
-| Partager ailleurs | Ligne vers d'autres apps | Image générée du post, via la feuille de partage du téléphone (D-242) | Message « Partagé. » sur P-03 et P-16 (D-051) |
+| Envoyer à un ami | Rangée d'amis en tête du panneau ; un tap envoie le post à cet ami | Post envoyé en message (reçu dans la conversation de l'ami, D-044) ; message « Envoyé à … » sur P-03, P-16 ou P-39 | Chargement de la rangée : anneau centré ; erreur : message sur place avec « Réessayer » (D-043, non dessinés) |
+| Partager ailleurs | Ligne vers d'autres apps | Image générée du post, via la feuille de partage du téléphone (D-242) | Message « Partagé. » sur P-03, P-16 et P-39 (D-051) |
 | Voir l'app se griser | Toute la page perd 10 % de couleur par cycle | Cycles écoulés | De couleur à noir et blanc |
 
 ## P-08 Messages — liste des discussions
@@ -367,7 +367,7 @@ Son propre profil : identité, minuteur de couleur, puis ses posts.
 | Allonger le cycle | Petite flèche haut dans la case « 2 min », à droite | Durée : 1, 2, 3, 5, 10, 15, 20 ou 30 min (2 par défaut) | Flèche grisée à 30 min |
 | Raccourcir le cycle | Petite flèche bas dans la même case | Durée du cycle | Flèche grisée à 1 min |
 | Réinitialiser les cycles | Bouton « Réinitialiser » sous la case, à droite | Repart du cycle 1, couleurs revenues partout | — |
-| Voir ses posts | Titre « Tes posts » (D-051) et grille de 3 colonnes | 9 posts floutés, sans jours restants : un post n’expire pas (D-097) | Non cliquables ; vide (P-17.a) ; chargement (P-17.b) ; erreur (P-17.c) |
+| Voir ses posts | Titre « Tes posts » (D-051) et grille de 3 colonnes ; un tap sur une tuile ouvre ce post sur P-39 (D-316, D-318) | 9 posts floutés, sans jours restants : un post n’expire pas (D-097) | Vide (P-17.a) ; chargement (P-17.b) ; erreur (P-17.c) |
 | Voir l'app se griser | Toute la page perd 10 % de couleur par cycle | Cycles écoulés | De couleur à noir et blanc |
 | Ouvrir l'Accueil | Icône maison du menu du bas, ouvre P-03 | Aucune | Inactive (grise) |
 | Ouvrir Messages | Icône bulle du menu du bas, ouvre P-08 | Aucune | Inactive (grise) |
@@ -615,3 +615,29 @@ Panneau du bas ouvert par « Récents » de P-12 : les albums de la galerie du t
 | Fermer le panneau | Lien « OK » en haut à droite ou tap sur le fond assombri, rouvre P-12 | Aucune | — |
 | Choisir un album | Titre « Albums » et une ligne par album : vignette, nom, nombre de photos et vidéos, case ronde | Albums de la galerie du téléphone qui ont au moins une photo ou une vidéo, ceux que le téléphone donne (D-254, D-300) ; 4 en démo : Récents, Favoris, Vidéos, Captures d'écran | Album choisi coché en vert ; un tap en choisit un et ferme le panneau ; son nom remplace « Récents » sur P-12 (D-295) ; ni chargement ni erreur : la liste s'affiche aussitôt (D-300) |
 | Voir l'app se griser | Toute la page perd 10 % de couleur par cycle | Cycles écoulés | De couleur à noir et blanc |
+
+## P-39 Profil — post ouvert
+
+Ses posts en plein écran, un à la fois, à partir de celui qu'on a touché dans la grille « Tes posts » de P-17, du plus récent au plus ancien ; le menu du bas reste visible. Chaque post se comporte comme un post de P-16 (D-316, D-318). Dans la maquette, il s'ouvre par-dessus P-17, dans l'artboard `Profile.dc.html`.
+
+| Élément | Description | Données | États visibles |
+| --- | --- | --- | --- |
+| Revenir au Profil | Flèche blanche en haut à gauche, touche Échap ou geste retour d'Android, ouvre P-17 | Aucune | La grille telle quelle |
+| Passer à son post suivant ou précédent | Glisser vers le haut ou le bas, molette, flèches du clavier ; un post entier à la fois | Position parmi ses posts, du plus récent au plus ancien (D-155) | En cours de glisser ; retour en place si glisser trop court ; résistance au premier et au dernier post ; posts suivants comme sur P-03 : anneau et « Chargement des posts suivants… », erreur « Les posts suivants n’ont pas pu être chargés. » avec « Réessayer » (D-317, non dessinés ici) |
+| Voir le post | Art généré du post en plein écran (D-224) ; dans la maquette, flouté comme sa tuile | Formes du post | Couleur ou grisage selon les cycles |
+| Liker un post par double tap | Double tap sur l'image : grand cœur animé | Like du post (+1) | Animation du cœur, sans animation si l'appareil réduit les animations ; ne retire jamais le like |
+| Liker ou retirer son like | Cœur blanc dans la colonne de droite | Nombre de likes | Vide blanc ; plein rose quand liké |
+| Ouvrir les commentaires | Bulle dans la colonne de droite, ouvre P-05 | Nombre de commentaires (+ les miens) | — |
+| Enregistrer un post | Signet dans la colonne de droite, ouvre P-06 | Nombre d'enregistrements | Vide ; plein quand enregistré |
+| Partager un post | Flèche dans la colonne de droite, ouvre P-07 | Nombre de partages | — |
+| Voir sa photo | Rond en haut de la colonne de droite | Photo de profil du joueur, floue | Non cliquable |
+| Lire son pseudo | Nom en blanc au-dessus de la légende | Pseudo du joueur en charabia | — |
+| Lire la légende | Texte blanc en bas, sans fond | Légende en charabia + émojis | Tronquée au-delà d'environ 80 caractères (D-049) |
+| Déplier ou replier la légende | Lien « plus » ou « moins » à la fin du texte | Légende complète | Repliée ; dépliée |
+| Lire une confirmation | Message noir en bas, au-dessus du menu, après une action | Texte de l'action (enregistré, retiré, partagé, envoyé à un ami) | Visible 2 s puis disparaît |
+| Voir l'app se griser | Toute la page perd 10 % de couleur par cycle | Cycles écoulés | De couleur à noir et blanc |
+| Ouvrir l'Accueil | Icône maison du menu du bas, ouvre P-03 | Aucune | Inactive (grise) |
+| Ouvrir Messages | Icône bulle du menu du bas, ouvre P-08 | Aucune | Inactive (grise) |
+| Publier un post | Bouton + noir au centre du menu, ouvre P-12 | Aucune | — |
+| Ouvrir la Recherche | Icône loupe du menu du bas, ouvre P-14 | Aucune | Inactive (grise) |
+| Ouvrir le Profil | Icône silhouette du menu du bas, ouvre P-17 | Aucune | Active (verte) sur cette page |

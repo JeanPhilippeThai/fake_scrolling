@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 551, exported 2026-12-10 -->
+<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 556, exported 2026-12-10 -->
 # Conception système – Fake scrolling
 
 Nov 24, 2026 · @Jp
@@ -490,11 +490,11 @@ Fin du flow : le joueur quitte la Recherche par le menu du bas, et la prochaine 
 
 ## FL-26 Modifier son profil
 
-Le Joueur (R-02) ouvre son Profil (P-17), touche « Modifier » pour changer son pseudo et sa description sur P-19 (F-056), ou touche sa photo ronde pour en choisir une autre sur P-18 (F-058), puis revient sur P-17 (F-057, F-062). Le pseudo et la description deviennent du charabia, émojis gardés ; la photo devient de l'art généré (D-098, D-118, D-224). Tout se passe sur le téléphone, sans réseau (D-220) ; le vrai texte et la vraie photo ne sont gardés nulle part (D-098, D-232). Mobile seulement. Décisions : D-024, D-028, D-035, D-049, D-063, D-075, D-086, D-091, D-097, D-098, D-099, D-118, D-155, D-159, D-200, D-210, D-220, D-224, D-232, D-239, D-249, D-259, D-287, D-288, D-291, D-299, D-313, D-314, D-315, D-316.
+Le Joueur (R-02) ouvre son Profil (P-17), touche « Modifier » pour changer son pseudo et sa description sur P-19 (F-056), ou touche sa photo ronde pour en choisir une autre sur P-18 (F-058), puis revient sur P-17 (F-057, F-062). Le pseudo et la description deviennent du charabia, émojis gardés ; la photo devient de l'art généré (D-098, D-118, D-224). Tout se passe sur le téléphone, sans réseau (D-220) ; le vrai texte et la vraie photo ne sont gardés nulle part (D-098, D-232). Mobile seulement. Décisions : D-024, D-028, D-035, D-049, D-063, D-075, D-086, D-091, D-097, D-098, D-099, D-118, D-155, D-159, D-200, D-210, D-220, D-224, D-232, D-239, D-249, D-259, D-287, D-288, D-291, D-299, D-313, D-314, D-315, D-316, D-317, D-318.
 
 ### Entrées
 
-- La silhouette du menu du bas (F-025) sur P-03, P-08, P-14, P-15 ou P-16 → P-17.
+- La silhouette du menu du bas (F-025) sur P-03, P-08, P-14, P-15, P-16 ou P-39 → P-17.
 
 ### Séquence
 
@@ -511,7 +511,7 @@ Le Joueur (R-02) ouvre son Profil (P-17), touche « Modifier » pour changer son
 | 8. « Choisir dans ta galerie » | P-18 → fenêtre photo du téléphone → P-17 | F-058 | La photo choisie (D-210) | E-04 (graine et algorithme, D-224, D-232) ; E-01 (photo de profil) |
 | 8 bis. Croix ou fond assombri | P-18 → P-17 | F-027 | — | — |
 | 9. La vraie photo, puis son art | P-17 | F-058 | E-04 | — |
-| 10. Un de ses posts touché | P-17 → le post en plein écran (à dessiner, D-316) → P-17 | F-062 | E-03, E-04, E-01 | Comme sur P-16 : E-06, E-05, E-07 (FL-25, étapes 8 à 10) |
+| 10. Un de ses posts touché | P-17 → P-39, le post en plein écran (D-316, D-318) → P-17 | F-062 | E-03, E-04, E-01 | Comme sur P-16 : E-06, E-05, E-07 (FL-25, étapes 8 à 10) |
 
 Suite simple : silhouette (F-025) → P-17 → « Modifier » (F-056) → P-19, pseudo « Vralo mizé » et description préremplis en charabia → description « J'aime les chats 🐱 » tapée → « Enregistrer » → P-17 : « J'aime les chats 🐱 » moins d'1 s, puis son charabia, « Kazu poli rené 🐱 » ; le pseudo reste « Vralo mizé » (D-313). Puis la photo ronde (F-058) → P-18 → « Choisir dans ta galerie » → fenêtre photo du téléphone → une photo → P-17 : la photo nette environ 1 s, puis son art (D-091, D-315). Les entités suivent les `operations` des features : F-056 lit et écrit ; F-058 écrit ; F-057 et F-062 lisent ; F-005 lit et supprime.
 
@@ -525,7 +525,7 @@ Le travail de fond de ce flow est le dessin de l'art de la nouvelle photo (D-224
 | P-17.b | Dessiner l'art de la grille prend du temps (D-224) | Anneau centré (D-028) |
 | P-17.c | Le dessin de la grille échoue | « Tes posts n’ont pas pu être chargés. » avec « Réessayer » (F-062) |
 | P-17 | Le joueur descend dans la grille | Les posts suivants se chargent par lots (D-155) |
-| P-17 | Le joueur touche un de ses posts | Le post s'ouvre en plein écran, comme un résultat de recherche ; glisser passe à ses autres posts ; la flèche retour ramène à P-17, la grille telle quelle (D-316). À dessiner |
+| P-17 | Le joueur touche un de ses posts | Le post s'ouvre en plein écran, comme un résultat de recherche ; glisser passe à ses autres posts ; la flèche retour ramène à P-17, la grille telle quelle (D-316) : c'est P-39 (D-318). Au-delà de ses posts déjà chargés, les suivants se chargent comme dans le fil : « Chargement des posts suivants… », ou « Les posts suivants n’ont pas pu être chargés. » avec « Réessayer » (F-009.b, D-317) |
 | P-17 | Geste retour d'Android | P-03, comme sur toute page principale sans flèche retour (D-200) |
 | P-19 | Pseudo vidé, ou fait seulement d'espaces | L'ancien pseudo est gardé, sans message (D-099) |
 | P-19 | Description vidée | La description est vide sur P-17 (D-099) |
@@ -550,9 +550,8 @@ Fin du flow : P-17, avec le nouveau pseudo et la nouvelle description en charabi
 
 ### Manques du registre
 
-- La page du post ouvert depuis le Profil (D-316) n'existe pas encore : à dessiner, puis le prompt 9 lui donne sa page et sa feature ou sa variante. F-062 porte `design_a_mettre_a_jour`.
 - E-03 garde « auteur (pseudo, photo) » : un nouveau pseudo ou une nouvelle photo doit se voir sur les anciens posts, commentaires, messages et stories du joueur (D-249). E-03, E-05, E-11 et E-12 renvoient à E-01 plutôt que d'en copier le pseudo et la photo : à voir à l'étape 6.
 - La graine de l'ancienne photo de profil : D-125 l'effaçait sur le serveur, qui n'existe plus (D-220, D-232). Le téléphone ne garde qu'une graine de photo de profil par compte, ou les garde toutes : à voir à l'étape 6 avec E-04.
 - F-058 ne liste que l'écriture, mais il lit E-01 et E-04 pour remettre l'ancienne photo quand l'art échoue (D-315) : à revoir à l'étape 6.
 - D-063 et la description de F-070 disent que la photo de profil se règle sur P-19 ; elle se règle sur P-18 (F-058) : une précision à porter dans le registre.
-- Réglé : la question de F-062 (D-316) ; la photo de départ (D-314) ; le charabia d'un champ non modifié (D-313) ; l'art lent ou raté de la photo (D-315).
+- Réglé : la question de F-062 (D-316) ; la page du post ouvert depuis le Profil, dessinée : P-39, avec F-009.b et F-010.b (D-317, D-318) ; la photo de départ (D-314) ; le charabia d'un champ non modifié (D-313) ; l'art lent ou raté de la photo (D-315).
