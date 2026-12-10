@@ -16,13 +16,13 @@ Run this only when the user asks for it: it replaces what the app is built from.
 
 1. A newest folder that is missing or empty is left out: its current folder stays as it is. If both are, say that the import has not run, and stop.
 2. `git status --porcelain -- claude_design claude_docs`. If it lists changes that are not committed, they would be lost: show them and ask the user before going on.
-3. `python3 .claude/skills/publish-claude-design/claude_sync.py check-promote`. It compares each current folder with what claude.ai held at the last exchange (its `.claude-ai.json`), and refuses when the promotion would undo a repo change that never reached claude.ai. If it refuses, stop and show its list:
+3. `python3 .claude/skills/shared_scripts/claude_sync.py check-promote`. It compares each current folder with what claude.ai held at the last exchange (its `.claude-ai.json`), and refuses when the promotion would undo a repo change that never reached claude.ai. If it refuses, stop and show its list:
    - a design change: publish it first with `publish-claude-design`, then import again;
    - a doc change: make it in the Claude Doc, then import again;
    - if claude.ai changed too, both sides have to be merged by hand with the user.
    A current folder with no stamp yet (before its first stamped import) is refused when it differs from the import. Show the owner those differences, with the commits that touched them (`git log -- claude_design claude_docs`), and ask whether any was made in the repo. Only when the owner confirms that none was, run it again with `--first-sync`.
 4. Nothing undone without an answer: run the two checks of the comparison's [Find what undoes the last round](../compare-newest-current-claude-files/SKILL.md#2-find-what-undoes-the-last-round), and read the answers in `claude_skills_output/compare_newest_current_claude_files.md`. If an item is not answered as that section says, stop and run `compare-newest-current-claude-files` first: it asks the owner.
-5. `python3 .claude/skills/compare-newest-current-claude-files/diff_report.py | grep -E '^(# |ADDED|REMOVED|MOVED|CHANGED|UNCHANGED)'` and show the user the result in a few lines: what is about to change.
+5. `python3 .claude/skills/shared_scripts/diff_report.py | grep -E '^(# |ADDED|REMOVED|MOVED|CHANGED|UNCHANGED)'` and show the user the result in a few lines: what is about to change.
    If a current folder exists in another layout (most files REMOVED and ADDED under other paths), say so: the replacement fixes it.
 
 ## 2. Replace

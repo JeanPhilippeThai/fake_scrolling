@@ -11,7 +11,7 @@ You never talk to the owner directly: when this file says to ask or tell the own
 Rebuilding reruns every doc test, which is slow, and is the manager's job. The list is outdated when any of these is true:
 
 - The file is missing, or has no item left.
-- `bash .claude/skills/what-are-the-next-docs-prompts/docs_fingerprint.sh` prints something other than the fingerprint in the header, or the header has none. The fingerprint covers `docs/`, `design/`, `claude_docs/`, `claude_design/` and `workflow_docs/`, committed or not. To see what changed, run `git diff --stat <header commit> -- <those paths>` and `git status --short -- <those paths>`.
+- `bash .claude/skills/shared_scripts/docs_fingerprint.sh` prints something other than the fingerprint in the header, or the header has none. The fingerprint covers `docs/`, `design/`, `claude_docs/`, `claude_design/` and `workflow_docs/`, committed or not. To see what changed, run `git diff --stat <header commit> -- <those paths>` and `git status --short -- <those paths>`.
 - Your item (step 2) is already done: its result is already in the docs.
 - Your item cites an ID or a file that no longer exists.
 - The manager's message says the docs or the design changed outside the repo, for example a Claude Doc or a design edited since the last import.

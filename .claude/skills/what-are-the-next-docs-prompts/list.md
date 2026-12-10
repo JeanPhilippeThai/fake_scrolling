@@ -11,7 +11,7 @@
   Changes read up to: commit <commit>
   ```
 
-  The fingerprint is what [docs_fingerprint.sh](docs_fingerprint.sh) printed when the list matched the docs: when the script prints something else, the list is outdated. The next list reads the changes from the `Changes read up to` commit.
+  The fingerprint is what [docs_fingerprint.sh](../shared_scripts/docs_fingerprint.sh) printed when the list matched the docs: when the script prints something else, the list is outdated. The next list reads the changes from the `Changes read up to` commit.
 - **A verdict line**: `The docs are not clean: …`, `Doc tests: all passed. The docs are at step …`, or `The docs are clean: …`. The words `The docs are clean` never change: `autopilot.sh`, the manager and the helper of `tackle-first-docs-prompt`, and `tackle-next-build-task` look for them.
 - **The items**, taken in this order: `## Fix first`, `## Changes to follow`, `## Next prompts`. Each is a numbered list of 5 items at most, except "Changes to follow".
 - **`## For the build`**: lines `- <changed ID> → <reaches>: <name> (<path>)`, for the code, never taken as docs items.
