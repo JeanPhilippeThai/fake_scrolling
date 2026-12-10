@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1103, exported 2026-12-10 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1109, exported 2026-12-10 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -499,7 +499,7 @@ features:
 
   - id: F-018
     nom: Enregistrer un post dans une collection
-    description: 'Signet du post puis choix d''une collection, une seule par post ; signet plein : P-06 se rouvre sur la collection choisie, un tap la retire, un tap sur une autre y déplace le post (D-057).'
+    description: 'Signet du post puis choix d''une collection, une seule par post ; signet plein : P-06 se rouvre sur la collection choisie, un tap la retire, un tap sur une autre y déplace le post (D-057). Le joueur revoit ses collections et leurs posts dans la partie « Enregistrés » de son Profil (D-319).'
     pages: [P-03, P-06, P-16, P-30, P-39]
     plateformes: [mobile]
     acces: [R-02]
@@ -511,7 +511,10 @@ features:
       - signet plein
       - collection choisie encadrée « enregistré »
       - message « Enregistré dans … » ou « Retiré de … » en bas du fil pendant 2 s
-    questions_ouvertes: []
+    questions_ouvertes:
+      - 'Renommer ou supprimer une collection, ou en retirer un post depuis la partie « Enregistrés » du Profil : rien ne le permet encore, alors que D-160 parle de collections supprimées (D-319)'
+      - 'Un post enregistré dont l''auteur est ensuite bloqué (D-276) : reste-t-il dans sa collection ?'
+    design_a_mettre_a_jour: true
 
   - id: F-019
     nom: Partager un post
@@ -533,7 +536,12 @@ features:
     etats_ui:
       - message « Envoyé à … » ou « Partagé. » en bas du fil ou du résultat pendant 2 s, sans mention du flou (D-051)
       - 'rangée d''amis (F-019.a) en chargement : anneau centré ; en échec : message sur place avec « Réessayer » (D-043)'
-    questions_ouvertes: []
+      - 'aucun ami : la rangée « Envoyer à » est cachée, seul « Partager ailleurs » reste (D-321)'
+      - 'rangée d''amis : les derniers échanges d''abord, dans l''ordre des discussions de P-08 (D-321)'
+      - '« Partager ailleurs » : l''image à l''écran, image en cours d''un carrousel ou instant d''une vidéo (D-323) ; feuille fermée sans appli choisie : ni message ni partage compté (D-322)'
+    questions_ouvertes:
+      - '« Partager ailleurs » quand l''art du post n''est pas encore dessiné, ou que son dessin a échoué (D-224)'
+    design_a_mettre_a_jour: true
 
   - id: F-020
     nom: Lire l'auteur et la légende d'un post
@@ -678,7 +686,7 @@ features:
 
   - id: F-031
     nom: Créer une collection
-    description: Ligne « Nouvelle collection » qui crée et enregistre aussitôt.
+    description: 'Ligne « Nouvelle collection » qui ouvre un champ pour le nom de la collection, puis la crée et y enregistre aussitôt le post (D-320).'
     pages: [P-06]
     plateformes: [mobile]
     acces: [R-02]
@@ -686,10 +694,12 @@ features:
     entites: [E-07]
     operations: [écriture]
     etats_ui:
-      - nom automatique « Collection N »
-      - message « Enregistré dans Collection N » en bas du fil pendant 2 s
+      - 'champ du nom ; le bouton pour créer reste gris tant que le nom est vide ou fait seulement d''espaces (D-320)'
+      - 'nom tapé changé en charabia à la création, émojis gardés (D-320)'
+      - message « Enregistré dans … » en bas du fil pendant 2 s
     questions_ouvertes:
-      - Saisie du nom de la collection
+      - Longueur maximale du nom d'une collection
+    design_a_mettre_a_jour: true
 
   - id: F-033
     nom: Rechercher une discussion
@@ -3333,6 +3343,31 @@ decisions:
     choix: 'Le design montre D-316. Sur la planche Profil (Profile.dc.html), un tap sur une tuile de « Tes posts » ouvre ce post en plein écran par-dessus P-17, le menu du bas restant visible : l''image du post, la photo et le pseudo du joueur, la légende, le like (et le double tap), les commentaires, l''enregistrement et le partage, avec les panneaux P-05, P-06 et P-07, comme sur P-16. Glisser, la molette ou les flèches du clavier passent à ses autres posts, avec une résistance au premier et au dernier ; la flèche retour ou la touche Échap ramènent à P-17, la grille telle quelle. Choix du propriétaire : c''est une page à part, P-39 « Profil — post ouvert », et non P-16 ouverte depuis le Profil. Nouvelles variantes F-009.b (ses posts, à partir de celui qu''on a touché, D-317) et F-010.b (par-dessus la grille, retour vers P-17). Dans la maquette, l''image du post est floutée comme sa tuile, à la place de son art (D-224). F-062 ne porte plus design_a_mettre_a_jour.'
     raison: 'Le design correspond au registre (prompt 9). Une page à part garde son retour vers P-17 et peut changer sans toucher la Recherche.'
     impacte: [F-062, F-009, F-010, P-17, P-39, D-316]
+  - id: D-319
+    sujet: 'FL-27 : revoir ses collections dans le Profil'
+    choix: 'Le Profil (P-17) gagne une partie « Enregistrés » : les collections du joueur (E-07), et dans chacune les posts qu''il y a enregistrés (F-018). À dessiner : la partie « Enregistrés » ; sa page et sa feature ou sa variante viennent avec le dessin (prompt 9). F-018 porte design_a_mettre_a_jour: true jusqu''à ce que le prompt 9 constate que le design correspond.'
+    raison: 'Choix du propriétaire (prompt 5, FL-27) : un post enregistré doit pouvoir se revoir.'
+    impacte: [F-018, P-17, E-07]
+  - id: D-320
+    sujet: 'FL-27 : le nom d''une nouvelle collection'
+    choix: 'Règle la question de F-031. « Nouvelle collection » (P-06) ouvre un champ pour le nom de la collection. Le nom tapé devient du charabia à la création, émojis gardés, comme tout texte tapé dans le jeu (D-098, D-118) ; le message « Enregistré dans … » dit ce charabia. Le bouton pour créer reste gris tant que le nom est vide ou fait seulement d''espaces, comme « Publier » d''un commentaire (F-030). À la création, le post y est enregistré aussitôt, ou y est déplacé s''il était dans une autre collection (D-057). Remplace le nom automatique « Collection N ». À dessiner : le champ du nom dans P-06. F-031 porte design_a_mettre_a_jour: true jusqu''à ce que le prompt 9 constate que le design correspond.'
+    raison: 'Choix du propriétaire (prompt 5, FL-27) : le joueur nomme ses collections, et le nom suit la règle du charabia.'
+    impacte: [F-031, F-018, P-06, E-07, D-118]
+  - id: D-321
+    sujet: 'FL-27 : la rangée « Envoyer à » du panneau Partager'
+    choix: 'Précise D-246. Tant que le joueur n''a aucun ami, la rangée « Envoyer à » de P-07 (F-019.a) est cachée : le panneau ne montre que « Partager ailleurs » (F-019.c). Avec des amis, la rangée les range par derniers échanges, le plus récent d''abord, dans l''ordre des discussions de P-08 (F-037). À dessiner : P-07 sans la rangée. F-019 porte design_a_mettre_a_jour: true jusqu''à ce que le prompt 9 constate que le design correspond.'
+    raison: 'Choix du propriétaire (prompt 5, FL-27) : un nouveau joueur n''a aucun ami (FL-18), et les amis avec qui il parle le plus viennent en premier.'
+    impacte: [F-019, F-019.a, P-07, E-09, E-10, D-246]
+  - id: D-322
+    sujet: 'FL-27 : « Partager ailleurs » annulé'
+    choix: 'Précise D-058 et D-242. Si le joueur ferme la feuille de partage du téléphone sans choisir d''appli, rien ne se passe : ni « Partagé. », ni un partage de plus dans le nombre de partages du post (E-03). Le message et le partage compté n''arrivent que quand une appli a été choisie. Le design ne change pas.'
+    raison: 'Choix du propriétaire (prompt 5, FL-27) : le compteur ne compte que les vrais partages.'
+    impacte: [F-019, F-019.c, E-03, D-058, D-242]
+  - id: D-323
+    sujet: 'FL-27 : l''image partagée d''un carrousel ou d''une vidéo'
+    choix: 'Précise D-242. « Partager ailleurs » (F-019.c) envoie une seule image fixe, en art généré (D-224) : celle que le joueur voit au moment du toucher, l''image en cours d''un carrousel ou l''instant d''une vidéo. Le design ne change pas.'
+    raison: 'Choix du propriétaire (prompt 5, FL-27) : une image fixe se prépare vite, et c''est celle qu''il regardait.'
+    impacte: [F-019, F-019.c, E-04, D-242]
 ```
 
 ```yaml
