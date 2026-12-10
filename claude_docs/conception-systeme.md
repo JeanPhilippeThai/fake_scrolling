@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 542, exported 2026-12-09 -->
+<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 547, exported 2026-12-10 -->
 # Conception système – Fake scrolling
 
 Nov 24, 2026 · @Jp
@@ -421,3 +421,71 @@ Fin du flow : le post est en haut du fil (P-03.d) et dans ses posts du Profil (F
 - E-03 n'a pas de champ pour le moment de sa publication, dont le fil (D-269), les réactions des bots (D-271) et ses posts du Profil (F-062) ont besoin : à ajouter à l'étape 6.
 - Dessinés (D-298) : la liste des albums (P-38, D-295), l'accès à l'appareil photo refusé (P-12.d, P-12.e, D-296) et « Amis proches » grisé (P-26.a, D-292) ; F-045, F-046, F-050 et F-072 ne portent plus `design_a_mettre_a_jour`.
 - Réglé : les questions de F-045 (D-295), F-046 (D-296), F-047 (D-294), F-048 (D-293) et F-072 (D-292).
+
+## FL-25 Rechercher des posts
+
+Le Joueur (R-02) ouvre la Recherche (P-14), tape un mot ou touche une suggestion ou une tendance, voit 18 posts sur P-15, puis les fait défiler en plein écran sur P-16, où il like, commente et enregistre comme dans le fil. Le mot devient une graine, un point sur une ligne : les 18 posts les plus proches de ce point sortent (D-307). Tout se passe sur le téléphone, sans réseau (D-220, D-224) ; le texte saisi ne quitte jamais le téléphone (D-087, D-243). Mobile seulement. Décisions : D-010, D-027, D-028, D-043, D-046, D-049, D-050, D-057, D-075, D-086, D-087, D-088, D-089, D-090, D-097, D-118, D-139, D-158, D-200, D-220, D-221, D-223, D-224, D-239, D-243, D-253, D-271, D-276, D-287, D-288, D-293, D-304, D-307, D-308, D-309.
+
+### Entrées
+
+- La loupe du menu du bas (F-025) sur P-03, P-08, P-16 ou P-17 → P-14, champ vide (D-309).
+- La croix d'une création ouverte depuis P-14, P-15 ou P-16 → P-14, la recherche repartie de zéro (D-090, FL-24).
+
+### Séquence
+
+| Étape | Page | Feature | Entités lues | Entités écrites |
+| --- | --- | --- | --- | --- |
+| 1. Ouverture de la Recherche | P-03, P-08, P-16, P-17 → P-14 | F-025 | — | — |
+| 2. Suggestions et tendances | P-14 ; P-14.a, P-14.b | F-053, F-053.a | E-03 et E-04 (les posts que garde le téléphone, D-158, D-243) | E-13, en mémoire : 8 suggestions tirées au hasard (D-089), 6 tendances du jour avec leur nombre de posts inventé (D-308) |
+| 3. Saisie d'un mot | P-14 → P-15 | F-052 | — | E-13, en mémoire : le texte, sa forme simple et sa graine, le point sur la ligne (D-307, D-309) |
+| 3 bis. Une suggestion ou une tendance touchée | P-14 → P-15 | F-053, F-053.a | E-13 | E-13 : le champ prend le mot |
+| 4. Résultats | P-15 ; P-15.a, P-15.c | F-052 | E-13 (la graine) ; E-03 et E-04 (la graine des médias de chaque post) ; E-09 (qui peut voir quoi, D-088 ; les comptes bloqués, D-276) ; E-06 (les likes des tuiles) | Les posts inventés pour ce mot, quand ceux du jeu ne suffisent pas (D-307) : voir les manques |
+| 5. Le mot change | P-15 | F-052 | Comme l'étape 4 | E-13 ; les résultats suivent chaque frappe |
+| 6. Ouverture d'un résultat | P-15 → P-16 | F-054, F-010.a | E-03 | — |
+| 7. Défilement des 18 résultats | P-16 | F-009.a, F-010, F-020, F-021 | E-03, E-04, E-01 | — |
+| 8. Like | P-16 | F-016, F-016.a | E-06, E-03 | E-06 ; le compteur de E-03 |
+| 9. Commentaires | P-16 → P-05 → P-16 | F-017, F-030 | E-05, E-03, E-01, E-04 | E-05 (en charabia, D-118) |
+| 10. Enregistrement | P-16 → P-06 → P-16 | F-018 | E-07, E-03 | E-07 (D-057) ; le détail sera dans le flow « Enregistrer et partager un post », à écrire |
+| 11. Retour | P-16 → P-15 → P-14 | F-005, F-052 | — | — |
+
+Suite simple : loupe (F-025) → P-14, 8 suggestions et 6 tendances → « vralo » tapé (F-052) → P-15, 18 tuiles → une tuile touchée (F-054) → P-16 sur ce post → glisser vers le haut pour le suivant (F-009.a) → double tap (F-016.a) → flèche retour → P-15 → champ vidé → P-14, les mêmes suggestions (D-309). Le partage d'un résultat (F-019, P-07) sera dans le flow « Enregistrer et partager un post », à écrire. Les entités suivent les `operations` des features : F-052, F-053, F-054, F-009, F-010, F-017, F-020 et F-021 lisent ; F-016 et F-018 lisent, écrivent et suppriment ; F-030 écrit.
+
+Le travail de fond de ce flow est le dessin de l'art des 18 tuiles et des posts inventés pour un mot (D-224). Aucune notification du système.
+
+### Points de décision et erreurs
+
+| Où | Cas | Suite |
+| --- | --- | --- |
+| P-14 | Première ouverture du jour | 6 nouvelles tendances, les mêmes jusqu'à minuit, heure du téléphone (D-308) |
+| P-14.a | Composer les suggestions et les tendances prend du temps | Anneau centré à la place des suggestions (D-028) |
+| P-14.b | La lecture des posts du téléphone échoue | « Les suggestions n’ont pas pu être chargées. » avec « Réessayer » ; le champ reste utilisable (F-053) |
+| P-14 | Le champ ne contient que des espaces | Rien à chercher : P-14 reste (D-307) |
+| P-15 | « Vralo », « vralo » et « vralo » suivi d'un espace | Les mêmes résultats : majuscules, accents et espaces aux deux bouts ne comptent pas (D-307) |
+| P-15 | Le même mot, plus tard | Les mêmes 18 posts (D-307) |
+| P-15 | Moins de 18 posts du jeu assez proches du point | Des posts de comptes fictifs inconnus, inventés pour ce mot, complètent jusqu'à 18 ; « Aucun résultat » n'arrive jamais (D-307) |
+| P-15 | Un post qu'il ne peut pas voir, ou d'un compte bloqué | Jamais dans les résultats (D-088, D-276) |
+| P-15.a | Dessiner l'art des tuiles prend du temps (D-224) | Grille vide avec un anneau (D-028) |
+| P-15.c | Le dessin de l'art échoue | « La recherche n’a pas abouti. » avec « Réessayer » ; le mot reste dans le champ (D-027, D-243) |
+| P-15 | Le joueur tape pendant le chargement | Les résultats suivent toujours le dernier texte |
+| P-15 | Le joueur vide le champ | P-14, avec les mêmes 8 suggestions ; de nouvelles à la prochaine ouverture de la Recherche (D-309) |
+| P-14, P-15 | Geste retour d'Android | P-03, comme sur toute page principale sans flèche retour (D-200) |
+| P-16 | Premier ou dernier des 18 résultats | Résistance, sans posts suivants à charger (F-009.a, D-049) |
+| P-16 | Flèche retour, touche Échap ou geste retour d'Android | P-15, la grille telle quelle (F-005, D-200) |
+| P-16 | Le joueur like le post d'un compte fictif | Le compteur monte ; aucune notification, car seul le joueur en a (D-293) ; le like reste à la même recherche (D-307) |
+| P-05 | Le joueur commente le post d'un compte fictif | Son auteur like le commentaire environ 1 fois sur 3, sans notification (D-271) |
+| P-05, P-06 | Dessiner les photos des comptes ou la liste prend du temps ou échoue (D-224) | Anneau centré, puis message sur place avec « Réessayer » (D-043, F-017) |
+| Menu du bas | Le joueur quitte la Recherche, puis y revient | P-14, champ vide : rien de la dernière recherche n'est gardé (D-309) |
+| P-14 à P-16 | Le + noir du menu (F-026) | La création d'un post (FL-24) ; sa croix ramène à P-14, la recherche repartie de zéro (D-090) |
+| Recherche en cours | Appli en arrière-plan, puis de retour | La page est telle quelle ; appli fermée, la Recherche rouvre sur P-14, champ vide (D-309) |
+| Recherche en cours | Le temps gratuit finit (F-083) | P-36 couvre la page (FL-21) |
+| P-14 à P-16, P-05, P-06 | Le minuteur de couleur | Ces pages se grisent comme les autres (F-024, FL-23) ; après 4 h sans jouer, les couleurs reviennent (D-288) |
+
+Fin du flow : le joueur quitte la Recherche par le menu du bas, et la prochaine ouverture repart de P-14, champ vide (D-309). L'enregistrement et le partage d'un résultat seront dans le flow « Enregistrer et partager un post », à écrire.
+
+### Manques du registre
+
+- La ligne : ce qui range les posts sur la ligne, et la distance au-delà de laquelle un post du jeu est trop loin et laisse sa place à un post inventé, restent ouverts dans F-052 (D-307).
+- Les posts inventés pour un mot (D-307) : F-052 ne fait que lire, mais ce que le joueur y fait (like, commentaire, enregistrement) doit se retrouver à la même recherche. Ils sont gardés dès qu'on y touche, ou recréés à l'identique à partir du mot : à voir à l'étape 6 (E-03), comme les posts que le fil invente (D-269).
+- Les tendances du jour (D-308) restent les mêmes toute la journée, appli fermée comprise : gardées dans E-13, ou tirées de la date, à voir à l'étape 6. E-13 ne garde rien d'autre : le texte saisi et les suggestions restent en mémoire (D-309). F-052 et F-053 ne listent que la lecture, alors qu'ils remplissent E-13 en mémoire : à revoir avec E-13 à l'étape 6.
+- L'état « Aucun résultat » de P-15 est retiré (D-307) : l'artboard Etat-P15-recherche-vide est à retirer du design, et F-052 porte `design_a_mettre_a_jour`.
+- Réglé : les questions de F-052 (D-307) et de F-053 (D-308). Brancher le jeu sur une réserve de vidéos en ligne, dont chacune aurait sa place sur la ligne, est la question Q-07.

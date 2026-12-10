@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1056, exported 2026-12-10 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1065, exported 2026-12-10 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -183,10 +183,6 @@ pages:
     features: [F-024, F-025, F-026, F-052, F-054]
   - id: P-15.a
     nom: 'Recherche : chargement'
-    plateforme: mobile
-    features: [F-052]
-  - id: P-15.b
-    nom: Aucun résultat
     plateforme: mobile
     features: [F-052]
   - id: P-15.c
@@ -983,8 +979,8 @@ features:
 
   - id: F-052
     nom: Rechercher des posts
-    description: Le téléphone change la saisie en une graine ; jusqu'à 18 posts, les plus proches de cette graine, s'affichent, trouvés et générés sur le téléphone (D-088, D-139, D-224) ; jamais ceux d'un compte bloqué (D-276).
-    pages: [P-14, P-15, P-15.a, P-15.b, P-15.c]
+    description: Le téléphone change la saisie en une graine ; toujours 18 posts, les plus proches de cette graine d'abord, s'affichent, trouvés et générés sur le téléphone (D-088, D-139, D-224, D-307) ; jamais ceux d'un compte bloqué (D-276).
+    pages: [P-14, P-15, P-15.a, P-15.c]
     plateformes: [mobile]
     acces: [R-02]
     variantes: []
@@ -994,10 +990,10 @@ features:
       - 'champ vide : suggestions'
       - 'champ rempli : résultats'
       - 'chargement : anneau centré (P-15)'
-      - 'aucun résultat : « Aucun résultat » · « Aucun post ne correspond à « … ». Essaie un autre mot. »'
       - 'erreur : « La recherche n’a pas abouti. » avec « Réessayer » (P-15)'
     questions_ouvertes:
-      - 'Règle de la recherche par graine (D-139) : comment un texte devient une graine, ce que « proche » veut dire, et un post trop loin est-il écarté (P-15.b) ?'
+      - 'Recherche (D-307) : ce qui range les posts sur la ligne, et à partir de quelle distance un post du jeu est trop loin et laisse sa place à un post inventé ?'
+    design_a_mettre_a_jour: true
 ```
 
 ```yaml
@@ -1017,8 +1013,7 @@ features:
     etats_ui:
       - 'chargement : anneau centré'
       - 'erreur : « Les suggestions n’ont pas pu être chargées. » avec « Réessayer » ; le champ reste utilisable'
-    questions_ouvertes:
-      - 'Tendances : choix des 6 mots et rythme de leur renouvellement ; depuis la recherche par graine (D-139), que compte le nombre de posts d''une tendance, et que montrent ses 3 bandes de couleur ?'
+    questions_ouvertes: []
 
   - id: F-054
     nom: Ouvrir un résultat de recherche
@@ -1470,10 +1465,10 @@ entites:
   - id: E-13
     nom: Recherche
     champs:
-      - texte saisi (sur le téléphone seulement, D-087)
-      - graine obtenue (sur le téléphone, D-139, D-224)
-      - suggestions (tirées au hasard, sans historique, D-089)
-      - tendances (rang et nombre de posts ; ce que compte ce nombre est ouvert dans F-053, D-139)
+      - texte saisi (en mémoire seulement, jamais gardé, D-087, D-309)
+      - graine obtenue, un point sur une ligne (sur le téléphone, D-139, D-224, D-307)
+      - suggestions (8, tirées au hasard à chaque ouverture de la Recherche, sans historique, D-089, D-309)
+      - tendances (6 mots du jour, rang et nombre de posts inventé, D-308)
     utilisee_par: [F-052, F-053]
 
   - id: E-14
@@ -3261,6 +3256,24 @@ decisions:
     choix: 'Le design montre D-302, D-304 et D-305. Un dégradé sombre (TK-94) monte du bas de chaque post plein écran, derrière les compteurs, le pseudo et la légende : P-03 (Main.dc.html et les planches Etat-P03-fil-chargement, Etat-P03-fil-erreur, Etat-P13-publication-succes), P-16 (Search.dc.html), P-30 (Chat.dc.html). Sur la story P-10 (Chat.dc.html, Etat-P10-story-chargement, Etat-P10-story-erreur), un dégradé descend du haut derrière le pseudo et l''heure, et celui du bas porte les mots de la story et « Vue par ». Le texte d''aide d''un champ vide est en TK-03 sur tous les écrans, dont « Écris une légende… » (planche Etat-P26-amis-proches-vide) ; celui d''un champ désactivé reste en TK-11. F-020, F-036 et F-047 ne portent plus design_a_mettre_a_jour.'
     raison: 'Le design correspond au registre (prompt 9).'
     impacte: [F-020, F-036, F-047, P-03, P-10, P-16, P-30, D-302, D-304, D-305]
+
+  - id: D-307
+    sujet: 'Recherche : un point sur une ligne, toujours 18 posts'
+    choix: 'Règle la question de F-052 et précise D-139. Le téléphone ramène le texte saisi à sa forme simple, sans majuscules, sans accents, sans espaces au début ni à la fin : « Vralo », « vralo » et « vralo » suivi d''un espace donnent les mêmes résultats. Il en tire une graine, qui place un point sur une ligne où chaque post a aussi sa place, d''après la graine de ses médias (E-04). Un post proche est un post proche de ce point sur la ligne. Les résultats sont toujours 18 posts, du plus proche au plus loin : d''abord les posts du jeu assez proches que le joueur peut voir (D-088), les siens compris (D-223), jamais ceux d''un compte bloqué (D-276) ; puis, pour arriver à 18, des posts de comptes fictifs inconnus que le téléphone invente pour ce mot (D-221, D-224). Le même mot donne toujours les mêmes posts. P-15.b « Aucun résultat » ne peut plus arriver : il est retiré (ids_retires), et son artboard Etat-P15-recherche-vide est à retirer du design. F-052 porte design_a_mettre_a_jour: true jusqu''à ce que le prompt 9 constate que le design correspond. Ce qui range les posts sur la ligne, et la distance au-delà de laquelle un post du jeu est trop loin, restent ouverts dans F-052. Brancher le jeu sur une réserve de vidéos en ligne est la question Q-07.'
+    raison: 'Choix du propriétaire, le 2026-12-10 : une recherche montre toujours des posts, comme un vrai réseau ; le mot est un point sur une ligne, et les posts proches de ce point sortent.'
+    impacte: [F-052, E-13, P-15, P-15.b, D-087, D-139]
+
+  - id: D-308
+    sujet: 'Tendances : 6 mots par jour, un nombre de posts inventé'
+    choix: 'Règle la question de F-053 et précise D-089 et D-158. Les 6 tendances de P-14 (F-053.a) changent une fois par jour, à minuit à l''heure du téléphone : 6 mots tirés des posts que garde le téléphone, les mêmes toute la journée. Le nombre de posts de chacune est inventé : un grand nombre qui fait vrai (« 24,1 k posts »), toujours le même pour le même mot, et qui classe les tendances. Ses 3 bandes de couleur sont les couleurs principales de l''art des premiers résultats de ce mot (D-307). Le design ne change pas.'
+    raison: 'Choix du propriétaire, le 2026-12-10 : des tendances qui font vrai, comme sur un vrai réseau.'
+    impacte: [F-053, F-053.a, E-13, P-14, D-089, D-158]
+
+  - id: D-309
+    sujet: 'Recherche : rien n''est gardé quand on la quitte'
+    choix: 'Précise D-089. Quitter la Recherche par le menu du bas (F-025) puis y revenir rouvre P-14 avec un champ vide : rien de la dernière recherche n''est gardé. Vider le champ ramène sur P-14 les mêmes 8 suggestions qu''avant ; de nouvelles ne sont tirées qu''à la prochaine ouverture de la Recherche. Le texte saisi (E-13) reste en mémoire et n''est jamais écrit. Le design ne change pas.'
+    raison: 'Choix du propriétaire, le 2026-12-10.'
+    impacte: [F-052, F-053, E-13, P-14, P-15, D-089]
 ```
 
 ```yaml
@@ -3886,6 +3899,7 @@ ids_retires:
   - {id: SM-E-14, decision: D-220}
   - {id: SM-E-16, decision: D-220}
   - {id: F-019.b, decision: D-242}
+  - {id: P-15.b, decision: D-307}
 ```
 
 ## Regroupements effectués
