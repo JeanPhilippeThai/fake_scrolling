@@ -12,7 +12,7 @@ description: Start a local live preview of the claude_design/ of this project an
 
 Files are read straight from git, at `origin/main:claude_design/`, so a preview does not depend on the branch checked out or on uncommitted edits. Each project's `origin/main` is fetched every 10 seconds; when it moves, the open pages of that project reload. A badge at the bottom right of every page names the project and the commit, and links back to the list.
 
-It shows only what is merged on `origin/main`. To look at an import that is not committed, serve `newest_claude_design/` as the `import-design-and-docs-artifact` skill says.
+It shows only what is merged on `origin/main`. To look at an import that is not committed, serve `newest_claude_design/` as the `pull-claude-files` skill says.
 
 ## 1. Choose the projects
 

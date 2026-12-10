@@ -1,6 +1,6 @@
 # Describe the app
 
-Part of [the method](../method.md). Snapshot of the "Describe" tab of the Claude Doc ["Building apps with Claude: the method"](https://claude.ai/artifact/CNNN4eUxaLSfQh2ohtNAP4), revision 40, taken on 2026-12-09.
+Part of [the method](../method.md). Snapshot of the "Describe" tab of the Claude Doc ["Building apps with Claude: the method"](https://claude.ai/artifact/CNNN4eUxaLSfQh2ohtNAP4), revision 41, taken on 2026-12-10.
 
 Steps 1 to 8 of the pipeline, wide and shallow: from the Claude Design mock-up to a checked registry, flows, entity states and a system design. Read this part before starting an app, and whenever the registry, a flow or a design decision changes. How the code is laid out is in [Code structure](code-structure.md); how the design is checked is in [Verification](verification.md).
 
@@ -9,7 +9,7 @@ Steps 1 to 8 of the pipeline, wide and shallow: from the Claude Design mock-up t
 The repo holds the official design, the one the method has checked. Claude Design on claude.ai is where the next version is drawn. The two go back and forth, one round at a time:
 
 1. **Draw** the next version on claude.ai.
-2. **Import** it into the repo (`import-design-and-docs-artifact`), **compare** it with the current version (`compare-newest-current-claude-files`) and **promote** it (`promote-newest-claude-files`).
+2. **Import** it into the repo, **compare** it with the current version and **promote** it, in one go (`pull-claude-files`).
 3. **Check** it with the method: the doc tests list the missing screens, states and edge cases, and what is drawn but missing from the registry.
 4. **Fix** it in the repo: Claude draws what is missing in `claude_design/`, then runs prompt 9 so that the registry has everything drawn, and prompt 15 when a colour, a size or a building block changed. The repo is now ahead of claude.ai.
 5. **Publish** the repo's design back to claude.ai (`publish-claude-design`) before drawing there again.

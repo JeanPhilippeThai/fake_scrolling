@@ -109,5 +109,5 @@ When the docs are local, then run `python3 .claude/skills/registry-db/registry_d
 
 Two or three lines: how many decisions were kept, changed, left for later and turned into questions, how many still wait, and the review doc's link. Then:
 
-- If the registry lives in a Claude Doc: "Type `/import-compare-promote-claude-files` to bring them into the repo."
+- If the registry lives in a Claude Doc: "Type `/pull-claude-files` to bring them into the repo."
 - If any decision changed: "Then type `/clear` and `/what-are-the-next-docs-prompts`: it lists what must change after them." A changed choice is a change to the docs, and the next list carries it. Marking a decision reviewed is not: `registry-db changes` ignores the `auto` marker.

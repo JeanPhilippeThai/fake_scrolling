@@ -60,10 +60,10 @@ If the owner asks to stop, send that to the helper as it is: it finishes with wh
 
 Only when the app's `CLAUDE.md` says its docs live in Claude Docs. A helper then writes them on claude.ai, while the next helper, the registry database and the doc tests read the repo's copy, `claude_docs/`: until it is imported, they would work from docs that miss the last item, and could give out its new IDs again. They need the copy on disk, not on `main`: each refresh only commits it on the branch `tackle-docs-refresh`, and step 5 lands that branch once. Spawn one general-purpose subagent with this prompt, then wait for its reply:
 
-> In `<absolute repo path>`, follow `.claude/skills/import-compare-promote-claude-files/SKILL.md` exactly for the app `<the app's name, from its CLAUDE.md>`, asking nothing. If it promoted and `claude_docs/` or `claude_design/` changed, commit those two folders, and nothing else, on the branch `tackle-docs-refresh`: if the repo is not on it, check it out, creating it from an up-to-date `main` when it does not exist. Push nothing: the manager lands the branch at the end of its run. Reply `PROMOTED`, or `STOPPED: <where it stopped and why, in a line for the owner>`.
+> In `<absolute repo path>`, follow `.claude/skills/pull-claude-files/SKILL.md` exactly for the app `<the app's name, from its CLAUDE.md>`, asking nothing. If it promoted and `claude_docs/` or `claude_design/` changed, commit those two folders, and nothing else, on the branch `tackle-docs-refresh`: if the repo is not on it, check it out, creating it from an up-to-date `main` when it does not exist. Push nothing: the manager lands the branch at the end of its run. Reply `PROMOTED`, or `STOPPED: <where it stopped and why, in a line for the owner>`.
 
 - `PROMOTED`: go on.
-- `STOPPED`: write its line to the owner as it is, then go to step 5, and end with "Type `/import-compare-promote-claude-files`, then `/tackle-first-docs-prompt`." The next items must not run on a stale copy.
+- `STOPPED`: write its line to the owner as it is, then go to step 5, and end with "Type `/pull-claude-files`, then `/tackle-first-docs-prompt`." The next items must not run on a stale copy.
 
 ### 4. Next item
 
