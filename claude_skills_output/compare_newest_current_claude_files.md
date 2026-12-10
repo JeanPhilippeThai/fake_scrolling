@@ -1,16 +1,18 @@
 # Design and docs: newest vs current
 
-Compared on 2026-12-09. The registry gains four decisions about how the app's text looks (D-301 to D-304), taken with the design system (prompt 15). Three features are now waiting for a redraw: F-020, F-036 and F-047.
+Compared on 2026-12-10. The registry records the redraw of the dark fade under the white text and of the hint text (D-306, prompt 9), and the owner's choice for the story (D-305). F-020, F-036 and F-047 no longer wait for a redraw.
 
 ## Docs
 
-### Registre canonique – Fake scrolling (`registry.md`, rev 1048 -> 1052)
-- **D-301** (new): when the phone is in Simplified Chinese, the interface text uses the phone's own Chinese font (PingFang SC on iPhone, Noto Sans CJK SC on Android). The app ships no Chinese font, and numbers and handles keep the app's font (TK-23). The design does not change.
-- **D-302** (new): the hint inside an empty field (« Écris une légende… », « Rechercher », « Ajouter un commentaire… ») uses the secondary grey TK-03. A button or option that cannot be pressed (« Publier », « Suivant », « Amis proches » greyed, « Restaurer l'achat ») stays pale grey (TK-11): D-130's contrast rule does not count an element that is off. F-047 is flagged for a redraw.
-- **D-303** (new): the design's small differences listed in `docs/design-system.yaml` are not redrawn. The app uses the nearest token.
-- **D-304** (new): a dark fade rises from the bottom of every full-screen post (P-03, P-16, P-30) and every story (P-10), behind the white text. F-020 and F-036 are flagged for a redraw.
-- **F-020, F-036, F-047**: `design_a_mettre_a_jour: true`.
+### Registre canonique – Fake scrolling (`registry.md`, rev 1052 -> 1056)
+- **D-305** (new): on a story (P-10), a dark fade comes down from the top behind the name, the time and the cross, as dark as the one at the bottom. The story's words leave the middle of the picture and sit at the bottom on the fade, like a post's caption, with « Vue par » or « Pas encore vue » under them on your own story.
+- **D-306** (new, prompt 9): the design shows D-302, D-304 and D-305; the fade's token is TK-94.
+- **F-020, F-036, F-047**: `design_a_mettre_a_jour` removed.
+
+## Design
+
+Not imported: the canvas « Fake scrolling — app » was just published from the repo (21 files) and its files on claude.ai match the repo, hash for hash.
 
 ## Unchanged
 
-Design canvas « Fake scrolling — app » (52 files); « Conception système » (rev 542); « Inventaire des écrans » (rev 251).
+« Conception système » (rev 542); « Inventaire des écrans » (rev 251).

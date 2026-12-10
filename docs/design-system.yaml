@@ -493,6 +493,15 @@ tokens:
     valeur: "5s linear"
     par_plateforme: {}
 
+  # Dégradé sous le texte blanc posé sur l'art (D-304, D-305) : il monte du bas d'un post plein écran ou d'une story,
+  # transparent sur 120 px puis sombre derrière le texte (4,8:1 au moins pour le blanc, même sur un art blanc) ;
+  # en haut d'une story, le même dégradé descend du haut, retourné.
+  - id: TK-94
+    nom: degrade-sous-texte-sur-art
+    type: couleur
+    valeur: "linear-gradient(rgba(28, 28, 28, 0), rgba(28, 28, 28, 0.62) 120px, rgba(28, 28, 28, 0.72))"
+    par_plateforme: {}
+
 primitives:
   - id: UI-01
     nom: barre-navigation
@@ -674,11 +683,11 @@ primitives:
     etats: [repos, appuye, focus, "desactive : sans objet", "chargement : sans objet", "erreur : sans objet"]
     tokens: [TK-04, TK-05, TK-06]
     plateformes: [mobile]
-  - id: UI-31
+  - id: UI-31  # le dégradé sous le texte blanc posé sur l'art est en TK-94 (D-304, D-305)
     nom: art-genere
     variantes: [image, video, texte, respiration]
     etats: [repos, lecture, chargement, erreur, "focus : sans objet", "desactive : sans objet"]
-    tokens: [TK-01, TK-10, TK-21, TK-33, TK-34, TK-36, TK-39, TK-85, TK-88, TK-91]
+    tokens: [TK-01, TK-10, TK-21, TK-33, TK-34, TK-36, TK-39, TK-85, TK-88, TK-91, TK-94]
     plateformes: [mobile]
 
 # Après le YAML (prompt 15) : écarts du design, éléments sans primitive, contrastes sous 4,5:1.
@@ -732,6 +741,4 @@ zones_tactiles_sous_le_minimum:  # D-130 : la zone à toucher grandit jusqu'à T
 
 contrastes_sous_4_5:
   - {texte: "#8A8A86 (TK-11)", fond: "#FFFFFF", ratio: "3,47:1", ou: "« Publier » grisé (P-05), « Suivant » grisé (P-12), « Amis proches » grisé et sa ligne d'aide (P-26)", suite: "D-302 : éléments éteints, gardés pâles"}
-  - {texte: "#8A8A86 (TK-11)", fond: "#FFFFFF", ratio: "3,47:1", ou: "« Écris une légende… » dans la légende vide (planche P-26)", suite: "D-302 : passe en TK-03 (6,51:1), à redessiner (F-047)"}
   - {texte: "#B5B5B1", fond: "#FFFFFF", ratio: "2,06:1", ou: "« Restaurer l'achat » grisé pendant un achat (P-36)", suite: "D-302 : élément éteint ; D-303 : l'appli prend TK-11"}
-  - {texte: "#FFFFFF (TK-02) avec TK-65", fond: "l'art généré", ratio: "selon l'art", ou: "nom et légende d'un post, compteurs, texte d'une story (Main, Search, Chat)", suite: "D-304 : dégradé sombre en bas, à redessiner (F-020, F-036)"}

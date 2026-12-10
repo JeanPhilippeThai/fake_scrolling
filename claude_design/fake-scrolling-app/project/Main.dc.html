@@ -10,6 +10,8 @@
 <helmet>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 <style>
+input::placeholder,textarea::placeholder{color:#5E5E5B;opacity:1}
+input:disabled::placeholder,textarea:disabled::placeholder{color:#8A8A86}
 body{margin:0}
 a{color:#1F6B4A}a:hover{color:#174F37}
 button:focus-visible,a:focus-visible{outline:2px solid #2F4F9E;outline-offset:2px}
@@ -84,7 +86,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #2F4F9E;outline-offset:2p
             </sc-if>
 
 
-            <div style="position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; gap: 14px; pointer-events: none">
+            <div style="position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; gap: 14px; padding-top: 120px; background: linear-gradient(rgba(28, 28, 28, 0), rgba(28, 28, 28, 0.62) 120px, rgba(28, 28, 28, 0.72)); pointer-events: none">
             <div style="align-self: flex-end; margin-right: 8px; display: flex; flex-direction: column; align-items: center; gap: 8px; pointer-events: auto">
               <div aria-hidden="true" style="width: 46px; height: 46px; border-radius: 50%; border: 2px solid #FFFFFF; overflow: hidden; background: {{it.avatar}}">
                 <div style="width: 100%; height: 100%; background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.7), transparent 60%); filter: blur(2px)"></div>

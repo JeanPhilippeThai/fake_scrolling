@@ -10,6 +10,8 @@
 <helmet>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 <style>
+input::placeholder,textarea::placeholder{color:#5E5E5B;opacity:1}
+input:disabled::placeholder,textarea:disabled::placeholder{color:#8A8A86}
 body{margin:0}
 a{color:#1F6B4A}a:hover{color:#174F37}
 button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #2F4F9E;outline-offset:2px}
@@ -304,7 +306,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #2F4F
         <div style="position: absolute; left: 30px; top: 140px; width: 230px; height: 230px; border-radius: 50%; background: {{post.c1}}"></div>
         <div style="position: absolute; left: 150px; top: 360px; width: 250px; height: 220px; border-radius: 30%; background: {{post.c2}}"></div>
       </div>
-      <div style="position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; gap: 14px">
+      <div style="position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; gap: 14px; padding-top: 120px; background: linear-gradient(rgba(28, 28, 28, 0), rgba(28, 28, 28, 0.62) 120px, rgba(28, 28, 28, 0.72))">
         <div style="align-self: flex-end; margin-right: 8px; display: flex; flex-direction: column; align-items: center; gap: 8px">
           <div aria-hidden="true" style="width: 46px; height: 46px; border-radius: 50%; border: 2px solid #FFFFFF; overflow: hidden; background: {{post.avatar}}">
             <div style="width: 100%; height: 100%; background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.7), transparent 60%); filter: blur(2px)"></div>
@@ -393,12 +395,9 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #2F4F
           <span style="position: absolute; left: {{s.x}}%; top: {{s.y}}%; width: {{s.w}}%; height: {{s.h}}%; background: {{s.c}}; border-radius: {{s.r}}"></span>
         </sc-for>
       </div>
-      <sc-if value="{{story.hasText}}" hint-placeholder-val="{{ false }}">
-        <p style="position: absolute; left: 24px; right: 24px; top: 44%; margin: 0; text-align: center; font-family: 'Bricolage Grotesque', 'Helvetica Neue', Arial, sans-serif; font-weight: 800; font-size: 30px; line-height: 1.15; color: #FFFFFF; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5)">{{story.text}}</p>
-      </sc-if>
       <button type="button" onClick="{{storyPrev}}" aria-label="Story précédente" style="position: absolute; left: 0; top: 0; bottom: 0; width: 33%; padding: 0; border: 0; background: transparent; cursor: pointer"></button>
       <button type="button" onClick="{{storyNext}}" aria-label="Story suivante" style="position: absolute; right: 0; top: 0; bottom: 0; width: 67%; padding: 0; border: 0; background: transparent; cursor: pointer"></button>
-      <div style="position: absolute; top: 0; left: 0; right: 0; display: flex; flex-direction: column; gap: 10px; padding: 12px 6px 24px 12px; background: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0))">
+      <div style="position: absolute; top: 0; left: 0; right: 0; display: flex; flex-direction: column; gap: 10px; padding: 12px 6px 120px 12px; background: linear-gradient(rgba(28, 28, 28, 0.72), rgba(28, 28, 28, 0.62) calc(100% - 120px), rgba(28, 28, 28, 0)); pointer-events: none">
         <div style="display: flex; gap: 4px; padding-right: 6px">
           <sc-for list="{{story.segs}}" as="g" hint-placeholder-count="3">
             <span style="flex: 1; height: 3px; border-radius: 2px; background: rgba(255, 255, 255, 0.4); overflow: hidden">
@@ -411,13 +410,16 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #2F4F
           <span style="font-weight: 600; font-size: 14px; color: #FFFFFF; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6)">{{story.name}}</span>
           <span style="font-size: 13px; color: #FFFFFF; opacity: 0.85; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6)">{{story.ago}}</span>
           <span style="flex: 1"></span>
-          <button type="button" onClick="{{closeStory}}" aria-label="Fermer la story" style="width: 44px; height: 44px; padding: 0; border: 0; background: transparent; color: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.6))">
+          <button type="button" onClick="{{closeStory}}" aria-label="Fermer la story" style="pointer-events: auto; width: 44px; height: 44px; padding: 0; border: 0; background: transparent; color: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.6))">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
           </button>
         </div>
       </div>
-      <sc-if value="{{story.mine}}" hint-placeholder-val="{{ false }}">
-        <div style="position: absolute; left: 0; right: 0; bottom: 0; display: flex; padding: 40px 12px 20px; background: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.4)); pointer-events: none">
+      <div style="position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 120px 12px 20px; background: linear-gradient(rgba(28, 28, 28, 0), rgba(28, 28, 28, 0.62) 120px, rgba(28, 28, 28, 0.72)); pointer-events: none">
+        <sc-if value="{{story.hasText}}" hint-placeholder-val="{{ false }}">
+          <p style="margin: 0; padding: 0 6px; font-family: 'Bricolage Grotesque', 'Helvetica Neue', Arial, sans-serif; font-weight: 800; font-size: 30px; line-height: 1.15; color: #FFFFFF; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5)">{{story.text}}</p>
+        </sc-if>
+        <sc-if value="{{story.mine}}" hint-placeholder-val="{{ false }}">
           <sc-if value="{{story.seen}}" hint-placeholder-val="{{ true }}">
             <button type="button" onClick="{{openViewers}}" aria-label="Vue par {{story.views}}, voir qui l’a vue" style="pointer-events: auto; min-height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 6px; border: 0; background: transparent; color: #FFFFFF; font: 600 15px 'IBM Plex Sans', sans-serif; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6); filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.4)); cursor: pointer">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg>
@@ -430,8 +432,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #2F4F
               Pas encore vue
             </span>
           </sc-if>
-        </div>
-      </sc-if>
+        </sc-if>
+      </div>
       <sc-if value="{{viewersOn}}" hint-placeholder-val="{{ false }}">
         <div style="position: absolute; inset: 0; z-index: 5">
           <button type="button" onClick="{{closeViewers}}" aria-label="Fermer" style="position: absolute; inset: 0; width: 100%; border: 0; padding: 0; background: rgba(28, 28, 28, 0.5); cursor: pointer"></button>
