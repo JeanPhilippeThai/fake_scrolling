@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1145, exported 2026-12-10 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1147, exported 2026-12-10 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -1411,6 +1411,7 @@ features:
     etats_ui:
       - 'onglets « Tes posts » et « Enregistrés » ; « Tes posts » choisi à l''ouverture du Profil'
       - 'collection sans post : carte à sa couleur avec un signet, « Aucun post »'
+      - 'cartes affichées tout de suite, avec leur couleur, leur nom et leur nombre de posts ; chacune des 4 tuiles d''une carte reste à la couleur de la collection tant que son art n''est pas prêt, et la garde si son dessin échoue ; ni anneau ni message d''erreur sur l''onglet (D-331)'
       - 'vide (P-40.a) : « Aucun post ici » · « Touche le signet d’un post pour l’enregistrer dans cette collection. »'
       - 'chargement (P-40.b) : anneau centré'
       - 'erreur (P-40.c) : « Les posts n’ont pas pu être chargés. » avec « Réessayer »'
@@ -3466,6 +3467,11 @@ decisions:
     choix: 'Règle la question de F-022 et de F-028. Dans « Activité » (P-04), « Accepter » et « Refuser » ne sont que sur les invitations que le joueur a reçues et qui attendent encore (E-09 « en attente »). Une invitation déjà acceptée ou refusée n''a plus ces boutons, et une demande que le joueur a envoyée (E-09 « demandé ») ne les a jamais. Le design ne change pas.'
     raison: 'Choix du propriétaire (prompt 5 relancé sur FL-19 et FL-20) : c''est déjà ce que fait l''appli, qui n''a qu''un joueur (D-225).'
     impacte: [F-022, F-028, E-09, P-04, FL-19, FL-20]
+  - id: D-331
+    sujet: 'Onglet « Enregistrés » : les cartes tout de suite, leurs tuiles attendent l''art'
+    choix: 'Règle le constat #80 du contrôle. Sur l''onglet « Enregistrés » de P-17 (F-085), les cartes des collections s''affichent tout de suite : leur couleur (D-160), leur nom et leur nombre de posts sont sur le téléphone (D-239). Seules leurs 4 tuiles attendent l''art de leurs posts (D-224) : chacune reste à la couleur de la collection tant que son art n''est pas prêt, et la garde si son dessin échoue. L''onglet n''a ni anneau ni message d''erreur ; P-17.b et P-17.c restent les états de « Tes posts » (F-062). Le design ne change pas.'
+    raison: 'Choix du propriétaire : ce qui est déjà sur le téléphone s''affiche sans attendre ; seule l''image peut tarder ou échouer.'
+    impacte: [F-085, P-17]
 ```
 
 ```yaml
