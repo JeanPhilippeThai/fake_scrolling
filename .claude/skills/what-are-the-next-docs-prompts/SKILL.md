@@ -5,7 +5,7 @@ description: Run every doc test in .claude/skills/doc_tests/; read what changed 
 
 # What are the next docs prompts
 
-Output: `claude_skills_output/what_are_the_next_docs_prompts_output.md`, the list. [list.md](list.md) says what it holds and what other skills change in it. Create the folder if missing; overwrite the file, but first note from the old file:
+Output: `claude_skills_output/what_are_the_next_docs_prompts_output.md`, the list. [next-docs-prompts-list.md](../shared_scripts/next-docs-prompts-list.md) says what it holds and what other skills change in it. Create the folder if missing; overwrite the file, but first note from the old file:
 
 - each `Blocked:` line and its item, to put back under the same item in the new list if it is still there;
 - its `Changes read up to` commit (section 2);
@@ -153,4 +153,4 @@ Leave out "Changes to follow" or "For the build" when it has nothing.
 
 Two or three lines: the output file, then the first item to do (a fix, a change to follow, or a prompt), or that the docs are clean, and how many lines wait for the build.
 
-If decisions chosen on autopilot wait for the owner's review (`registry_db.py query "SELECT count(*) FROM defs WHERE kind = 'decision' AND json_extract(data, '$.auto.statut') = 'a_revoir'"`), add how many, and "`/review-auto-decisions` goes over them". Do it before the build.
+If decisions chosen on autopilot wait for the owner's review (`python3 .claude/skills/registry-db/registry_db.py auto-decisions --count`), add how many, and "`/review-auto-decisions` goes over them". Do it before the build.
