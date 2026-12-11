@@ -32,12 +32,11 @@ If something only the owner can do stops you (a secret, a permission, a change o
 
 The item is done when its result is written and each question is answered or recorded as open. The owner's answers are their go-ahead: do not wait for another.
 
-In the list file, changing only what [next-docs-prompts-list.md](../shared_scripts/next-docs-prompts-list.md) gives the helper:
+In the list file, delete the item and renumber the rest of its section, as [next-docs-prompts-list.md](../shared_scripts/next-docs-prompts-list.md) gives the helper. Change nothing else: leave the two header lines as they are.
 
-1. Delete the item and renumber the rest of its section. Leave the two header lines as they are.
-2. If your work flagged a feature `design_a_mettre_a_jour` (`registry_db.py check L1-04` lists it) or added to `claude_design/` something the registry lacks (an L3-14 finding), put first the redraw item that `what-are-the-next-docs-prompts` puts first for them ([List the next prompts](../what-are-the-next-docs-prompts/SKILL.md#6-list-the-next-prompts)), naming each feature and the decision that says what to redraw. If the list already starts with one, add them to it. Renumber, and drop the last item if there are more than 5.
+If your work flagged a feature `design_a_mettre_a_jour` (`registry_db.py check L1-04` lists it) or added to `claude_design/` something the registry lacks, a redraw now comes before any other item: end your `DONE` report with a line `Redraw needed: <each feature, and the decision that says what to redraw>`. The manager rebuilds the list, which puts the redraw first.
 
-Change nothing else. Then reply `DONE`.
+Then reply `DONE`.
 
 ## On autopilot
 
@@ -71,7 +70,7 @@ QUESTIONS
 ```
 ````
 
-`DONE`: two or three lines: what was done, the files and IDs changed, the open questions settled or left open, and the next item (say so when step 4 put it first). If the list has no item left, say so. If the list says "The docs are clean", give that line.
+`DONE`: two or three lines: what was done, the files and IDs changed, the open questions settled or left open, and the next item. If the list has no item left, say so. If the list says "The docs are clean", give that line. Last, the `Redraw needed:` line when step 4 calls for one.
 
 `OUTDATED`: one line: why the list is outdated.
 

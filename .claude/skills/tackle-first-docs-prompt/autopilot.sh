@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # Run tackle-first-docs-prompt on autopilot: one fresh Claude session per run of up to 5 items, until the docs are
 # clean, a run does no item (its last line says `Items done: 0`: every item left is blocked, or the session was refused
-# a tool it needs), a run fails (a usage limit, for example), or the number of runs is reached. Each run updates the review doc of
-# review-auto-decisions, where the owner reviews the choices.
+# a tool it needs), a run fails (a usage limit, for example), or the number of runs is reached. After each run, a second
+# session runs /review-auto-decisions doc: it applies the verdicts the owner wrote in the review doc, and shows there the
+# choices the run made.
 #
 # The session cannot ask for a permission, and a refused tool does not make it fail: pass every one the runs need.
 # After each run, this script names the tools the session was refused.
@@ -43,25 +44,39 @@ else:
 EOF
 }
 
+# One fresh session for the prompt $1, claude options after it: prints its last message and the tools it was refused,
+# and fails when the session fails. Its JSON stays in $out for read_result.
+session() {
+  local prompt=$1 code denied
+  shift
+  claude -p "$prompt" "$@" --output-format json >"$out"
+  code=$?
+  read_result result
+  denied=$(read_result denied)
+  if [[ -n $denied ]]; then
+    echo "The session was refused these tools (allow them with --allowedTools if the run needs them):"
+    echo "$denied" | sed 's/^/  /'
+  fi
+  return $code
+}
+
 for ((run = 1; run <= runs; run++)); do
   if [[ -f $list ]] && grep -q "The docs are clean" "$list"; then
     echo "The docs are clean. Next: review the decisions in the review doc (/review-auto-decisions), then /tackle-next-build-task."
     exit 0
   fi
   echo "=== Autopilot run $run of $runs ==="
-  claude -p "/tackle-first-docs-prompt autopilot" "$@" --output-format json >"$out"
-  code=$?
-  result=$(read_result result)
-  echo "$result"
-  denied=$(read_result denied)
-  if [[ -n $denied ]]; then
-    echo "The session was refused these tools (allow them with --allowedTools if the run needs them):"
-    echo "$denied" | sed 's/^/  /'
-  fi
-  if ((code != 0)); then
+  session "/tackle-first-docs-prompt autopilot" "$@" || {
     echo "Run $run failed: stopping. The next run, or /tackle-first-docs-prompt, picks up from the list."
     exit 1
-  fi
+  }
+  result=$(read_result result)
+  denied=$(read_result denied)
+  echo "--- The review doc ---"
+  session "/review-auto-decisions doc" "$@" || {
+    echo "The review after run $run failed: stopping. /review-auto-decisions picks up from the review doc."
+    exit 1
+  }
   if [[ $(tail -n 1 <<<"$result") =~ ^Items\ done:\ 0[[:space:]]*$ ]]; then
     if [[ -n $denied ]]; then
       echo "Run $run did no item, and was refused the tools above: allow them, then run again. Stopping."
