@@ -12,6 +12,8 @@ Pour mettre des versions de test sur de vrais téléphones, il faut un compte Ap
 - Statut de « vendeur » au sens du règlement européen sur les services numériques : l'appli se vend au téléchargement (D-229). Apple et Google affichent alors probablement le nom, l'adresse, le téléphone et l'e-mail du vendeur sur la fiche de l'appli. À faire vérifier.
 - Un nouveau compte Google Play personnel doit faire tester l'appli par au moins 12 personnes pendant 14 jours avant de la publier pour tous. Le test interne marche sans cela.
 
+Le 2026-12-11, pour écrire le plan d'affaires, le propriétaire a supposé une SASU dont il est le seul associé et le président non rémunéré. Ce n'est pas encore une décision : le plan propose de revoir ce choix en juillet 2028, selon les ventes.
+
 ## Q-02 : la vente de l'appli peut-elle payer un salaire ?
 
 Ouverte le 2026-12-06. Revue le 2026-12-07 après le passage au jeu hors ligne (D-220, D-228, D-229). À trancher par le propriétaire avant de payer un salaire avec l'appli.
@@ -68,3 +70,21 @@ Le jeu imite un réseau social (D-220). Apple refuse les applis qui copient une 
 Ouverte le 2026-12-10 par le propriétaire, en répondant sur la recherche (FL-25). Réglée le 2026-12-10 par D-311 : pas de vidéos en ligne dans la première version ; le jeu reste hors ligne, et la question pourra être revue après la sortie.
 
 Le propriétaire envisage de relier le jeu à internet pour télécharger des vidéos, comme les reels de TikTok ou d'Instagram, depuis une réserve de vidéos. Chaque vidéo aurait sa place sur une ligne, pas encore choisie ; une recherche placerait un point sur cette ligne et montrerait les vidéos proches de ce point (D-307). Aujourd'hui le jeu n'utilise pas le réseau (D-220) et ne montre aucune vraie photo ni vidéo : tout est de l'art généré par le téléphone (D-086, D-224). Brancher le jeu sur une réserve en ligne changerait donc tout le jeu, pas seulement la recherche : réseau, service ou serveur de vidéos, droits sur les vidéos, données qui quittent le téléphone, hors-ligne. En attendant, la recherche suit D-307 sur les posts que le jeu dessine lui-même.
+
+## Q-08 : la commission de Google Play dans l'Espace économique européen
+
+Ouverte le 2026-12-11, en écrivant le plan d'affaires ([Business plan – Fake scrolling](https://claude.ai/artifact/CE5Zib9Ne6TTyFsYaZkdYX)). À trancher par le propriétaire avant la première version publique.
+
+Depuis le 30 juin 2026, Google Play prend, dans l'EEE, au Royaume-Uni et aux États-Unis, 20 % plus 5 % de frais de facturation sur un achat unique fait depuis une installation nouvelle, soit 25 %, et non plus les 15 % que Q-02 utilise ([aide de la Play Console](https://support.google.com/googleplay/android-developer/answer/112622)). Un jeu qui suit les règles du programme Play Games Level Up paie 15 % plus 5 %, soit 20 %. Apple reste à 15 % avec le Small Business Program, auquel il faut s'inscrire. À 2,99 €, une vente en France rapporte donc environ 2,12 € sur l'App Store et 1,87 € sur Google Play (1,99 € avec Level Up), au lieu des 2,10 € de Q-02. Les règles de Level Up ne sont pas encore lues. Recommandation : lire ces règles et y inscrire le jeu s'il peut les suivre sans changer ce qu'il est (D-220).
+
+## Q-09 : mesurer quelque chose sans que rien ne quitte le téléphone
+
+Ouverte le 2026-12-11, en écrivant le plan d'affaires. À trancher par le propriétaire avant de construire l'achat (F-083).
+
+Le jeu n'envoie aucune donnée (D-220). Les seuls chiffres disponibles sont donc ceux de l'App Store et de Google Play : téléchargements, ventes, remboursements, rétention des joueurs qui acceptent de partager leurs données avec Apple. On ne peut pas savoir combien de joueurs atteignent les 30 min gratuites (D-253), ni combien de ceux-là achètent : c'est pourtant ce qui dirait si l'écran de déblocage (P-36) est à revoir. Mesurer cela demanderait d'envoyer des données hors du téléphone, ce qui reviendrait sur D-220. Recommandation : ne rien mesurer dans la première version et juger sur le taux d'achat que donnent les stores (ventes ÷ téléchargements).
+
+## Q-10 : le jeu en Chine continentale
+
+Ouverte le 2026-12-11, en écrivant le plan d'affaires. À trancher par le propriétaire avant la première version publique.
+
+En Chine continentale, l'App Store exige un numéro d'approbation du gouvernement pour un jeu payant ou avec un achat intégré, et une société étrangère ne peut l'obtenir qu'avec un éditeur chinois ([PocketGamer.biz](https://www.pocketgamer.biz/complete-timeline-of-app-store-isbn-developments)). Google Play n'est pas disponible en Chine continentale. Le chinois simplifié (D-233) servirait alors surtout à Singapour, en Malaisie et aux sinophones à l'étranger. Recommandation : ne pas proposer le jeu en Chine continentale et garder le chinois simplifié.
