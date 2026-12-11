@@ -1,3 +1,4 @@
 # Artifacts the import skill leaves out: one URL per line, a # starts a comment saying why.
 https://claude.ai/artifact/W2ibtgK7oF536LDXh5AAAV  # [Archivé] Fake scrolling — registre canonique: old HTML registry page, replaced by the Claude Doc "Registre canonique – Fake scrolling" (D-038)
 https://claude.ai/artifact/Vn9GN6DkdpPXKMVhzV5GVy  # the review doc of review-auto-decisions: not part of the docs
+https://claude.ai/artifact/CE5Zib9Ne6TTyFsYaZkdYX  # Business plan – Fake scrolling: a business document for the founder, not part of the method docs
