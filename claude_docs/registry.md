@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1148, exported 2026-12-10 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1149, exported 2026-12-11 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -3477,6 +3477,21 @@ decisions:
     choix: 'Règle le constat #81 du contrôle et précise D-303 et D-324. Les deux onglets de P-17, « Tes posts » et « Enregistrés », sont le même sélecteur que « Fil d''actualité / Story » de Publier (UI-14) : son fond gris clair (TK-09), ses mots de 15 px (TK-28), sa hauteur d''au moins 44 pt (TK-67), avec en plus une petite icône devant chaque mot (variante « avec-icone » d''UI-14). Le gris un peu plus foncé, les mots de 14 px et la hauteur de 40 px du dessin sont des écarts (docs/design-system.yaml) : ils ne sont pas redessinés. Le design ne change pas.'
     raison: 'Choix du propriétaire : un seul sélecteur dans toute l''appli, et la différence ne se voit pas.'
     impacte: [P-17, F-062, F-085, D-303, D-324]
+  - id: D-333
+    sujet: 'Google Play : le jeu suit le programme Play Games Level Up'
+    choix: 'Règle la question Q-08. Le jeu s''inscrit au programme Play Games Level Up de Google Play, s''il en suit les règles sans changer ce qu''il est (D-220). Sur Google Play, l''achat qui débloque le jeu (F-083) paie alors 15 % de commission plus 5 % de frais de facturation, au lieu de 20 % plus 5 %. Une règle de Level Up qui demanderait de changer le jeu revient au propriétaire comme une nouvelle question. Le design ne change pas.'
+    raison: 'Choix du propriétaire, le 2026-12-11 : une vente à 2,99 € en France rapporte alors environ 1,99 € sur Google Play au lieu de 1,87 €.'
+    impacte: [D-253, F-083]
+  - id: D-334
+    sujet: 'Rien n''est mesuré dans la première version'
+    choix: 'Règle la question Q-09 et précise D-220. La première version n''envoie aucune mesure : ni combien de joueurs atteignent la fin des 30 min gratuites (D-253), ni ce qu''ils font sur P-36. Le jeu est jugé sur les chiffres de l''App Store et de Google Play : téléchargements, ventes, remboursements, notes et rétention. Le taux d''achat est le nombre de ventes divisé par le nombre de téléchargements. Le design ne change pas.'
+    raison: 'Choix du propriétaire, le 2026-12-11 : rien ne quitte le téléphone (D-220).'
+    impacte: [D-220, D-253, F-083, P-36]
+  - id: D-335
+    sujet: 'Pas de vente en Chine continentale ; le chinois simplifié reste'
+    choix: 'Règle la question Q-10 et précise D-233. Le jeu n''est pas proposé sur l''App Store de Chine continentale, où un jeu payant ou avec un achat intégré demande un numéro d''approbation du gouvernement ; Google Play n''y est pas disponible. Le chinois simplifié reste l''une des cinq langues (D-233), pour les joueurs sinophones des autres pays. Le design ne change pas.'
+    raison: 'Choix du propriétaire, le 2026-12-11 : le numéro d''approbation demande un éditeur chinois, hors de portée d''un fondateur seul.'
+    impacte: [D-233, D-253]
 ```
 
 ```yaml

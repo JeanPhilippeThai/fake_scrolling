@@ -73,18 +73,18 @@ Le propriétaire envisage de relier le jeu à internet pour télécharger des vi
 
 ## Q-08 : la commission de Google Play dans l'Espace économique européen
 
-Ouverte le 2026-12-11, en écrivant le plan d'affaires ([Business plan – Fake scrolling](https://claude.ai/artifact/CE5Zib9Ne6TTyFsYaZkdYX)). À trancher par le propriétaire avant la première version publique.
+Ouverte le 2026-12-11, en écrivant le plan d'affaires ([Business plan – Fake scrolling](https://claude.ai/artifact/CE5Zib9Ne6TTyFsYaZkdYX)). Réglée le 2026-12-11 par D-333 : le jeu s'inscrit au programme Play Games Level Up, s'il en suit les règles sans changer ce qu'il est.
 
 Depuis le 30 juin 2026, Google Play prend, dans l'EEE, au Royaume-Uni et aux États-Unis, 20 % plus 5 % de frais de facturation sur un achat unique fait depuis une installation nouvelle, soit 25 %, et non plus les 15 % que Q-02 utilise ([aide de la Play Console](https://support.google.com/googleplay/android-developer/answer/112622)). Un jeu qui suit les règles du programme Play Games Level Up paie 15 % plus 5 %, soit 20 %. Apple reste à 15 % avec le Small Business Program, auquel il faut s'inscrire. À 2,99 €, une vente en France rapporte donc environ 2,12 € sur l'App Store et 1,87 € sur Google Play (1,99 € avec Level Up), au lieu des 2,10 € de Q-02. Les règles de Level Up ne sont pas encore lues. Recommandation : lire ces règles et y inscrire le jeu s'il peut les suivre sans changer ce qu'il est (D-220).
 
 ## Q-09 : mesurer quelque chose sans que rien ne quitte le téléphone
 
-Ouverte le 2026-12-11, en écrivant le plan d'affaires. À trancher par le propriétaire avant de construire l'achat (F-083).
+Ouverte le 2026-12-11, en écrivant le plan d'affaires. Réglée le 2026-12-11 par D-334 : rien n'est mesuré dans la première version.
 
 Le jeu n'envoie aucune donnée (D-220). Les seuls chiffres disponibles sont donc ceux de l'App Store et de Google Play : téléchargements, ventes, remboursements, rétention des joueurs qui acceptent de partager leurs données avec Apple. On ne peut pas savoir combien de joueurs atteignent les 30 min gratuites (D-253), ni combien de ceux-là achètent : c'est pourtant ce qui dirait si l'écran de déblocage (P-36) est à revoir. Mesurer cela demanderait d'envoyer des données hors du téléphone, ce qui reviendrait sur D-220. Recommandation : ne rien mesurer dans la première version et juger sur le taux d'achat que donnent les stores (ventes ÷ téléchargements).
 
 ## Q-10 : le jeu en Chine continentale
 
-Ouverte le 2026-12-11, en écrivant le plan d'affaires. À trancher par le propriétaire avant la première version publique.
+Ouverte le 2026-12-11, en écrivant le plan d'affaires. Réglée le 2026-12-11 par D-335 : pas de vente en Chine continentale, et le chinois simplifié reste.
 
 En Chine continentale, l'App Store exige un numéro d'approbation du gouvernement pour un jeu payant ou avec un achat intégré, et une société étrangère ne peut l'obtenir qu'avec un éditeur chinois ([PocketGamer.biz](https://www.pocketgamer.biz/complete-timeline-of-app-store-isbn-developments)). Google Play n'est pas disponible en Chine continentale. Le chinois simplifié (D-233) servirait alors surtout à Singapour, en Malaisie et aux sinophones à l'étranger. Recommandation : ne pas proposer le jeu en Chine continentale et garder le chinois simplifié.
