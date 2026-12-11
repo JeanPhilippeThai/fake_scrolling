@@ -84,7 +84,7 @@ Apply each answer as step 5 says: "Keep it" is `kept`, "Change to" is `changed t
 
 Make the doc hold one section per decision still waiting, and change nothing else: the owner may be reading it, or writing in it.
 
-- No review doc: create it, even with no decision waiting, so that the owner has its link from the start (one `batch`: the title `<Decisions to review, in the app's language> — <the app's name>`, the byline, the lead, then one section per decision waiting; with none, the lead says that nothing waits for review). Write its URL in `.claude/review-auto-decisions-doc.txt`, and add it to `.claude/import-exclude.txt` with the comment `# the review doc of review-auto-decisions: not part of the docs`. Land both files as the app's `CLAUDE.md` says.
+- No review doc: create it, even with no decision waiting, so that the owner has its link from the start (one `batch`: the title `<Decisions to review, in the app's language> — <the app's name>`, the byline, the lead, then one section per decision waiting; with none, the lead says that nothing waits for review). Write its URL in `.claude/review-auto-decisions-doc.txt`, and add it to `.claude/import-exclude.txt` with the comment `# the review doc of review-auto-decisions: not part of the docs`. Step 6 lands both files.
 - Otherwise, from your read of step 2 (read again what changed since its `rev` if you go on from step 3):
   1. Delete the section of each decision no longer waiting, its heading to its Review line, guarded by your read.
   2. A section whose `question` you applied: replace its Review line with `Review: waiting (your question is written down: <the doubt>)`.
@@ -105,7 +105,11 @@ Edit the registry where it lives: in its Claude Doc when the app's `CLAUDE.md` s
 
 When the docs are local, then run `python3 .claude/skills/registry-db/registry_db.py check`: fix a row your change caused, and leave and mention a row that was there before.
 
-## 6. Report
+## 6. Land
+
+Land, in one pull request as the app's `CLAUDE.md` says, every file this run changed in the repo: the docs of step 5 when they are local, and the two files of step 4 when it created the review doc. Nothing changed in the repo: nothing to land.
+
+## 7. Report
 
 Two or three lines: how many decisions were kept, changed, left for later and turned into questions, how many still wait, and the review doc's link. Then:
 

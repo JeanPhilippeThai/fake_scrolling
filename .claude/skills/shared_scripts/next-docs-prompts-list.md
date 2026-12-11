@@ -25,7 +25,7 @@ The exact shape of each case is in `what-are-the-next-docs-prompts`, which write
 | Who | What it changes |
 | --- | --- |
 | `what-are-the-next-docs-prompts` | The whole file, rewritten. It keeps from the old file the `Blocked:` lines of the items still there, the "Changes to follow" items and "For the build" lines not done yet, and reads the changes from its `Changes read up to` commit |
-| The helper of `tackle-first-docs-prompt` | Deletes the item it did and renumbers its section; puts the redraw item first when its work calls for one; adds a `Blocked:` line under an item it cannot finish |
+| The helper of `tackle-first-docs-prompt` | Deletes the item it did and renumbers its section; adds a `Blocked:` line under an item it cannot finish |
 | The manager of `tackle-first-docs-prompt` | Deletes a `Blocked:` line once the owner says what it waits for is done |
 | `tackle-next-build-task` | Deletes the "For the build" lines it turned into a task, in that task's pull request |
 
