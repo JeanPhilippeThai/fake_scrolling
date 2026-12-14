@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 581, exported 2026-12-10 -->
+<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 586, exported 2026-12-14 -->
 # Conception système – Fake scrolling
 
 Nov 24, 2026 · @Jp
@@ -494,7 +494,7 @@ Fin du flow : le joueur quitte la Recherche par le menu du bas, et la prochaine 
 
 ## FL-26 Modifier son profil
 
-Le Joueur (R-02) ouvre son Profil (P-17), touche « Modifier » pour changer son pseudo et sa description sur P-19 (F-056), ou touche sa photo ronde pour en choisir une autre sur P-18 (F-058), puis revient sur P-17 (F-057, F-062). Le pseudo et la description deviennent du charabia, émojis gardés ; la photo devient de l'art généré (D-098, D-118, D-224). Tout se passe sur le téléphone, sans réseau (D-220) ; le vrai texte et la vraie photo ne sont gardés nulle part (D-098, D-232). Mobile seulement. Décisions : D-024, D-028, D-035, D-049, D-063, D-075, D-086, D-091, D-097, D-098, D-099, D-118, D-155, D-159, D-200, D-210, D-220, D-224, D-232, D-239, D-249, D-259, D-287, D-288, D-291, D-299, D-313, D-314, D-315, D-316, D-317, D-318.
+Le Joueur (R-02) ouvre son Profil (P-17), touche « Modifier » pour changer son pseudo et sa description sur P-19 (F-056), ou touche sa photo ronde pour en choisir une autre sur P-18 (F-058), puis revient sur P-17 (F-057, F-062). Le pseudo et la description deviennent du charabia, émojis gardés ; la photo devient de l'art généré (D-098, D-118, D-224). Tout se passe sur le téléphone, sans réseau (D-220) ; le vrai texte et la vraie photo ne sont gardés nulle part (D-098, D-232). Mobile seulement. Décisions : D-024, D-028, D-035, D-049, D-063, D-075, D-086, D-091, D-097, D-098, D-099, D-118, D-155, D-159, D-200, D-210, D-220, D-224, D-232, D-239, D-249, D-259, D-287, D-288, D-291, D-299, D-313, D-314, D-315, D-316, D-317, D-318, D-331.
 
 ### Entrées
 
@@ -526,8 +526,8 @@ Le travail de fond de ce flow est le dessin de l'art de la nouvelle photo (D-224
 | Où | Cas | Suite |
 | --- | --- | --- |
 | P-17.a | Le joueur n'a aucun post | « Aucun post pour l’instant » · « Tes posts s’affichent ici. », avec « Créer un post » (F-026, D-035, D-097) : la création d'un post (FL-24) |
-| P-17.b | Dessiner l'art de la grille prend du temps (D-224) | Anneau centré (D-028) |
-| P-17.c | Le dessin de la grille échoue | « Tes posts n’ont pas pu être chargés. » avec « Réessayer » (F-062) |
+| P-17.b | Dessiner l'art de la grille de « Tes posts » prend du temps (D-224) ; l'onglet « Enregistrés » n'a pas cet état (D-331, FL-27) | Anneau centré (D-028) |
+| P-17.c | Le dessin de la grille de « Tes posts » échoue | « Tes posts n’ont pas pu être chargés. » avec « Réessayer » (F-062) |
 | P-17 | Le joueur descend dans la grille | Les posts suivants se chargent par lots (D-155) |
 | P-17 | Le joueur touche un de ses posts | Le post s'ouvre en plein écran, comme un résultat de recherche ; glisser passe à ses autres posts ; la flèche retour ramène à P-17, la grille telle quelle (D-316) : c'est P-39 (D-318). Au-delà de ses posts déjà chargés, les suivants se chargent comme dans le fil : « Chargement des posts suivants… », ou « Les posts suivants n’ont pas pu être chargés. » avec « Réessayer » (F-009.b, D-317) |
 | P-17 | Geste retour d'Android | P-03, comme sur toute page principale sans flèche retour (D-200) |
@@ -562,7 +562,7 @@ Fin du flow : P-17, avec le nouveau pseudo et la nouvelle description en charabi
 
 ## FL-27 Enregistrer et partager un post
 
-Le Joueur (R-02) touche le signet d'un post pour le ranger dans une collection sur P-06 (F-018, F-031), ou sa flèche pour l'envoyer à un ami ou à une autre appli sur P-07 (F-019), puis revient au post. Tout se passe sur le téléphone, sans réseau ni échec d'envoi (D-220, D-239) ; seule l'image envoyée par « Partager ailleurs » quitte le jeu, en art généré (D-224, D-242). Mobile seulement. Décisions : D-043, D-044, D-050, D-057, D-058, D-098, D-118, D-153, D-160, D-161, D-162, D-163, D-200, D-220, D-224, D-239, D-242, D-245, D-246, D-259, D-269, D-270, D-276, D-287, D-299, D-307, D-319, D-320, D-321, D-322, D-323, D-324, D-325, D-326, D-327.
+Le Joueur (R-02) touche le signet d'un post pour le ranger dans une collection sur P-06 (F-018, F-031), ou sa flèche pour l'envoyer à un ami ou à une autre appli sur P-07 (F-019), puis revient au post. Tout se passe sur le téléphone, sans réseau ni échec d'envoi (D-220, D-239) ; seule l'image envoyée par « Partager ailleurs » quitte le jeu, en art généré (D-224, D-242). Mobile seulement. Décisions : D-043, D-044, D-050, D-057, D-058, D-098, D-118, D-153, D-160, D-161, D-162, D-163, D-200, D-220, D-224, D-239, D-242, D-245, D-246, D-259, D-269, D-270, D-276, D-287, D-299, D-307, D-319, D-320, D-321, D-322, D-323, D-324, D-325, D-326, D-327, D-328, D-331.
 
 ### Entrées
 
@@ -608,6 +608,7 @@ Le travail de fond de ce flow est le dessin des photos des amis de la rangée et
 | Profil | Revoir ce qu'il a enregistré | L'onglet « Enregistrés » de P-17, une carte par collection → P-40, ses posts en grille → P-42, un post en plein écran (F-085, D-324, D-327) |
 | P-06 | Un nom de plus de 24 caractères | On ne peut pas taper plus ; compteur « n/24 » sous le champ (D-326) |
 | P-17 | Une collection sans post | Sa carte est à sa couleur avec un signet, « Aucun post » ; ouverte, P-40.a « Aucun post ici » (F-085) |
+| P-17 | Dessiner l'art des tuiles d'une carte prend du temps, ou échoue (D-224) | Les cartes s'affichent tout de suite, avec leur couleur, leur nom et leur nombre de posts ; chaque tuile reste à la couleur de la collection tant que son art n'est pas prêt, et la garde si son dessin échoue. L'onglet « Enregistrés » n'a ni anneau ni message d'erreur : P-17.b et P-17.c sont ceux de « Tes posts » (D-331) |
 | P-40 | Les posts tardent à se charger, ou le chargement échoue | Anneau centré (P-40.b), puis « Les posts n’ont pas pu être chargés. » avec « Réessayer » (P-40.c), comme « Tes posts » (D-327) |
 | P-17, P-40 | Un post enregistré d'un compte ensuite bloqué (D-276) | Caché de sa collection, de sa carte et de son nombre de posts tant que le compte est bloqué ; il revient au déblocage (D-325) |
 | P-42 | Le signet d'un post enregistré | P-06, comme ailleurs ; retiré, le post reste affiché jusqu'au retour sur P-40, où il n'est plus (D-324, D-327) |
@@ -619,6 +620,7 @@ Le travail de fond de ce flow est le dessin des photos des amis de la rangée et
 | P-07 | Un post « Amis proches » | Se partage comme les autres (D-245) |
 | P-07 | Dessiner les photos des amis prend du temps, ou échoue (D-224) | Anneau centré dans la rangée, puis message sur place avec « Réessayer » (D-043, F-019) |
 | P-07 | Un ami touché | P-07 se ferme ; « Envoyé à … » en bas du post 2 s ; envoyé tout de suite, sans échec (D-239) |
+| P-07, P-07.b | Un ami écrit au joueur (FL-20), ou un bot accepte son invitation (FL-19), pendant que le panneau est ouvert | La rangée « Envoyer à » ne bouge pas : un tap envoie toujours à l'ami visé. Le nouvel ordre et le nouvel ami se voient à la prochaine ouverture du panneau ; sur P-07.b, la rangée reste cachée jusque-là (D-321, D-328) |
 | P-09 | L'ami reçoit le post | Une carte : la photo ronde, le pseudo et le @ de l'auteur, puis l'image du post ; un tap l'ouvre sur P-30 (D-162, D-163) |
 | P-09 | Le bot répond, ou non | Environ 3 fois sur 4, de 5 s à 2 min plus tard, après « en train d'écrire » (D-270, FL-20) |
 | P-09 | Le joueur bloque ensuite l'auteur du post envoyé (D-276) | La carte devient la case grise « Ce post n’est plus disponible. » (D-153) |
@@ -641,4 +643,4 @@ Fin du flow : la page du post, le signet plein ou vide et les compteurs à jour 
 - Le nombre d'enregistrements et le nombre de partages de E-03 : comptés à partir de E-07 et de E-11, ou gardés dans E-03, à voir à l'étape 6. Un partage par « Partager ailleurs » n'écrit rien d'autre : un champ ou une entité pour le compter, à voir à l'étape 6.
 - Un post inventé pour un mot (D-307) ou par le fil (D-269), une fois enregistré ou envoyé, doit être gardé : à voir à l'étape 6 avec E-03, comme dans FL-25.
 - « Partager ailleurs » quand l'art du post n'est pas prêt ou a échoué : question ouverte de F-019.
-- Réglé : la question de F-031 (D-320) ; la partie « Enregistrés » du Profil (D-319) ; la rangée « Envoyer à » (D-321) ; le partage annulé (D-322) ; l'image partagée (D-323) ; la revue, le renommage et la suppression des collections (D-324, D-327) ; un post enregistré d'un compte bloqué (D-325) ; la longueur du nom d'une collection (D-326).
+- Réglé : la question de F-031 (D-320) ; la partie « Enregistrés » du Profil (D-319) ; la rangée « Envoyer à » (D-321) ; le partage annulé (D-322) ; l'image partagée (D-323) ; la revue, le renommage et la suppression des collections (D-324, D-327) ; un post enregistré d'un compte bloqué (D-325) ; la longueur du nom d'une collection (D-326) ; la rangée « Envoyer à » figée tant que le panneau est ouvert (D-328) ; les cartes de l'onglet « Enregistrés » sans attendre l'art de leurs tuiles (D-331).
