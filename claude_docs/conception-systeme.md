@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 701, exported 2026-12-14 -->
+<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 702, exported 2026-12-14 -->
 # Conception système – Fake scrolling
 
 Nov 24, 2026 · @Jp
@@ -881,11 +881,11 @@ Fin du flow : P-08 ou P-09 ; les messages envoyés et la conversation lue sont g
 | E-09 Relation d'amitié | SM-E-09 | Oui, avec les gestes de E-20 : SM\_E\_09.tla | L'acceptation par le bot arrive en fond pendant que le joueur annule, bloque, accepte une invitation ou efface ses données (D-256, D-265, D-073) |
 | E-10 Conversation | SM-E-10 | Non | Trois états, un seul lecteur (D-329) |
 | E-12 Story | SM-E-12 | Non | La fin pendant la lecture se règle à l'écran (D-234) |
-| E-14 Minuteur de couleur | SM-E-14 | Oui | Le temps compte selon le premier plan et P-36, la durée change en cours de cycle, et 4 h sans jouer remettent tout à zéro (D-278, D-286, D-288) |
+| E-14 Minuteur de couleur | SM-E-14 | Oui : SM\_E\_14.tla | Le temps compte selon le premier plan et P-36, la durée change en cours de cycle, et 4 h sans jouer remettent tout à zéro (D-278, D-286, D-288) |
 | E-19 Déblocage du jeu | SM-E-19 | Oui | Le store répond à tout moment : achat, paiement en attente, remboursement, pas de réponse (D-280) |
 | E-20 Geste attendu | SM-E-20 | Dans le modèle de SM-E-09 | Un geste est joué une fois au plus, et jamais après son annulation |
 
-Les modèles TLA+ sont dans `docs/system-design/`, un `.tla` et son `.cfg` chacun ; TLC les vérifie en CI (`.github/workflows/tla-models.yml`). Écrit : `SM_E_09.tla`, avec SM-E-20. Chacun vérifie des règles nommées d'après une règle métier (BR) d'une spec de feature ou de la page transverse (L6-04) : ces specs n'existent pas encore, et chaque règle porte déjà le nom de la BR qu'elle deviendra, listée sous son diagramme.
+Les modèles TLA+ sont dans `docs/system-design/`, un `.tla` et son `.cfg` chacun ; TLC les vérifie en CI (`.github/workflows/tla-models.yml`). Écrits : `SM_E_09.tla`, avec SM-E-20 ; `SM_E_14.tla`. Chacun vérifie des règles nommées d'après une règle métier (BR) d'une spec de feature ou de la page transverse (L6-04) : ces specs n'existent pas encore, et chaque règle porte déjà le nom de la BR qu'elle deviendra, listée sous son diagramme.
 
 ### SM-E-03 Post
 
@@ -1086,7 +1086,17 @@ stateDiagram-v2
   N --> [*]: F-063
 ```
 
-Règles que vérifie son modèle : le gris ne monte jamais de plus d'un cran à la fois (D-286) ; 10 cycles au plus ; aucun temps compté en arrière-plan, appli fermée, sur P-27 ou P-36 ouverte (D-075, D-261, D-278) ; la durée reste entre 1 et 30 min (F-060) et survit à « Réinitialiser » et aux 4 h (D-077, D-288). Le pourcentage de gris et le temps restant se calculent : cycles écoulés × 10 % ; durée moins temps passé.
+Son modèle TLA+ est `docs/system-design/SM_E_14.tla`, avec `SM_E_14.cfg` : le minuteur minute par minute, avec les huit durées de F-060, le premier plan, P-36, l'arrière-plan, P-27, « Réinitialiser » et « Effacer mes données ». À chaque retour, 4 h ou plus ont passé ou non, et le modèle essaie les deux. « Arrêté » n'y est pas gardé : le minuteur compte quand l'appli est au premier plan sur une page de F-024 et que P-36 n'est pas ouverte (D-353). TLC le vérifie sur 2 606 états. Chaque règle porte le nom de la règle métier (BR) qu'elle deviendra dans la spec de sa feature (L6-04) :
+
+| Règle du modèle | BR à écrire | Ce qu'elle vérifie | Décisions |
+| --- | --- | --- | --- |
+| `BR_024_1` | BR-024-1 (F-024) | Le gris ne monte jamais de plus d'un cran à la fois, et ne redescend qu'à 0 % : « Réinitialiser », 4 h sans jouer ou un nouveau profil | D-076, D-286, D-288 |
+| `BR_024_2` | BR-024-2 (F-024, F-059) | 10 cycles au plus ; en noir et blanc, le minuteur ne compte plus | — |
+| `BR_024_3` | BR-024-3 (F-024) | Le minuteur ne compte qu'appli au premier plan sur une page de F-024, fenêtres du système comprises : jamais en arrière-plan, appli fermée, sur P-27 ou P-36 ouverte | D-075, D-261, D-278, D-287 |
+| `BR_060_1` | BR-060-1 (F-060) | La durée est toujours l'une de celles de 1 à 30 min, et le temps passé dans un cycle reste sous sa durée : un cycle qu'une nouvelle durée a déjà dépassé finit aussitôt | D-286 |
+| `BR_061_1` | BR-061-1 (F-061) | Quand le minuteur repart du cycle 1, par « Réinitialiser » ou après 4 h sans jouer, la durée choisie reste | D-077, D-288 |
+
+Le pourcentage de gris et le temps restant ne sont pas des règles du modèle : ils se calculent, cycles écoulés × 10 % et durée moins temps passé, et le modèle les calcule de même (`Grey`, `Left`). Le modèle laisse de côté le temps gratuit (E-19) : P-36 s'y ouvre et s'y ferme à tout moment, et SM-E-19 aura son propre modèle.
 
 ### SM-E-19 Déblocage du jeu
 
