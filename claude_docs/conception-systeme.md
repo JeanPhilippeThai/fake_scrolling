@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 614, exported 2026-12-14 -->
+<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 615, exported 2026-12-14 -->
 # Conception système – Fake scrolling
 
 Nov 24, 2026 · @Jp
@@ -720,3 +720,62 @@ Fin du flow : P-17, ou P-27 après « Effacer mes données ». Les réglages de 
 - Un compte débloqué (D-340) : E-09 efface la ligne du blocage ou garde le compte sans statut, à voir à l'étape 6 avec la « suppression » de F-079.
 - Le changement de l'icône de l'écran d'accueil (D-338) : comment chaque téléphone le permet (icônes de rechange sur iPhone, alias d'activité sur Android), et ce que le joueur voit pendant le changement sur Android, à voir à l'étape 8.
 - Réglé : la question de F-066 (D-338) ; l'icône de P-36 (D-339) ; ce que devient un compte débloqué (D-340).
+
+## FL-29 Regarder un post en entier
+
+Le Joueur (R-02) regarde un post vidéo (F-011), fait défiler les images d'un carrousel (F-012), lit un carrousel de pause (F-012.a) ou suit un post Inspire / Expire (F-014), dans le fil (P-03) ou sur un post ouvert depuis la recherche (P-16), une conversation (P-30), le Profil (P-39) ou une collection (P-42). Tout se passe sur le téléphone, sans réseau (D-220) ; les images et les vidéos sont de l'art généré, dessiné par le téléphone (D-086, D-224). Mobile seulement. Décisions : D-002, D-021, D-022, D-043, D-049, D-086, D-126, D-130, D-132, D-162, D-163, D-167, D-170, D-200, D-220, D-224, D-259, D-269, D-307, D-318, D-327, D-341, D-342, D-343, D-344, D-345.
+
+### Entrées
+
+- Un post vidéo, carrousel, carrousel de pause ou Inspire / Expire qui arrive à l'écran : dans le fil (P-03, F-009), parmi les résultats d'une recherche (P-16, FL-25), reçu dans une conversation (P-30, D-163), parmi ses posts (P-39, FL-26) ou parmi ses posts enregistrés (P-42, FL-27).
+
+### Séquence
+
+| Étape | Page | Feature | Entités lues | Entités écrites |
+| --- | --- | --- | --- | --- |
+| 1. Un post vidéo à l'écran | P-03, P-16, P-30, P-39, P-42 | F-011 | E-03 (type vidéo) ; E-04 (graine, algorithme, durée de la vidéo) | — |
+| 2. La vidéo arrive à sa fin | La même page | F-011 | E-04 (durée de la vidéo) | — : elle repart du début, sa ligne de progression vide |
+| 3. Glisser à gauche ou à droite sur un carrousel | P-03, P-16, P-30, P-39, P-42 | F-012 | E-03 (type carrousel) ; E-04 (rang dans le carrousel, graine, algorithme) | — : l'image affichée et ses points, en mémoire |
+| 4. Une vidéo du carrousel affichée | La même page | F-012, F-011 | E-04 (durée de la vidéo) | — (D-167, D-170) |
+| 5. Un carrousel de pause, tous les 5 à 8 posts du fil | P-03 | F-012.a | E-17 (carrousels de pause oui/non) ; E-03 (type pause) | — |
+| 6. Un post Inspire / Expire, environ 1 post sur 8 | P-03 | F-014 | E-03 (type inspire-expire) | — |
+| 7. Glisser vers le haut ou le bas | P-03, P-16, P-39, P-42 → le post suivant ou précédent | F-009 | E-03 | — : la vidéo quittée s'arrête (D-342) |
+| 8. Retour sur un post déjà vu | La même page | F-011, F-012 | E-03, E-04 | — : la vidéo repart du début ; le carrousel est à l'image laissée (D-342) |
+
+Suite simple : P-03 → un post vidéo : ses formes bougent en boucle, la fine ligne blanche se remplit au-dessus du menu, puis repart (F-011) → glisser vers le haut → un carrousel de 4 images, le premier point plein (F-012) → glisser à gauche → l'image 2, une vidéo, qui joue (D-167) → glisser à droite, puis de nouveau à gauche → la vidéo repart du début (D-170) → glisser vers le haut, quelques posts plus loin → un carrousel de pause de @fakescrolling : « Pose ton téléphone. », puis trois autres phrases, chacune sur son fond pastel (F-012.a) → un post Inspire / Expire : le cercle grandit avec « Inspire », rétrécit avec « Expire », en 8 s (F-014) → glisser vers le bas jusqu'au carrousel → il est à l'image laissée (D-342). Les entités suivent les `operations` des features : F-009, F-011, F-012 et F-014 lisent.
+
+Le travail de fond de ce flow est le dessin de l'art des vidéos et des images, sur le téléphone, à 60 images par seconde (D-126, D-132, D-224). Aucune notification du système. Rien n'est écrit : regarder un post ne change ni ses compteurs ni le fil.
+
+### Points de décision et erreurs
+
+| Où | Cas | Suite |
+| --- | --- | --- |
+| P-03, P-16, P-30, P-39, P-42 | Un tap sur une vidéo | Rien ; deux taps likent le post (F-016.a). Ni pause, ni déplacement dans la vidéo, ni son (D-341) |
+| P-03, P-16, P-30, P-39, P-42 | Toucher ou glisser la ligne de progression | Rien : elle ne se fait pas glisser (D-341) |
+| P-03, P-16, P-39, P-42 | Le joueur passe au post suivant, puis revient | La vidéo s'est arrêtée ; elle repart du début, sa ligne vide (D-342) |
+| P-03, P-16, P-39, P-42 | Un carrousel quitté puis revu | Il est à l'image où le joueur l'a laissé ; si c'est une vidéo, elle repart du début (D-170, D-342) |
+| P-03, P-16, P-30, P-39, P-42 | Glisser au-delà de la première ou de la dernière image d'un carrousel | Rien : le carrousel ne boucle pas et reste sur son image, comme dans la maquette |
+| P-03, P-16, P-30, P-39, P-42 | Le téléphone demande moins d'animations | La vidéo reste immobile, sa ligne aussi ; le cercle Inspire / Expire est figé, avec « Inspire » (D-130) |
+| P-03 | L'art d'un post vidéo ou carrousel tarde, ou son dessin échoue (D-224) | Comme tout post du fil : il arrive avec son lot de 8 posts, après l'anneau de P-03.a, ou « Réessayer » sur P-03.b (F-009) ; voir les manques |
+| P-16, P-30, P-39, P-42 | L'art du post tarde, ou son dessin échoue (D-224) | Les états de chaque page : P-16 et P-39 comme le fil (FL-25, FL-26), P-42 comme P-40 (FL-27), P-30 avec l'anneau puis « Réessayer » de F-075 (D-043) |
+| P-03 | Interrupteur « Carrousels de pause » désactivé (F-067) | Plus de carrousel de pause dans le fil, ceux déjà chargés compris (FL-28) ; les posts Inspire / Expire restent (D-021) |
+| P-03 | Le rythme des posts de @fakescrolling | Un carrousel de pause tous les 5 à 8 posts, un post Inspire / Expire environ 1 sur 8, posts inventés près de la fin du fil compris (D-269) |
+| P-16, P-39, P-42 | Les posts qui suivent | Ni carrousel de pause ni Inspire / Expire glissés entre eux : ce sont les 18 résultats (F-009.a), ses posts (F-009.b) ou ceux de la collection (F-009.c) |
+| P-15, P-16 | Une recherche | Ne montre jamais un carrousel de pause ni un post Inspire / Expire (D-307, D-343) |
+| P-03 | Un carrousel de pause ou un post Inspire / Expire | Like, commentaires, enregistrement et partage comme tout post (D-343) ; l'enregistrement et le partage sont dans FL-27 |
+| P-30, P-42 | Un carrousel de pause ou un post Inspire / Expire envoyé ou enregistré | Il s'ouvre avec ses phrases ou son cercle animé, même si l'interrupteur de P-23 est désactivé (D-343) |
+| P-09, P-15, P-17, P-40 | La tuile ou la carte d'un post vidéo, carrousel, de pause ou Inspire / Expire | Sa première image, immobile, sans signe ; le post s'ouvre en entier au toucher (D-162, D-344) |
+| P-03, P-16, P-30, P-39, P-42 | Le minuteur de couleur | Les vidéos, les carrousels et le cercle se grisent comme le reste (F-024, FL-23) |
+| P-03, P-16, P-30, P-39, P-42 | Le temps gratuit finit (F-083) | P-36 couvre la page ; après l'achat, elle revient telle quelle, et la vidéo repart du début (D-259, D-342, FL-21) |
+| P-03, P-16, P-30, P-39, P-42 | Appli en arrière-plan, puis de retour | La page est telle quelle ; la vidéo repart du début (D-342) |
+| P-03 | Geste retour d'Android | Le joueur quitte l'appli (D-200) |
+| P-16, P-30, P-39, P-42 | Flèche retour, ou geste retour d'Android | P-15, P-09, P-17 ou P-40, telle quelle (F-005, D-163, D-200, D-318, D-327) |
+
+Fin du flow : le post suivant, ou la page d'où le post s'est ouvert ; rien n'a changé dans les données du joueur.
+
+### Manques du registre
+
+- Un carrousel de pause ou un post Inspire / Expire, une fois enregistré ou envoyé (D-343), doit être gardé avec ses phrases ou sa couleur : à voir à l'étape 6 avec E-03, comme les posts inventés de FL-25 et FL-27.
+- Dessiner toutes les images d'un carrousel et toute une vidéo avant de montrer le post, ou seulement l'image à l'écran : à voir à l'étape 8 avec D-126 (posts suivants en 0,5 s, défilement à 60 images par seconde).
+- Ce que l'art généré fait d'une vidéo (ses briques, son mouvement) reste ouvert dans F-042.
+- Réglé : la question de F-011 (D-341) ; la vidéo qui revient à l'écran (D-342) ; les posts de @fakescrolling, et F-012.a et F-014 sur P-30 et P-42 (D-343) ; les tuiles des vidéos et des carrousels (D-344) ; F-011 et F-012 sur P-16, P-30, P-39 et P-42 (D-345).

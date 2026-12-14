@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1166, exported 2026-12-14 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1175, exported 2026-12-14 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -200,7 +200,7 @@ pages:
   - id: P-16
     nom: Recherche — post ouvert
     plateforme: mobile
-    features: [F-005, F-009.a, F-010.a, F-016, F-016.a, F-017, F-018, F-019, F-020, F-021, F-024, F-025, F-026]
+    features: [F-005, F-009.a, F-010.a, F-011, F-012, F-016, F-016.a, F-017, F-018, F-019, F-020, F-021, F-024, F-025, F-026]
   - id: P-17
     nom: Profil
     plateforme: mobile
@@ -272,7 +272,7 @@ pages:
   - id: P-30
     nom: Messages — post ouvert
     plateforme: mobile
-    features: [F-005, F-016, F-017, F-018, F-019, F-020, F-024, F-075]
+    features: [F-005, F-011, F-012, F-012.a, F-014, F-016, F-017, F-018, F-019, F-020, F-024, F-075]
   - id: P-31
     nom: Messages — panneau Retirer ou bloquer
     plateforme: mobile
@@ -324,7 +324,7 @@ pages:
   - id: P-39
     nom: Profil — post ouvert
     plateforme: mobile
-    features: [F-005, F-009.b, F-010.b, F-016, F-016.a, F-017, F-018, F-019, F-020, F-021, F-024, F-025, F-026, F-062]
+    features: [F-005, F-009.b, F-010.b, F-011, F-012, F-016, F-016.a, F-017, F-018, F-019, F-020, F-021, F-024, F-025, F-026, F-062]
   - id: P-40
     nom: Profil — collection
     plateforme: mobile
@@ -348,7 +348,7 @@ pages:
   - id: P-42
     nom: Profil — post enregistré ouvert
     plateforme: mobile
-    features: [F-005, F-009.c, F-010.c, F-016, F-016.a, F-017, F-018, F-019, F-020, F-021, F-024, F-025, F-026, F-085]
+    features: [F-005, F-009.c, F-010.c, F-011, F-012, F-012.a, F-014, F-016, F-016.a, F-017, F-018, F-019, F-020, F-021, F-024, F-025, F-026, F-085]
 ```
 
 ```yaml
@@ -449,8 +449,8 @@ features:
 
   - id: F-011
     nom: Regarder une vidéo
-    description: Post vidéo en boucle avec une fine ligne de progression collée au menu.
-    pages: [P-03]
+    description: Post vidéo en boucle avec une fine ligne de progression collée au menu ; sans son, sans pause ni déplacement (D-341) ; dans le fil et sur les pages d'un post ouvert (D-345).
+    pages: [P-03, P-16, P-30, P-39, P-42]
     plateformes: [mobile]
     acces: [R-02]
     variantes: []
@@ -459,20 +459,20 @@ features:
     etats_ui:
       - lecture en boucle
       - progression qui se remplit puis repart
-    questions_ouvertes:
-      - Pause et déplacement dans la vidéo non prévus
+      - 'post revenu à l''écran : elle repart du début, sa ligne vide (D-342)'
+    questions_ouvertes: []
 
   - id: F-012
     nom: Faire défiler un carrousel
     description: Glisser entre 3 à 5 photos ou vidéos, points de position au-dessus du pseudo ; une vidéo joue en boucle quand elle est affichée (D-167).
-    pages: [P-03]
+    pages: [P-03, P-16, P-30, P-39, P-42]
     plateformes: [mobile]
     acces: [R-02]
     variantes:
       - id: F-012.a
-        pages: [P-03]
+        pages: [P-03, P-30, P-42]
         plateforme: mobile
-        difference: 'Carrousel de pause de @fakescrolling tous les 5 à 8 posts : 4 phrases courtes, une par image, fond pastel par phrase ; masqué si l''interrupteur de P-23 est désactivé'
+        difference: 'Carrousel de pause de @fakescrolling tous les 5 à 8 posts : 4 phrases courtes, une par image, fond pastel par phrase ; masqué du fil si l''interrupteur de P-23 est désactivé ; enregistré ou envoyé, il s''ouvre sur P-42 ou P-30 (D-343)'
     entites: [E-03, E-04, E-17]
     operations: [lecture]
     etats_ui:
@@ -480,12 +480,13 @@ features:
       - autres points semi-transparents
       - 'vidéo affichée : elle joue en boucle (D-167)'
       - 'vidéo de nouveau affichée : elle repart du début (D-170)'
+      - 'post revenu à l''écran : à l''image où on l''a laissé (D-342)'
     questions_ouvertes: []
 
   - id: F-014
     nom: Suivre un post Inspire / Expire
-    description: Cercle qui grandit puis rétrécit avec « Inspire » et « Expire », environ 1 post sur 8, toujours présent.
-    pages: [P-03]
+    description: Cercle qui grandit puis rétrécit avec « Inspire » et « Expire », environ 1 post sur 8, toujours présent. Enregistré ou envoyé, il s'ouvre sur P-42 ou P-30 (D-343).
+    pages: [P-03, P-30, P-42]
     plateformes: [mobile]
     acces: [R-02]
     variantes: []
@@ -3540,6 +3541,47 @@ decisions:
       statut: a_revoir
       question: 'Quand le joueur débloque un compte, que devient ce compte ?'
       options: ['Un compte comme les autres : ses posts reviennent dans le fil et la recherche, le joueur peut l''ajouter de nouveau, et ce compte peut de nouveau l''inviter ; l''amitié et la conversation effacées ne reviennent pas', 'Visible mais muet : ses posts reviennent et le joueur peut l''ajouter, mais ce compte n''invite plus jamais le joueur de lui-même']
+  - id: D-341
+    sujet: 'FL-29 : une vidéo tourne en boucle, sans pause ni son'
+    choix: 'Règle la question de F-011. Une vidéo (F-011), seule ou dans un carrousel (F-012), tourne en boucle tant qu''elle est à l''écran, sans son. Rien ne l''arrête ni ne la déplace : un tap ne fait rien, deux taps likent le post (F-016.a), et sa ligne de progression ne se fait pas glisser. Aucun bouton de son ni de pause n''est dessiné ; l''art généré (D-224) n''a pas de son, comme l''aperçu de P-12 (D-168). Le design ne change pas.'
+    raison: 'Recommandé sur pilote automatique : c''est ce que le design dessine (« aucune pause dessinée », ligne qu''on ne fait pas glisser), et une vidéo courte qui tourne seule va avec un fil qu''on fait défiler ; le tap reste au double tap qui like.'
+    impacte: [F-011, F-012, F-016.a, P-03, FL-29]
+    auto:
+      statut: a_revoir
+      question: 'Sur une vidéo du fil, le joueur peut-il la mettre en pause, avancer dedans, ou entendre un son ?'
+      options: ['Comme dessiné : la vidéo tourne en boucle, sans son, et rien ne l''arrête ; deux taps likent le post', 'Pause au toucher : un tap arrête la vidéo, un autre la relance, toujours sans son (à dessiner)', 'Avec un son : la vidéo a un son inventé par le jeu, avec un bouton pour le couper (à dessiner)']
+  - id: D-342
+    sujet: 'FL-29 : une vidéo qui revient à l''écran repart du début'
+    choix: 'Précise D-170. Une vidéo ne joue que quand son post est à l''écran. Quand le joueur passe au post suivant, elle s''arrête ; quand il revient sur son post, ou que l''appli revient du fond ou que P-36 se ferme, elle repart du début, sa ligne de progression vide (F-011). Un carrousel (F-012) revu reste sur l''image où le joueur l''a laissé, comme le dessine la maquette ; si c''est une vidéo, elle repart du début (D-170). Le design ne change pas.'
+    raison: 'Recommandé sur pilote automatique : la même règle que dans un carrousel (D-170), et le joueur voit toujours une vidéo entière.'
+    impacte: [F-011, F-012, F-009, D-170, P-03, FL-29]
+    auto:
+      statut: a_revoir
+      question: 'Quand le joueur revient sur une vidéo qu''il a déjà commencé à regarder, où reprend-elle ?'
+      options: ['Au début : la vidéo repart de zéro, comme une vidéo d''un carrousel', 'Là où il l''a laissée : la vidéo reprend où elle en était']
+  - id: D-343
+    sujet: 'FL-29 : les posts de @fakescrolling sont des posts comme les autres'
+    choix: 'Précise D-021 et D-022. Un carrousel de pause (F-012.a) ou un post Inspire / Expire (F-014), signé @fakescrolling, a les mêmes actions qu''un autre post, comme le dessine le fil : like et double tap (F-016), commentaires (F-017), enregistrement (F-018) et partage (F-019). Enregistré, il est dans sa collection et s''ouvre sur P-42 ; envoyé à un ami, il s''ouvre sur P-30 ; il y garde ses phrases ou son cercle animé. L''interrupteur de P-23 (F-067) ne cache que les carrousels de pause du fil, pas ceux déjà enregistrés ou envoyés. Ces posts ne sortent jamais dans la recherche (D-307), qui range les posts par la graine de leurs médias (E-04). F-012.a et F-014 sont aussi sur P-30 et P-42. Le design ne change pas.'
+    raison: 'Recommandé sur pilote automatique : le design dessine la colonne d''actions et ses compteurs sur ces posts, et le joueur n''a pas à apprendre une exception.'
+    impacte: [F-012.a, F-014, F-016, F-017, F-018, F-019, F-067, F-052, P-30, P-42, D-021, D-022, D-307, FL-27, FL-29]
+    auto:
+      statut: a_revoir
+      question: 'Les posts du jeu lui-même (les carrousels de pause et les posts Inspire / Expire) peuvent-ils être likés, commentés, enregistrés et partagés ?'
+      options: ['Oui, comme tout post : le joueur peut les liker, les commenter, les ranger dans une collection et les envoyer à un ami', 'Non : ces posts n''ont ni cœur, ni bulle, ni signet, ni flèche ; on ne peut que les regarder (à redessiner)']
+  - id: D-344
+    sujet: 'FL-29 : la tuile d''une vidéo ou d''un carrousel montre sa première image'
+    choix: 'Dans les grilles et les cartes qui montrent un post en petit (résultats de P-15, « Tes posts » et « Enregistrés » de P-17, P-40, la carte d''un post reçu sur P-09, D-162), un post vidéo ou carrousel montre sa première image, immobile, sans marque de vidéo ni de carrousel, comme une photo. Un carrousel de pause montre sa première phrase sur son fond pastel, un post Inspire / Expire son cercle immobile. Le design ne change pas : ses tuiles sont des images floutées, à la place de leur art (D-224).'
+    raison: 'Recommandé sur pilote automatique : le design dessine toutes les tuiles de la même façon, et une grille immobile reste calme ; le post s''ouvre en entier au toucher.'
+    impacte: [F-011, F-012, F-012.a, F-014, F-054, F-062, F-075, F-085, P-09, P-15, P-17, P-40, D-162, FL-29]
+    auto:
+      statut: a_revoir
+      question: 'Dans une grille de petits carrés (recherche, Profil, collection), comment se montre un post vidéo ou un post à plusieurs images ?'
+      options: ['Sa première image, immobile, sans signe : comme une photo, il s''ouvre en entier au toucher', 'Avec un petit signe : un triangle pour une vidéo, des carrés empilés pour plusieurs images (à dessiner)']
+  - id: D-345
+    sujet: 'FL-29 : vidéos et carrousels sur toutes les pages d''un post'
+    choix: 'Corrige le registre (prompt 5, FL-29). Un post ouvert depuis la recherche (P-16), une conversation (P-30), le Profil (P-39) ou une collection (P-42) se comporte comme un post du fil (D-049, D-163, D-318, D-327) : une vidéo y tourne comme dans le fil (F-011, D-341, D-342), un carrousel s''y fait défiler (F-012, D-167, D-170). F-011 et F-012 sont aussi sur P-16, P-30, P-39 et P-42. Dans la maquette, ces pages montrent une image floutée à la place de l''art (D-224). Le design ne change pas.'
+    raison: 'Erreur du registre : F-011 et F-012 ne listaient que P-03, alors que D-049, D-163, D-318 et D-327 disent que ces pages se comportent comme le fil.'
+    impacte: [F-011, F-012, P-16, P-30, P-39, P-42, FL-29]
 ```
 
 ```yaml
