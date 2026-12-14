@@ -93,7 +93,7 @@ En Chine continentale, l'App Store exige un numéro d'approbation du gouvernemen
 
 Ouverte le 2026-12-14, en ajoutant la phase « tout en local » au plan d'affaires ([Business plan – Fake scrolling](https://claude.ai/artifact/CE5Zib9Ne6TTyFsYaZkdYX), « Bloc de comparaison », §7). Le propriétaire y reviendra plus tard.
 
-Le plan teste le jeu sur un simulateur iPhone avec Maestro (D-132, D-143) et l'achat intégré (D-253) avec un fichier StoreKit de Xcode, sans compte payant. Les deux exigent un Mac avec Xcode. Sans Mac, le travail sur iPhone passe par les compilations EAS et un vrai iPhone, ce qui demande le compte Apple Developer (99 € par an) dès le début de la construction, six mois plus tôt que prévu. Recommandation : vérifier qu'un Mac est disponible avant le début de la construction ; sinon, compter les 99 € à partir du mois −8.
+Le plan teste le jeu sur un simulateur iPhone avec Maestro (D-132, D-143) et l'achat intégré (D-253) avec un fichier StoreKit de Xcode, sans compte payant. Les deux exigent un Mac avec Xcode. Sans Mac, le travail sur iPhone passe par les compilations EAS et un vrai iPhone, ce qui demande le compte Apple Developer (99 € par an) dès le début de la construction. Mise à jour le 2026-12-14 : avec une équipe d'une à trois personnes, la construction commence aux mois −5 à −3 (« Bloc de comparaison », §9), soit jusqu'à trois mois plus tôt que le mois −2 prévu. Avec une équipe, chaque personne qui travaille sur iPhone a besoin d'un Mac. Recommandation : vérifier qu'un Mac est disponible avant le début de la construction ; sinon, compter les 99 € dès ce début.
 
 ## Q-12 : la date de la première vidéo publique, et donc du dépôt de la marque
 
@@ -106,3 +106,9 @@ Le dépôt de la marque « Fake scrolling » (190 €, à l'INPI ; voir aussi Q-
 Ouverte le 2026-12-14, en ajoutant le scénario « échec » au plan d'affaires ([Business plan – Fake scrolling](https://claude.ai/artifact/CE5Zib9Ne6TTyFsYaZkdYX), « Bloc de comparaison », §3 et §8). Le propriétaire y reviendra plus tard.
 
 Le texte du §3 donne, après le mois 3, 250 téléchargements par mois jusqu'au mois 19 (pessimiste), 1 000 (réaliste) et 5 000 (optimiste). Le CSV, lui, calcule les utilisateurs actifs du mois 7 avec 300, 1 300 et 6 000 téléchargements : un pic au mois 7 que le texte ne dit pas. Les ventes du mois 7 n'en dépendent que dans le réaliste (39 au lieu de 30) et l'optimiste (300 au lieu de 250). Le scénario « échec » (D-220, prix de D-253) suit le CSV : 30 téléchargements au mois 7. Recommandation : garder le pic, s'il est voulu (une mise à jour ou une saison), et l'écrire dans le texte du §3 ; sinon, corriger le CSV.
+
+## Q-14 : le matériel de l'équipe dans les coûts d'avant lancement
+
+Ouverte le 2026-12-14, en remplaçant la limite de temps du fondateur par une équipe d'une à trois personnes dans le plan d'affaires ([Business plan – Fake scrolling](https://claude.ai/artifact/CE5Zib9Ne6TTyFsYaZkdYX), « Bloc de comparaison », §10). Le propriétaire y reviendra plus tard.
+
+L'hypothèse du fondateur exclut les salaires des coûts propres. Le §10 ajoute les outils par personne (siège Claude Team Premium et GitHub Team, 112,23 € par personne et par mois), mais ne compte pas le matériel : ordinateurs et, pour l'iPhone, un Mac (Q-11), sur la même plateforme React Native et Expo (D-132). Recommandation : traiter le matériel comme les salaires, hors des coûts propres de chaque app, et le compter une fois dans la feuille Budget SASU + 3 apps.
