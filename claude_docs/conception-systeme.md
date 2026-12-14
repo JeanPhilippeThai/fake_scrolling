@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 600, exported 2026-12-14 -->
+<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 626, exported 2026-12-14 -->
 # Conception système – Fake scrolling
 
 Nov 24, 2026 · @Jp
@@ -55,7 +55,7 @@ Restent ouverts, dans les `questions_ouvertes` des features :
 
 ## FL-19 Un bot accepte une invitation
 
-Le Joueur (R-02) cherche un compte fictif sur P-11 et lui envoie une demande d'ami (F-034). Le bot l'accepte après un délai tiré au hasard, même appli fermée, et devient son ami : une notification sur P-04 (F-022) et une conversation vide en haut de P-08 (F-037). Tout se passe sur le téléphone, sans réseau (D-220). Mobile seulement. Décisions : D-035, D-071, D-073, D-106, D-190, D-191, D-221, D-224, D-226, D-233, D-236, D-238, D-253, D-255, D-256, D-257, D-258, D-259, D-263, D-264, D-265, D-266, D-321, D-328, D-330.
+Le Joueur (R-02) cherche un compte fictif sur P-11 et lui envoie une demande d'ami (F-034). Le bot l'accepte après un délai tiré au hasard, même appli fermée, et devient son ami : une notification sur P-04 (F-022) et une conversation vide en haut de P-08 (F-037). Tout se passe sur le téléphone, sans réseau (D-220). Mobile seulement. Décisions : D-035, D-071, D-073, D-106, D-190, D-191, D-221, D-224, D-226, D-233, D-236, D-238, D-253, D-255, D-256, D-257, D-258, D-259, D-263, D-264, D-265, D-266, D-321, D-328, D-330, D-337, D-340.
 
 ### Entrées
 
@@ -87,13 +87,13 @@ Le travail de fond de ce flow est l'acceptation par le bot. Pour chaque demande 
 | P-11.b | Dessiner l'art échoue (D-224) | « La recherche n’a pas abouti. » avec « Réessayer » (F-043) |
 | P-11 | Compte « Demandé » : un tap sur le bouton | La demande est oubliée : le bot ne l'accepte jamais, le bouton redevient « Ajouter » (F-034.a, D-191, D-256) ; un nouvel « Ajouter » revient à l'étape 3, avec un nouveau délai (D-264) |
 | P-11 | Compte « Ami » | Bouton gris et désactivé : rien à faire (F-043, D-258) |
-| P-11 | Compte « Bloqué » | Bouton gris et désactivé, sans « ⋯ » : pas de demande possible (F-043, D-190) |
+| P-11 | Compte « Bloqué » | Bouton gris et désactivé, sans « ⋯ » : pas de demande possible (F-043, D-190). Débloqué sur P-32 (F-079), il retrouve « Ajouter », comme tout compte inconnu (D-340, FL-28) |
 | P-11 | Le compte a déjà envoyé une invitation au joueur (E-09 « en attente ») | « Ajouter » l'accepte tout de suite, sans délai : « Ami », conversation vide créée, notification « invitation » supprimée, et pas de notification « invitation acceptée » (D-073) |
 | P-11, « ⋯ » puis P-31 | Le joueur bloque un compte « Demandé » (F-078) | La demande est effacée (D-190) : le bot ne l'accepte jamais |
 | Délai écoulé | Appli ouverte | Tout change aussitôt : « Ami » sur P-11, pastille de la cloche, ligne en haut de « Activité » si P-04 est ouvert, conversation en haut de P-08 (D-265) |
 | Délai écoulé | Appli en arrière-plan ou fermée | Au retour, la notification et la conversation sont là, datées de l'acceptation (D-255) |
 | Délai écoulé | Plusieurs bots acceptent pendant que l'appli est fermée | Une notification et une conversation par bot, chacune à son heure ; la plus récente en haut de P-08 (D-257) |
-| Délai écoulé | Le panneau Partager (P-07 ou P-07.b) est ouvert | La rangée « Envoyer à » ne change pas : le nouvel ami y entre, en tête, à la prochaine ouverture du panneau ; si c'est le premier ami, P-07.b reste sans rangée jusque-là (D-321, D-328) |
+| Délai écoulé | Le panneau Partager (P-07, P-07.b ou P-07.c) est ouvert | La rangée « Envoyer à » ne change pas : le nouvel ami y entre, en tête, à la prochaine ouverture du panneau ; si c'est le premier ami, P-07.b reste sans rangée jusque-là (D-321, D-328) |
 | Délai écoulé | P-36 couvre l'appli, le temps gratuit fini (F-083) | Le délai court quand même (D-255) ; rien n'est perdu, et l'ami est là au déblocage (D-253, D-259) |
 | P-21 | « Effacer mes données » (F-063) avec des demandes en attente | Elles sont effacées avec le reste : aucun bot ne les accepte (D-226) |
 | P-08 | La conversation du nouvel ami n'a encore aucun message | Ligne « Nouvel ami · 1 min », le temps écoulé depuis l'acceptation (D-267), sans gras ni point bleu (D-257, D-263) ; un tap ouvre P-09.b (D-071) |
@@ -110,7 +110,7 @@ Fin du flow : le bot est l'ami du joueur (E-09 « ami ») : « Ami » sur P-11, 
 
 ## FL-20 La vie des bots
 
-Les comptes fictifs font vivre le réseau du Joueur (R-02) sans qu'il demande rien : le fil se remplit, les amis répondent, likent, commentent, invitent, écrivent et publient des posts et des stories. Tout se passe sur le téléphone, sans réseau (D-220), à l'heure réelle, même appli fermée (D-272). Mobile seulement. Décisions : D-061, D-071, D-073, D-078, D-079, D-080, D-085, D-088, D-106, D-146, D-186, D-190, D-221, D-222, D-223, D-224, D-226, D-234, D-238, D-247, D-248, D-253, D-255, D-258, D-265, D-269, D-270, D-271, D-272, D-273, D-274, D-275, D-276, D-277, D-291, D-292, D-293, D-316, D-321, D-325, D-328, D-329, D-330.
+Les comptes fictifs font vivre le réseau du Joueur (R-02) sans qu'il demande rien : le fil se remplit, les amis répondent, likent, commentent, invitent, écrivent et publient des posts et des stories. Tout se passe sur le téléphone, sans réseau (D-220), à l'heure réelle, même appli fermée (D-272). Mobile seulement. Décisions : D-061, D-071, D-073, D-078, D-079, D-080, D-085, D-088, D-106, D-146, D-186, D-190, D-221, D-222, D-223, D-224, D-226, D-234, D-238, D-247, D-248, D-253, D-255, D-258, D-265, D-269, D-270, D-271, D-272, D-273, D-274, D-275, D-276, D-277, D-291, D-292, D-293, D-316, D-321, D-325, D-328, D-329, D-330, D-337, D-340, D-346.
 
 ### Entrées
 
@@ -131,7 +131,7 @@ Chaque geste d'un bot passe par la feature du joueur qui fait le même geste, jo
 | 4. Réactions à une story du joueur | Aucune ; P-08, P-09 | F-036, F-041 (le bot) | E-12, E-09 (F-036, D-080) | E-12 (« vue par ») ; E-11 et E-10 (un court message, environ 1 ami sur 5, D-271) |
 | 5. Like d'un commentaire du joueur | P-05 | F-016 (le bot) | E-05 (F-016) | E-06, E-05 (nombre de likes), environ 1 fois sur 3, sans notification (D-271) |
 | 6. Invitation d'un compte fictif | P-03 (pastille), P-04 | F-034 (le bot), F-022 | E-09 (F-034 : au plus 3 en attente) | E-09 (« en attente »), E-08 (« invitation », non vue), une ou deux fois par jour (D-273) |
-| 7. Un ami écrit le premier | P-08, P-09 | F-041 (le bot), F-037, F-038 | E-10 (F-037) ; E-11 (F-038) | E-11, E-10 (non lu) : un nouvel ami 1 fois sur 2 dans les 10 min, puis un ami environ une fois par jour (D-273) |
+| 7. Un ami écrit le premier | P-08, P-09 | F-041 (le bot), F-037, F-038 | E-10 (F-037) ; E-11 (F-038) | E-11, E-10 (non lu) : un nouvel ami 1 fois sur 2 dans les 10 min, puis un ami environ une fois par jour (D-273) ; environ 1 fois sur 4, un post au lieu d'un message (F-019.a, D-346) |
 | 8. Un ami publie un post ou une story | P-03, P-08, P-09 | F-051 (le bot), F-009, F-036 | E-03 (F-009) ; E-12, E-09 (F-036) | E-03, E-04, E-12 (F-051 : environ un post et une story par jour et par ami, D-273) |
 | 9. Un ami identifie le joueur | P-03 (pastille), P-04 | F-048 et F-051 (le bot), F-022 | E-09 (F-048) | E-03 (personnes identifiées, F-048) ; E-08 (« identification », F-051, D-061 : seulement quand un bot identifie le joueur, D-293) : environ une fois par semaine (D-273) |
 | 10. Le joueur voit tout cela | P-03, P-04, P-05, P-07, P-08, P-09, P-10, P-39 | F-009, F-009.b, F-019.a, F-022, F-036, F-037, F-038 | E-03 (F-009 ; F-009.b : ses posts, avec les likes et les commentaires des bots, D-316) ; E-08 (F-022) ; E-12 (F-036) ; E-10 (F-037) ; E-11 (F-038) ; E-09 et E-10 (F-019.a : les amis rangés par derniers échanges, D-321) | E-08 (vues à l'ouverture de P-04, F-022, D-106) ; E-10 (lu à l'ouverture, F-037, D-085) ; E-12 (« vue par », F-036, D-078) |
@@ -150,7 +150,7 @@ Le travail de fond de ce flow est la vie des bots. Pour chaque geste attendu d'u
 | P-09 | Le bot ne répond pas (environ 1 fois sur 4) | Rien ne s'affiche, ni « en train d'écrire » ni message (D-247, D-270) |
 | P-09 | P-09 est ouverte quand le bot écrit | « En train d'écrire » quelques secondes, puis la bulle grise ; la conversation reste lue (D-085, D-270) |
 | Hors de P-09 | Un message du bot arrive | La conversation passe en haut de P-08, en gras avec le point bleu (F-037, D-085) ; aucune notification dans P-04 |
-| P-07 | Un ami écrit au joueur pendant que le panneau Partager est ouvert | La rangée « Envoyer à » ne bouge pas ; l'ami y remonte en tête, comme sa conversation sur P-08, à la prochaine ouverture du panneau (D-321, D-328) |
+| P-07, P-07.c | Un ami écrit au joueur pendant que le panneau Partager est ouvert | La rangée « Envoyer à » ne bouge pas ; l'ami y remonte en tête, comme sa conversation sur P-08, à la prochaine ouverture du panneau (D-321, D-328) |
 | P-09 | Le joueur envoie plusieurs messages de suite | Le bot attend le dernier envoi et répond une seule fois, ou pas du tout (D-270, D-277) |
 | Post du joueur | Audience « Amis » ou « Amis proches » sans ami qui puisse le voir | Aucune réaction (D-088, D-271). « Amis proches » ne se choisit pas avec une liste d'amis proches vide (D-292), mais la liste peut se vider après la publication : le post suit la liste du moment (D-146) |
 | Post du joueur | Des amis y sont identifiés (F-048) | Ils réagissent comme les autres amis qui peuvent le voir, ni plus ni moins ; aucune notification n'est écrite pour eux : seul le joueur en a (D-271, D-293) |
@@ -164,6 +164,7 @@ Le travail de fond de ce flow est la vie des bots. Pour chaque geste attendu d'u
 | P-04 | Tap sur une ligne ou sur la miniature d'un post | Rien (D-238, D-274) |
 | P-31 | Le joueur retire un ami (F-077) | Plus de messages ni de stories de ce bot ; il ne voit plus que les posts « Tout le monde » du joueur et peut encore y réagir (D-186). Les posts de ce bot que le joueur a enregistrés restent dans leur collection : seul le blocage les cache (D-325). Rien n'est à prévoir du côté du bot (D-329) |
 | P-31 | Le joueur bloque un compte (F-078) | Ce compte ne réagit plus, n'invite plus et n'écrit plus ; ses likes, commentaires, identifications et invitations sont effacés (D-190). Ses posts et ses stories n'apparaissent plus chez le joueur : ni dans le fil, ni dans la recherche de posts, ni dans la rangée de stories (D-276). Ceux qu'il avait enregistrés sont cachés de leur collection, de sa carte et de son nombre de posts, et reviennent s'il le débloque (D-325) |
+| P-32 | Le joueur débloque un compte (F-079) | Il redevient un compte fictif inconnu : ses posts reviennent dans le fil et dans la recherche de posts, ceux que le joueur avait enregistrés dans leur collection (D-325), et il peut de nouveau l'inviter, comme tout compte inconnu (D-273). Ce que le blocage a effacé ne revient pas : l'amitié, la conversation, les likes, les commentaires, les identifications et les invitations (D-190, D-340, FL-28) |
 | Appli en arrière-plan ou fermée | Des gestes de bots devaient arriver | Au retour, ils sont tous là, chacun daté de son moment ; la pastille de la cloche et les points bleus comptent ce qui est nouveau (D-272) |
 | P-36 | Le temps gratuit est fini sans achat (F-083) | Les bots continuent ; tout est là au déblocage (D-253, D-272) |
 | P-08, P-10 | Une story d'un ami a 24 h | Elle disparaît aussitôt (D-079, D-234, D-281) : flow FL-22 « Fin d'une story » |
@@ -180,7 +181,7 @@ Fin du flow : aucune. La vie des bots dure tant qu'un profil est sur le téléph
 
 ## FL-21 Fin du temps gratuit
 
-Le Joueur (R-02) a joué 30 min sans payer : P-36 couvre la page en cours, et le jeu reprend là où il en était dès qu'il l'achète (F-083) ou restaure un achat déjà payé (F-084). L'achat passe par le store du téléphone, seule partie de l'appli qui utilise le réseau (D-253). Mobile seulement. Décisions : D-075, D-135, D-220, D-226, D-253, D-255, D-259, D-261, D-272, D-278, D-279, D-280, D-287, D-299.
+Le Joueur (R-02) a joué 30 min sans payer : P-36 couvre la page en cours, et le jeu reprend là où il en était dès qu'il l'achète (F-083) ou restaure un achat déjà payé (F-084). L'achat passe par le store du téléphone, seule partie de l'appli qui utilise le réseau (D-253). Mobile seulement. Décisions : D-075, D-135, D-220, D-226, D-253, D-255, D-259, D-261, D-272, D-278, D-279, D-280, D-287, D-299, D-339.
 
 ### Entrées
 
@@ -195,14 +196,14 @@ Le Joueur (R-02) a joué 30 min sans payer : P-36 couvre la page en cours, et le
 | Étape | Page | Feature | Entités lues | Entités écrites |
 | --- | --- | --- | --- | --- |
 | 1. Le temps gratuit se compte | Toute page sauf P-27 | F-083 | E-19 | E-19 (temps de jeu gratuit passé, appli ouverte et au premier plan, fenêtres du système comprises, D-075, D-253, D-261, D-287) |
-| 2. 30 min atteintes, jeu pas débloqué | P-36 par-dessus la page en cours | F-083 | E-19 | — |
+| 2. 30 min atteintes, jeu pas débloqué | P-36 par-dessus la page en cours | F-083, F-002 | E-19 ; E-17 (le thème de l'icône de l'appli, en haut de P-36, F-002, D-339) | — |
 | 3. « Débloquer pour 2,99 € » | P-36 → P-36.a | F-083 | E-19 | — |
 | 4. Le store confirme l'achat | P-36.a → la page en cours | F-083 | — | E-19 (débloqué : oui) |
 | 3 bis. « Restaurer l'achat » | P-36 → P-36.a | F-084 | E-19 | — |
 | 4 bis. Le store trouve l'achat | P-36.a → la page en cours | F-084 | — | E-19 (débloqué : oui) |
 | 5. À chaque ouverture, la question au store | Aucune | F-083 | E-19 | E-19 (débloqué, selon la réponse du store ; sans réponse, rien ne change, D-280) |
 
-Suite simple : 30 min de jeu gratuit (E-19) → P-36 couvre la page en cours, avec « Tes 30 minutes gratuites sont passées. », sans flèche retour ni croix (D-259) → « Débloquer pour 2,99 € » (F-083) → P-36.a, la fenêtre du store → achat confirmé → P-36 se ferme, la page en cours revient telle qu'elle était, et la ligne de P-20 disparaît. Ou « Restaurer l'achat » (F-084) → P-36.a → achat trouvé → la même fin. Les entités suivent les `operations` des features : F-083 et F-084 lisent et écrivent E-19.
+Suite simple : 30 min de jeu gratuit (E-19) → P-36 couvre la page en cours, avec « Tes 30 minutes gratuites sont passées. », sans flèche retour ni croix (D-259), et l'icône de l'appli au thème choisi sur P-23 (F-002, D-339) → « Débloquer pour 2,99 € » (F-083) → P-36.a, la fenêtre du store → achat confirmé → P-36 se ferme, la page en cours revient telle qu'elle était, et la ligne de P-20 disparaît. Ou « Restaurer l'achat » (F-084) → P-36.a → achat trouvé → la même fin. Les entités suivent les `operations` des features : F-083 et F-084 lisent et écrivent E-19 ; F-002 lit E-17.
 
 Le travail de fond de ce flow est le compte du temps gratuit. Appli ouverte et au premier plan, sur toute page sauf P-27, fenêtres du système comprises (D-287), le téléphone ajoute le temps passé à E-19 ; appli en arrière-plan ou fermée, rien ne compte (D-075, D-253, D-261). Quand le compte atteint 30 min sans déblocage, P-36 couvre aussitôt la page en cours. Le second travail est la question au store, sans rien afficher, à chaque ouverture (D-280). Tant que P-36 est ouverte, même depuis P-20, le minuteur de couleur s'arrête (D-278), mais les bots continuent et le délai d'une invitation court (D-255, D-272). Aucune notification du système.
 
@@ -354,7 +355,7 @@ Fin du flow : il ne finit pas, il tourne tant que le joueur joue. Un tour finit 
 
 ## FL-24 Publier un post
 
-Le Joueur (R-02) choisit des photos ou des vidéos sur P-12, ou en prend une, écrit sa légende et règle ses options sur P-13, puis publie dans le fil ou en story (F-051). Le post arrive aussitôt en haut de l'Accueil (P-03.d) et dans ses posts du Profil (F-062), ou la story dans Messages (P-08.b). Tout se passe sur le téléphone, sans réseau (D-220) ; la vraie photo et la vraie légende ne quittent jamais le brouillon (D-118, D-224). Mobile seulement. Décisions : D-031, D-034, D-035, D-043, D-045, D-059, D-060, D-062, D-067, D-068, D-075, D-079, D-080, D-081, D-088, D-090, D-118, D-120, D-135, D-146, D-157, D-165, D-167, D-169, D-197, D-199, D-200, D-224, D-232, D-239, D-253, D-254, D-269, D-271, D-282, D-287, D-288, D-291, D-292, D-293, D-294, D-295, D-296, D-300.
+Le Joueur (R-02) choisit des photos ou des vidéos sur P-12, ou en prend une, écrit sa légende et règle ses options sur P-13, puis publie dans le fil ou en story (F-051). Le post arrive aussitôt en haut de l'Accueil (P-03.d) et dans ses posts du Profil (F-062), ou la story dans Messages (P-08.b). Tout se passe sur le téléphone, sans réseau (D-220) ; la vraie photo et la vraie légende ne quittent jamais le brouillon (D-118, D-224). Mobile seulement. Décisions : D-031, D-034, D-035, D-043, D-045, D-059, D-060, D-062, D-067, D-068, D-075, D-079, D-080, D-081, D-088, D-090, D-118, D-120, D-135, D-146, D-157, D-165, D-167, D-169, D-197, D-199, D-200, D-224, D-232, D-239, D-253, D-254, D-269, D-271, D-282, D-287, D-288, D-291, D-292, D-293, D-294, D-295, D-296, D-300, D-341, D-344, D-345.
 
 ### Entrées
 
@@ -415,6 +416,7 @@ Le travail de fond de ce flow est la préparation de l'art. Dès qu'une photo ou
 | Post publié | Audience « Amis » ou « Amis proches » sans ami qui puisse le voir | Seul le joueur le voit ; aucune réaction (D-088, D-146, D-271) |
 | Post publié | Des amis sont identifiés | Leur @ est sur le post ; aucune notification pour eux ; ils réagissent comme les autres amis (D-271, D-293) |
 | Story publiée | Le joueur a déjà une story en cours | Elle s'ajoute ; P-10 les lit de la plus ancienne à la plus récente (D-081, D-282) |
+| P-03.d, P-17, P-39 | Le post publié est une vidéo, ou a plusieurs photos ou vidéos | Il se regarde comme tout post : la vidéo tourne en boucle, sans son, même si la vraie vidéo en avait un (D-341) ; plusieurs médias font un carrousel (F-012, D-167), sur P-39 comme dans le fil (D-345) ; sa tuile de « Tes posts » montre sa première image, immobile (D-344). Voir FL-29 |
 
 Fin du flow : le post est en haut du fil (P-03.d) et dans ses posts du Profil (F-062), ou la story est en cours sur P-08.b. Les réactions des bots sont le flow FL-20 « La vie des bots » ; la fin de la story, FL-22 « Fin d'une story ».
 
@@ -428,7 +430,7 @@ Fin du flow : le post est en haut du fil (P-03.d) et dans ses posts du Profil (F
 
 ## FL-25 Rechercher des posts
 
-Le Joueur (R-02) ouvre la Recherche (P-14), tape un mot ou touche une suggestion ou une tendance, voit 18 posts sur P-15, puis les fait défiler en plein écran sur P-16, où il like, commente et enregistre comme dans le fil. Le mot devient une graine, un point sur une ligne : les 18 posts les plus proches de ce point sortent (D-307). Tout se passe sur le téléphone, sans réseau (D-220, D-224) ; le texte saisi ne quitte jamais le téléphone (D-087, D-243). Mobile seulement. Décisions : D-010, D-027, D-028, D-043, D-046, D-049, D-050, D-057, D-075, D-086, D-087, D-088, D-089, D-090, D-097, D-118, D-139, D-158, D-200, D-220, D-221, D-223, D-224, D-239, D-243, D-253, D-271, D-276, D-287, D-288, D-293, D-304, D-307, D-308, D-309.
+Le Joueur (R-02) ouvre la Recherche (P-14), tape un mot ou touche une suggestion ou une tendance, voit 18 posts sur P-15, puis les fait défiler en plein écran sur P-16, où il like, commente et enregistre comme dans le fil. Le mot devient une graine, un point sur une ligne : les 18 posts les plus proches de ce point sortent (D-307). Tout se passe sur le téléphone, sans réseau (D-220, D-224) ; le texte saisi ne quitte jamais le téléphone (D-087, D-243). Mobile seulement. Décisions : D-010, D-027, D-028, D-043, D-046, D-049, D-050, D-057, D-075, D-086, D-087, D-088, D-089, D-090, D-097, D-118, D-139, D-158, D-200, D-220, D-221, D-223, D-224, D-239, D-243, D-253, D-271, D-276, D-287, D-288, D-293, D-304, D-307, D-308, D-309, D-340.
 
 ### Entrées
 
@@ -467,7 +469,7 @@ Le travail de fond de ce flow est le dessin de l'art des 18 tuiles et des posts 
 | P-15 | « Vralo », « vralo » et « vralo » suivi d'un espace | Les mêmes résultats : majuscules, accents et espaces aux deux bouts ne comptent pas (D-307) |
 | P-15 | Le même mot, plus tard | Les mêmes 18 posts (D-307) |
 | P-15 | Moins de 18 posts du jeu de couleur très proche de celle du mot (D-310) | Des posts de comptes fictifs inconnus, inventés pour ce mot, complètent jusqu'à 18 ; « Aucun résultat » n'arrive jamais (D-307) |
-| P-15 | Un post qu'il ne peut pas voir, ou d'un compte bloqué | Jamais dans les résultats (D-088, D-276) |
+| P-15 | Un post qu'il ne peut pas voir, ou d'un compte bloqué | Jamais dans les résultats (D-088, D-276) ; ceux d'un compte débloqué y reviennent (D-340) |
 | P-15.a | Dessiner l'art des tuiles prend du temps (D-224) | Grille vide avec un anneau (D-028) |
 | P-15.c | Le dessin de l'art échoue | « La recherche n’a pas abouti. » avec « Réessayer » ; le mot reste dans le champ (D-027, D-243) |
 | P-15 | Le joueur tape pendant le chargement | Les résultats suivent toujours le dernier texte |
@@ -494,7 +496,7 @@ Fin du flow : le joueur quitte la Recherche par le menu du bas, et la prochaine 
 
 ## FL-26 Modifier son profil
 
-Le Joueur (R-02) ouvre son Profil (P-17), touche « Modifier » pour changer son pseudo et sa description sur P-19 (F-056), ou touche sa photo ronde pour en choisir une autre sur P-18 (F-058), puis revient sur P-17 (F-057, F-062). Le pseudo et la description deviennent du charabia, émojis gardés ; la photo devient de l'art généré (D-098, D-118, D-224). Tout se passe sur le téléphone, sans réseau (D-220) ; le vrai texte et la vraie photo ne sont gardés nulle part (D-098, D-232). Mobile seulement. Décisions : D-024, D-028, D-035, D-049, D-063, D-075, D-086, D-091, D-097, D-098, D-099, D-118, D-155, D-159, D-200, D-210, D-220, D-224, D-232, D-239, D-249, D-259, D-287, D-288, D-291, D-299, D-313, D-314, D-315, D-316, D-317, D-318, D-331.
+Le Joueur (R-02) ouvre son Profil (P-17), touche « Modifier » pour changer son pseudo et sa description sur P-19 (F-056), ou touche sa photo ronde pour en choisir une autre sur P-18 (F-058), puis revient sur P-17 (F-057, F-062). Le pseudo et la description deviennent du charabia, émojis gardés ; la photo devient de l'art généré (D-098, D-118, D-224). Tout se passe sur le téléphone, sans réseau (D-220) ; le vrai texte et la vraie photo ne sont gardés nulle part (D-098, D-232). Mobile seulement. Décisions : D-024, D-028, D-035, D-049, D-063, D-075, D-086, D-091, D-097, D-098, D-099, D-118, D-155, D-159, D-200, D-210, D-220, D-224, D-232, D-239, D-249, D-259, D-287, D-288, D-291, D-299, D-313, D-314, D-315, D-316, D-317, D-318, D-331, D-341, D-342, D-344, D-345.
 
 ### Entrées
 
@@ -516,13 +518,13 @@ Le Joueur (R-02) ouvre son Profil (P-17), touche « Modifier » pour changer son
 | 8 bis. Croix ou fond assombri | P-18 → P-17 | F-027 | — | — |
 | 9. La vraie photo, puis son art | P-17 | F-058 | E-04 | — |
 | 10. Un de ses posts touché | P-17 → P-39, le post en plein écran (D-316, D-318) | F-062, F-010.b | E-03, E-04 | — |
-| 11. Défilement de ses posts | P-39 ; les posts suivants comme dans le fil (D-317) | F-009.b, F-010, F-020, F-021 | E-03, E-04, E-01 | — |
+| 11. Défilement de ses posts | P-39 ; les posts suivants comme dans le fil (D-317) | F-009.b, F-010, F-011, F-012, F-020, F-021 | E-03, E-04, E-01 | — |
 | 12. Like | P-39 | F-016, F-016.a | E-06, E-03 | E-06 ; le compteur de E-03 |
 | 13. Commentaires | P-39 → P-05 → P-39 | F-017, F-030 | E-05, E-03, E-01, E-04 | E-05 (en charabia, D-118) |
 | 14. Enregistrement et partage | P-39 → P-06 ou P-07 → P-39 | F-018, F-019 | E-07, E-03 ; pour le partage, comme FL-27, étape 6 | E-07 (D-057) ; pour le partage, comme FL-27, étapes 7 et 8 ; le détail est dans FL-27 |
 | 15. Retour | P-39 → P-17, la grille telle quelle (D-316) | F-005 | — | — |
 
-Suite simple : silhouette (F-025) → P-17 → « Modifier » (F-056) → P-19, pseudo « Vralo mizé » et description préremplis en charabia → description « J'aime les chats 🐱 » tapée → « Enregistrer » → P-17 : « J'aime les chats 🐱 » moins d'1 s, puis son charabia, « Kazu poli rené 🐱 » ; le pseudo reste « Vralo mizé » (D-313). Puis la photo ronde (F-058) → P-18 → « Choisir dans ta galerie » → fenêtre photo du téléphone → une photo → P-17 : la photo nette environ 1 s, puis son art (D-091, D-315). Les entités suivent les `operations` des features : F-056 lit et écrit ; F-058 écrit ; F-057, F-062, F-009, F-010, F-017, F-020 et F-021 lisent ; F-016 et F-018 lisent, écrivent et suppriment ; F-019 lit et écrit ; F-030 écrit ; F-005 lit et supprime.
+Suite simple : silhouette (F-025) → P-17 → « Modifier » (F-056) → P-19, pseudo « Vralo mizé » et description préremplis en charabia → description « J'aime les chats 🐱 » tapée → « Enregistrer » → P-17 : « J'aime les chats 🐱 » moins d'1 s, puis son charabia, « Kazu poli rené 🐱 » ; le pseudo reste « Vralo mizé » (D-313). Puis la photo ronde (F-058) → P-18 → « Choisir dans ta galerie » → fenêtre photo du téléphone → une photo → P-17 : la photo nette environ 1 s, puis son art (D-091, D-315). Les entités suivent les `operations` des features : F-056 lit et écrit ; F-058 écrit ; F-057, F-062, F-009, F-010, F-011, F-012, F-017, F-020 et F-021 lisent ; F-016 et F-018 lisent, écrivent et suppriment ; F-019 lit et écrit ; F-030 écrit ; F-005 lit et supprime.
 
 Le travail de fond de ce flow est le dessin de l'art de la nouvelle photo (D-224, D-232). Aucune notification du système, et les bots ne réagissent pas à un changement du profil : il n'est pas dans les entrées de FL-20.
 
@@ -534,7 +536,9 @@ Le travail de fond de ce flow est le dessin de l'art de la nouvelle photo (D-224
 | P-17.b | Dessiner l'art de la grille de « Tes posts » prend du temps (D-224) ; l'onglet « Enregistrés » n'a pas cet état (D-331, FL-27) | Anneau centré (D-028) |
 | P-17.c | Le dessin de la grille de « Tes posts » échoue | « Tes posts n’ont pas pu être chargés. » avec « Réessayer » (F-062) |
 | P-17 | Le joueur descend dans la grille | Les posts suivants se chargent par lots (D-155) |
+| P-17 | La tuile d'un post vidéo ou carrousel | Sa première image, immobile, sans signe, comme une photo ; le post s'ouvre en entier sur P-39 (D-344) |
 | P-17 | Le joueur touche un de ses posts | Le post s'ouvre en plein écran, comme un résultat de recherche ; glisser passe à ses autres posts ; la flèche retour ramène à P-17, la grille telle quelle (D-316) : c'est P-39 (D-318). Au-delà de ses posts déjà chargés, les suivants se chargent comme dans le fil : « Chargement des posts suivants… », ou « Les posts suivants n’ont pas pu être chargés. » avec « Réessayer » (F-009.b, D-317) |
+| P-39 | Un de ses posts est une vidéo ou un carrousel | La vidéo tourne en boucle, sans son ; le carrousel se fait défiler ; revu, il est à l'image laissée, et la vidéo repart du début (FL-29, D-341, D-342, D-345) |
 | P-17 | Geste retour d'Android | P-03, comme sur toute page principale sans flèche retour (D-200) |
 | P-19 | Pseudo vidé, ou fait seulement d'espaces | L'ancien pseudo est gardé, sans message (D-099) |
 | P-19 | Description vidée | La description est vide sur P-17 (D-099) |
@@ -567,11 +571,11 @@ Fin du flow : P-17, avec le nouveau pseudo et la nouvelle description en charabi
 
 ## FL-27 Enregistrer et partager un post
 
-Le Joueur (R-02) touche le signet d'un post pour le ranger dans une collection sur P-06 (F-018, F-031), ou sa flèche pour l'envoyer à un ami ou à une autre appli sur P-07 (F-019), puis revient au post. Tout se passe sur le téléphone, sans réseau ni échec d'envoi (D-220, D-239) ; seule l'image envoyée par « Partager ailleurs » quitte le jeu, en art généré (D-224, D-242). Mobile seulement. Décisions : D-043, D-044, D-050, D-057, D-058, D-098, D-118, D-153, D-160, D-161, D-162, D-163, D-200, D-220, D-224, D-239, D-242, D-245, D-246, D-259, D-269, D-270, D-276, D-287, D-299, D-307, D-319, D-320, D-321, D-322, D-323, D-324, D-325, D-326, D-327, D-328, D-331, D-336, D-337.
+Le Joueur (R-02) touche le signet d'un post pour le ranger dans une collection sur P-06 (F-018, F-031), ou sa flèche pour l'envoyer à un ami ou à une autre appli sur P-07 (F-019), puis revient au post. Tout se passe sur le téléphone, sans réseau ni échec d'envoi (D-220, D-239) ; seule l'image envoyée par « Partager ailleurs » quitte le jeu, en art généré (D-224, D-242). Mobile seulement. Décisions : D-043, D-044, D-050, D-057, D-058, D-098, D-118, D-153, D-160, D-161, D-162, D-163, D-200, D-220, D-224, D-239, D-242, D-245, D-246, D-259, D-269, D-270, D-276, D-287, D-299, D-307, D-319, D-320, D-321, D-322, D-323, D-324, D-325, D-326, D-327, D-328, D-331, D-336, D-337, D-341, D-342, D-343, D-344, D-345, D-346, D-347.
 
 ### Entrées
 
-- Le signet (F-018) ou la flèche (F-019) d'un post du fil (P-03), d'un résultat de recherche (P-16, D-050), d'un post reçu dans une conversation (P-30, D-163) ou d'un de ses posts ouvert depuis le Profil (P-39, D-318), ou d'un post enregistré ouvert depuis une collection (P-42, D-327) ; l'onglet « Enregistrés » du Profil (P-17, F-085, D-324) pour revoir ses collections.
+- Le signet (F-018) ou la flèche (F-019) d'un post du fil (P-03), d'un résultat de recherche (P-16, D-050), d'un post envoyé dans une conversation, par un ami ou par le joueur (P-30, D-163, D-346, D-347) ou d'un de ses posts ouvert depuis le Profil (P-39, D-318), ou d'un post enregistré ouvert depuis une collection (P-42, D-327) ; l'onglet « Enregistrés » du Profil (P-17, F-085, D-324) pour revoir ses collections.
 
 ### Séquence
 
@@ -610,6 +614,7 @@ Le travail de fond de ce flow est le dessin des photos des amis de la rangée et
 | P-06 | Le joueur ferme le panneau pendant la saisie du nom | Rien n'est créé ; le post reste comme il était |
 | P-06 | Enregistrer, retirer, créer | Tout de suite, sans anneau ni échec (D-239) ; P-06 n'a ni chargement ni erreur, ses pastilles sont des couleurs, pas de l'art (D-160) |
 | P-06 | Un post inventé pour un mot de recherche (D-307) ou par le fil (D-269) | Enregistré comme les autres ; il doit alors être gardé : voir les manques |
+| P-06, P-07 | Un carrousel de pause ou un post Inspire / Expire de @fakescrolling | Enregistré ou envoyé comme les autres (D-343). Il s'ouvre sur P-42 ou P-30 avec ses phrases ou son cercle animé, même si l'interrupteur de P-23 est désactivé ; il doit alors être gardé : voir les manques |
 | Profil | Revoir ce qu'il a enregistré | L'onglet « Enregistrés » de P-17, une carte par collection → P-40, ses posts en grille → P-42, un post en plein écran (F-085, D-324, D-327) |
 | P-06 | Un nom de plus de 24 caractères | On ne peut pas taper plus ; compteur « n/24 » sous le champ (D-326) |
 | P-17 | Une collection sans post | Sa carte est à sa couleur avec un signet, « Aucun post » ; ouverte, P-40.a « Aucun post ici » (F-085) |
@@ -617,6 +622,8 @@ Le travail de fond de ce flow est le dessin des photos des amis de la rangée et
 | P-40 | Les posts tardent à se charger, ou le chargement échoue | Anneau centré (P-40.b), puis « Les posts n’ont pas pu être chargés. » avec « Réessayer » (P-40.c), comme « Tes posts » (D-327) |
 | P-17, P-40 | Un post enregistré d'un compte ensuite bloqué (D-276) | Caché de sa collection, de sa carte et de son nombre de posts tant que le compte est bloqué ; il revient au déblocage (D-325) |
 | P-42 | Le signet d'un post enregistré | P-06, comme ailleurs ; retiré, le post reste affiché jusqu'au retour sur P-40, où il n'est plus (D-324, D-327) |
+| P-42 | Un post vidéo ou carrousel | Il se regarde comme dans le fil : la vidéo tourne en boucle, sans son ; le carrousel se fait défiler (FL-29, D-341, D-342, D-345) |
+| P-17, P-40 | La tuile d'un post vidéo, carrousel, de pause ou Inspire / Expire | Sa première image, immobile, sans signe : la première phrase sur son fond pastel pour un carrousel de pause, le cercle immobile pour un post Inspire / Expire ; le post s'ouvre en entier sur P-42 (D-344) |
 | P-41 | Renommer | Champ prérempli avec le nom, 24 caractères au plus (D-326) ; le nouveau nom devient du charabia, émojis gardés ; la couleur ne change pas (D-320, D-324) |
 | P-41 | Supprimer « Favoris » | Impossible : à la place, « « Favoris » ne peut pas être supprimée. » ; P-06 a toujours une collection (D-161, D-324) |
 | P-41 | Supprimer une autre collection | Une confirmation ; ses posts ne sont plus enregistrés ; P-17 revient sur « Enregistrés » avec « Collection supprimée. » 2 s (D-324) |
@@ -626,7 +633,8 @@ Le travail de fond de ce flow est le dessin des photos des amis de la rangée et
 | P-07 | Dessiner les photos des amis prend du temps, ou échoue (D-224) | Anneau centré dans la rangée, puis message sur place avec « Réessayer » (D-043, F-019) |
 | P-07 | Un ami touché | P-07 se ferme ; « Envoyé à … » en bas du post 2 s ; envoyé tout de suite, sans échec (D-239) |
 | P-07, P-07.b | Un ami écrit au joueur (FL-20), ou un bot accepte son invitation (FL-19), pendant que le panneau est ouvert | La rangée « Envoyer à » ne bouge pas : un tap envoie toujours à l'ami visé. Le nouvel ordre et le nouvel ami se voient à la prochaine ouverture du panneau ; sur P-07.b, la rangée reste cachée jusque-là (D-321, D-328) |
-| P-09 | L'ami reçoit le post | Une carte : la photo ronde, le pseudo et le @ de l'auteur, puis l'image du post ; un tap l'ouvre sur P-30 (D-162, D-163) |
+| P-09 | L'ami reçoit le post | Une carte : la photo ronde, le pseudo et le @ de l'auteur, puis l'image du post, sa première image immobile pour une vidéo ou un carrousel (D-344) ; un tap l'ouvre sur P-30 (D-162, D-163) |
+| P-30 | Signet ou flèche d'un post ouvert depuis une conversation | P-06 ou P-07 par-dessus le post, comme sur P-16 ; à leur fermeture, P-30 telle quelle, avec « Enregistré dans … », « Envoyé à … » ou « Partagé. » en bas du post 2 s (D-163, D-347) |
 | P-09 | Le bot répond, ou non | Environ 3 fois sur 4, de 5 s à 2 min plus tard, après « en train d'écrire » (D-270, FL-20) |
 | P-09 | Le joueur bloque ensuite l'auteur du post envoyé (D-276) | La carte devient la case grise « Ce post n’est plus disponible. » (D-153) |
 | Feuille de partage | Une appli choisie | « Partagé. » en bas du post 2 s ; un partage de plus (D-058, D-322) |
@@ -646,7 +654,7 @@ Fin du flow : la page du post, le signet plein ou vide et les compteurs à jour 
 - F-085 lit E-09 pour cacher les posts enregistrés d'un compte bloqué (D-325), et F-086 efface l'enregistrement des posts d'une collection supprimée : comment E-07 suit ces deux cas est à voir à l'étape 6.
 - F-031 ne liste que l'écriture de E-07, mais il lit E-07 et déplace le post (D-057), et il change le nombre d'enregistrements de E-03 : à revoir à l'étape 6.
 - Le nombre d'enregistrements et le nombre de partages de E-03 : comptés à partir de E-07 et de E-11, ou gardés dans E-03, à voir à l'étape 6. Un partage par « Partager ailleurs » n'écrit rien d'autre : un champ ou une entité pour le compter, à voir à l'étape 6.
-- Un post inventé pour un mot (D-307) ou par le fil (D-269), une fois enregistré ou envoyé, doit être gardé : à voir à l'étape 6 avec E-03, comme dans FL-25.
+- Un post inventé pour un mot (D-307) ou par le fil (D-269), ou un post de @fakescrolling (D-343), une fois enregistré ou envoyé, doit être gardé : à voir à l'étape 6 avec E-03, comme dans FL-25 et FL-29.
 - Réglé : la question de F-031 (D-320) ; la partie « Enregistrés » du Profil (D-319) ; la rangée « Envoyer à » (D-321) ; le partage annulé (D-322) ; l'image partagée (D-323) ; la revue, le renommage et la suppression des collections (D-324, D-327) ; un post enregistré d'un compte bloqué (D-325) ; la longueur du nom d'une collection (D-326) ; la rangée « Envoyer à » figée tant que le panneau est ouvert (D-328) ; les cartes de l'onglet « Enregistrés » sans attendre l'art de leurs tuiles (D-331) ; « Partager ailleurs » grisé tant que l'art du post n'est pas prêt (D-336), dessiné sur P-07.c (D-337).
 
 ## FL-28 Régler l'appli
@@ -661,7 +669,7 @@ Le Joueur (R-02) touche l'engrenage de son Profil (P-17) pour ouvrir le panneau 
 
 | Étape | Page | Feature | Entités lues | Entités écrites |
 | --- | --- | --- | --- | --- |
-| 1. Engrenage | P-17 → P-20 | F-055 | E-19 (la ligne « Débloquer le jeu complet », tant que le jeu n'est pas débloqué, F-083) | — |
+| 1. Engrenage | P-17 → P-20 | F-055, F-083 | E-19 (la ligne « Débloquer le jeu complet », tant que le jeu n'est pas débloqué, F-083) | — |
 | 1 bis. Tap sur la partie assombrie | P-20 → P-17 | F-027.b | — | — |
 | 2. « Interface de l'appli » | P-20 → P-23 | F-055, F-002.b | E-17 (le thème et l'interrupteur, D-103) | — |
 | 3. Un thème touché | P-23 | F-066, F-002, F-002.b | E-17 | E-17 (thème) ; l'icône de l'écran d'accueil du téléphone change (D-338) |
@@ -719,3 +727,139 @@ Fin du flow : P-17, ou P-27 après « Effacer mes données ». Les réglages de 
 - Un compte débloqué (D-340) : E-09 efface la ligne du blocage ou garde le compte sans statut, à voir à l'étape 6 avec la « suppression » de F-079.
 - Le changement de l'icône de l'écran d'accueil (D-338) : comment chaque téléphone le permet (icônes de rechange sur iPhone, alias d'activité sur Android), et ce que le joueur voit pendant le changement sur Android, à voir à l'étape 8.
 - Réglé : la question de F-066 (D-338) ; l'icône de P-36 (D-339) ; ce que devient un compte débloqué (D-340).
+
+## FL-29 Regarder un post en entier
+
+Le Joueur (R-02) regarde un post vidéo (F-011), fait défiler les images d'un carrousel (F-012), lit un carrousel de pause (F-012.a) ou suit un post Inspire / Expire (F-014), dans le fil (P-03) ou sur un post ouvert depuis la recherche (P-16), une conversation (P-30), le Profil (P-39) ou une collection (P-42). Tout se passe sur le téléphone, sans réseau (D-220) ; les images et les vidéos sont de l'art généré, dessiné par le téléphone (D-086, D-224). Mobile seulement. Décisions : D-002, D-021, D-022, D-043, D-049, D-086, D-126, D-130, D-132, D-162, D-163, D-167, D-170, D-200, D-220, D-224, D-259, D-269, D-307, D-318, D-327, D-341, D-342, D-343, D-344, D-345.
+
+### Entrées
+
+- Un post vidéo, carrousel, carrousel de pause ou Inspire / Expire qui arrive à l'écran : dans le fil (P-03, F-009), parmi les résultats d'une recherche (P-16, FL-25), reçu dans une conversation (P-30, D-163), parmi ses posts (P-39, FL-26) ou parmi ses posts enregistrés (P-42, FL-27).
+
+### Séquence
+
+| Étape | Page | Feature | Entités lues | Entités écrites |
+| --- | --- | --- | --- | --- |
+| 1. Un post vidéo à l'écran | P-03, P-16, P-30, P-39, P-42 | F-011 | E-03 (type vidéo) ; E-04 (graine, algorithme, durée de la vidéo) | — |
+| 2. La vidéo arrive à sa fin | La même page | F-011 | E-04 (durée de la vidéo) | — : elle repart du début, sa ligne de progression vide |
+| 3. Glisser à gauche ou à droite sur un carrousel | P-03, P-16, P-30, P-39, P-42 | F-012 | E-03 (type carrousel) ; E-04 (rang dans le carrousel, graine, algorithme) | — : l'image affichée et ses points, en mémoire |
+| 4. Une vidéo du carrousel affichée | La même page | F-012, F-011 | E-04 (durée de la vidéo) | — (D-167, D-170) |
+| 5. Un carrousel de pause, tous les 5 à 8 posts du fil | P-03 | F-012.a | E-17 (carrousels de pause oui/non) ; E-03 (type pause) | — |
+| 6. Un post Inspire / Expire, environ 1 post sur 8 | P-03 | F-014 | E-03 (type inspire-expire) | — |
+| 7. Glisser vers le haut ou le bas | P-03, P-16, P-39, P-42 → le post suivant ou précédent | F-009 | E-03 | — : la vidéo quittée s'arrête (D-342) |
+| 8. Retour sur un post déjà vu | La même page | F-011, F-012 | E-03, E-04 | — : la vidéo repart du début ; le carrousel est à l'image laissée (D-342) |
+
+Suite simple : P-03 → un post vidéo : ses formes bougent en boucle, la fine ligne blanche se remplit au-dessus du menu, puis repart (F-011) → glisser vers le haut → un carrousel de 4 images, le premier point plein (F-012) → glisser à gauche → l'image 2, une vidéo, qui joue (D-167) → glisser à droite, puis de nouveau à gauche → la vidéo repart du début (D-170) → glisser vers le haut, quelques posts plus loin → un carrousel de pause de @fakescrolling : « Pose ton téléphone. », puis trois autres phrases, chacune sur son fond pastel (F-012.a) → un post Inspire / Expire : le cercle grandit avec « Inspire », rétrécit avec « Expire », en 8 s (F-014) → glisser vers le bas jusqu'au carrousel → il est à l'image laissée (D-342). Les entités suivent les `operations` des features : F-009, F-011, F-012 et F-014 lisent.
+
+Le travail de fond de ce flow est le dessin de l'art des vidéos et des images, sur le téléphone, à 60 images par seconde (D-126, D-132, D-224). Aucune notification du système. Rien n'est écrit : regarder un post ne change ni ses compteurs ni le fil.
+
+### Points de décision et erreurs
+
+| Où | Cas | Suite |
+| --- | --- | --- |
+| P-03, P-16, P-30, P-39, P-42 | Un tap sur une vidéo | Rien ; deux taps likent le post (F-016.a). Ni pause, ni déplacement dans la vidéo, ni son (D-341) |
+| P-03, P-16, P-30, P-39, P-42 | Toucher ou glisser la ligne de progression | Rien : elle ne se fait pas glisser (D-341) |
+| P-03, P-16, P-39, P-42 | Le joueur passe au post suivant, puis revient | La vidéo s'est arrêtée ; elle repart du début, sa ligne vide (D-342) |
+| P-03, P-16, P-39, P-42 | Un carrousel quitté puis revu | Il est à l'image où le joueur l'a laissé ; si c'est une vidéo, elle repart du début (D-170, D-342) |
+| P-03, P-16, P-30, P-39, P-42 | Glisser au-delà de la première ou de la dernière image d'un carrousel | Rien : le carrousel ne boucle pas et reste sur son image, comme dans la maquette |
+| P-03, P-16, P-30, P-39, P-42 | Le téléphone demande moins d'animations | La vidéo reste immobile, sa ligne aussi ; le cercle Inspire / Expire est figé, avec « Inspire » (D-130) |
+| P-03 | L'art d'un post vidéo ou carrousel tarde, ou son dessin échoue (D-224) | Comme tout post du fil : il arrive avec son lot de 8 posts, après l'anneau de P-03.a, ou « Réessayer » sur P-03.b (F-009) ; voir les manques |
+| P-16, P-30, P-39, P-42 | L'art du post tarde, ou son dessin échoue (D-224) | Les états de chaque page : P-16 et P-39 comme le fil (FL-25, FL-26), P-42 comme P-40 (FL-27), P-30 avec l'anneau puis « Réessayer » de F-075 (D-043) |
+| P-03 | Interrupteur « Carrousels de pause » désactivé (F-067) | Plus de carrousel de pause dans le fil, ceux déjà chargés compris (FL-28) ; les posts Inspire / Expire restent (D-021) |
+| P-03 | Le rythme des posts de @fakescrolling | Un carrousel de pause tous les 5 à 8 posts, un post Inspire / Expire environ 1 sur 8, posts inventés près de la fin du fil compris (D-269) |
+| P-16, P-39, P-42 | Les posts qui suivent | Ni carrousel de pause ni Inspire / Expire glissés entre eux : ce sont les 18 résultats (F-009.a), ses posts (F-009.b) ou ceux de la collection (F-009.c) |
+| P-15, P-16 | Une recherche | Ne montre jamais un carrousel de pause ni un post Inspire / Expire (D-307, D-343) |
+| P-03 | Un carrousel de pause ou un post Inspire / Expire | Like, commentaires, enregistrement et partage comme tout post (D-343) ; l'enregistrement et le partage sont dans FL-27 |
+| P-30, P-42 | Un carrousel de pause ou un post Inspire / Expire envoyé ou enregistré | Il s'ouvre avec ses phrases ou son cercle animé, même si l'interrupteur de P-23 est désactivé (D-343) |
+| P-09, P-15, P-17, P-40 | La tuile ou la carte d'un post vidéo, carrousel, de pause ou Inspire / Expire | Sa première image, immobile, sans signe ; le post s'ouvre en entier au toucher (D-162, D-344) |
+| P-03, P-16, P-30, P-39, P-42 | Le minuteur de couleur | Les vidéos, les carrousels et le cercle se grisent comme le reste (F-024, FL-23) |
+| P-03, P-16, P-30, P-39, P-42 | Le temps gratuit finit (F-083) | P-36 couvre la page ; après l'achat, elle revient telle quelle, et la vidéo repart du début (D-259, D-342, FL-21) |
+| P-03, P-16, P-30, P-39, P-42 | Appli en arrière-plan, puis de retour | La page est telle quelle ; la vidéo repart du début (D-342) |
+| P-03 | Geste retour d'Android | Le joueur quitte l'appli (D-200) |
+| P-16, P-30, P-39, P-42 | Flèche retour, ou geste retour d'Android | P-15, P-09, P-17 ou P-40, telle quelle (F-005, D-163, D-200, D-318, D-327) |
+
+Fin du flow : le post suivant, ou la page d'où le post s'est ouvert ; rien n'a changé dans les données du joueur.
+
+### Manques du registre
+
+- Un carrousel de pause ou un post Inspire / Expire, une fois enregistré ou envoyé (D-343), doit être gardé avec ses phrases ou sa couleur : à voir à l'étape 6 avec E-03, comme les posts inventés de FL-25 et FL-27.
+- Dessiner toutes les images d'un carrousel et toute une vidéo avant de montrer le post, ou seulement l'image à l'écran : à voir à l'étape 8 avec D-126 (posts suivants en 0,5 s, défilement à 60 images par seconde).
+- Ce que l'art généré fait d'une vidéo (ses briques, son mouvement) reste ouvert dans F-042.
+- Réglé : la question de F-011 (D-341) ; la vidéo qui revient à l'écran (D-342) ; les posts de @fakescrolling, et F-012.a et F-014 sur P-30 et P-42 (D-343) ; les tuiles des vidéos et des carrousels (D-344) ; F-011 et F-012 sur P-16, P-30, P-39 et P-42 (D-345).
+
+## FL-30 Discuter dans une conversation
+
+Le Joueur (R-02) retrouve une discussion sur P-08 avec la loupe (F-033), l'ouvre sur P-09, cite un message en le glissant vers la droite (F-040) avant d'écrire (F-041, F-042), et ouvre en plein écran sur P-30 un post envoyé dans la conversation (F-075), puis revient à P-09. Seuls ses amis, des bots, ont une conversation avec lui (D-082, D-222). Tout se passe sur le téléphone, sans réseau ni échec d'envoi (D-220, D-239). Mobile seulement. Décisions : D-014, D-035, D-043, D-071, D-082, D-083, D-085, D-153, D-162, D-163, D-186, D-190, D-200, D-220, D-222, D-224, D-239, D-259, D-269, D-270, D-272, D-273, D-276, D-277, D-343, D-345, D-346, D-347.
+
+### Entrées
+
+- L'icône Messages du menu du bas (F-025), sur toute page qui a ce menu → P-08.
+- Une conversation qu'un autre flow amène : celle d'un nouvel ami (FL-19), un message d'un ami (FL-20), la story d'un ami (FL-22).
+- La carte d'un post dans P-09 : un post que le joueur a envoyé (FL-27) ou qu'un ami lui a envoyé (D-346).
+
+### Séquence
+
+| Étape | Page | Feature | Entités lues | Entités écrites |
+| --- | --- | --- | --- | --- |
+| 1. Ouverture de Messages | Une page avec le menu du bas → P-08 | F-025, F-037 | E-10 (dernier message, heure, lu / non lu) ; E-01 et E-04 (pseudo et photo de chaque ami) | — |
+| 2. Loupe touchée | P-08 | F-033 | — | — : le champ « Rechercher » s'ouvre sous le titre |
+| 3. Saisie | P-08 | F-033 | E-10 (le contact) ; E-01 (pseudo, @) | — : la liste filtrée, en mémoire ; rien n'est gardé de la saisie |
+| 4. Une discussion touchée | P-08 → P-09 | F-037, F-038 | E-10 ; E-11 (les messages en charabia, D-083) ; E-01 et E-04 (pseudo, photo, art des photos) ; E-03 et E-04 (les posts des cartes, D-162) | E-10 (lue, D-085) |
+| 5. Glisser un message vers la droite | P-09 | F-040 | E-11 (le message à citer) | — : le bandeau « Réponse à … », en mémoire |
+| 6. Croix du bandeau | P-09 | F-040 | — | — : la citation est annulée |
+| 7. « Envoyer », ou l'icône image | P-09 | F-041, F-042, F-040 | E-11 | E-11 (le message en charabia ou la photo en graine, avec le message cité s'il y en a un) ; E-10 (dernier message, heure, non lu chez l'ami, D-085) |
+| 8. L'ami répond, ou non | P-09 | F-041 (le bot), F-038 | E-11, E-10 | Comme FL-20, étape 2 (D-270, D-277) |
+| 9. La carte d'un post touchée | P-09 → P-30 | F-075 | E-11 (le post partagé) ; E-03 ; E-04 ; E-01 (l'auteur) | — |
+| 10. Cœur, ou deux taps | P-30 | F-016, F-016.a | E-06, E-03 | E-06 ; le nombre de likes de E-03 |
+| 11. Bulle, signet ou flèche | P-30 → P-05, P-06 ou P-07 → P-30 | F-017, F-030, F-018, F-031, F-019 | Comme FL-25, étape 9, et FL-27 | Comme FL-25, étape 9, et FL-27 (D-347) |
+| 12. Flèche « Retour à la conversation » | P-30 → P-09 | F-005 | — | — |
+| 13. Flèche retour | P-09 → P-08 | F-005 | — | — : une citation en cours est annulée |
+
+Suite simple : Messages (F-025) → P-08, ses discussions → loupe (F-033) → « lea » tapé → il ne reste que la discussion de @lea.k → un tap (F-037) → P-09, la conversation passe en lu → la dernière bulle grise de Léa glissée vers la droite (F-040) → bandeau « Réponse à Léa » avec le début de son message → « On se voit ce soir ? » tapé → « Envoyer » (F-041) → la bulle verte part, avec au-dessus la petite bulle « Léa : … » ; moins d'1 s plus tard, le texte devient du charabia (D-083) → « en train d'écrire », puis la réponse de Léa, environ 3 fois sur 4 (D-270) → un tap sur la carte du post qu'elle a envoyé la veille (D-346, F-075) → P-30, le post en plein écran → deux taps, le cœur devient rose (F-016.a) → flèche → P-09, telle quelle → flèche → P-08, toujours filtrée sur « lea ». Les entités suivent les `operations` des features : F-033 et F-075 lisent ; F-037 et F-038 lisent et écrivent ; F-040, F-041 et F-042 écrivent.
+
+Le travail de fond de ce flow est le dessin de l'art des photos, des cartes et du post de P-30 (D-224), et la réponse des bots (FL-20). Aucune notification du système.
+
+### Points de décision et erreurs
+
+| Où | Cas | Suite |
+| --- | --- | --- |
+| P-08 | Ce que trouve la loupe | Les discussions dont le pseudo ou le @ contient la saisie, sans tenir compte des majuscules ni d'un @ tapé devant, comme dans la maquette. La rangée de stories ne change pas (F-033, D-014) |
+| P-08 | Aucune discussion ne correspond | La liste est vide, sans message (F-033) |
+| P-08 | La loupe touchée de nouveau | Le champ se ferme et se vide ; toutes les discussions reviennent |
+| P-08 | Retour d'une conversation ouverte depuis une recherche | Le champ et la liste filtrée sont tels quels, comme dans la maquette ; quitter Messages par le menu du bas les ferme |
+| P-08 | Un ami écrit pendant une recherche | Sa discussion remonte, en gras avec le point bleu, si elle correspond à la saisie (F-037, D-085, D-272) |
+| P-08 | Le joueur n'a aucun ami | P-08.a « Aucune discussion » avec « Ajouter un ami » (D-035) → FL-19 |
+| P-08, P-09 | Lire la liste ou la conversation tarde, ou échoue (D-239) | Anneau centré (P-08.c, P-09.a), puis le message avec « Réessayer » (P-08.d, P-09.d) |
+| P-09 | Conversation d'un nouvel ami, sans message | P-09.b « Aucun message » (D-071) ; rien à citer |
+| P-09 | Ce qu'on peut citer | Tout message, de l'ami ou du joueur : un texte, une photo (« Photo »), une carte de post (« Post »), la case grise comprise. Le bandeau dit « Réponse à » et le prénom de l'ami, ou « toi », avec le début du message, 40 caractères au plus, comme dans la maquette |
+| P-09 | Glisser moins loin que le seuil, ou vers la gauche | La bulle revient à sa place ; rien n'est cité |
+| P-09 | Un autre message glissé, bandeau ouvert | Il remplace le premier dans le bandeau |
+| P-09 | Le message cité | En charabia, comme il s'affiche (D-083) ; un tap sur la petite bulle citée ne fait rien, comme dans la maquette |
+| P-09 | Une photo envoyée, bandeau ouvert | Elle porte la citation, comme un texte (F-042) ; le choix de la photo reste ouvert dans F-042 |
+| P-09 | Envoyer | Tout de suite, sans anneau ni échec (D-239) |
+| P-09 | Le bot répond à un message qui en cite un autre | Comme à tout message (D-270, D-277) ; le bot ne cite jamais, comme dans la maquette |
+| P-09 | Un ami écrit pendant que P-09 est ouverte | « En train d'écrire », puis sa bulle ; la conversation reste lue (D-085, FL-20) |
+| P-09 | Un ami envoie un post (D-346) | Une carte à gauche, comme un message ; hors de P-09, sa discussion passe en gras avec le point bleu sur P-08 (D-085) |
+| P-09 | La carte d'un post que le joueur a envoyé (FL-27) | À droite ; un tap l'ouvre aussi sur P-30 (D-162, D-163) |
+| P-09 | La case grise « Ce post n’est plus disponible. » | Rien ne s'ouvre au toucher (D-153) ; elle remplace la carte quand le joueur bloque l'auteur du post (D-276) |
+| P-09 | « ⋯ » puis « Retirer de mes amis » ou « Bloquer » (P-31) | La conversation est effacée ; retour à P-08 sans elle (F-077, F-078, D-186, D-190) |
+| P-09 | La photo cerclée de l'ami | P-10, sa story (F-036, FL-22) |
+| P-30 | L'art du post tarde, ou son dessin échoue (D-224) | Anneau centré, puis message sur place avec « Réessayer » (F-075, D-043), non dessinés |
+| P-30 | Glisser vers le haut ou le bas | Rien : le post est seul (D-163). Une vidéo ou un carrousel s'y regarde comme dans le fil (FL-29, D-345) |
+| P-30 | Bulle, signet ou flèche | P-05, P-06 ou P-07 par-dessus le post ; à leur fermeture, P-30 telle quelle, avec « Enregistré dans … », « Envoyé à … » ou « Partagé. » en bas 2 s (D-163, D-347, FL-27) |
+| P-30 | Le post envoyé à l'ami de cette conversation | Sa carte s'ajoute à la conversation, vue au retour sur P-09 (FL-27) |
+| P-30 | La photo ou le pseudo de l'auteur | Rien : ils ne s'ouvrent pas, comme dans la maquette |
+| P-30 | Un carrousel de pause ou un post Inspire / Expire | Il s'ouvre avec ses phrases ou son cercle animé (D-343) |
+| P-08, P-09, P-30 | Le minuteur de couleur | Ces pages se grisent comme les autres (F-024, FL-23) |
+| P-08, P-09, P-30 | Le temps gratuit finit (F-083) | P-36 couvre la page ; après l'achat, elle revient telle quelle, texte tapé et citation compris (D-259, FL-21) |
+| P-08, P-09, P-30 | Appli en arrière-plan, puis de retour | La page est telle quelle ; appli fermée, le texte tapé et la citation sont perdus |
+| P-30, P-09 | Geste retour d'Android | P-09, puis P-08, comme la flèche (D-200) |
+| P-08 | Geste retour d'Android | P-03, comme sur toute page principale (D-200) |
+
+Fin du flow : P-08 ou P-09 ; les messages envoyés et la conversation lue sont gardés sur le téléphone ; les réponses des amis sont le flow FL-20 « La vie des bots ».
+
+### Manques du registre
+
+- F-040 ne liste que l'écriture de E-11, mais il lit le message cité : à revoir à l'étape 6, avec la forme du « message cité » de E-11 (un renvoi au message, ou une copie de son début).
+- Un post envoyé dans une conversation, par le joueur ou par un ami (D-346), doit rester lisible tant que la conversation existe, même si c'est un post inventé par le fil (D-269) : à voir à l'étape 6 avec E-03, comme dans FL-27 et FL-29.
+- Réglé : la question de F-075 (D-347) ; les posts qu'un ami envoie de lui-même (D-346).
