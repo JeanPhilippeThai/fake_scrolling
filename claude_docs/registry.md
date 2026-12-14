@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1234, exported 2026-12-14 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1235, exported 2026-12-14 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -3720,6 +3720,42 @@ decisions:
       statut: a_revoir
       question: 'Combien de place le jeu peut-il prendre sur le téléphone après un an de jeu ?'
       options: ['50 Mo au plus : moins qu''une appli de réseau social, le jeu ne remplit jamais le téléphone ni sa sauvegarde', '200 Mo au plus : plus de marge, par exemple pour garder des dessins tout prêts, au prix de plus de place', 'Pas de limite : le jeu grandit avec ce que le joueur fait']
+
+  - id: D-359
+    sujet: 'Étape 8 : où le téléphone garde le jeu'
+    choix: 'Remplace ce que D-135 disait du stockage du téléphone, sauf le brouillon en mémoire que D-243 garde. Le jeu a deux lieux de stockage, tous deux sur le téléphone. (1) Une base SQLite (expo-sqlite), dans le dossier privé de l''appli, garde toutes les données du jeu : profil (E-01), posts (E-03), médias avec leur graine et leur algorithme (E-04), commentaires (E-05), likes (E-06), collections (E-07), notifications (E-08), relations (E-09), conversations (E-10), messages (E-11), stories (E-12), graine et tendances de la recherche (E-13), minuteur de couleur (E-14), préférences d''interface (E-17) et gestes attendus (E-20). Chaque geste validé y est écrit en une seule transaction, terminée avant que l''appli ne le montre fait (NFR-X-33). La sauvegarde du téléphone emporte cette base (D-227) ; « Effacer mes données » (F-063) la vide. (2) Le coffre du téléphone (Trousseau sur iPhone, Keystore sur Android), par expo-secure-store, garde le déblocage et le temps gratuit passé (E-19), à part des données du jeu (D-253) : « Effacer mes données » n''y touche pas ; sur iPhone, il survit à une réinstallation ; sur Android, une réinstallation l''efface et rend les 30 min. Le temps compté (E-14, E-19) est écrit toutes les 5 s et au passage en arrière-plan : un plantage en perd 5 s au plus. Rien d''autre n''est gardé : le brouillon reste en mémoire (D-243, D-353) ; l''art est redessiné à partir de sa graine (D-132), sans fichier d''image ; la photo choisie ou prise et l''image partagée (F-019.c) ne passent que par un fichier temporaire, effacé dès que sa graine est tirée ou le partage fait (NFR-X-39). Le design ne change pas.'
+    raison: 'Recommandé sur pilote automatique : une seule base garde ensemble ce qui doit rester d''accord (un compte bloqué disparaît partout d''un coup, un compteur suit ses likes), et une transaction terminée avant l''affichage tient rpo = 0 (D-357) ; seul le coffre du téléphone garde le temps gratuit hors des données effacées et, sur iPhone, après une réinstallation, comme le veut D-253.'
+    impacte: [D-135, D-227, D-243, D-253, D-357, E-01, E-03, E-04, E-05, E-06, E-07, E-08, E-09, E-10, E-11, E-12, E-13, E-14, E-17, E-19, E-20, F-063]
+    auto:
+      statut: a_revoir
+      question: 'Où le jeu garde-t-il ce que fait le joueur, et le temps gratuit qu''il a déjà joué ?'
+      options: ['Tout le jeu dans une seule base du téléphone, écrite à chaque geste avant de l''afficher, et le temps gratuit à part, dans le coffre du téléphone : un plantage ne perd rien, et ni « Effacer mes données » ni, sur iPhone, une réinstallation ne rendent les 30 min gratuites', 'Tout dans la même base, temps gratuit compris : un peu plus simple, mais une réinstallation rendrait les 30 min gratuites, sur iPhone aussi', 'Plusieurs petits fichiers, un par sorte de chose : après un plantage, un compteur de likes pourrait ne plus correspondre aux likes']
+
+  - id: D-360
+    sujet: 'Étape 8 : la partie dans la sauvegarde du téléphone'
+    choix: 'Précise D-358 et D-227. Sur Android, la sauvegarde Google ne garde pas plus de 25 Mo par appli : au-delà, elle cesse de sauvegarder le jeu. La base du jeu (D-359), que la sauvegarde emporte, reste donc sous 20 Mo après un an de jeu, dans les 50 Mo de D-358 ; les caches, que la sauvegarde n''emporte pas, prennent le reste. C''est NFR-X-31 de la page transverse (docs/cross-cutting.md). Le design ne change pas.'
+    raison: 'Recommandé sur pilote automatique : la partie revient toujours sur un nouveau téléphone Android (D-227), et 20 Mo suffisent à un an de textes courts et de graines (D-232), sans rien changer à ce que voit le joueur.'
+    impacte: [D-227, D-358, D-359]
+    auto:
+      statut: a_revoir
+      question: 'Sur Android, la sauvegarde Google ne garde pas un jeu qui prend plus de 25 Mo. La partie doit-elle rester en dessous ?'
+      options: ['Oui, 20 Mo au plus après un an : la partie revient toujours sur un nouveau téléphone, et rien ne change à l''écran', 'Non, 50 Mo comme prévu : sur Android, un joueur qui joue beaucoup peut perdre sa partie en changeant de téléphone']
+
+  - id: D-361
+    sujet: 'Étape 8 : l''achat sans serveur'
+    choix: 'Précise D-253 et D-280. L''appli parle directement au store du téléphone, par react-native-iap : StoreKit 2 sur iPhone, Google Play Billing sur Android. Aucun service d''achat d''une autre entreprise, aucun serveur à nous (D-220, NFR-X-36). Le téléphone croit la réponse du store (sur iPhone, il en vérifie la signature d''Apple ; sur Android, il lit l''état de l''achat que donne Google Play), puis garde le déblocage dans E-19 (D-359). Un téléphone trafiqué peut donc débloquer le jeu sans payer : c''est accepté. Dans les preuves automatiques (Maestro, D-143), un faux store remplace le vrai dans la version de test : rien n''est payé, et aucun compte de store n''est nécessaire pour les faire tourner. Le vrai achat est vérifié à la main sur de vrais téléphones, avec les comptes de test des stores, avant chaque version. Le design ne change pas.'
+    raison: 'Recommandé sur pilote automatique : vérifier chaque achat demanderait un serveur, ou de faire passer les achats du joueur par une autre entreprise, contre D-220 ; pour un achat de 2,99 €, la triche de quelques téléphones trafiqués coûte moins qu''un serveur. Le faux store garde les preuves en local et gratuites, comme la phase « tout en local » du plan d''affaires.'
+    impacte: [D-143, D-220, D-253, D-280, E-19, F-083, F-084]
+    auto:
+      statut: a_revoir
+      question: 'Sans serveur, seul le téléphone vérifie qu''un achat a bien été payé. Accepte-t-on qu''un tricheur qui trafique son téléphone débloque le jeu sans payer ?'
+      options: ['Oui : l''achat ne passe que par le téléphone et le store, personne d''autre ne voit les achats du joueur ; quelques tricheurs peuvent jouer sans payer', 'Non : un service d''achat en ligne d''une autre entreprise vérifie chaque achat ; la triche devient très difficile, mais les achats du joueur passent par cette entreprise et le jeu n''est plus tout à fait hors ligne']
+
+  - id: D-362
+    sujet: 'Étape 8 : les briques de l''appli'
+    choix: 'Précise D-132 et D-143, que D-243 garde, pour le jeu hors ligne. L''appli est une seule appli Expo (React Native, TypeScript), lancée en version de développement et non dans Expo Go, parce que l''achat et l''icône demandent du code propre au téléphone. Elle n''a ni serveur ni paquet partagé avec un serveur (D-133 ne s''applique plus, D-220). Ses briques : Skia (react-native-skia) dessine l''art des photos et des vidéos et fait l''image fixe de « Partager ailleurs » (D-323) ; expo-sqlite et expo-secure-store gardent les données (D-359) ; react-native-iap parle au store (D-361) ; expo-image-picker ouvre la fenêtre photo (D-210) et l''appareil photo (D-296), et donne la durée d''une vidéo (D-169) ; expo-sharing ouvre la feuille de partage (F-019.c) ; expo-local-authentication demande le déverrouillage du téléphone (D-176) ; expo-localization donne la langue du téléphone (D-233) ; expo-alternate-app-icons change l''icône de l''écran d''accueil (D-338). Aucune bibliothèque réseau, de notifications ni de tâche de fond : rien ne tourne appli fermée (D-272). Les permissions que ces briques ajoutent d''elles-mêmes sont retirées de la configuration, sauf l''appareil photo (NFR-X-41). Maestro pilote l''appli sur un simulateur iPhone et un émulateur Android (D-143). Le design ne change pas.'
+    raison: 'Choix technique, sans effet pour le joueur : chaque brique est celle qu''Expo propose, ou qui marche avec Expo, pour une fenêtre du système déjà décidée ; la liste sert de liste blanche au lint des dépendances de NFR-X-36.'
+    impacte: [D-132, D-133, D-143, D-169, D-176, D-210, D-233, D-272, D-296, D-323, D-338]
 ```
 
 ```yaml
