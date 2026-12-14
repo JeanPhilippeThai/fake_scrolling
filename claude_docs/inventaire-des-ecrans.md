@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/JrVRgnJKXnwGC28FuPVUwz, tab "Tab 1", rev 284, exported 2026-12-14 -->
+<!-- Source: https://claude.ai/artifact/JrVRgnJKXnwGC28FuPVUwz, tab "Tab 1", rev 286, exported 2026-12-14 -->
 # Fake scrolling — inventaire des écrans
 
 Nov 15, 2026 · @Jp
@@ -461,7 +461,7 @@ Choix du thème de l'icône, puis un interrupteur pour le fil.
 | --- | --- | --- | --- |
 | Revenir aux options | Flèche en haut à gauche, rouvre le panneau Options (P-20) | Aucune | — |
 | Voir la nouvelle icône | Grand carré arrondi avec un F blanc, « fake scrolling » dessous | Thème choisi | Noir ; dégradé orange ; rouge |
-| Choisir un thème | Trois cases Noir, Orange, Rouge avec mini-icône | Thème, gardé sur le téléphone (D-103) (changement réel de l'icône du téléphone : à confirmer) | Case choisie cerclée de noir |
+| Choisir un thème | Trois cases Noir, Orange, Rouge avec mini-icône | Thème, gardé sur le téléphone (D-103) ; il change aussi l'icône de l'écran d'accueil du téléphone, et celle de P-36 (D-338, D-339) | Case choisie cerclée de noir |
 | Activer les carrousels de pause | Interrupteur « Carrousels de pause », « Toutes les 5 à 8 publications. » | Réglage oui/non, gardé sur le téléphone (D-103) | Vert = actif ; gris = inactif : les carrousels de pause disparaissent du fil |
 | Voir l'app se griser | Toute la page perd 10 % de couleur par cycle | Cycles écoulés | De couleur à noir et blanc |
 
@@ -590,7 +590,7 @@ Page qui couvre toute l'appli, sans menu du bas, pour acheter une fois le jeu co
 | --- | --- | --- | --- |
 | Fermer la page | Croix en haut à droite, ramène au Profil ; sur Android, le geste retour fait de même (D-259) | Aucune | Seulement ouverte depuis P-20 ; à la fin du temps gratuit, pas de croix et le geste retour d'Android quitte l'appli |
 | Lire pourquoi la page s'ouvre | « Tes 30 minutes gratuites sont passées. » au-dessus du titre (D-259) | Temps de jeu gratuit passé | Seulement à la fin du temps gratuit |
-| Lire l'offre | Icône de l'appli, titre « Débloque le jeu complet », « Un seul achat, pour toujours. Rien n’est perdu : tu reprends là où tu en étais. », puis trois points cochés : « Tout le jeu, sans limite de temps », « Rien d’autre à acheter, jamais », « Tes amis, tes posts et tes messages restent là » | Texte fixe | — |
+| Lire l'offre | Icône de l'appli, au thème choisi sur P-23 (D-339), titre « Débloque le jeu complet », « Un seul achat, pour toujours. Rien n’est perdu : tu reprends là où tu en étais. », puis trois points cochés : « Tout le jeu, sans limite de temps », « Rien d’autre à acheter, jamais », « Tes amis, tes posts et tes messages restent là » | Texte fixe | — |
 | Acheter le jeu | Bouton vert « Débloquer pour 2,99 € », puis « Paiement unique, par le store de ton téléphone. » ; ouvre la fenêtre d'achat du store | Déblocage du jeu, selon le store | Achat en cours (P-36.a) ; échec (P-36.b) ; paiement en attente (P-36.c) ; achat annulé dans la fenêtre du store : rien ne change ; réussi : P-36 se ferme et le jeu reprend |
 | Restaurer l'achat | Lien vert « Restaurer l’achat » sous le bouton (F-084) | Déblocage déjà payé avec le même compte du store | « Restauration en cours… » (P-36.a) ; aucun achat (P-36.d) ; échec (P-36.b) ; achat trouvé : P-36 se ferme |
 

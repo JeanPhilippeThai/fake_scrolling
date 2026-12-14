@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1161, exported 2026-12-14 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1166, exported 2026-12-14 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -296,7 +296,7 @@ pages:
   - id: P-36
     nom: Débloquer le jeu
     plateforme: mobile
-    features: [F-083, F-084]
+    features: [F-002, F-083, F-084]
   - id: P-36.a
     nom: Achat en cours
     plateforme: mobile
@@ -356,8 +356,8 @@ features:
 
   - id: F-002
     nom: Afficher l'icône de l'appli
-    description: Carré arrondi avec un F blanc dont la couleur suit le thème choisi sur ce téléphone (D-103).
-    pages: [P-23]
+    description: Carré arrondi avec un F blanc dont la couleur suit le thème choisi sur ce téléphone (D-103), aussi en haut de P-36 (D-339).
+    pages: [P-23, P-36]
     plateformes: [mobile]
     acces: [R-02]
     variantes:
@@ -1224,7 +1224,7 @@ features:
 
   - id: F-066
     nom: Choisir le thème de l'icône
-    description: Trois cases Noir, Orange, Rouge.
+    description: 'Trois cases Noir, Orange, Rouge ; le thème touché change aussi l''icône de l''appli sur l''écran d''accueil du téléphone (D-338).'
     pages: [P-23]
     plateformes: [mobile]
     acces: [R-02]
@@ -1233,8 +1233,7 @@ features:
     operations: [écriture]
     etats_ui:
       - case choisie cerclée
-    questions_ouvertes:
-      - Changement réel de l'icône du téléphone
+    questions_ouvertes: []
 
   - id: F-067
     nom: Activer ou désactiver les carrousels de pause
@@ -3514,6 +3513,33 @@ decisions:
       statut: a_revoir
       question: 'Pour montrer « Partager ailleurs » en gris quand l''image du post n''est pas encore prête, faut-il un dessin du panneau avec des amis, et un autre sans amis ?'
       options: ['Un seul dessin : le panneau avec la rangée d''amis et la ligne grise ; sans amis, le joueur voit la même ligne grise, seule sous le titre', 'Deux dessins : un avec la rangée d''amis, un autre sans amis, pour voir les deux panneaux tels quels']
+  - id: D-338
+    sujet: 'FL-28 : le thème change vraiment l''icône du téléphone'
+    choix: 'Règle la question de F-066 et précise D-004 et D-103. Toucher un thème sur P-23 (F-066) change tout de suite l''aperçu de P-23 (F-002.b) et l''icône de l''appli sur l''écran d''accueil du téléphone, sur iPhone comme sur Android, sans bouton « Enregistrer ». Sur iPhone, le téléphone montre alors sa propre fenêtre, qui dit que l''icône a changé, avec « OK » : une fenêtre du système, non dessinée (D-197). Toucher le thème déjà choisi ne fait rien. « Effacer mes données » (F-063) remet le thème Noir, sur l''écran d''accueil aussi (D-243). Le design ne change pas.'
+    raison: 'Recommandé sur pilote automatique : P-23 annonce une « Nouvelle icône de l''appli » ; le joueur s''attend à la voir sur son écran d''accueil, comme dans les applis qui proposent plusieurs icônes.'
+    impacte: [F-066, F-002, F-002.b, F-063, P-23, E-17, D-004, D-103, D-197, FL-28]
+    auto:
+      statut: a_revoir
+      question: 'Quand le joueur choisit une couleur d''icône dans « Interface de l''appli », l''icône du jeu change-t-elle aussi sur l''écran d''accueil de son téléphone ?'
+      options: ['Oui, sur l''écran d''accueil : l''icône du jeu prend la couleur choisie ; sur iPhone, le téléphone affiche un petit message pour le dire', 'Seulement dans le jeu : la couleur choisie se voit dans le jeu, mais l''icône de l''écran d''accueil reste noire']
+  - id: D-339
+    sujet: 'FL-28 : l''icône de P-36 suit le thème choisi'
+    choix: 'Précise D-338. L''icône de l''appli en haut de P-36 (F-083) prend le thème choisi sur P-23 (F-002), comme celle de l''écran d''accueil. Le design ne change pas : P-36 y est dessinée avec le thème Noir, celui de départ.'
+    raison: 'Recommandé sur pilote automatique : le joueur voit partout la même icône que sur son écran d''accueil.'
+    impacte: [F-002, F-083, P-36, E-17, D-338, FL-28]
+    auto:
+      statut: a_revoir
+      question: 'Sur la page qui débloque le jeu, l''icône du jeu prend-elle la couleur choisie par le joueur ?'
+      options: ['Oui : la page montre l''icône de la couleur choisie, la même que sur l''écran d''accueil', 'Non : la page montre toujours l''icône noire']
+  - id: D-340
+    sujet: 'FL-28 : un compte débloqué redevient un compte inconnu'
+    choix: 'Précise D-190, D-276 et D-325. Après « Débloquer » sur P-32 (F-079), le compte redevient un compte fictif que le joueur ne connaît pas : ses posts reviennent dans le fil et dans la recherche de posts, ceux que le joueur avait enregistrés reviennent dans leur collection (D-325), et un de ses posts envoyé dans une conversation se montre de nouveau à la place de « Ce post n’est plus disponible. » (D-153). Sur « Ajouter un ami » (P-11), il retrouve « Ajouter » (F-034), et il peut de nouveau inviter le joueur, comme tout compte inconnu (D-273). Ce que le blocage a effacé ne revient pas : l''amitié, la conversation, les likes, les commentaires, les identifications et les invitations (D-190). Le design ne change pas.'
+    raison: 'Recommandé sur pilote automatique : débloquer annule le blocage sans rendre l''amitié (D-190), et le compte vit ensuite comme les autres comptes fictifs.'
+    impacte: [F-079, F-009, F-052, F-085, F-019, F-034, E-09, P-32, P-11, D-153, D-190, D-273, D-276, D-325, FL-20, FL-28]
+    auto:
+      statut: a_revoir
+      question: 'Quand le joueur débloque un compte, que devient ce compte ?'
+      options: ['Un compte comme les autres : ses posts reviennent dans le fil et la recherche, le joueur peut l''ajouter de nouveau, et ce compte peut de nouveau l''inviter ; l''amitié et la conversation effacées ne reviennent pas', 'Visible mais muet : ses posts reviennent et le joueur peut l''ajouter, mais ce compte n''invite plus jamais le joueur de lui-même']
 ```
 
 ```yaml
