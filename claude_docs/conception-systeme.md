@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 626, exported 2026-12-14 -->
+<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 633, exported 2026-12-14 -->
 # Conception système – Fake scrolling
 
 Nov 24, 2026 · @Jp
@@ -241,7 +241,7 @@ Fin du flow : le jeu est débloqué (E-19 « débloqué : oui ») : P-36 est fer
 
 ## FL-22 Fin d'une story
 
-Une story, du joueur ou d'un ami, disparaît 24 h après sa publication : son rond ou son cercle quitte P-08 et P-09 aussitôt, et rien d'elle ne reste sur le téléphone (D-079, D-234, D-281). Le Joueur (R-02) revoit ses propres stories et qui les a vues jusqu'à leur fin (D-282). Tout se passe sur le téléphone, sans réseau (D-220), à l'heure réelle, même appli fermée (D-272). Mobile seulement. Décisions : D-078, D-079, D-080, D-081, D-146, D-148, D-186, D-224, D-226, D-234, D-243, D-253, D-271, D-272, D-273, D-275, D-276, D-281, D-282, D-283, D-284, D-291, D-292, D-293, D-294, D-297.
+Une story, du joueur ou d'un ami, disparaît 24 h après sa publication : son rond ou son cercle quitte P-08 et P-09 aussitôt, et rien d'elle ne reste sur le téléphone (D-079, D-234, D-281). Le Joueur (R-02) revoit ses propres stories et qui les a vues jusqu'à leur fin (D-282). Tout se passe sur le téléphone, sans réseau (D-220), à l'heure réelle, même appli fermée (D-272). Mobile seulement. Décisions : D-078, D-079, D-080, D-081, D-146, D-148, D-186, D-224, D-226, D-234, D-243, D-253, D-271, D-272, D-273, D-275, D-276, D-281, D-282, D-283, D-284, D-291, D-292, D-293, D-294, D-297, D-349.
 
 ### Entrées
 
@@ -275,6 +275,7 @@ Le travail de fond de ce flow est la fin des stories. Le téléphone garde pour 
 | P-08 | Le joueur n'a aucune story en cours | « Ta story » sans cercle : le rond ouvre la création avec Story présélectionnée (F-026.a, D-282) |
 | P-08 | Le joueur a une story en cours | « Ta story » porte un cercle ; un tap relit ses stories sur P-10 avec « Vue par » ; le + ouvre la création (D-282) |
 | P-10 | Le joueur revoit sa story | Il ne compte pas dans « Vue par » ; le nombre grandit à mesure que ses amis la regardent, aussitôt si l'appli est ouverte (D-271, D-272, D-282) ; « Pas encore vue » tant qu'aucun ami ne l'a vue, et chaque story a son propre « Vue par » (D-284) |
+| P-10 | La story du joueur a plusieurs photos ou vidéos | Toutes passent, de 1 à 10, dans l'ordre du choix, une barre chacune ; une photo 5 s, une vidéo jusqu'à sa fin, 1 min au plus, une seule fois et sans son, puis la suivante. La story d'un ami a 2 ou 3 images de 5 s (D-349) |
 | P-28 | Le joueur change sa liste d'amis proches pendant qu'une de ses stories « Amis proches » est en cours (F-072) | La story suit la liste du moment : un ami décoché ne la voit plus, un ami coché la voit (D-146). Liste vidée : plus personne ne la voit, et « Amis proches » se grise pour la prochaine création (D-292). Un ami décoché qui l'avait déjà vue reste dans « Vue par », et le nombre ne baisse pas (D-297) |
 | P-08 | La story du joueur atteint sa fin | Le cercle de « Ta story » s'en va, avec la liste de ceux qui l'ont vue (D-234, D-282) |
 | P-08 | Le joueur arrive sur Messages | Les ronds se rangent : les amis avec une story pas encore vue d'abord, puis les autres ; dans chaque groupe, la publication la plus récente d'abord (D-283) |
@@ -292,7 +293,7 @@ Fin du flow : la story n'existe plus sur le téléphone : ni rond, ni cercle, ni
 - Aucune feature ne porte la fin d'une story (étape 4) : F-036 la décrit. C'est un travail de fond, sans page, dont la forme revient à la conception système.
 - Le cercle de « Ta story », la lecture de sa propre story avec « Vue par » et la liste des amis qui l'ont vue (P-37) sont dessinés (D-284, D-285).
 - E-12 n'a pas d'états (en cours, finie), ni de champ où garder que le joueur a revu sa story (D-284) : à poser avec son diagramme d'états (étape 6).
-- Réglé : voir sa propre story et qui l'a vue (D-282), et l'ordre des ronds de la rangée (D-283), les deux questions de F-036.
+- Réglé : voir sa propre story et qui l'a vue (D-282), et l'ordre des ronds de la rangée (D-283), les deux questions de F-036 ; sa troisième, ce que passe une story du joueur et combien de temps dure une vidéo (D-349).
 
 ## FL-23 Les cycles du minuteur de couleur
 
@@ -355,7 +356,7 @@ Fin du flow : il ne finit pas, il tourne tant que le joueur joue. Un tour finit 
 
 ## FL-24 Publier un post
 
-Le Joueur (R-02) choisit des photos ou des vidéos sur P-12, ou en prend une, écrit sa légende et règle ses options sur P-13, puis publie dans le fil ou en story (F-051). Le post arrive aussitôt en haut de l'Accueil (P-03.d) et dans ses posts du Profil (F-062), ou la story dans Messages (P-08.b). Tout se passe sur le téléphone, sans réseau (D-220) ; la vraie photo et la vraie légende ne quittent jamais le brouillon (D-118, D-224). Mobile seulement. Décisions : D-031, D-034, D-035, D-043, D-045, D-059, D-060, D-062, D-067, D-068, D-075, D-079, D-080, D-081, D-088, D-090, D-118, D-120, D-135, D-146, D-157, D-165, D-167, D-169, D-197, D-199, D-200, D-224, D-232, D-239, D-253, D-254, D-269, D-271, D-282, D-287, D-288, D-291, D-292, D-293, D-294, D-295, D-296, D-300, D-341, D-344, D-345.
+Le Joueur (R-02) choisit des photos ou des vidéos sur P-12, ou en prend une, écrit sa légende et règle ses options sur P-13, puis publie dans le fil ou en story (F-051). Le post arrive aussitôt en haut de l'Accueil (P-03.d) et dans ses posts du Profil (F-062), ou la story dans Messages (P-08.b). Tout se passe sur le téléphone, sans réseau (D-220) ; la vraie photo et la vraie légende ne quittent jamais le brouillon (D-118, D-224). Mobile seulement. Décisions : D-031, D-034, D-035, D-043, D-045, D-059, D-060, D-062, D-067, D-068, D-075, D-079, D-080, D-081, D-088, D-090, D-118, D-120, D-135, D-146, D-157, D-165, D-167, D-169, D-197, D-199, D-200, D-224, D-232, D-239, D-253, D-254, D-269, D-271, D-282, D-287, D-288, D-291, D-292, D-293, D-294, D-295, D-296, D-300, D-341, D-344, D-345, D-348, D-349.
 
 ### Entrées
 
@@ -416,7 +417,8 @@ Le travail de fond de ce flow est la préparation de l'art. Dès qu'une photo ou
 | Post publié | Audience « Amis » ou « Amis proches » sans ami qui puisse le voir | Seul le joueur le voit ; aucune réaction (D-088, D-146, D-271) |
 | Post publié | Des amis sont identifiés | Leur @ est sur le post ; aucune notification pour eux ; ils réagissent comme les autres amis (D-271, D-293) |
 | Story publiée | Le joueur a déjà une story en cours | Elle s'ajoute ; P-10 les lit de la plus ancienne à la plus récente (D-081, D-282) |
-| P-03.d, P-17, P-39 | Le post publié est une vidéo, ou a plusieurs photos ou vidéos | Il se regarde comme tout post : la vidéo tourne en boucle, sans son, même si la vraie vidéo en avait un (D-341) ; plusieurs médias font un carrousel (F-012, D-167), sur P-39 comme dans le fil (D-345) ; sa tuile de « Tes posts » montre sa première image, immobile (D-344). Voir FL-29 |
+| Story publiée | Elle a plusieurs photos ou vidéos | P-10 les passe toutes, dans l'ordre du choix : une photo 5 s, une vidéo jusqu'à sa fin, 1 min au plus, sans son (D-349, FL-22) |
+| P-03.d, P-17, P-39 | Le post publié est une vidéo, ou a plusieurs photos ou vidéos | Il se regarde comme tout post : la vidéo tourne en boucle, sans son, même si la vraie vidéo en avait un (D-341) ; plusieurs médias font un carrousel de tous ceux qu'il a choisis, de 2 à 10, dans l'ordre du choix (F-012, D-167, D-348), sur P-39 comme dans le fil (D-345) ; sa tuile de « Tes posts » montre sa première image, immobile (D-344). Voir FL-29 |
 
 Fin du flow : le post est en haut du fil (P-03.d) et dans ses posts du Profil (F-062), ou la story est en cours sur P-08.b. Les réactions des bots sont le flow FL-20 « La vie des bots » ; la fin de la story, FL-22 « Fin d'une story ».
 
@@ -426,7 +428,7 @@ Fin du flow : le post est en haut du fil (P-03.d) et dans ses posts du Profil (F
 - Le nombre de posts du profil (E-01) grandit à chaque post publié, mais F-051 ne liste pas E-01 : compté à partir de E-03 ou gardé dans E-01, à voir à l'étape 6, comme le nombre d'amis (FL-19).
 - E-03 n'a pas de champ pour le moment de sa publication, dont le fil (D-269), les réactions des bots (D-271) et ses posts du Profil (F-062) ont besoin : à ajouter à l'étape 6.
 - Dessinés (D-298) : la liste des albums (P-38, D-295), l'accès à l'appareil photo refusé (P-12.d, P-12.e, D-296) et « Amis proches » grisé (P-26.a, D-292) ; F-045, F-046, F-050 et F-072 ne portent plus `design_a_mettre_a_jour`.
-- Réglé : les questions de F-045 (D-295), F-046 (D-296), F-047 (D-294), F-048 (D-293) et F-072 (D-292).
+- Réglé : les questions de F-045 (D-295), F-046 (D-296), F-047 (D-294), F-048 (D-293), F-072 (D-292), F-012 (D-348) et F-036 (D-349).
 
 ## FL-25 Rechercher des posts
 
@@ -730,7 +732,7 @@ Fin du flow : P-17, ou P-27 après « Effacer mes données ». Les réglages de 
 
 ## FL-29 Regarder un post en entier
 
-Le Joueur (R-02) regarde un post vidéo (F-011), fait défiler les images d'un carrousel (F-012), lit un carrousel de pause (F-012.a) ou suit un post Inspire / Expire (F-014), dans le fil (P-03) ou sur un post ouvert depuis la recherche (P-16), une conversation (P-30), le Profil (P-39) ou une collection (P-42). Tout se passe sur le téléphone, sans réseau (D-220) ; les images et les vidéos sont de l'art généré, dessiné par le téléphone (D-086, D-224). Mobile seulement. Décisions : D-002, D-021, D-022, D-043, D-049, D-086, D-126, D-130, D-132, D-162, D-163, D-167, D-170, D-200, D-220, D-224, D-259, D-269, D-307, D-318, D-327, D-341, D-342, D-343, D-344, D-345.
+Le Joueur (R-02) regarde un post vidéo (F-011), fait défiler les images d'un carrousel (F-012), lit un carrousel de pause (F-012.a) ou suit un post Inspire / Expire (F-014), dans le fil (P-03) ou sur un post ouvert depuis la recherche (P-16), une conversation (P-30), le Profil (P-39) ou une collection (P-42). Tout se passe sur le téléphone, sans réseau (D-220) ; les images et les vidéos sont de l'art généré, dessiné par le téléphone (D-086, D-224). Mobile seulement. Décisions : D-002, D-021, D-022, D-043, D-049, D-086, D-126, D-130, D-132, D-162, D-163, D-167, D-170, D-200, D-220, D-224, D-259, D-269, D-307, D-318, D-327, D-341, D-342, D-343, D-344, D-345, D-348.
 
 ### Entrées
 
@@ -762,6 +764,7 @@ Le travail de fond de ce flow est le dessin de l'art des vidéos et des images, 
 | P-03, P-16, P-39, P-42 | Le joueur passe au post suivant, puis revient | La vidéo s'est arrêtée ; elle repart du début, sa ligne vide (D-342) |
 | P-03, P-16, P-39, P-42 | Un carrousel quitté puis revu | Il est à l'image où le joueur l'a laissé ; si c'est une vidéo, elle repart du début (D-170, D-342) |
 | P-03, P-16, P-30, P-39, P-42 | Glisser au-delà de la première ou de la dernière image d'un carrousel | Rien : le carrousel ne boucle pas et reste sur son image, comme dans la maquette |
+| P-03, P-16, P-30, P-39, P-42 | Un carrousel du joueur | Toutes les photos et vidéos qu'il a choisies, de 2 à 10, dans l'ordre du choix, un point chacune ; un carrousel inventé par le téléphone en a 3 à 5 (D-348) |
 | P-03, P-16, P-30, P-39, P-42 | Le téléphone demande moins d'animations | La vidéo reste immobile, sa ligne aussi ; le cercle Inspire / Expire est figé, avec « Inspire » (D-130) |
 | P-03 | L'art d'un post vidéo ou carrousel tarde, ou son dessin échoue (D-224) | Comme tout post du fil : il arrive avec son lot de 8 posts, après l'anneau de P-03.a, ou « Réessayer » sur P-03.b (F-009) ; voir les manques |
 | P-16, P-30, P-39, P-42 | L'art du post tarde, ou son dessin échoue (D-224) | Les états de chaque page : P-16 et P-39 comme le fil (FL-25, FL-26), P-42 comme P-40 (FL-27), P-30 avec l'anneau puis « Réessayer » de F-075 (D-043) |
@@ -785,7 +788,7 @@ Fin du flow : le post suivant, ou la page d'où le post s'est ouvert ; rien n'a 
 - Un carrousel de pause ou un post Inspire / Expire, une fois enregistré ou envoyé (D-343), doit être gardé avec ses phrases ou sa couleur : à voir à l'étape 6 avec E-03, comme les posts inventés de FL-25 et FL-27.
 - Dessiner toutes les images d'un carrousel et toute une vidéo avant de montrer le post, ou seulement l'image à l'écran : à voir à l'étape 8 avec D-126 (posts suivants en 0,5 s, défilement à 60 images par seconde).
 - Ce que l'art généré fait d'une vidéo (ses briques, son mouvement) reste ouvert dans F-042.
-- Réglé : la question de F-011 (D-341) ; la vidéo qui revient à l'écran (D-342) ; les posts de @fakescrolling, et F-012.a et F-014 sur P-30 et P-42 (D-343) ; les tuiles des vidéos et des carrousels (D-344) ; F-011 et F-012 sur P-16, P-30, P-39 et P-42 (D-345).
+- Réglé : la question de F-011 (D-341) ; la vidéo qui revient à l'écran (D-342) ; les posts de @fakescrolling, et F-012.a et F-014 sur P-30 et P-42 (D-343) ; les tuiles des vidéos et des carrousels (D-344) ; F-011 et F-012 sur P-16, P-30, P-39 et P-42 (D-345) ; la question de F-012, le carrousel du joueur (D-348).
 
 ## FL-30 Discuter dans une conversation
 

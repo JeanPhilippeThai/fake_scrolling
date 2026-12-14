@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1180, exported 2026-12-14 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1185, exported 2026-12-14 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -464,7 +464,7 @@ features:
 
   - id: F-012
     nom: Faire défiler un carrousel
-    description: Glisser entre 3 à 5 photos ou vidéos, points de position au-dessus du pseudo ; une vidéo joue en boucle quand elle est affichée (D-167).
+    description: Glisser entre les photos ou vidéos du post, 3 à 5 pour un post inventé par le téléphone (amis, comptes fictifs), toutes celles que le joueur a choisies pour le sien, de 2 à 10, dans l'ordre du choix (D-348) ; points de position au-dessus du pseudo ; une vidéo joue en boucle quand elle est affichée (D-167).
     pages: [P-03, P-16, P-30, P-39, P-42]
     plateformes: [mobile]
     acces: [R-02]
@@ -481,8 +481,7 @@ features:
       - 'vidéo affichée : elle joue en boucle (D-167)'
       - 'vidéo de nouveau affichée : elle repart du début (D-170)'
       - 'post revenu à l''écran : à l''image où on l''a laissé (D-342)'
-    questions_ouvertes:
-      - 'Le joueur peut publier un post de 2 à 10 photos ou vidéos (F-044, D-167), mais un carrousel en a « 3 à 5 » : le carrousel du joueur garde-t-il tous ses médias, dans l''ordre du choix, « 3 à 5 » ne valant que pour les posts des bots ?'
+    questions_ouvertes: []
 
   - id: F-014
     nom: Suivre un post Inspire / Expire
@@ -774,7 +773,7 @@ features:
 
   - id: F-036
     nom: Voir une story
-    description: Story plein écran, 2 ou 3 images de 5 s, tap à droite ou à gauche, croix pour fermer. Les stories en cours d'un ami s'enchaînent, de la plus ancienne à la plus récente (D-081) ; seuls ses amis la voient (D-080). Le joueur revoit aussi les siennes, avec les amis qui les ont vues (D-282).
+    description: Story plein écran, image par image, une barre de progression par image ; une photo dure 5 s, une vidéo sa propre durée, 1 min au plus, sans son. Celle d'un ami a 2 ou 3 images de 5 s ; celle du joueur passe toutes ses photos et vidéos, de 1 à 10, dans l'ordre du choix (D-349). Tap à droite ou à gauche, croix pour fermer. Les stories en cours d'un ami s'enchaînent, de la plus ancienne à la plus récente (D-081) ; seuls ses amis la voient (D-080). Le joueur revoit aussi les siennes, avec les amis qui les ont vues (D-282).
     pages: [P-08, P-09, P-10, P-10.a, P-10.b, P-37]
     plateformes: [mobile]
     acces: [R-02]
@@ -795,8 +794,7 @@ features:
       - 'chargement : anneau blanc centré'
       - 'erreur : « La story n’a pas pu être chargée. » avec « Réessayer »'
       - 'liste « Vue par » (P-37) en chargement : anneau centré dans la liste ; en échec : message sur place avec « Réessayer » (D-290)'
-    questions_ouvertes:
-      - 'Une story du joueur peut avoir jusqu''à 10 photos ou vidéos (F-044, D-167), mais la description dit « 2 ou 3 images de 5 s » : combien d''images passe-t-elle, et combien de temps dure une vidéo, sans son (D-341) : 5 s comme une photo, ou sa durée, 1 min au plus (D-169) ?'
+    questions_ouvertes: []
 ```
 
 ```yaml
@@ -3601,6 +3599,24 @@ decisions:
       statut: a_revoir
       question: 'Quand le joueur ouvre en grand un post reçu dans une conversation, faut-il dessiner aussi les commentaires, l''enregistrement et le partage qui s''ouvrent par-dessus ?'
       options: ['Non, pas besoin : ces boutons marchent comme partout ailleurs, et leurs panneaux sont déjà dessinés', 'Oui : la maquette de Messages ouvre aussi ces panneaux par-dessus le post (à dessiner)']
+  - id: D-348
+    sujet: 'Prompt 5 : le carrousel du joueur garde tous ses médias'
+    choix: 'Règle la question de F-012 et précise D-167. Un post du joueur à plusieurs médias est un carrousel (F-012) de toutes les photos et vidéos qu''il a choisies sur P-12, de 2 à 10, dans l''ordre de leurs numéros (F-044), avec un point par média. « 3 à 5 » ne vaut que pour les carrousels que le téléphone invente pour les amis et les comptes fictifs (F-051 joué par le téléphone, D-269, D-273). Le design ne change pas : la maquette dessine un carrousel inventé, et ses points suivent le nombre de médias.'
+    raison: 'Recommandé sur pilote automatique : le joueur a choisi et numéroté ses médias, il s''attend à tous les retrouver, dans cet ordre ; en couper trahirait son choix.'
+    impacte: [F-012, F-044, F-051, D-167, FL-24, FL-29]
+    auto:
+      statut: a_revoir
+      question: 'Quand le joueur publie un post avec plusieurs photos ou vidéos, le post les montre-t-il toutes quand on le fait défiler ?'
+      options: ['Toutes, dans l''ordre choisi : de 2 à 10, exactement celles qu''il a choisies', 'Seulement les 5 premières : comme les posts des amis, qui en ont 3 à 5']
+  - id: D-349
+    sujet: 'Prompt 5 : la story du joueur passe tous ses médias, une vidéo dure son temps'
+    choix: 'Règle la question de F-036 et précise D-167. Une story du joueur passe sur P-10 toutes les photos et vidéos qu''il a choisies sur P-12, de 1 à 10, dans l''ordre de leurs numéros (F-044), avec une barre de progression par média. Une photo dure 5 s, comme une image de la story d''un ami. Une vidéo dure sa propre longueur, 1 min au plus (D-169), une seule fois et sans son (D-341), puis la story passe au média suivant ; si le téléphone demande moins d''animations, elle reste immobile le même temps (D-130). Un tap à droite ou à gauche passe au média suivant ou précédent, comme pour une photo. La story d''un ami garde 2 ou 3 images de 5 s. Le design ne change pas : P-10 dessine une barre par image.'
+    raison: 'Recommandé sur pilote automatique : le joueur retrouve dans sa story tout ce qu''il a choisi, dans l''ordre, et voit chaque vidéo en entier, comme dans le fil (D-170, D-342).'
+    impacte: [F-036, F-044, F-051, P-10, D-167, FL-22, FL-24]
+    auto:
+      statut: a_revoir
+      question: 'Quand le joueur publie une story avec plusieurs photos ou vidéos, que voit-on en la regardant, et combien de temps dure une vidéo ?'
+      options: ['Tout, dans l''ordre, et une vidéo dure son vrai temps : chaque photo 5 s, chaque vidéo jusqu''à sa fin (1 min au plus)', 'Tout, dans l''ordre, et une vidéo dure 5 s comme une photo : la story reste rapide, mais on ne voit que le début des vidéos', 'Seulement 3 images de 5 s : comme les stories des amis, le reste n''est pas montré']
 ```
 
 ```yaml
