@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/JrVRgnJKXnwGC28FuPVUwz, tab "Tab 1", rev 283, exported 2026-12-10 -->
+<!-- Source: https://claude.ai/artifact/JrVRgnJKXnwGC28FuPVUwz, tab "Tab 1", rev 284, exported 2026-12-14 -->
 # Fake scrolling — inventaire des écrans
 
 Nov 15, 2026 · @Jp
@@ -119,7 +119,7 @@ Panneau qui monte du bas sur un post du fil (P-03) ou un résultat de recherche 
 | --- | --- | --- | --- |
 | Fermer le panneau | Croix ou tap sur le fond assombri | Aucune | — |
 | Envoyer à un ami | Rangée « Envoyer à » en tête du panneau, ses amis du plus récent échange au plus ancien, dans l'ordre des discussions de P-08 (D-321) ; un tap envoie le post à cet ami ; cachée tant que le joueur n'a aucun ami (P-07.b) | Post envoyé en message (reçu dans la conversation de l'ami, D-044) ; message « Envoyé à … » sur P-03, P-16, P-39 ou P-42 | Chargement de la rangée : anneau centré ; erreur : message sur place avec « Réessayer » (D-043, non dessinés) |
-| Partager ailleurs | Ligne vers d'autres apps | Image générée du post, via la feuille de partage du téléphone (D-242) | Message « Partagé. » sur P-03, P-16, P-39 et P-42 (D-051) |
+| Partager ailleurs | Ligne vers d'autres apps | Image générée du post, via la feuille de partage du téléphone (D-242) | Message « Partagé. » sur P-03, P-16, P-39 et P-42 (D-051) ; grisé et sans effet tant que l'image du post n'est pas prête, ou après un dessin échoué jusqu'à la fermeture du panneau (P-07.c, D-336) |
 | Voir l'app se griser | Toute la page perd 10 % de couleur par cycle | Cycles écoulés | De couleur à noir et blanc |
 
 **États dessinés à part**
@@ -127,6 +127,7 @@ Panneau qui monte du bas sur un post du fil (P-03) ou un résultat de recherche 
 | État | Nom | Ce qu'il montre | Artboard |
 | --- | --- | --- | --- |
 | P-07.b | Partager sans ami | Le joueur n'a aucun ami : la rangée « Envoyer à » est cachée, seul « Partager ailleurs » reste (D-321) | `Etat-P07-partager-sans-ami.dc.html` |
+| P-07.c | « Partager ailleurs » grisé | L'image du post n'est pas encore prête, ou son dessin a échoué : « Partager ailleurs » est gris pâle et ne fait rien au toucher ; la rangée « Envoyer à » reste active (D-336, D-337) | `Etat-P07-partager-image-en-attente.dc.html` |
 
 ## P-08 Messages — liste des discussions
 

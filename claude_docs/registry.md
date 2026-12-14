@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1152, exported 2026-12-14 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1161, exported 2026-12-14 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -77,6 +77,10 @@ pages:
     nom: Partager sans ami
     plateforme: mobile
     features: [F-019.c, F-024, F-027]
+  - id: P-07.c
+    nom: '« Partager ailleurs » grisé'
+    plateforme: mobile
+    features: [F-019.a, F-019.c, F-024, F-027]
   - id: P-08
     nom: Messages — liste des discussions
     plateforme: mobile
@@ -552,16 +556,16 @@ features:
   - id: F-019
     nom: Partager un post
     description: Flèche du post puis panneau de partage.
-    pages: [P-03, P-07, P-07.b, P-16, P-30, P-39, P-42]
+    pages: [P-03, P-07, P-07.b, P-07.c, P-16, P-30, P-39, P-42]
     plateformes: [mobile]
     acces: [R-02]
     variantes:
       - id: F-019.a
-        pages: [P-07]
+        pages: [P-07, P-07.c]
         plateforme: mobile
         difference: 'Envoyer à un ami : rangée d''amis en tête du panneau, un tap envoie le post à cet ami'
       - id: F-019.c
-        pages: [P-07, P-07.b]
+        pages: [P-07, P-07.b, P-07.c]
         plateforme: mobile
         difference: 'Partager ailleurs : la feuille de partage du téléphone, avec l''image générée du post (D-242)'
     entites: [E-03, E-11, E-10, E-01, E-04, E-09]
@@ -573,9 +577,8 @@ features:
       - 'rangée d''amis : les derniers échanges d''abord, dans l''ordre des discussions de P-08 (D-321)'
       - '« Partager ailleurs » : l''image à l''écran, image en cours d''un carrousel ou instant d''une vidéo (D-323) ; feuille fermée sans appli choisie : ni message ni partage compté (D-322)'
       - 'rangée « Envoyer à » figée tant que le panneau est ouvert : le nouvel ordre et un nouvel ami se voient à la prochaine ouverture (D-328)'
-      - '« Partager ailleurs » grisé et sans effet tant que l''art de l''image à l''écran n''est pas prêt, actif dès qu''il l''est, panneau ouvert ; dessin échoué : reste grisé jusqu''à la fermeture du panneau, sans message (D-336)'
+      - '« Partager ailleurs » grisé et sans effet tant que l''art de l''image à l''écran n''est pas prêt, actif dès qu''il l''est, panneau ouvert ; dessin échoué : reste grisé jusqu''à la fermeture du panneau, sans message (P-07.c, D-336)'
     questions_ouvertes: []
-    design_a_mettre_a_jour: true
 
   - id: F-020
     nom: Lire l'auteur et la légende d'un post
@@ -625,7 +628,7 @@ features:
   - id: F-024
     nom: Voir l'app se griser
     description: Toute l'interface perd 10 % de couleur par cycle, noir et blanc après 10 cycles, sans message. Seul le temps passé dans l'appli ouverte compte (D-075), sur ce téléphone (D-230), et jamais pendant que P-36 est ouverte (D-278). Après 4 h d'affilée sans jouer, les couleurs reviennent d'elles-mêmes (D-288).
-    pages: [P-03, P-04, P-05, P-06, P-07, P-07.b, P-08, P-09, P-10, P-11, P-12, P-13, P-14, P-15, P-16, P-17, P-18, P-19, P-20, P-21, P-23, P-24, P-25, P-26, P-28, P-30, P-31, P-32, P-37, P-38, P-39, P-40, P-41, P-42]
+    pages: [P-03, P-04, P-05, P-06, P-07, P-07.b, P-07.c, P-08, P-09, P-10, P-11, P-12, P-13, P-14, P-15, P-16, P-17, P-18, P-19, P-20, P-21, P-23, P-24, P-25, P-26, P-28, P-30, P-31, P-32, P-37, P-38, P-39, P-40, P-41, P-42]
     plateformes: [mobile]
     acces: [R-02]
     variantes: []
@@ -668,7 +671,7 @@ features:
   - id: F-027
     nom: Fermer un panneau
     description: Croix, « OK » ou tap sur le fond assombri autour du panneau.
-    pages: [P-04, P-05, P-06, P-07, P-07.b, P-18, P-20, P-24, P-25, P-26, P-28, P-31, P-37, P-38, P-41]
+    pages: [P-04, P-05, P-06, P-07, P-07.b, P-07.c, P-18, P-20, P-24, P-25, P-26, P-28, P-31, P-37, P-38, P-41]
     plateformes: [mobile]
     acces: [R-02]
     variantes:
@@ -3502,6 +3505,15 @@ decisions:
       statut: a_revoir
       question: 'Quand l''image d''un post n''est pas encore prête, ou n''a pas pu être dessinée, que se passe-t-il si le joueur veut l''envoyer vers une autre appli ?'
       options: ['Ligne grisée : « Partager ailleurs » reste gris et ne fait rien tant que l''image n''est pas prête, puis s''allume tout seul ; si l''image n''a pas pu être dessinée, il reste gris jusqu''à la prochaine ouverture du panneau', 'Attente puis message : le joueur touche « Partager ailleurs », un petit rond tourne jusqu''à ce que l''image soit prête ; si elle n''a pas pu être dessinée, un message lui propose de réessayer']
+  - id: D-337
+    sujet: 'Prompt 9 : « Partager ailleurs » grisé sur le panneau Partager'
+    choix: 'Le design montre D-336. Nouvel état P-07.c « « Partager ailleurs » grisé » (planche Etat-P07-partager-image-en-attente) : le panneau Partager avec la rangée « Envoyer à » active, et la ligne « Partager ailleurs » en gris pâle (texte et icône TK-11, bord TK-08), sans effet au toucher. Un seul dessin pour l''art pas encore prêt et pour le dessin échoué, que le joueur voit de la même façon (D-336). Sur P-07.b, la ligne grisée est la même, seule sous le titre : pas de planche à part. F-019 ne porte plus design_a_mettre_a_jour.'
+    raison: 'Le design correspond au registre (prompt 9). Recommandé sur pilote automatique : le joueur voit la même ligne grise avec ou sans amis, et elle reprend le gris des éléments éteints, comme « Amis proches » grisé (P-26.a, D-292, D-302).'
+    impacte: [F-019, F-019.a, F-019.c, P-07, P-07.b, P-07.c, D-336, FL-27]
+    auto:
+      statut: a_revoir
+      question: 'Pour montrer « Partager ailleurs » en gris quand l''image du post n''est pas encore prête, faut-il un dessin du panneau avec des amis, et un autre sans amis ?'
+      options: ['Un seul dessin : le panneau avec la rangée d''amis et la ligne grise ; sans amis, le joueur voit la même ligne grise, seule sous le titre', 'Deux dessins : un avec la rangée d''amis, un autre sans amis, pour voir les deux panneaux tels quels']
 ```
 
 ```yaml

@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 593, exported 2026-12-14 -->
+<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 597, exported 2026-12-14 -->
 # Conception système – Fake scrolling
 
 Nov 24, 2026 · @Jp
@@ -567,7 +567,7 @@ Fin du flow : P-17, avec le nouveau pseudo et la nouvelle description en charabi
 
 ## FL-27 Enregistrer et partager un post
 
-Le Joueur (R-02) touche le signet d'un post pour le ranger dans une collection sur P-06 (F-018, F-031), ou sa flèche pour l'envoyer à un ami ou à une autre appli sur P-07 (F-019), puis revient au post. Tout se passe sur le téléphone, sans réseau ni échec d'envoi (D-220, D-239) ; seule l'image envoyée par « Partager ailleurs » quitte le jeu, en art généré (D-224, D-242). Mobile seulement. Décisions : D-043, D-044, D-050, D-057, D-058, D-098, D-118, D-153, D-160, D-161, D-162, D-163, D-200, D-220, D-224, D-239, D-242, D-245, D-246, D-259, D-269, D-270, D-276, D-287, D-299, D-307, D-319, D-320, D-321, D-322, D-323, D-324, D-325, D-326, D-327, D-328, D-331, D-336.
+Le Joueur (R-02) touche le signet d'un post pour le ranger dans une collection sur P-06 (F-018, F-031), ou sa flèche pour l'envoyer à un ami ou à une autre appli sur P-07 (F-019), puis revient au post. Tout se passe sur le téléphone, sans réseau ni échec d'envoi (D-220, D-239) ; seule l'image envoyée par « Partager ailleurs » quitte le jeu, en art généré (D-224, D-242). Mobile seulement. Décisions : D-043, D-044, D-050, D-057, D-058, D-098, D-118, D-153, D-160, D-161, D-162, D-163, D-200, D-220, D-224, D-239, D-242, D-245, D-246, D-259, D-269, D-270, D-276, D-287, D-299, D-307, D-319, D-320, D-321, D-322, D-323, D-324, D-325, D-326, D-327, D-328, D-331, D-336, D-337.
 
 ### Entrées
 
@@ -632,7 +632,7 @@ Le travail de fond de ce flow est le dessin des photos des amis de la rangée et
 | Feuille de partage | Une appli choisie | « Partagé. » en bas du post 2 s ; un partage de plus (D-058, D-322) |
 | Feuille de partage | Fermée sans choisir d'appli | Rien : ni message, ni partage compté (D-322) |
 | Feuille de partage | Un carrousel ou une vidéo | Une seule image fixe : celle à l'écran, l'image en cours ou l'instant de la vidéo (D-323) |
-| P-07, P-07.b | L'art de l'image à l'écran n'est pas prêt, ou son dessin a échoué (D-224) | « Partager ailleurs » est grisé et ne fait rien au toucher ; il s'active dès que l'art est prêt, panneau ouvert. Si le dessin échoue, il reste grisé jusqu'à la fermeture du panneau, sans message ; une nouvelle ouverture le redessine. « Envoyer à » reste actif (D-336) |
+| P-07, P-07.b | L'art de l'image à l'écran n'est pas prêt, ou son dessin a échoué (D-224) | « Partager ailleurs » est grisé et ne fait rien au toucher ; il s'active dès que l'art est prêt, panneau ouvert. Si le dessin échoue, il reste grisé jusqu'à la fermeture du panneau, sans message ; une nouvelle ouverture le redessine. « Envoyer à » reste actif (D-336, dessiné sur P-07.c) |
 | Feuille de partage | Elle est ouverte par-dessus le jeu | Le minuteur de couleur et le temps gratuit continuent (D-287) ; si le temps gratuit finit, le joueur la finit, puis P-36 couvre la page (D-299) |
 | P-06, P-07 | Geste retour d'Android | Le panneau se ferme, comme sa croix (D-200) |
 | P-06, P-07 | Le temps gratuit finit (F-083) | P-36 couvre la page ; après l'achat, elle revient telle quelle (D-259, FL-21) |
@@ -647,5 +647,4 @@ Fin du flow : la page du post, le signet plein ou vide et les compteurs à jour 
 - F-031 ne liste que l'écriture de E-07, mais il lit E-07 et déplace le post (D-057), et il change le nombre d'enregistrements de E-03 : à revoir à l'étape 6.
 - Le nombre d'enregistrements et le nombre de partages de E-03 : comptés à partir de E-07 et de E-11, ou gardés dans E-03, à voir à l'étape 6. Un partage par « Partager ailleurs » n'écrit rien d'autre : un champ ou une entité pour le compter, à voir à l'étape 6.
 - Un post inventé pour un mot (D-307) ou par le fil (D-269), une fois enregistré ou envoyé, doit être gardé : à voir à l'étape 6 avec E-03, comme dans FL-25.
-- À dessiner : la ligne « Partager ailleurs » grisée sur P-07 (D-336) ; F-019 porte `design_a_mettre_a_jour` jusqu'au prompt 9.
-- Réglé : la question de F-031 (D-320) ; la partie « Enregistrés » du Profil (D-319) ; la rangée « Envoyer à » (D-321) ; le partage annulé (D-322) ; l'image partagée (D-323) ; la revue, le renommage et la suppression des collections (D-324, D-327) ; un post enregistré d'un compte bloqué (D-325) ; la longueur du nom d'une collection (D-326) ; la rangée « Envoyer à » figée tant que le panneau est ouvert (D-328) ; les cartes de l'onglet « Enregistrés » sans attendre l'art de leurs tuiles (D-331) ; « Partager ailleurs » grisé tant que l'art du post n'est pas prêt (D-336).
+- Réglé : la question de F-031 (D-320) ; la partie « Enregistrés » du Profil (D-319) ; la rangée « Envoyer à » (D-321) ; le partage annulé (D-322) ; l'image partagée (D-323) ; la revue, le renommage et la suppression des collections (D-324, D-327) ; un post enregistré d'un compte bloqué (D-325) ; la longueur du nom d'une collection (D-326) ; la rangée « Envoyer à » figée tant que le panneau est ouvert (D-328) ; les cartes de l'onglet « Enregistrés » sans attendre l'art de leurs tuiles (D-331) ; « Partager ailleurs » grisé tant que l'art du post n'est pas prêt (D-336), dessiné sur P-07.c (D-337).
