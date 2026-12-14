@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 702, exported 2026-12-14 -->
+<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 705, exported 2026-12-14 -->
 # Conception système – Fake scrolling
 
 Nov 24, 2026 · @Jp
@@ -882,10 +882,10 @@ Fin du flow : P-08 ou P-09 ; les messages envoyés et la conversation lue sont g
 | E-10 Conversation | SM-E-10 | Non | Trois états, un seul lecteur (D-329) |
 | E-12 Story | SM-E-12 | Non | La fin pendant la lecture se règle à l'écran (D-234) |
 | E-14 Minuteur de couleur | SM-E-14 | Oui : SM\_E\_14.tla | Le temps compte selon le premier plan et P-36, la durée change en cours de cycle, et 4 h sans jouer remettent tout à zéro (D-278, D-286, D-288) |
-| E-19 Déblocage du jeu | SM-E-19 | Oui | Le store répond à tout moment : achat, paiement en attente, remboursement, pas de réponse (D-280) |
+| E-19 Déblocage du jeu | SM-E-19 | Oui : `SM_E_19.tla` | Le store répond à tout moment : achat, paiement en attente, remboursement, pas de réponse (D-280) |
 | E-20 Geste attendu | SM-E-20 | Dans le modèle de SM-E-09 | Un geste est joué une fois au plus, et jamais après son annulation |
 
-Les modèles TLA+ sont dans `docs/system-design/`, un `.tla` et son `.cfg` chacun ; TLC les vérifie en CI (`.github/workflows/tla-models.yml`). Écrits : `SM_E_09.tla`, avec SM-E-20 ; `SM_E_14.tla`. Chacun vérifie des règles nommées d'après une règle métier (BR) d'une spec de feature ou de la page transverse (L6-04) : ces specs n'existent pas encore, et chaque règle porte déjà le nom de la BR qu'elle deviendra, listée sous son diagramme.
+Les modèles TLA+ sont dans `docs/system-design/`, un `.tla` et son `.cfg` chacun ; TLC les vérifie en CI (`.github/workflows/tla-models.yml`). Écrits : `SM_E_09.tla`, avec SM-E-20 ; `SM_E_14.tla` ; `SM_E_19.tla`. Chacun vérifie des règles nommées d'après une règle métier (BR) d'une spec de feature ou de la page transverse (L6-04) : ces specs n'existent pas encore, et chaque règle porte déjà le nom de la BR qu'elle deviendra, listée sous son diagramme.
 
 ### SM-E-03 Post
 
@@ -1096,7 +1096,7 @@ Son modèle TLA+ est `docs/system-design/SM_E_14.tla`, avec `SM_E_14.cfg` : le m
 | `BR_060_1` | BR-060-1 (F-060) | La durée est toujours l'une de celles de 1 à 30 min, et le temps passé dans un cycle reste sous sa durée : un cycle qu'une nouvelle durée a déjà dépassé finit aussitôt | D-286 |
 | `BR_061_1` | BR-061-1 (F-061) | Quand le minuteur repart du cycle 1, par « Réinitialiser » ou après 4 h sans jouer, la durée choisie reste | D-077, D-288 |
 
-Le pourcentage de gris et le temps restant ne sont pas des règles du modèle : ils se calculent, cycles écoulés × 10 % et durée moins temps passé, et le modèle les calcule de même (`Grey`, `Left`). Le modèle laisse de côté le temps gratuit (E-19) : P-36 s'y ouvre et s'y ferme à tout moment, et SM-E-19 aura son propre modèle.
+Le pourcentage de gris et le temps restant ne sont pas des règles du modèle : ils se calculent, cycles écoulés × 10 % et durée moins temps passé, et le modèle les calcule de même (`Grey`, `Left`). Le modèle laisse de côté le temps gratuit (E-19) : P-36 s'y ouvre et s'y ferme à tout moment, et SM-E-19 a son propre modèle, ci-dessous.
 
 ### SM-E-19 Déblocage du jeu
 
@@ -1115,7 +1115,17 @@ Le pourcentage de gris et le temps restant ne sont pas des règles du modèle : 
 | Débloqué | Essai, ou Essai fini si 30 min sont passées | À l'ouverture, le store dit l'achat remboursé (D-280) | FL-21 |
 | Tous | Le même | Le store ne répond pas : le dernier état connu reste (D-280) ; « Effacer mes données » ne change rien (D-253) | FL-21, FL-28 |
 
-Règles que vérifie son modèle : P-36 couvre l'appli si et seulement si l'état est Essai fini, jamais sur P-27 (D-259, D-261) ; le temps gratuit ne compte qu'au premier plan (D-075) ; « Effacer mes données » ne change pas E-19 (D-253). Un paiement en attente n'est pas un état gardé : le store le garde et le redit (D-280, D-353).
+Son modèle TLA+ est `docs/system-design/SM_E_19.tla`, avec `SM_E_19.cfg` : le temps gratuit minute par minute jusqu'à 30 min, le profil (P-27, « Commencer », « Effacer mes données »), le premier plan, l'arrière-plan, une fenêtre du système, P-36 avec ou sans sa croix, l'achat, la restauration et la question au store à chaque ouverture. Une réinstallation sans la sauvegarde du téléphone perd le profil et le déblocage, que le store rend à l'ouverture ; le temps passé reste sur iPhone et revient à 0 sur Android, et le modèle essaie les deux. Le store fait ce qu'il veut à tout moment : un achat fait ailleurs, un remboursement, un paiement en attente qui aboutit ou échoue ; l'appli ne l'apprend que quand il lui répond. Les trois états ne sont pas gardés : ils se déduisent des deux champs de E-19, le temps gratuit passé et « débloqué ». Un paiement en attente n'y est pas non plus : il est au store, que E-19 ne recopie jamais (D-280, D-353). TLC le vérifie sur 1 420 états. Chaque règle porte le nom de la règle métier (BR) qu'elle deviendra dans la spec de sa feature (L6-04) :
+
+| Règle du modèle | BR à écrire | Ce qu'elle vérifie | Décisions |
+| --- | --- | --- | --- |
+| `BR_083_1` | BR-083-1 (F-083) | Appli ouverte sur une page du jeu, P-36 la couvre, sans croix, si et seulement si l'état est Essai fini ; P-27 n'est jamais couverte, et P-36 n'est jamais ouverte une fois le jeu débloqué. Une fenêtre du système ouverte quand le temps gratuit finit reste ouverte, et P-36 couvre la page à sa fermeture | D-259, D-261, D-279, D-299 |
+| `BR_083_2` | BR-083-2 (F-083) | Le temps gratuit compte minute par minute, seulement appli au premier plan avec un profil, P-36 et fenêtres du système comprises : jamais sur P-27, en arrière-plan, appli fermée ou jeu débloqué ; jamais plus de 30 min | D-075, D-253, D-261, D-279, D-287 |
+| `BR_083_3` | BR-083-3 (F-083) | Le temps gratuit passé ne revient jamais en arrière, sauf à 0 par une réinstallation sur Android | D-253 |
+| `BR_083_4` | BR-083-4 (F-083, F-084) | Le jeu n'est débloqué que si le store a l'achat : un paiement en attente ne le débloque jamais. Il ne se reverrouille que si le store dit l'achat parti, par un remboursement, ou à une réinstallation, jusqu'à la réponse du store | D-280, D-353 |
+| `BR_063_1` | BR-063-1 (F-063) | « Effacer mes données » ne change rien à E-19 : le temps gratuit passé et le déblocage restent | D-226, D-253 |
+
+Le modèle laisse de côté ce qui ne change rien à E-19 : le store qui ne répond pas, un achat annulé, une restauration qui ne trouve rien (P-36.b, P-36.d). Il laisse aussi le minuteur de couleur, que `SM_E_14.tla` vérifie avec P-36.
 
 ### SM-E-20 Geste attendu
 
