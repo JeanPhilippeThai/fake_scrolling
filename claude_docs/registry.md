@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1228, exported 2026-12-14 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1232, exported 2026-12-14 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -714,7 +714,7 @@ features:
     acces: [R-02]
     variantes: []
     entites: [E-05, E-03, E-08, E-04, E-20]
-    operations: [écriture]
+    operations: [lecture, écriture]
     etats_ui:
       - bouton gris si vide
       - texte tapé visible moins d'1 s puis charabia
@@ -858,7 +858,7 @@ features:
     acces: [R-02]
     variantes: []
     entites: [E-11, E-10, E-20]
-    operations: [écriture]
+    operations: [lecture, écriture]
     etats_ui:
       - texte tapé visible moins d'1 s puis charabia ; seul le charabia part (D-083)
     questions_ouvertes: []
@@ -871,7 +871,7 @@ features:
     acces: [R-02]
     variantes: []
     entites: [E-11, E-04, E-10, E-20]
-    operations: [écriture]
+    operations: [lecture, écriture]
     etats_ui:
       - visible quand le champ est vide
     questions_ouvertes:
@@ -3659,7 +3659,7 @@ decisions:
     sujet: 'Étape 6 : les gestes attendus des bots'
     choix: 'Précise D-255, D-264 et D-270 à D-273. Chaque geste qu''un bot doit faire plus tard est noté à l''avance sur le téléphone, avec son moment tiré au hasard, dans la nouvelle entité E-20 « Geste attendu » : accepter une demande d''ami (D-264), répondre (D-270), liker ou commenter un post du joueur, regarder sa story ou y répondre, liker son commentaire (D-271), l''inviter, lui écrire le premier, publier un post ou une story, l''identifier, lui envoyer un post (D-273, D-346). À son moment, appli ouverte, le geste est joué aussitôt (D-265) ; appli en arrière-plan, fermée ou couverte par P-36, il l''est au retour, daté de son moment (D-255, D-272). Il est alors effacé. Un geste est annulé, jamais joué, quand ce qui l''appelait n''est plus : demande annulée (F-034.a, D-256), compte bloqué (F-078), ami retiré pour ses gestes d''ami (F-077), réponse remplacée par celle d''un envoi plus récent (D-277), « Effacer mes données » (F-063). Le moment où le bot accepte, que FL-19 demandait dans E-09, est ce geste. États : SM-E-20. Le design ne change pas.'
     raison: 'Recommandé sur pilote automatique : un geste noté avec son heure ne se perd pas appli fermée, arrive à la même heure quoi qu''il arrive, et une demande annulée ou un compte bloqué ne peut plus rien faire (D-190, D-256).'
-    impacte: [E-09, E-20, F-016, F-019, F-028, F-030, F-034, F-036, F-041, F-042, F-051, F-063, F-077, F-078, FL-19, FL-20, FL-22]
+    impacte: [E-09, E-20, F-016, F-019, F-028, F-030, F-034, F-036, F-041, F-042, F-051, F-063, F-077, F-078, FL-19, FL-20, FL-22, FL-28]
     auto:
       statut: a_revoir
       question: 'Quand un ami du jeu doit faire quelque chose plus tard (accepter une invitation, répondre, liker un post), le téléphone note-t-il chaque geste à l''avance avec son heure ?'
