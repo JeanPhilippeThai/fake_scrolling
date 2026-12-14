@@ -100,3 +100,9 @@ Le plan teste le jeu sur un simulateur iPhone avec Maestro (D-132, D-143) et l'a
 Ouverte le 2026-12-14, en ajoutant la phase « tout en local » au plan d'affaires (même section). Le propriétaire y reviendra plus tard.
 
 Le dépôt de la marque « Fake scrolling » (190 €, à l'INPI ; voir aussi Q-06) doit précéder toute communication publique. Le « Bloc de comparaison » le place au mois −2, mais le §7 du plan fait commencer les vidéos de construction en mars–avril 2027, soit au mois −3 pour un lancement en juin. Recommandation : ne publier la première vidéo qu'au mois −2, juste après le dépôt ; sinon, déposer la marque au mois −3. La recherche d'antériorité (bases INPI et EUIPO) est gratuite et peut se faire dès maintenant.
+
+## Q-13 : les téléchargements du mois 7 dans le plan d'affaires
+
+Ouverte le 2026-12-14, en ajoutant le scénario « échec » au plan d'affaires ([Business plan – Fake scrolling](https://claude.ai/artifact/CE5Zib9Ne6TTyFsYaZkdYX), « Bloc de comparaison », §3 et §8). Le propriétaire y reviendra plus tard.
+
+Le texte du §3 donne, après le mois 3, 250 téléchargements par mois jusqu'au mois 19 (pessimiste), 1 000 (réaliste) et 5 000 (optimiste). Le CSV, lui, calcule les utilisateurs actifs du mois 7 avec 300, 1 300 et 6 000 téléchargements : un pic au mois 7 que le texte ne dit pas. Les ventes du mois 7 n'en dépendent que dans le réaliste (39 au lieu de 30) et l'optimiste (300 au lieu de 250). Le scénario « échec » (D-220, prix de D-253) suit le CSV : 30 téléchargements au mois 7. Recommandation : garder le pic, s'il est voulu (une mise à jour ou une saison), et l'écrire dans le texte du §3 ; sinon, corriger le CSV.
