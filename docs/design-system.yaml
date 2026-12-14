@@ -797,6 +797,6 @@ zones_tactiles_sous_le_minimum:  # D-130 : la zone à toucher grandit jusqu'à T
   - "« Plus d'options » d'une personne 36 × 44 (Chat), Envoyer une photo 42 × 42 (Chat)"
 
 contrastes_sous_4_5:
-  - {texte: "#8A8A86 (TK-11)", fond: "#FFFFFF", ratio: "3,47:1", ou: "« Publier » grisé (P-05), « Suivant » grisé (P-12), « Amis proches » grisé et sa ligne d'aide (P-26)", suite: "D-302 : éléments éteints, gardés pâles"}
+  - {texte: "#8A8A86 (TK-11)", fond: "#FFFFFF", ratio: "3,47:1", ou: "« Publier » grisé (P-05), « Suivant » grisé (P-12), « Amis proches » grisé et sa ligne d'aide (P-26), « Partager ailleurs » grisé (P-07.c)", suite: "D-302 : éléments éteints, gardés pâles"}
   - {texte: "#8A8A86 (TK-11)", fond: "#ECECEA (TK-08)", ratio: "2,93:1", ou: "« Créer » d'une nouvelle collection (P-06) et « Renommer » (P-41) tant que le nom est vide", suite: "D-302 : éléments éteints, gardés pâles"}
   - {texte: "#B5B5B1", fond: "#FFFFFF", ratio: "2,06:1", ou: "« Restaurer l'achat » grisé pendant un achat (P-36)", suite: "D-302 : élément éteint ; D-303 : l'appli prend TK-11"}
