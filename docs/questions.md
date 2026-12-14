@@ -88,3 +88,15 @@ Le jeu n'envoie aucune donnée (D-220). Les seuls chiffres disponibles sont donc
 Ouverte le 2026-12-11, en écrivant le plan d'affaires. Réglée le 2026-12-11 par D-335 : pas de vente en Chine continentale, et le chinois simplifié reste.
 
 En Chine continentale, l'App Store exige un numéro d'approbation du gouvernement pour un jeu payant ou avec un achat intégré, et une société étrangère ne peut l'obtenir qu'avec un éditeur chinois ([PocketGamer.biz](https://www.pocketgamer.biz/complete-timeline-of-app-store-isbn-developments)). Google Play n'est pas disponible en Chine continentale. Le chinois simplifié (D-233) servirait alors surtout à Singapour, en Malaisie et aux sinophones à l'étranger. Recommandation : ne pas proposer le jeu en Chine continentale et garder le chinois simplifié.
+
+## Q-11 : un Mac pour le simulateur iPhone
+
+Ouverte le 2026-12-14, en ajoutant la phase « tout en local » au plan d'affaires ([Business plan – Fake scrolling](https://claude.ai/artifact/CE5Zib9Ne6TTyFsYaZkdYX), « Bloc de comparaison », §7). Le propriétaire y reviendra plus tard.
+
+Le plan teste le jeu sur un simulateur iPhone avec Maestro (D-132, D-143) et l'achat intégré (D-253) avec un fichier StoreKit de Xcode, sans compte payant. Les deux exigent un Mac avec Xcode. Sans Mac, le travail sur iPhone passe par les compilations EAS et un vrai iPhone, ce qui demande le compte Apple Developer (99 € par an) dès le début de la construction, six mois plus tôt que prévu. Recommandation : vérifier qu'un Mac est disponible avant le début de la construction ; sinon, compter les 99 € à partir du mois −8.
+
+## Q-12 : la date de la première vidéo publique, et donc du dépôt de la marque
+
+Ouverte le 2026-12-14, en ajoutant la phase « tout en local » au plan d'affaires (même section). Le propriétaire y reviendra plus tard.
+
+Le dépôt de la marque « Fake scrolling » (190 €, à l'INPI ; voir aussi Q-06) doit précéder toute communication publique. Le « Bloc de comparaison » le place au mois −2, mais le §7 du plan fait commencer les vidéos de construction en mars–avril 2027, soit au mois −3 pour un lancement en juin. Recommandation : ne publier la première vidéo qu'au mois −2, juste après le dépôt ; sinon, déposer la marque au mois −3. La recherche d'antériorité (bases INPI et EUIPO) est gratuite et peut se faire dès maintenant.
