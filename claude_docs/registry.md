@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1178, exported 2026-12-14 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1180, exported 2026-12-14 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -481,7 +481,8 @@ features:
       - 'vidéo affichée : elle joue en boucle (D-167)'
       - 'vidéo de nouveau affichée : elle repart du début (D-170)'
       - 'post revenu à l''écran : à l''image où on l''a laissé (D-342)'
-    questions_ouvertes: []
+    questions_ouvertes:
+      - 'Le joueur peut publier un post de 2 à 10 photos ou vidéos (F-044, D-167), mais un carrousel en a « 3 à 5 » : le carrousel du joueur garde-t-il tous ses médias, dans l''ordre du choix, « 3 à 5 » ne valant que pour les posts des bots ?'
 
   - id: F-014
     nom: Suivre un post Inspire / Expire
@@ -794,7 +795,8 @@ features:
       - 'chargement : anneau blanc centré'
       - 'erreur : « La story n’a pas pu être chargée. » avec « Réessayer »'
       - 'liste « Vue par » (P-37) en chargement : anneau centré dans la liste ; en échec : message sur place avec « Réessayer » (D-290)'
-    questions_ouvertes: []
+    questions_ouvertes:
+      - 'Une story du joueur peut avoir jusqu''à 10 photos ou vidéos (F-044, D-167), mais la description dit « 2 ou 3 images de 5 s » : combien d''images passe-t-elle, et combien de temps dure une vidéo, sans son (D-341) : 5 s comme une photo, ou sa durée, 1 min au plus (D-169) ?'
 ```
 
 ```yaml
