@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 639, exported 2026-12-14 -->
+<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 646, exported 2026-12-14 -->
 # Conception système – Fake scrolling
 
 Nov 24, 2026 · @Jp
@@ -7,7 +7,7 @@ Nov 24, 2026 · @Jp
 
 ## FL-18 Premier lancement
 
-Le Nouveau joueur (R-01) ouvre l'appli sans profil sur le téléphone, crée son profil sur P-27 (F-070) et arrive sur le fil (P-03) en Joueur (R-02). Tout se passe sur le téléphone, sans réseau (D-220, D-225). Mobile seulement. Décisions : D-063, D-075, D-114, D-135, D-145, D-161, D-200, D-221, D-223, D-224, D-225, D-226, D-227, D-230, D-233, D-235, D-236, D-239, D-243, D-248, D-249, D-250, D-251, D-252, D-253, D-259, D-261.
+Le Nouveau joueur (R-01) ouvre l'appli sans profil sur le téléphone, crée son profil sur P-27 (F-070) et arrive sur le fil (P-03) en Joueur (R-02). Tout se passe sur le téléphone, sans réseau (D-220, D-225). Mobile seulement. Décisions : D-063, D-075, D-114, D-135, D-145, D-161, D-200, D-221, D-223, D-224, D-225, D-226, D-227, D-230, D-233, D-235, D-236, D-239, D-243, D-248, D-249, D-250, D-251, D-252, D-253, D-259, D-261, D-269, D-351, D-353.
 
 ### Entrées
 
@@ -20,12 +20,12 @@ Le Nouveau joueur (R-01) ouvre l'appli sans profil sur le téléphone, crée son
 
 | Étape | Page | Feature | Entités lues | Entités écrites |
 | --- | --- | --- | --- | --- |
-| 1. Ouverture : profil présent ? | — | — | E-01 | — |
+| 1. Ouverture : profil présent ? | — | F-083, pour E-19 | E-01, E-19 | E-19, s'il n'est pas sur le téléphone : Essai, aucun temps gratuit passé (première ouverture, ou réinstallation sur Android, D-253, SM-E-19) |
 | 2. Choix du pseudo et de l'identifiant | P-27 | F-070 | — | — |
-| 3. « Commencer » | P-27 | F-070 | — | E-01 (pseudo en charabia, D-249 ; identifiant, D-236 ; nombres de posts, d'amis et de likes à 0 ; photo de profil en art généré, D-314), E-04 (graine tirée au hasard et algorithme de cette photo, D-314), E-14 (arrêté, aucun cycle écoulé, D-114, D-243), E-07 (« Favoris », seule collection, D-161) |
-| 4. Arrivée sur le fil | P-03.a → P-03 | F-009, F-010, F-020 | E-03 (F-009) ; E-03 et E-04, l'image (F-010) ; E-03, E-01 et E-04, l'auteur (F-020) : ceux des comptes fictifs (D-248) | — |
+| 3. « Commencer » | P-27 | F-070 | — | E-01 (pseudo en charabia, D-249 ; identifiant, D-236 ; photo de profil en art généré, D-314 ; ses nombres de posts, d'amis et de likes ne sont pas gardés : ils se comptent, 0 au départ, D-353), E-04 (graine tirée au hasard et algorithme de cette photo, D-314 ; rattachée au profil, SM-E-04), E-14 (aucun cycle écoulé, D-114, D-243 ; à l'arrêt, un état de SM-E-14 et non un champ, D-353), E-07 (« Favoris », seule collection, D-161) |
+| 4. Arrivée sur le fil | P-03.a → P-03 | F-009, F-010, F-020 | E-03 (F-009) ; E-03 et E-04, l'image (F-010) ; E-03, le @ de l'auteur, puis E-01 et E-04, son pseudo et sa photo du moment (F-020, D-353) : ceux des comptes fictifs (D-248), dont les posts sont inventés et pas gardés (D-269, D-351, SM-E-03) | — |
 
-Suite simple : ouverture sans profil → P-27 → F-070 → P-03.a → P-03. Le joueur passe de R-01 à R-02 au toucher de « Commencer ». Il n'a aucun ami ; le fil montre déjà des posts de comptes fictifs (D-248). P-27 n'est pas grisée (elle n'est pas dans les pages de F-024). À partir de P-03, le grisage (F-024) s'applique, et le minuteur (E-14) compte le temps passé appli ouverte et au premier plan (D-075, D-230). Le temps gratuit (E-19) se compte de même à partir de P-03, jamais sur P-27, que P-36 ne couvre jamais (D-253, D-261). Les entités suivent les `operations` des features : F-070 lit et écrit ; F-009, F-010 et F-020 lisent.
+Suite simple : ouverture sans profil → P-27 → F-070 → P-03.a → P-03. Le joueur passe de R-01 à R-02 au toucher de « Commencer ». Il n'a aucun ami ; le fil montre déjà des posts de comptes fictifs (D-248). P-27 n'est pas grisée (elle n'est pas dans les pages de F-024). À partir de P-03, le grisage (F-024) s'applique, et le minuteur (E-14) compte le temps passé appli ouverte et au premier plan (D-075, D-230). Le temps gratuit (E-19) se compte de même à partir de P-03, jamais sur P-27, que P-36 ne couvre jamais (D-253, D-261). Les entités suivent les `operations` des features : F-070 et F-083 lisent et écrivent ; F-009, F-010 et F-020 lisent.
 
 ### Points de décision et erreurs
 
@@ -48,6 +48,7 @@ Fin du flow : P-03, en R-02, avec un profil sur le téléphone, aucun ami, la co
 ### Manques du registre
 
 - Aucune feature n'écrivait les posts de comptes fictifs que le fil montre dès l'arrivée (D-248) : réglé par D-275, avec FL-20 « La vie des bots ».
+- Réglé à l'étape 6 : le profil (E-01) ne garde pas ses nombres de posts, d'amis et de likes, qui se comptent à partir de E-03, E-09 et E-06 ; « arrêté » est un état du minuteur, pas un champ de E-14 ; un post renvoie au @ de son auteur, sans copier son pseudo ni sa photo (D-353, SM-E-14). Les posts que le fil montre à l'arrivée sont inventés, et gardés seulement si le joueur y touche (D-351, SM-E-03). Le temps gratuit (E-19) naît à la première ouverture, à l'état Essai (SM-E-19).
 
 Restent ouverts, dans les `questions_ouvertes` des features :
 
