@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 647, exported 2026-12-14 -->
+<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 652, exported 2026-12-14 -->
 # Conception système – Fake scrolling
 
 Nov 24, 2026 · @Jp
@@ -896,7 +896,7 @@ Les modèles TLA+ vont dans `docs/system-design/`. Chacun vérifie des règles n
 
 | De | Vers | Déclencheur | Flow |
 | --- | --- | --- | --- |
-| — | Brouillon | Ouverture de la création (F-026, F-026.a), puis légende, destination, personnes, lieu, audience (F-047, F-068, F-048, F-049, F-050) | FL-24 |
+| — | Brouillon | Premier choix sur la création ouverte (P-12) : médias (F-044, F-046), légende, destination, personnes, lieu ou audience (F-047, F-068, F-048, F-049, F-050) ; la création ouverte sans rien choisir ne garde rien (D-353) | FL-24 |
 | Brouillon | — | Croix ou geste retour d'Android sur P-12 (F-005.a, D-045) ; appli fermée (D-135) | FL-24 |
 | Brouillon | Gardé | « Partager dans le fil » (F-051), même avant que l'art soit prêt (D-291) | FL-24 |
 | — | Gardé | Un ami publie un post : F-051 joué par le téléphone, un geste de E-20 (D-273, D-275) | FL-20 |
@@ -911,7 +911,7 @@ stateDiagram-v2
   state "Brouillon" as B
   state "Inventé" as I
   state "Gardé" as G
-  [*] --> B: F-026
+  [*] --> B: premier choix, F-044, F-046 à F-050, F-068
   B --> [*]: F-005.a, appli fermée
   B --> G: F-051
   [*] --> G: F-051 joué pour un ami
@@ -936,7 +936,7 @@ Un post gardé le reste si le joueur retire son like ou son enregistrement (D-35
 | Brouillon | — | Retirée de la sélection (F-044) ; brouillon abandonné (F-005.a) ou appli fermée (D-135) ; art de la photo de profil raté, l'ancienne reste (D-315) | FL-24, FL-26 |
 | Brouillon | Rattaché | Publication (F-051, D-291) ; art de la nouvelle photo de profil prêt (F-058, D-315) | FL-24, FL-26 |
 | — | Rattaché | Photo envoyée dans une conversation (F-042) ; photo de profil de départ (F-070, D-314) ; médias d'un post ou d'une story d'un ami, ou d'un post inventé qui devient gardé (F-051, D-351) | FL-18, FL-20, FL-30 |
-| Rattaché | — | Fin de sa story (F-036, D-234) ; story d'un ami retiré ou bloqué (F-077, F-078) ; ancienne photo de profil, quand l'art de la nouvelle est prêt (D-353) ; « Effacer mes données » (F-063) | FL-22, FL-26, FL-28 |
+| Rattaché | — | Fin de sa story (F-036, D-234) ; story d'un ami retiré ou bloqué, photo d'un message effacé avec sa conversation (F-077, F-078) ; ancienne photo de profil, quand l'art de la nouvelle est prêt (D-353) ; « Effacer mes données » (F-063) | FL-22, FL-26, FL-28 |
 
 L'art (en préparation, prêt, raté) n'est pas un état du média : le téléphone le dessine à partir de la graine chaque fois qu'il le montre (D-224) ; ses attentes et ses échecs sont des états de pages (P-03.a, P-03.b, P-10.a, P-10.b…). Les médias d'un post inventé vivent et s'oublient avec lui.
 
@@ -1028,7 +1028,7 @@ Règles que vérifie son modèle, avec SM-E-20 : une demande annulée ou un comp
 
 | De | Vers | Déclencheur | Flow |
 | --- | --- | --- | --- |
-| — | Brouillon | « Ta story » ou Story choisie (F-026.a, F-068) | FL-24 |
+| — | Brouillon | Premier choix sur la création en Story, choisie (F-068) ou présélectionnée depuis « Ta story » (D-282) : médias (F-044, F-046), légende, personnes, lieu ou audience (F-047, F-048, F-049, F-050) (D-353) | FL-24 |
 | Brouillon | — | Croix ou geste retour d'Android sur P-12 (F-005.a) ; appli fermée (D-135) | FL-24 |
 | Brouillon | En cours, non vue | « Partager en story » (F-051) : fin 24 h plus tard (D-079, D-291) | FL-22, FL-24 |
 | — | En cours, non vue | Un ami publie une story : F-051 joué, un geste de E-20 (D-273) | FL-20, FL-22 |
@@ -1069,6 +1069,8 @@ stateDiagram-v2
   R --> N: fin du 10e cycle
   N --> R: F-061, 4 h sans jouer
   S --> [*]: F-063
+  R --> [*]: F-063
+  N --> [*]: F-063
 ```
 
 Règles que vérifie son modèle : le gris ne monte jamais de plus d'un cran à la fois (D-286) ; 10 cycles au plus ; aucun temps compté en arrière-plan, appli fermée, sur P-27 ou P-36 ouverte (D-075, D-261, D-278) ; la durée reste entre 1 et 30 min (F-060) et survit à « Réinitialiser » et aux 4 h (D-077, D-288). Le pourcentage de gris et le temps restant se calculent : cycles écoulés × 10 % ; durée moins temps passé.

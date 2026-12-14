@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1224, exported 2026-12-14 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1228, exported 2026-12-14 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -1320,7 +1320,7 @@ features:
     plateformes: [mobile]
     acces: [R-02]
     variantes: []
-    entites: [E-09, E-10, E-11, E-01, E-04, E-20]
+    entites: [E-09, E-10, E-11, E-12, E-01, E-04, E-20]
     operations: [lecture, suppression]
     etats_ui:
       - 'panneau : photo, pseudo et @ de l''ami, « Retirer de mes amis », « Bloquer » en rouge, « Annuler »'
@@ -1335,7 +1335,7 @@ features:
     plateformes: [mobile]
     acces: [R-02]
     variantes: []
-    entites: [E-09, E-10, E-11, E-08, E-06, E-05, E-03, E-01, E-04, E-20]
+    entites: [E-09, E-10, E-11, E-08, E-06, E-05, E-03, E-12, E-01, E-04, E-20]
     operations: [lecture, écriture, suppression]
     etats_ui:
       - 'confirmation : « Bloquer @… ? » · « Ce compte ne pourra plus te trouver, ni te demander en ami, ni voir tes posts et tes stories. », « Votre amitié et votre discussion seront effacées. » s''ils sont amis, « Il n’en sera pas prévenu. », bouton rouge « Bloquer » et « Annuler »'
@@ -1522,7 +1522,7 @@ entites:
     nom: Relation d'amitié
     champs:
       - compte (son @ ; pseudo et photo lus du compte, D-249, D-258, D-353)
-      - statut (en attente, demandé, ami, bloqué par l'un des deux, D-190 ; SM-E-09 ; débloquer efface la relation, D-353)
+      - statut (en attente, demandé, ami, bloqué par le joueur, D-190 ; SM-E-09 ; débloquer efface la relation, D-353)
       - ami proche (oui/non, D-060)
     utilisee_par: [F-019, F-022, F-028, F-034, F-036, F-043, F-048, F-050, F-052, F-057, F-063, F-072, F-077, F-078, F-079, F-085]
 
@@ -1554,7 +1554,7 @@ entites:
       - audience (D-059)
       - personnes identifiées
       - lieu
-    utilisee_par: [F-036, F-044, F-046, F-047, F-048, F-049, F-050, F-051, F-063, F-068]
+    utilisee_par: [F-036, F-044, F-046, F-047, F-048, F-049, F-050, F-051, F-063, F-068, F-077, F-078]
 
   - id: E-13
     nom: Recherche
