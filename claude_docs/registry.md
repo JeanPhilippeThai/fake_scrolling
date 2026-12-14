@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1232, exported 2026-12-14 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1233, exported 2026-12-14 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -3680,6 +3680,16 @@ decisions:
       statut: a_revoir
       question: 'Les schémas qui disent comment un post, une story, une amitié ou une conversation change d''état ont été réécrits pour le jeu hors ligne. Reprennent-ils les numéros des anciens schémas de l''appli en ligne ?'
       options: ['Oui, chaque nouveau schéma reprend le numéro de l''ancien de la même chose : un numéro reste lié au post, à la story, à l''amitié ; les vieilles décisions qui le citent parlent de l''ancien schéma, qui ne vaut plus', 'Non, les nouveaux schémas prennent d''autres numéros : aucun numéro ne sert deux fois, mais ils ne suivent plus la règle de la méthode qui numérote un schéma comme la chose qu''il décrit']
+
+  - id: D-355
+    sujet: 'Étape 6 : l''invitation prévue d''un compte qui n''est plus inconnu'
+    choix: 'Précise D-273 et D-352 ; trouvé par le modèle TLA+ de SM-E-09. Un geste « inviter » (E-20) ne vise qu''un compte fictif que le joueur ne connaît pas. Il est annulé, jamais joué, dès que ce compte n''est plus inconnu : le joueur lui demande d''être ami (F-034), et la demande suit son cours habituel (D-264) ; ou une autre invitation du même compte arrive avant lui. Le blocage l''annulait déjà (F-078). Sans cela, l''invitation d''un compte déjà « Demandé », « Ami » ou « En attente » n''avait aucun passage dans SM-E-09. Le design ne change pas.'
+    raison: 'Recommandé sur pilote automatique : SM-E-09 ne fait naître une invitation que d''un compte inconnu ; annuler le geste suit la règle de tous les gestes (D-352 : annulé quand ce qui l''appelait n''est plus), et le joueur qui a demandé reçoit l''acceptation prévue, sans rien perdre.'
+    impacte: [E-20, F-034, FL-19, FL-20, SM-E-09, SM-E-20]
+    auto:
+      statut: a_revoir
+      question: 'Un compte inconnu du jeu allait bientôt inviter le joueur, mais le joueur lui demande d''être ami avant. Que se passe-t-il ?'
+      options: ['L''invitation prévue est oubliée : le compte accepte la demande du joueur après son délai habituel, comme tout autre', 'L''invitation arrive quand même : ils deviennent amis tout de suite, sans attendre le délai', 'L''invitation arrive quand même et remplace la demande : le joueur doit l''accepter dans Activité']
 ```
 
 ```yaml

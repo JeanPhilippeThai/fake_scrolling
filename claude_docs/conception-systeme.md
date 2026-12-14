@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 696, exported 2026-12-14 -->
+<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 701, exported 2026-12-14 -->
 # Conception système – Fake scrolling
 
 Nov 24, 2026 · @Jp
@@ -69,7 +69,7 @@ Le Joueur (R-02) cherche un compte fictif sur P-11 et lui envoie une demande d'a
 | --- | --- | --- | --- | --- |
 | 1. Ouverture de « Ajouter un ami » | P-08 ou P-08.a → P-11 | F-034 | — | — |
 | 2. Saisie du début d'un @ | P-11 → P-11.a → P-11 | F-043 | E-09 (statut de chaque compte trouvé) ; E-01 et E-04 (pseudo et photo en art généré des comptes fictifs, les mêmes pour les mêmes lettres, D-221, D-258) | — |
-| 3. « Ajouter » | P-11 | F-034 | E-09 | E-09 (statut « demandé ») ; E-20 (geste « accepter » du bot, à son moment : celui de la demande plus un délai tiré entre 5 s et 5 min, D-264, D-352) ; le bouton devient « Demandé » |
+| 3. « Ajouter » | P-11 | F-034 | E-09 | E-09 (statut « demandé ») ; E-20 (geste « accepter » du bot, à son moment : celui de la demande plus un délai tiré entre 5 s et 5 min, D-264, D-352) ; le geste « inviter » prévu de ce compte, s'il y en a un, annulé (D-355) ; le bouton devient « Demandé » |
 | 4. Délai écoulé : le bot accepte | Aucune : la page en cours, ou appli en arrière-plan ou fermée | F-034 | E-20 (le geste « accepter » dont le moment est passé) ; E-09 | E-09 (statut « ami ») ; E-10 (conversation vide, datée de l'acceptation, D-071, D-255) ; E-08 (notification « invitation acceptée », non vue, datée de l'acceptation, D-238) ; E-20 (le geste « accepter » joué est effacé ; un geste « écrire le premier », environ 1 fois sur 2 dans les 10 min, D-273, D-352) |
 | 5. Le joueur le voit | P-03 (pastille de la cloche), P-04, P-08, P-11, P-07 (rangée « Envoyer à ») | F-022, F-037, F-043, F-019.a | E-08 (F-022) ; E-10 (F-037) ; E-09 (F-043) ; E-09 et E-10 (F-019.a : le nouvel ami en tête, sa conversation étant la plus récente, D-321) | E-08 (vue, à l'ouverture de P-04, D-106) |
 
@@ -132,7 +132,7 @@ Chaque geste d'un bot passe par la feature du joueur qui fait le même geste, jo
 | 3. Réactions à un post du joueur | Aucune ; P-03 (pastille), P-04 | F-016 et F-030 (les bots), F-022 | E-20 (les gestes venus, F-016, F-030) ; E-03 (son audience, D-088 ; F-016) | E-06, E-05, E-03 (compteurs), E-08 (« like », « commentaire », non vue) : de 5 à 20 likes et de 0 à 3 commentaires, surtout la première heure (D-271) ; E-20 (chaque geste joué, effacé, D-352) |
 | 4. Réactions à une story du joueur | Aucune ; P-08, P-09 | F-036, F-041 (le bot) | E-20 (les gestes venus, F-036, F-041) ; E-12, E-09 (F-036, D-080) | E-12 (« vue par ») ; E-11 et E-10 (un court message, environ 1 ami sur 5, D-271) ; E-20 (chaque geste joué, effacé, D-352) |
 | 5. Like d'un commentaire du joueur | P-05 | F-016 (le bot) | E-20 (le geste venu, F-016) ; E-05 (F-016) | E-06, E-05 (nombre de likes), environ 1 fois sur 3, sans notification (D-271) ; E-20 (le geste joué, effacé, D-352) |
-| 6. Invitation d'un compte fictif | P-03 (pastille), P-04 | F-034 (le bot), F-022 | E-20 (le geste « inviter » venu, F-034) ; E-09 (F-034 : au plus 3 en attente) | E-09 (« en attente »), E-08 (« invitation », non vue), une ou deux fois par jour (D-273) ; E-20 (le geste joué, effacé ; annulé si 3 invitations attendent déjà, D-352) |
+| 6. Invitation d'un compte fictif | P-03 (pastille), P-04 | F-034 (le bot), F-022 | E-20 (le geste « inviter » venu, F-034) ; E-09 (F-034 : au plus 3 en attente) | E-09 (« en attente »), E-08 (« invitation », non vue), une ou deux fois par jour (D-273) ; E-20 (le geste joué, effacé ; annulé si 3 invitations attendent déjà, D-352, ou si le compte n'est plus inconnu, D-355) |
 | 7. Un ami écrit le premier | P-08, P-09 | F-041 (le bot), F-037, F-038 | E-20 (le geste « écrire le premier » venu, F-041, F-019) ; E-10 (F-037) ; E-11 (F-038) | E-11, E-10 (non lu) : un nouvel ami 1 fois sur 2 dans les 10 min, puis un ami environ une fois par jour (D-273) ; environ 1 fois sur 4, un post au lieu d'un message (F-019.a, D-346) ; E-20 (le geste joué, effacé, D-352) |
 | 8. Un ami publie un post ou une story | P-03, P-08, P-09 | F-051 (le bot), F-009, F-036 | E-20 (le geste « publier » venu, F-051) ; E-03 (F-009) ; E-12, E-09 (F-036) | E-03, E-04, E-12 (F-051 : environ un post et une story par jour et par ami, D-273) ; E-20 (le geste joué, effacé, D-352) |
 | 9. Un ami identifie le joueur | P-03 (pastille), P-04 | F-048 et F-051 (le bot), F-022 | E-20 (le geste « publier » venu, F-051) ; E-09 (F-048) | E-03 (personnes identifiées, F-048) ; E-08 (« identification », F-051, D-061 : seulement quand un bot identifie le joueur, D-293) : environ une fois par semaine (D-273) ; E-20 (le geste joué, effacé, D-352) |
@@ -878,14 +878,14 @@ Fin du flow : P-08 ou P-09 ; les messages envoyés et la conversation lue sont g
 | E-03 Post | SM-E-03 | Non | Des passages simples, sans course entre un geste du joueur et le temps |
 | E-04 Média | SM-E-04 | Non | L'art n'est pas un état : il se redessine à partir de la graine (D-224) |
 | E-08 Notification | SM-E-08 | Non | Deux états |
-| E-09 Relation d'amitié | SM-E-09 | Oui, avec les gestes « accepter » de E-20 | L'acceptation par le bot arrive en fond pendant que le joueur annule, bloque, accepte une invitation ou efface ses données (D-256, D-265, D-073) |
+| E-09 Relation d'amitié | SM-E-09 | Oui, avec les gestes de E-20 : SM\_E\_09.tla | L'acceptation par le bot arrive en fond pendant que le joueur annule, bloque, accepte une invitation ou efface ses données (D-256, D-265, D-073) |
 | E-10 Conversation | SM-E-10 | Non | Trois états, un seul lecteur (D-329) |
 | E-12 Story | SM-E-12 | Non | La fin pendant la lecture se règle à l'écran (D-234) |
 | E-14 Minuteur de couleur | SM-E-14 | Oui | Le temps compte selon le premier plan et P-36, la durée change en cours de cycle, et 4 h sans jouer remettent tout à zéro (D-278, D-286, D-288) |
 | E-19 Déblocage du jeu | SM-E-19 | Oui | Le store répond à tout moment : achat, paiement en attente, remboursement, pas de réponse (D-280) |
 | E-20 Geste attendu | SM-E-20 | Dans le modèle de SM-E-09 | Un geste est joué une fois au plus, et jamais après son annulation |
 
-Les modèles TLA+ vont dans `docs/system-design/`. Chacun vérifie des règles nommées d'après une règle métier (BR) d'une spec de feature (L6-04) : ils s'écrivent avec ces règles.
+Les modèles TLA+ sont dans `docs/system-design/`, un `.tla` et son `.cfg` chacun ; TLC les vérifie en CI (`.github/workflows/tla-models.yml`). Écrit : `SM_E_09.tla`, avec SM-E-20. Chacun vérifie des règles nommées d'après une règle métier (BR) d'une spec de feature ou de la page transverse (L6-04) : ces specs n'existent pas encore, et chaque règle porte déjà le nom de la BR qu'elle deviendra, listée sous son diagramme.
 
 ### SM-E-03 Post
 
@@ -999,7 +999,19 @@ stateDiagram-v2
   X --> [*]: F-079
 ```
 
-Règles que vérifie son modèle, avec SM-E-20 : une demande annulée ou un compte bloqué n'est jamais accepté (D-190, D-256) ; un tap sur « Demandé » ne vise jamais une demande déjà acceptée (D-265) ; jamais plus de 3 invitations en attente (D-273) ; un compte bloqué n'a ni conversation, ni demande, ni invitation, ni geste attendu (D-190) ; le nombre d'amis du profil est le nombre de relations Ami (D-159, D-353).
+Son modèle TLA+ est `docs/system-design/SM_E_09.tla`, avec `SM_E_09.cfg` : la relation de chaque compte, la conversation qui va avec, et les gestes attendus de E-20 (« accepter », « inviter », les gestes d'un ami, ceux de tout compte non bloqué), joués aussitôt appli ouverte, et sinon au retour ou au déblocage de P-36. TLC le vérifie avec 4 comptes et 3 gestes prévus à la fois. Chaque règle porte le nom de la règle métier (BR) qu'elle deviendra dans la spec de sa feature (L6-04) :
+
+| Règle du modèle | BR à écrire | Ce qu'elle vérifie | Décisions |
+| --- | --- | --- | --- |
+| `BR_034_1` | BR-034-1 (F-034) | Un compte est « Demandé » si et seulement s'il a un et un seul geste « accepter » prévu : une demande annulée ou un compte bloqué n'est jamais accepté, et une demande l'est une fois | D-256, D-264, D-352 |
+| `BR_034_2` | BR-034-2 (F-034) | Appli ouverte, aucun geste dont le moment est passé n'attend : P-11 montre la relation du moment, et un tap sur « Demandé » ne vise jamais une demande déjà acceptée | D-255, D-265 |
+| `BR_034_3` | BR-034-3 (F-034, F-028) | Jamais plus de 3 invitations en attente | D-273 |
+| `BR_034_4` | BR-034-4 (F-034) | Un geste « inviter » ne vise qu'un compte inconnu | D-273, D-355 |
+| `BR_077_1` | BR-077-1 (F-077) | Une conversation existe avec un ami, et seulement avec lui ; seul un ami a des gestes d'ami prévus | D-071, D-186, D-352 |
+| `BR_078_1` | BR-078-1 (F-078) | Un compte bloqué n'a ni conversation ni geste attendu, ni demande ni invitation : une relation n'a qu'un statut | D-190, D-352 |
+| `BR_X_1` | BR-X-1 (page transverse) | Un geste est joué une fois au plus, et jamais après son annulation (SM-E-20) | D-352 |
+
+Le nombre d'amis du profil n'est pas une règle du modèle : il se compte à partir des relations Ami, sans compteur gardé (D-159, D-353), et le modèle le calcule de même (`FriendCount`). Il deviendra BR-057-1 (F-057), vérifiée par un test. Le modèle laisse de côté « ami proche » (D-060) et les notifications (E-08), qu'aucune de ces règles ne lit.
 
 ### SM-E-10 Conversation
 
@@ -1105,7 +1117,7 @@ Règles que vérifie son modèle : P-36 couvre l'appli si et seulement si l'éta
 | --- | --- | --- | --- |
 | — | Prévu | Tiré par le téléphone quand le joueur l'appelle : « Ajouter » (F-034, D-264) ; un message, une photo ou un post envoyé (F-041, F-042, F-019.a, D-270) ; un post ou une story publié (F-051, D-271) ; un commentaire sur le post d'un compte fictif (F-030, D-271) ; une nouvelle amitié (F-028, F-034 : premier message, D-273). Ou par le temps : invitations, messages, posts, stories et identifications (D-273) | FL-19, FL-20, FL-22 |
 | Prévu | — (joué) | Son moment arrive, appli ouverte ; ou au retour au premier plan ou à l'ouverture, daté de son moment (D-255, D-265, D-272) : le téléphone joue la feature du joueur qui fait le même geste (D-275) | FL-19, FL-20, FL-22 |
-| Prévu | — (annulé) | Demande annulée (F-034.a, D-256) ; compte bloqué (F-078) ; ami retiré, pour ses gestes d'ami (F-077) ; un nouvel envoi du joueur remplace la réponse prévue (D-277) ; une invitation quand 3 attendent déjà (D-273) ; fin de la story qu'il vise (F-036, D-234) ; « Effacer mes données » (F-063) | FL-19, FL-20, FL-22, FL-28 |
+| Prévu | — (annulé) | Demande annulée (F-034.a, D-256) ; compte bloqué (F-078) ; ami retiré, pour ses gestes d'ami (F-077) ; un nouvel envoi du joueur remplace la réponse prévue (D-277) ; une invitation quand 3 attendent déjà (D-273) ; une invitation dont le compte n'est plus inconnu : le joueur lui a demandé d'être ami, ou une autre invitation de ce compte est arrivée (D-355) ; fin de la story qu'il vise (F-036, D-234) ; « Effacer mes données » (F-063) | FL-19, FL-20, FL-22, FL-28 |
 
 ### Entités sans diagramme
 
