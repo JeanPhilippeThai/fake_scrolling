@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 613, exported 2026-12-14 -->
+<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 614, exported 2026-12-14 -->
 # Conception système – Fake scrolling
 
 Nov 24, 2026 · @Jp
@@ -662,7 +662,7 @@ Le Joueur (R-02) touche l'engrenage de son Profil (P-17) pour ouvrir le panneau 
 
 | Étape | Page | Feature | Entités lues | Entités écrites |
 | --- | --- | --- | --- | --- |
-| 1. Engrenage | P-17 → P-20 | F-055 | E-19 (la ligne « Débloquer le jeu complet », tant que le jeu n'est pas débloqué, F-083) | — |
+| 1. Engrenage | P-17 → P-20 | F-055, F-083 | E-19 (la ligne « Débloquer le jeu complet », tant que le jeu n'est pas débloqué, F-083) | — |
 | 1 bis. Tap sur la partie assombrie | P-20 → P-17 | F-027.b | — | — |
 | 2. « Interface de l'appli » | P-20 → P-23 | F-055, F-002.b | E-17 (le thème et l'interrupteur, D-103) | — |
 | 3. Un thème touché | P-23 | F-066, F-002, F-002.b | E-17 | E-17 (thème) ; l'icône de l'écran d'accueil du téléphone change (D-338) |
