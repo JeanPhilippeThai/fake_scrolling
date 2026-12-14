@@ -36,10 +36,9 @@
 (*    opening (D-280); on iPhone the free time spent stays, on Android it *)
 (*    goes back to 0 (D-253). The model tries both.                        *)
 (*                                                                         *)
-(* Each rule is named after the business rule (BR) it will carry in the   *)
-(* feature specs (BR-083-1 -> BR_083_1). The specs do not exist yet       *)
-(* (step 9); "Conception système", SM-E-19, lists which BR each rule      *)
-(* becomes.                                                                *)
+(* Each rule is named after the business rule (BR) it checks:              *)
+(* BR_083_1 checks BR-083-1, written in the feature's spec                 *)
+(* (docs/features/). "Conception système", SM-E-19, lists them.            *)
 (***************************************************************************)
 EXTENDS Naturals
 

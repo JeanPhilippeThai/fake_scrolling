@@ -29,10 +29,9 @@
 (*    there is no timer: its values are kept at their start values and    *)
 (*    no rule reads them.                                                  *)
 (*                                                                         *)
-(* Each rule is named after the business rule (BR) it will carry in the   *)
-(* feature specs (BR-024-1 -> BR_024_1). The specs do not exist yet       *)
-(* (step 9); "Conception système", SM-E-14, lists which BR each rule      *)
-(* becomes.                                                                *)
+(* Each rule is named after the business rule (BR) it checks:              *)
+(* BR_024_1 checks BR-024-1, written in the feature's spec                 *)
+(* (docs/features/). "Conception système", SM-E-14, lists them.            *)
 (***************************************************************************)
 EXTENDS Naturals
 

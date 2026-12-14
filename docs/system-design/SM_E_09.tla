@@ -25,10 +25,10 @@
 (*  - "Ami proche" (D-060) and the notifications (E-08) are left out: no   *)
 (*    rule below reads them.                                               *)
 (*                                                                         *)
-(* Each rule is named after the business rule (BR) it will carry in the   *)
-(* feature specs (BR-034-1 -> BR_034_1, BR-X-1 -> BR_X_1). The specs do    *)
-(* not exist yet (step 9); "Conception système", SM-E-09, lists which BR   *)
-(* each rule becomes.                                                      *)
+(* Each rule is named after the business rule (BR) it checks:              *)
+(* BR_034_1 checks BR-034-1, written in the feature's spec                 *)
+(* (docs/features/), and BR_X_1 checks BR-X-1, in the cross-cutting page   *)
+(* (docs/cross-cutting.md). "Conception système", SM-E-09, lists them.     *)
 (***************************************************************************)
 EXTENDS Naturals, FiniteSets, TLC
 
