@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 598, exported 2026-12-14 -->
+<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 600, exported 2026-12-14 -->
 # Conception système – Fake scrolling
 
 Nov 24, 2026 · @Jp
@@ -706,8 +706,8 @@ Le travail de fond de ce flow est le changement de l'icône sur l'écran d'accue
 | P-21.a | L'effacement échoue | Dans la confirmation : « Tes données n’ont pas pu être effacées. Rien n’a été effacé. » avec « Réessayer » (D-237) |
 | Après l'effacement | Une nouvelle partie | P-27 s'ouvre (FL-18) ; le temps gratuit passé et le déblocage restent (E-19, D-253) ; le minuteur de couleur repart avec le nouveau profil (FL-23) ; le thème revient à Noir, sur l'écran d'accueil aussi, et les carrousels de pause sont réactivés (D-243, D-338) |
 | Fenêtre de déverrouillage | Le temps gratuit finit pendant qu'elle est ouverte | Le joueur la finit. Si l'effacement est parti, P-27 s'ouvre, que P-36 ne couvre jamais (D-261) ; sinon, P-36 couvre P-21 à son retour (D-299) |
-| P-20 à P-32 | Le temps gratuit finit (F-083) | P-36 couvre la page ; après l'achat, elle revient telle quelle (D-259, FL-21) |
-| P-20 à P-32 | Le minuteur de couleur | Ces pages se grisent comme les autres (F-024, FL-23) ; la fenêtre de déverrouillage compte comme le jeu (D-287). Tant que P-36 est ouverte depuis P-20, il est arrêté (D-278) |
+| P-20, P-21, P-23, P-32 | Le temps gratuit finit (F-083) | P-36 couvre la page ; après l'achat, elle revient telle quelle (D-259, FL-21) |
+| P-20, P-21, P-23, P-32 | Le minuteur de couleur | Ces pages se grisent comme les autres (F-024, FL-23) ; la fenêtre de déverrouillage compte comme le jeu (D-287). Tant que P-36 est ouverte depuis P-20, il est arrêté (D-278) |
 | Réglage en cours | Appli en arrière-plan, puis de retour | La page est telle quelle ; ce qui a déjà été touché est gardé |
 
 Fin du flow : P-17, ou P-27 après « Effacer mes données ». Les réglages de P-23 valent tout de suite : l'icône de l'écran d'accueil et de P-36, et le fil (FL-20).
