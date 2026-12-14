@@ -15,4 +15,4 @@ D'après le registre et la Conception système ; la spec de l'étape 10 dira ce 
 
 - Entités : E-19.
 - Flows : FL-18, FL-19, FL-20, FL-21, FL-24, FL-25, FL-26, FL-27, FL-28, FL-29, FL-30.
-- Décisions qui la citent : D-260, D-278, D-333, D-334, D-339.
+- Décisions qui la citent : D-260, D-278, D-333, D-334, D-339, D-361.
