@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 646, exported 2026-12-14 -->
+<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 647, exported 2026-12-14 -->
 # Conception système – Fake scrolling
 
 Nov 24, 2026 · @Jp
@@ -870,7 +870,7 @@ Fin du flow : P-08 ou P-09 ; les messages envoyés et la conversation lue sont g
 
 ## Diagrammes d'états
 
-Étape 6. Pour chaque entité qui passe par plusieurs états : ses états, les passages permis entre eux et ce qui déclenche chacun, tirés des flows FL-18 à FL-30. Un diagramme porte l'ID de son entité, comme le veut la méthode : SM-E-03 est celui de E-03. Ceux d'avant le jeu hors ligne, retirés par D-220, décrivaient l'appli en ligne et ne valent plus. Un seul téléphone joue (D-227, D-230) : il n'y a pas de modèle de synchronisation. Ce que gardent les entités est dans D-353 ; quand un post inventé est gardé, dans D-351 ; les gestes attendus des bots, dans D-352. « — » est l'absence : avant la création, ou après l'effacement.
+Étape 6. Pour chaque entité qui passe par plusieurs états : ses états, les passages permis entre eux et ce qui déclenche chacun, tirés des flows FL-18 à FL-30. Un diagramme porte l'ID de son entité, comme le veut la méthode : SM-E-03 est celui de E-03. Ceux d'avant le jeu hors ligne, retirés par D-220, décrivaient l'appli en ligne et ne valent plus : chaque diagramme ci-dessous remplace celui de la même entité sous le même ID (D-354). Un seul téléphone joue (D-227, D-230) : il n'y a pas de modèle de synchronisation. Ce que gardent les entités est dans D-353 ; quand un post inventé est gardé, dans D-351 ; les gestes attendus des bots, dans D-352. « — » est l'absence : avant la création, ou après l'effacement.
 
 | Entité | Diagramme | Modèle TLA+ | Pourquoi |
 | --- | --- | --- | --- |

@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1222, exported 2026-12-14 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1224, exported 2026-12-14 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -3670,6 +3670,16 @@ decisions:
     choix: 'Accompagne les diagrammes d''états de la Conception système (SM-E-03 à SM-E-20). Rien ne change pour le joueur. (1) Les nombres de posts, d''amis et de likes reçus du profil (E-01) se comptent à partir de E-03, E-09 et E-06 (D-159) : F-016, F-034 et F-051 n''écrivent pas E-01. (2) Les nombres de likes, de commentaires, d''enregistrements et de partages d''un post sont gardés dans E-03 et changés par F-016, F-030, F-018, F-031, F-086 et F-019, « Partager ailleurs » compris (D-322). (3) Un post, une story, une relation et une conversation renvoient au @ de leur compte au lieu d''en copier le pseudo et la photo, comme un commentaire et un message : le pseudo et la photo du moment se voient partout (D-249, D-258). (4) Le brouillon d''un post ou d''une story est l''état Brouillon de E-03 et E-12, et ses médias celui de E-04, en mémoire seulement (D-135) : F-044 à F-050 et F-068 l''écrivent, F-051 le publie. (5) E-03 garde le moment de sa publication ; E-12, si le joueur a revu sa story (D-284). (6) Le téléphone ne garde qu''une photo de profil : l''ancienne graine est effacée quand l''art de la nouvelle est prêt, et reste si son dessin échoue (D-315). (7) Le message cité d''un message (E-11) est un renvoi au message de la même conversation, effacé seulement avec elle. (8) Les 6 tendances du jour sont gardées dans E-13 avec leur date, jusqu''au premier passage sur P-14 d''un autre jour (D-308) ; le texte saisi et les suggestions restent en mémoire (D-309). (9) Débloquer (F-079) efface la relation (E-09) : le compte redevient inconnu (D-340). (10) Un paiement en attente n''est pas gardé dans E-19 : le store le redit à chaque ouverture (D-280). (11) « Arrêté » n''est pas un champ de E-14 : le minuteur compte quand l''appli est au premier plan sur une page de F-024 et que P-36 n''est pas ouverte (D-075, D-278). (12) Supprimer une collection (F-086) retire l''enregistrement de ses posts et baisse leur nombre d''enregistrements ; un post enregistré d''un compte bloqué se cache par l''état de sa relation (SM-E-09), sans rien changer à E-07 (D-325). Opérations corrigées : F-031 lit E-07 et écrit E-03 ; F-040 lit E-11 ; F-052 et F-053 écrivent E-13 ; F-058 lit E-01 et E-04 ; F-066 et F-067 lisent E-17. Règle les manques laissés à l''étape 6 par FL-19 à FL-30.'
     raison: 'Conception système de l''étape 6 : une seule place pour chaque fait (un nombre compté plutôt que recopié, un renvoi plutôt qu''une copie), sans effet sur ce que voit le joueur ; les choix qui en ont un sont D-351 et D-352.'
     impacte: [E-01, E-03, E-04, E-07, E-09, E-10, E-11, E-12, E-13, E-14, E-19, F-031, F-040, F-052, F-053, F-058, F-066, F-067, F-079, FL-19, FL-20, FL-21, FL-22, FL-23, FL-24, FL-25, FL-26, FL-27, FL-28, FL-30]
+
+  - id: D-354
+    sujet: 'Étape 6 : les IDs des diagrammes d''états'
+    choix: 'Règle le constat #95 du contrôle. Chaque diagramme d''états écrit à l''étape 6 porte l''ID que la méthode donne au diagramme de son entité (SM-E-xx) et remplace le diagramme de la même entité retiré par D-220 : SM-E-03, SM-E-04, SM-E-08, SM-E-09, SM-E-10, SM-E-12 et SM-E-14 quittent ids_retires. Ces seuls IDs sont repris, parce que la forme SM-<entité> n''en laisse pas d''autre à un nouveau diagramme d''une entité restée. Les renvois de D-107, D-114, D-115, D-124, D-186 et D-192 à ces diagrammes visent ceux d''avant, qui ne valent plus (D-220, D-243). SM-E-02 et SM-E-16 restent retirés : leurs entités le sont. Rien ne change pour le joueur ; le design ne change pas.'
+    raison: 'Recommandé sur pilote automatique : la méthode donne à un diagramme l''ID de son entité, et ces entités existent toujours ; un autre ID sortirait de la forme que la méthode et ses contrôles connaissent. D-243 dit déjà que les renvois d''avant aux diagrammes ne valent plus : aucun renvoi en vigueur ne change de sens.'
+    impacte: [D-107, D-114, D-115, D-124, D-186, D-192, D-220, D-243]
+    auto:
+      statut: a_revoir
+      question: 'Les schémas qui disent comment un post, une story, une amitié ou une conversation change d''état ont été réécrits pour le jeu hors ligne. Reprennent-ils les numéros des anciens schémas de l''appli en ligne ?'
+      options: ['Oui, chaque nouveau schéma reprend le numéro de l''ancien de la même chose : un numéro reste lié au post, à la story, à l''amitié ; les vieilles décisions qui le citent parlent de l''ancien schéma, qui ne vaut plus', 'Non, les nouveaux schémas prennent d''autres numéros : aucun numéro ne sert deux fois, mais ils ne suivent plus la règle de la méthode qui numérote un schéma comme la chose qu''il décrit']
 ```
 
 ```yaml
@@ -4286,13 +4296,6 @@ ids_retires:
   - {id: NFR-X-28, decision: D-220}
   - {id: NFR-X-29, decision: D-220}
   - {id: SM-E-02, decision: D-220}
-  - {id: SM-E-03, decision: D-220}
-  - {id: SM-E-04, decision: D-220}
-  - {id: SM-E-08, decision: D-220}
-  - {id: SM-E-09, decision: D-220}
-  - {id: SM-E-10, decision: D-220}
-  - {id: SM-E-12, decision: D-220}
-  - {id: SM-E-14, decision: D-220}
   - {id: SM-E-16, decision: D-220}
   - {id: F-019.b, decision: D-242}
   - {id: P-15.b, decision: D-307}
