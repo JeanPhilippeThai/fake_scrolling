@@ -112,3 +112,9 @@ Le texte du §3 donne, après le mois 3, 250 téléchargements par mois jusqu'au
 Ouverte le 2026-12-14, en remplaçant la limite de temps du fondateur par une équipe d'une à trois personnes dans le plan d'affaires ([Business plan – Fake scrolling](https://claude.ai/artifact/CE5Zib9Ne6TTyFsYaZkdYX), « Bloc de comparaison », §10). Le propriétaire y reviendra plus tard.
 
 L'hypothèse du fondateur exclut les salaires des coûts propres. Le §10 ajoute les outils par personne (siège Claude Team Premium et GitHub Team, 112,23 € par personne et par mois), mais ne compte pas le matériel : ordinateurs et, pour l'iPhone, un Mac (Q-11), sur la même plateforme React Native et Expo (D-132). Recommandation : traiter le matériel comme les salaires, hors des coûts propres de chaque app, et le compter une fois dans la feuille Budget SASU + 3 apps.
+
+## Q-15 : FL-19 ne suit pas encore E-20
+
+Ouverte le 2026-12-14, en écrivant les diagrammes d'états de l'étape 6 sur autopilot. À régler par un nouveau passage du prompt 5 sur FL-19 ; aucun choix produit.
+
+L'étape 3 de FL-19 (« Conception système ») écrit encore dans E-09 le moment de la demande et le délai tiré (D-264), et le travail de fond dit que le téléphone garde ce moment pour chaque demande. Depuis D-352, ce moment est un geste « accepter » de E-20, et E-09 ne garde que le statut. D'autres flows ne citent pas encore E-20 ni D-352. Recommandation : refaire le prompt 5 sur FL-19 et sur les flows où un bot agit plus tard (FL-20, FL-22), pour qu'ils écrivent E-20 et citent D-352.
