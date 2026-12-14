@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 633, exported 2026-12-14 -->
+<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 637, exported 2026-12-14 -->
 # Conception système – Fake scrolling
 
 Nov 24, 2026 · @Jp
@@ -732,7 +732,7 @@ Fin du flow : P-17, ou P-27 après « Effacer mes données ». Les réglages de 
 
 ## FL-29 Regarder un post en entier
 
-Le Joueur (R-02) regarde un post vidéo (F-011), fait défiler les images d'un carrousel (F-012), lit un carrousel de pause (F-012.a) ou suit un post Inspire / Expire (F-014), dans le fil (P-03) ou sur un post ouvert depuis la recherche (P-16), une conversation (P-30), le Profil (P-39) ou une collection (P-42). Tout se passe sur le téléphone, sans réseau (D-220) ; les images et les vidéos sont de l'art généré, dessiné par le téléphone (D-086, D-224). Mobile seulement. Décisions : D-002, D-021, D-022, D-043, D-049, D-086, D-126, D-130, D-132, D-162, D-163, D-167, D-170, D-200, D-220, D-224, D-259, D-269, D-307, D-318, D-327, D-341, D-342, D-343, D-344, D-345, D-348.
+Le Joueur (R-02) regarde un post vidéo (F-011), fait défiler les images d'un carrousel (F-012), lit un carrousel de pause (F-012.a) ou suit un post Inspire / Expire (F-014), dans le fil (P-03) ou sur un post ouvert depuis la recherche (P-16), une conversation (P-30), le Profil (P-39) ou une collection (P-42). Tout se passe sur le téléphone, sans réseau (D-220) ; les images et les vidéos sont de l'art généré, dessiné par le téléphone (D-086, D-224). Mobile seulement. Décisions : D-002, D-021, D-022, D-043, D-049, D-086, D-126, D-130, D-132, D-162, D-163, D-167, D-170, D-200, D-220, D-224, D-259, D-269, D-307, D-318, D-327, D-341, D-342, D-343, D-344, D-345, D-348, D-350.
 
 ### Entrées
 
@@ -788,11 +788,11 @@ Fin du flow : le post suivant, ou la page d'où le post s'est ouvert ; rien n'a 
 - Un carrousel de pause ou un post Inspire / Expire, une fois enregistré ou envoyé (D-343), doit être gardé avec ses phrases ou sa couleur : à voir à l'étape 6 avec E-03, comme les posts inventés de FL-25 et FL-27.
 - Dessiner toutes les images d'un carrousel et toute une vidéo avant de montrer le post, ou seulement l'image à l'écran : à voir à l'étape 8 avec D-126 (posts suivants en 0,5 s, défilement à 60 images par seconde).
 - Ce que l'art généré fait d'une vidéo (ses briques, son mouvement) reste ouvert dans F-042.
-- Réglé : la question de F-011 (D-341) ; la vidéo qui revient à l'écran (D-342) ; les posts de @fakescrolling, et F-012.a et F-014 sur P-30 et P-42 (D-343) ; les tuiles des vidéos et des carrousels (D-344) ; F-011 et F-012 sur P-16, P-30, P-39 et P-42 (D-345) ; la question de F-012, le carrousel du joueur (D-348).
+- Réglé : la question de F-011 (D-341) ; la vidéo qui revient à l'écran (D-342) ; les posts de @fakescrolling, et F-012.a et F-014 sur P-30 et P-42 (D-343) ; les tuiles des vidéos et des carrousels (D-344) ; F-011 et F-012 sur P-16, P-30, P-39 et P-42 (D-345) ; la question de F-012, le carrousel du joueur (D-348) ; deux taps likent aussi sur P-30 (D-350).
 
 ## FL-30 Discuter dans une conversation
 
-Le Joueur (R-02) retrouve une discussion sur P-08 avec la loupe (F-033), l'ouvre sur P-09, cite un message en le glissant vers la droite (F-040) avant d'écrire (F-041, F-042), et ouvre en plein écran sur P-30 un post envoyé dans la conversation (F-075), puis revient à P-09. Seuls ses amis, des bots, ont une conversation avec lui (D-082, D-222). Tout se passe sur le téléphone, sans réseau ni échec d'envoi (D-220, D-239). Mobile seulement. Décisions : D-014, D-035, D-043, D-071, D-082, D-083, D-085, D-153, D-162, D-163, D-186, D-190, D-200, D-220, D-222, D-224, D-239, D-259, D-269, D-270, D-272, D-273, D-276, D-277, D-343, D-345, D-346, D-347.
+Le Joueur (R-02) retrouve une discussion sur P-08 avec la loupe (F-033), l'ouvre sur P-09, cite un message en le glissant vers la droite (F-040) avant d'écrire (F-041, F-042), et ouvre en plein écran sur P-30 un post envoyé dans la conversation (F-075), puis revient à P-09. Seuls ses amis, des bots, ont une conversation avec lui (D-082, D-222). Tout se passe sur le téléphone, sans réseau ni échec d'envoi (D-220, D-239). Mobile seulement. Décisions : D-014, D-035, D-043, D-071, D-082, D-083, D-085, D-153, D-162, D-163, D-186, D-190, D-200, D-220, D-222, D-224, D-239, D-259, D-269, D-270, D-272, D-273, D-276, D-277, D-343, D-345, D-346, D-347, D-350.
 
 ### Entrées
 
@@ -865,4 +865,4 @@ Fin du flow : P-08 ou P-09 ; les messages envoyés et la conversation lue sont g
 
 - F-040 ne liste que l'écriture de E-11, mais il lit le message cité : à revoir à l'étape 6, avec la forme du « message cité » de E-11 (un renvoi au message, ou une copie de son début).
 - Un post envoyé dans une conversation, par le joueur ou par un ami (D-346), doit rester lisible tant que la conversation existe, même si c'est un post inventé par le fil (D-269) : à voir à l'étape 6 avec E-03, comme dans FL-27 et FL-29.
-- Réglé : la question de F-075 (D-347) ; les posts qu'un ami envoie de lui-même (D-346).
+- Réglé : la question de F-075 (D-347) ; les posts qu'un ami envoie de lui-même (D-346) ; le like par deux taps sur P-30 (D-350).

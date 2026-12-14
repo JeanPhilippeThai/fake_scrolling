@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1185, exported 2026-12-14 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1189, exported 2026-12-14 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -272,7 +272,7 @@ pages:
   - id: P-30
     nom: Messages — post ouvert
     plateforme: mobile
-    features: [F-005, F-011, F-012, F-012.a, F-014, F-016, F-017, F-018, F-019, F-020, F-024, F-075]
+    features: [F-005, F-011, F-012, F-012.a, F-014, F-016, F-016.a, F-017, F-018, F-019, F-020, F-024, F-075]
   - id: P-31
     nom: Messages — panneau Retirer ou bloquer
     plateforme: mobile
@@ -508,7 +508,7 @@ features:
     acces: [R-02]
     variantes:
       - id: F-016.a
-        pages: [P-03, P-16, P-39, P-42]
+        pages: [P-03, P-16, P-30, P-39, P-42]
         plateforme: mobile
         difference: 'Double tap sur l''image : grand cœur animé, ne retire jamais le like'
       - id: F-016.b
@@ -2479,7 +2479,7 @@ decisions:
 
   - id: D-163
     sujet: 'Ouvrir un post reçu'
-    choix: 'Un tap sur la carte d''un post reçu (D-162) l''ouvre seul en plein écran sur une nouvelle page, P-30 « Messages — post ouvert » (F-075) : comme P-16, sans glisser vers d''autres posts. Like, commentaires (P-05), enregistrement (P-06) et partage (P-07) y marchent comme sur P-16 ; la flèche ramène à P-09. Le design le montre dans l''artboard Messages.'
+    choix: 'Un tap sur la carte d''un post reçu (D-162) l''ouvre seul en plein écran sur une nouvelle page, P-30 « Messages — post ouvert » (F-075) : comme P-16, sans glisser vers d''autres posts. Like, commentaires (P-05), enregistrement (P-06) et partage (P-07) y marchent comme sur P-16 ; la flèche ramène à P-09. Le double tap y like aussi (F-016.a, D-350). Le design le montre dans l''artboard Messages.'
     raison: 'Choix du propriétaire.'
     impacte: [F-075, F-005, F-016, F-017, F-018, F-019, F-020, F-024, F-073, P-09, P-30, FL-07]
 
@@ -3617,6 +3617,15 @@ decisions:
       statut: a_revoir
       question: 'Quand le joueur publie une story avec plusieurs photos ou vidéos, que voit-on en la regardant, et combien de temps dure une vidéo ?'
       options: ['Tout, dans l''ordre, et une vidéo dure son vrai temps : chaque photo 5 s, chaque vidéo jusqu''à sa fin (1 min au plus)', 'Tout, dans l''ordre, et une vidéo dure 5 s comme une photo : la story reste rapide, mais on ne voit que le début des vidéos', 'Seulement 3 images de 5 s : comme les stories des amis, le reste n''est pas montré']
+  - id: D-350
+    sujet: 'L5-02 (#93) : deux taps likent aussi un post ouvert depuis une conversation'
+    choix: 'Précise D-163. Sur P-30 « Messages — post ouvert », deux taps sur l''image likent le post (F-016.a), comme sur P-03, P-16, P-39 et P-42 : grand cœur animé, sans animation si le téléphone demande moins d''animations (D-130), et jamais de like retiré. F-016.a a P-30 dans ses pages et P-30 liste F-016.a ; FL-29 et FL-30 le disaient déjà. Le design ne change pas : le cœur animé est celui du fil, déjà dessiné.'
+    raison: 'Recommandé sur pilote automatique : D-163 dit que le like marche sur P-30 « comme sur P-16 », et D-343 compte déjà le double tap parmi les actions d''un post envoyé ; un geste qui marche sur tous les posts sauf celui-ci surprendrait le joueur.'
+    impacte: [F-016, F-016.a, P-30, D-163, FL-29, FL-30]
+    auto:
+      statut: a_revoir
+      question: 'Quand le joueur ouvre un post qu''un ami lui a envoyé dans une conversation, peut-il le liker en tapant deux fois sur l''image, comme dans le fil ?'
+      options: ['Oui, comme partout : deux taps likent le post, avec le grand cœur animé', 'Non, seulement avec le bouton cœur : deux taps ne font rien sur ce post', 'Oui, et la maquette des messages est redessinée pour le montrer : un dessin de plus à faire']
 ```
 
 ```yaml
