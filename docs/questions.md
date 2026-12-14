@@ -115,6 +115,6 @@ L'hypothèse du fondateur exclut les salaires des coûts propres. Le §10 ajoute
 
 ## Q-15 : FL-19 ne suit pas encore E-20
 
-Ouverte le 2026-12-14, en écrivant les diagrammes d'états de l'étape 6 sur autopilot. À régler par un nouveau passage du prompt 5 sur FL-19 ; aucun choix produit.
+Ouverte le 2026-12-14, en écrivant les diagrammes d'états de l'étape 6 sur autopilot. Réglée le 2026-12-14 par un nouveau passage du prompt 5, sans choix produit, suivant D-352 : dans [Conception système – Fake scrolling](https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg), l'étape 3 de FL-19 écrit le geste « accepter » dans E-20 et E-09 ne garde que « demandé », l'étape 4 le joue puis l'efface ; FL-20 note, joue et annule les gestes des bots (nouvelle étape « 1 bis ») ; FL-22 annule les gestes qui visent une story finie, comme le diagramme d'états de E-20 ; FL-28 efface E-20 avec « Effacer mes données ». F-030, F-041 et F-042 lisent maintenant E-20 (registre).
 
 L'étape 3 de FL-19 (« Conception système ») écrit encore dans E-09 le moment de la demande et le délai tiré (D-264), et le travail de fond dit que le téléphone garde ce moment pour chaque demande. Depuis D-352, ce moment est un geste « accepter » de E-20, et E-09 ne garde que le statut. D'autres flows ne citent pas encore E-20 ni D-352. Recommandation : refaire le prompt 5 sur FL-19 et sur les flows où un bot agit plus tard (FL-20, FL-22), pour qu'ils écrivent E-20 et citent D-352.

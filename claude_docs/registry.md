@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1224, exported 2026-12-14 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1233, exported 2026-12-14 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -714,7 +714,7 @@ features:
     acces: [R-02]
     variantes: []
     entites: [E-05, E-03, E-08, E-04, E-20]
-    operations: [écriture]
+    operations: [lecture, écriture]
     etats_ui:
       - bouton gris si vide
       - texte tapé visible moins d'1 s puis charabia
@@ -858,7 +858,7 @@ features:
     acces: [R-02]
     variantes: []
     entites: [E-11, E-10, E-20]
-    operations: [écriture]
+    operations: [lecture, écriture]
     etats_ui:
       - texte tapé visible moins d'1 s puis charabia ; seul le charabia part (D-083)
     questions_ouvertes: []
@@ -871,7 +871,7 @@ features:
     acces: [R-02]
     variantes: []
     entites: [E-11, E-04, E-10, E-20]
-    operations: [écriture]
+    operations: [lecture, écriture]
     etats_ui:
       - visible quand le champ est vide
     questions_ouvertes:
@@ -1320,7 +1320,7 @@ features:
     plateformes: [mobile]
     acces: [R-02]
     variantes: []
-    entites: [E-09, E-10, E-11, E-01, E-04, E-20]
+    entites: [E-09, E-10, E-11, E-12, E-01, E-04, E-20]
     operations: [lecture, suppression]
     etats_ui:
       - 'panneau : photo, pseudo et @ de l''ami, « Retirer de mes amis », « Bloquer » en rouge, « Annuler »'
@@ -1335,7 +1335,7 @@ features:
     plateformes: [mobile]
     acces: [R-02]
     variantes: []
-    entites: [E-09, E-10, E-11, E-08, E-06, E-05, E-03, E-01, E-04, E-20]
+    entites: [E-09, E-10, E-11, E-08, E-06, E-05, E-03, E-12, E-01, E-04, E-20]
     operations: [lecture, écriture, suppression]
     etats_ui:
       - 'confirmation : « Bloquer @… ? » · « Ce compte ne pourra plus te trouver, ni te demander en ami, ni voir tes posts et tes stories. », « Votre amitié et votre discussion seront effacées. » s''ils sont amis, « Il n’en sera pas prévenu. », bouton rouge « Bloquer » et « Annuler »'
@@ -1522,7 +1522,7 @@ entites:
     nom: Relation d'amitié
     champs:
       - compte (son @ ; pseudo et photo lus du compte, D-249, D-258, D-353)
-      - statut (en attente, demandé, ami, bloqué par l'un des deux, D-190 ; SM-E-09 ; débloquer efface la relation, D-353)
+      - statut (en attente, demandé, ami, bloqué par le joueur, D-190 ; SM-E-09 ; débloquer efface la relation, D-353)
       - ami proche (oui/non, D-060)
     utilisee_par: [F-019, F-022, F-028, F-034, F-036, F-043, F-048, F-050, F-052, F-057, F-063, F-072, F-077, F-078, F-079, F-085]
 
@@ -1554,7 +1554,7 @@ entites:
       - audience (D-059)
       - personnes identifiées
       - lieu
-    utilisee_par: [F-036, F-044, F-046, F-047, F-048, F-049, F-050, F-051, F-063, F-068]
+    utilisee_par: [F-036, F-044, F-046, F-047, F-048, F-049, F-050, F-051, F-063, F-068, F-077, F-078]
 
   - id: E-13
     nom: Recherche
@@ -3659,7 +3659,7 @@ decisions:
     sujet: 'Étape 6 : les gestes attendus des bots'
     choix: 'Précise D-255, D-264 et D-270 à D-273. Chaque geste qu''un bot doit faire plus tard est noté à l''avance sur le téléphone, avec son moment tiré au hasard, dans la nouvelle entité E-20 « Geste attendu » : accepter une demande d''ami (D-264), répondre (D-270), liker ou commenter un post du joueur, regarder sa story ou y répondre, liker son commentaire (D-271), l''inviter, lui écrire le premier, publier un post ou une story, l''identifier, lui envoyer un post (D-273, D-346). À son moment, appli ouverte, le geste est joué aussitôt (D-265) ; appli en arrière-plan, fermée ou couverte par P-36, il l''est au retour, daté de son moment (D-255, D-272). Il est alors effacé. Un geste est annulé, jamais joué, quand ce qui l''appelait n''est plus : demande annulée (F-034.a, D-256), compte bloqué (F-078), ami retiré pour ses gestes d''ami (F-077), réponse remplacée par celle d''un envoi plus récent (D-277), « Effacer mes données » (F-063). Le moment où le bot accepte, que FL-19 demandait dans E-09, est ce geste. États : SM-E-20. Le design ne change pas.'
     raison: 'Recommandé sur pilote automatique : un geste noté avec son heure ne se perd pas appli fermée, arrive à la même heure quoi qu''il arrive, et une demande annulée ou un compte bloqué ne peut plus rien faire (D-190, D-256).'
-    impacte: [E-09, E-20, F-016, F-019, F-028, F-030, F-034, F-036, F-041, F-042, F-051, F-063, F-077, F-078, FL-19, FL-20, FL-22]
+    impacte: [E-09, E-20, F-016, F-019, F-028, F-030, F-034, F-036, F-041, F-042, F-051, F-063, F-077, F-078, FL-19, FL-20, FL-22, FL-28]
     auto:
       statut: a_revoir
       question: 'Quand un ami du jeu doit faire quelque chose plus tard (accepter une invitation, répondre, liker un post), le téléphone note-t-il chaque geste à l''avance avec son heure ?'
@@ -3680,6 +3680,16 @@ decisions:
       statut: a_revoir
       question: 'Les schémas qui disent comment un post, une story, une amitié ou une conversation change d''état ont été réécrits pour le jeu hors ligne. Reprennent-ils les numéros des anciens schémas de l''appli en ligne ?'
       options: ['Oui, chaque nouveau schéma reprend le numéro de l''ancien de la même chose : un numéro reste lié au post, à la story, à l''amitié ; les vieilles décisions qui le citent parlent de l''ancien schéma, qui ne vaut plus', 'Non, les nouveaux schémas prennent d''autres numéros : aucun numéro ne sert deux fois, mais ils ne suivent plus la règle de la méthode qui numérote un schéma comme la chose qu''il décrit']
+
+  - id: D-355
+    sujet: 'Étape 6 : l''invitation prévue d''un compte qui n''est plus inconnu'
+    choix: 'Précise D-273 et D-352 ; trouvé par le modèle TLA+ de SM-E-09. Un geste « inviter » (E-20) ne vise qu''un compte fictif que le joueur ne connaît pas. Il est annulé, jamais joué, dès que ce compte n''est plus inconnu : le joueur lui demande d''être ami (F-034), et la demande suit son cours habituel (D-264) ; ou une autre invitation du même compte arrive avant lui. Le blocage l''annulait déjà (F-078). Sans cela, l''invitation d''un compte déjà « Demandé », « Ami » ou « En attente » n''avait aucun passage dans SM-E-09. Le design ne change pas.'
+    raison: 'Recommandé sur pilote automatique : SM-E-09 ne fait naître une invitation que d''un compte inconnu ; annuler le geste suit la règle de tous les gestes (D-352 : annulé quand ce qui l''appelait n''est plus), et le joueur qui a demandé reçoit l''acceptation prévue, sans rien perdre.'
+    impacte: [E-20, F-034, FL-19, FL-20, SM-E-09, SM-E-20]
+    auto:
+      statut: a_revoir
+      question: 'Un compte inconnu du jeu allait bientôt inviter le joueur, mais le joueur lui demande d''être ami avant. Que se passe-t-il ?'
+      options: ['L''invitation prévue est oubliée : le compte accepte la demande du joueur après son délai habituel, comme tout autre', 'L''invitation arrive quand même : ils deviennent amis tout de suite, sans attendre le délai', 'L''invitation arrive quand même et remplace la demande : le joueur doit l''accepter dans Activité']
 ```
 
 ```yaml
