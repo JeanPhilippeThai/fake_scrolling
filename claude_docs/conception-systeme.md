@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 600, exported 2026-12-14 -->
+<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 613, exported 2026-12-14 -->
 # Conception système – Fake scrolling
 
 Nov 24, 2026 · @Jp
@@ -55,7 +55,7 @@ Restent ouverts, dans les `questions_ouvertes` des features :
 
 ## FL-19 Un bot accepte une invitation
 
-Le Joueur (R-02) cherche un compte fictif sur P-11 et lui envoie une demande d'ami (F-034). Le bot l'accepte après un délai tiré au hasard, même appli fermée, et devient son ami : une notification sur P-04 (F-022) et une conversation vide en haut de P-08 (F-037). Tout se passe sur le téléphone, sans réseau (D-220). Mobile seulement. Décisions : D-035, D-071, D-073, D-106, D-190, D-191, D-221, D-224, D-226, D-233, D-236, D-238, D-253, D-255, D-256, D-257, D-258, D-259, D-263, D-264, D-265, D-266, D-321, D-328, D-330.
+Le Joueur (R-02) cherche un compte fictif sur P-11 et lui envoie une demande d'ami (F-034). Le bot l'accepte après un délai tiré au hasard, même appli fermée, et devient son ami : une notification sur P-04 (F-022) et une conversation vide en haut de P-08 (F-037). Tout se passe sur le téléphone, sans réseau (D-220). Mobile seulement. Décisions : D-035, D-071, D-073, D-106, D-190, D-191, D-221, D-224, D-226, D-233, D-236, D-238, D-253, D-255, D-256, D-257, D-258, D-259, D-263, D-264, D-265, D-266, D-321, D-328, D-330, D-337, D-340.
 
 ### Entrées
 
@@ -87,13 +87,13 @@ Le travail de fond de ce flow est l'acceptation par le bot. Pour chaque demande 
 | P-11.b | Dessiner l'art échoue (D-224) | « La recherche n’a pas abouti. » avec « Réessayer » (F-043) |
 | P-11 | Compte « Demandé » : un tap sur le bouton | La demande est oubliée : le bot ne l'accepte jamais, le bouton redevient « Ajouter » (F-034.a, D-191, D-256) ; un nouvel « Ajouter » revient à l'étape 3, avec un nouveau délai (D-264) |
 | P-11 | Compte « Ami » | Bouton gris et désactivé : rien à faire (F-043, D-258) |
-| P-11 | Compte « Bloqué » | Bouton gris et désactivé, sans « ⋯ » : pas de demande possible (F-043, D-190) |
+| P-11 | Compte « Bloqué » | Bouton gris et désactivé, sans « ⋯ » : pas de demande possible (F-043, D-190). Débloqué sur P-32 (F-079), il retrouve « Ajouter », comme tout compte inconnu (D-340, FL-28) |
 | P-11 | Le compte a déjà envoyé une invitation au joueur (E-09 « en attente ») | « Ajouter » l'accepte tout de suite, sans délai : « Ami », conversation vide créée, notification « invitation » supprimée, et pas de notification « invitation acceptée » (D-073) |
 | P-11, « ⋯ » puis P-31 | Le joueur bloque un compte « Demandé » (F-078) | La demande est effacée (D-190) : le bot ne l'accepte jamais |
 | Délai écoulé | Appli ouverte | Tout change aussitôt : « Ami » sur P-11, pastille de la cloche, ligne en haut de « Activité » si P-04 est ouvert, conversation en haut de P-08 (D-265) |
 | Délai écoulé | Appli en arrière-plan ou fermée | Au retour, la notification et la conversation sont là, datées de l'acceptation (D-255) |
 | Délai écoulé | Plusieurs bots acceptent pendant que l'appli est fermée | Une notification et une conversation par bot, chacune à son heure ; la plus récente en haut de P-08 (D-257) |
-| Délai écoulé | Le panneau Partager (P-07 ou P-07.b) est ouvert | La rangée « Envoyer à » ne change pas : le nouvel ami y entre, en tête, à la prochaine ouverture du panneau ; si c'est le premier ami, P-07.b reste sans rangée jusque-là (D-321, D-328) |
+| Délai écoulé | Le panneau Partager (P-07, P-07.b ou P-07.c) est ouvert | La rangée « Envoyer à » ne change pas : le nouvel ami y entre, en tête, à la prochaine ouverture du panneau ; si c'est le premier ami, P-07.b reste sans rangée jusque-là (D-321, D-328) |
 | Délai écoulé | P-36 couvre l'appli, le temps gratuit fini (F-083) | Le délai court quand même (D-255) ; rien n'est perdu, et l'ami est là au déblocage (D-253, D-259) |
 | P-21 | « Effacer mes données » (F-063) avec des demandes en attente | Elles sont effacées avec le reste : aucun bot ne les accepte (D-226) |
 | P-08 | La conversation du nouvel ami n'a encore aucun message | Ligne « Nouvel ami · 1 min », le temps écoulé depuis l'acceptation (D-267), sans gras ni point bleu (D-257, D-263) ; un tap ouvre P-09.b (D-071) |
@@ -110,7 +110,7 @@ Fin du flow : le bot est l'ami du joueur (E-09 « ami ») : « Ami » sur P-11, 
 
 ## FL-20 La vie des bots
 
-Les comptes fictifs font vivre le réseau du Joueur (R-02) sans qu'il demande rien : le fil se remplit, les amis répondent, likent, commentent, invitent, écrivent et publient des posts et des stories. Tout se passe sur le téléphone, sans réseau (D-220), à l'heure réelle, même appli fermée (D-272). Mobile seulement. Décisions : D-061, D-071, D-073, D-078, D-079, D-080, D-085, D-088, D-106, D-146, D-186, D-190, D-221, D-222, D-223, D-224, D-226, D-234, D-238, D-247, D-248, D-253, D-255, D-258, D-265, D-269, D-270, D-271, D-272, D-273, D-274, D-275, D-276, D-277, D-291, D-292, D-293, D-316, D-321, D-325, D-328, D-329, D-330.
+Les comptes fictifs font vivre le réseau du Joueur (R-02) sans qu'il demande rien : le fil se remplit, les amis répondent, likent, commentent, invitent, écrivent et publient des posts et des stories. Tout se passe sur le téléphone, sans réseau (D-220), à l'heure réelle, même appli fermée (D-272). Mobile seulement. Décisions : D-061, D-071, D-073, D-078, D-079, D-080, D-085, D-088, D-106, D-146, D-186, D-190, D-221, D-222, D-223, D-224, D-226, D-234, D-238, D-247, D-248, D-253, D-255, D-258, D-265, D-269, D-270, D-271, D-272, D-273, D-274, D-275, D-276, D-277, D-291, D-292, D-293, D-316, D-321, D-325, D-328, D-329, D-330, D-337, D-340.
 
 ### Entrées
 
@@ -150,7 +150,7 @@ Le travail de fond de ce flow est la vie des bots. Pour chaque geste attendu d'u
 | P-09 | Le bot ne répond pas (environ 1 fois sur 4) | Rien ne s'affiche, ni « en train d'écrire » ni message (D-247, D-270) |
 | P-09 | P-09 est ouverte quand le bot écrit | « En train d'écrire » quelques secondes, puis la bulle grise ; la conversation reste lue (D-085, D-270) |
 | Hors de P-09 | Un message du bot arrive | La conversation passe en haut de P-08, en gras avec le point bleu (F-037, D-085) ; aucune notification dans P-04 |
-| P-07 | Un ami écrit au joueur pendant que le panneau Partager est ouvert | La rangée « Envoyer à » ne bouge pas ; l'ami y remonte en tête, comme sa conversation sur P-08, à la prochaine ouverture du panneau (D-321, D-328) |
+| P-07, P-07.c | Un ami écrit au joueur pendant que le panneau Partager est ouvert | La rangée « Envoyer à » ne bouge pas ; l'ami y remonte en tête, comme sa conversation sur P-08, à la prochaine ouverture du panneau (D-321, D-328) |
 | P-09 | Le joueur envoie plusieurs messages de suite | Le bot attend le dernier envoi et répond une seule fois, ou pas du tout (D-270, D-277) |
 | Post du joueur | Audience « Amis » ou « Amis proches » sans ami qui puisse le voir | Aucune réaction (D-088, D-271). « Amis proches » ne se choisit pas avec une liste d'amis proches vide (D-292), mais la liste peut se vider après la publication : le post suit la liste du moment (D-146) |
 | Post du joueur | Des amis y sont identifiés (F-048) | Ils réagissent comme les autres amis qui peuvent le voir, ni plus ni moins ; aucune notification n'est écrite pour eux : seul le joueur en a (D-271, D-293) |
@@ -164,6 +164,7 @@ Le travail de fond de ce flow est la vie des bots. Pour chaque geste attendu d'u
 | P-04 | Tap sur une ligne ou sur la miniature d'un post | Rien (D-238, D-274) |
 | P-31 | Le joueur retire un ami (F-077) | Plus de messages ni de stories de ce bot ; il ne voit plus que les posts « Tout le monde » du joueur et peut encore y réagir (D-186). Les posts de ce bot que le joueur a enregistrés restent dans leur collection : seul le blocage les cache (D-325). Rien n'est à prévoir du côté du bot (D-329) |
 | P-31 | Le joueur bloque un compte (F-078) | Ce compte ne réagit plus, n'invite plus et n'écrit plus ; ses likes, commentaires, identifications et invitations sont effacés (D-190). Ses posts et ses stories n'apparaissent plus chez le joueur : ni dans le fil, ni dans la recherche de posts, ni dans la rangée de stories (D-276). Ceux qu'il avait enregistrés sont cachés de leur collection, de sa carte et de son nombre de posts, et reviennent s'il le débloque (D-325) |
+| P-32 | Le joueur débloque un compte (F-079) | Il redevient un compte fictif inconnu : ses posts reviennent dans le fil et dans la recherche de posts, ceux que le joueur avait enregistrés dans leur collection (D-325), et il peut de nouveau l'inviter, comme tout compte inconnu (D-273). Ce que le blocage a effacé ne revient pas : l'amitié, la conversation, les likes, les commentaires, les identifications et les invitations (D-190, D-340, FL-28) |
 | Appli en arrière-plan ou fermée | Des gestes de bots devaient arriver | Au retour, ils sont tous là, chacun daté de son moment ; la pastille de la cloche et les points bleus comptent ce qui est nouveau (D-272) |
 | P-36 | Le temps gratuit est fini sans achat (F-083) | Les bots continuent ; tout est là au déblocage (D-253, D-272) |
 | P-08, P-10 | Une story d'un ami a 24 h | Elle disparaît aussitôt (D-079, D-234, D-281) : flow FL-22 « Fin d'une story » |
@@ -180,7 +181,7 @@ Fin du flow : aucune. La vie des bots dure tant qu'un profil est sur le téléph
 
 ## FL-21 Fin du temps gratuit
 
-Le Joueur (R-02) a joué 30 min sans payer : P-36 couvre la page en cours, et le jeu reprend là où il en était dès qu'il l'achète (F-083) ou restaure un achat déjà payé (F-084). L'achat passe par le store du téléphone, seule partie de l'appli qui utilise le réseau (D-253). Mobile seulement. Décisions : D-075, D-135, D-220, D-226, D-253, D-255, D-259, D-261, D-272, D-278, D-279, D-280, D-287, D-299.
+Le Joueur (R-02) a joué 30 min sans payer : P-36 couvre la page en cours, et le jeu reprend là où il en était dès qu'il l'achète (F-083) ou restaure un achat déjà payé (F-084). L'achat passe par le store du téléphone, seule partie de l'appli qui utilise le réseau (D-253). Mobile seulement. Décisions : D-075, D-135, D-220, D-226, D-253, D-255, D-259, D-261, D-272, D-278, D-279, D-280, D-287, D-299, D-339.
 
 ### Entrées
 
@@ -195,14 +196,14 @@ Le Joueur (R-02) a joué 30 min sans payer : P-36 couvre la page en cours, et le
 | Étape | Page | Feature | Entités lues | Entités écrites |
 | --- | --- | --- | --- | --- |
 | 1. Le temps gratuit se compte | Toute page sauf P-27 | F-083 | E-19 | E-19 (temps de jeu gratuit passé, appli ouverte et au premier plan, fenêtres du système comprises, D-075, D-253, D-261, D-287) |
-| 2. 30 min atteintes, jeu pas débloqué | P-36 par-dessus la page en cours | F-083 | E-19 | — |
+| 2. 30 min atteintes, jeu pas débloqué | P-36 par-dessus la page en cours | F-083, F-002 | E-19 ; E-17 (le thème de l'icône de l'appli, en haut de P-36, F-002, D-339) | — |
 | 3. « Débloquer pour 2,99 € » | P-36 → P-36.a | F-083 | E-19 | — |
 | 4. Le store confirme l'achat | P-36.a → la page en cours | F-083 | — | E-19 (débloqué : oui) |
 | 3 bis. « Restaurer l'achat » | P-36 → P-36.a | F-084 | E-19 | — |
 | 4 bis. Le store trouve l'achat | P-36.a → la page en cours | F-084 | — | E-19 (débloqué : oui) |
 | 5. À chaque ouverture, la question au store | Aucune | F-083 | E-19 | E-19 (débloqué, selon la réponse du store ; sans réponse, rien ne change, D-280) |
 
-Suite simple : 30 min de jeu gratuit (E-19) → P-36 couvre la page en cours, avec « Tes 30 minutes gratuites sont passées. », sans flèche retour ni croix (D-259) → « Débloquer pour 2,99 € » (F-083) → P-36.a, la fenêtre du store → achat confirmé → P-36 se ferme, la page en cours revient telle qu'elle était, et la ligne de P-20 disparaît. Ou « Restaurer l'achat » (F-084) → P-36.a → achat trouvé → la même fin. Les entités suivent les `operations` des features : F-083 et F-084 lisent et écrivent E-19.
+Suite simple : 30 min de jeu gratuit (E-19) → P-36 couvre la page en cours, avec « Tes 30 minutes gratuites sont passées. », sans flèche retour ni croix (D-259), et l'icône de l'appli au thème choisi sur P-23 (F-002, D-339) → « Débloquer pour 2,99 € » (F-083) → P-36.a, la fenêtre du store → achat confirmé → P-36 se ferme, la page en cours revient telle qu'elle était, et la ligne de P-20 disparaît. Ou « Restaurer l'achat » (F-084) → P-36.a → achat trouvé → la même fin. Les entités suivent les `operations` des features : F-083 et F-084 lisent et écrivent E-19 ; F-002 lit E-17.
 
 Le travail de fond de ce flow est le compte du temps gratuit. Appli ouverte et au premier plan, sur toute page sauf P-27, fenêtres du système comprises (D-287), le téléphone ajoute le temps passé à E-19 ; appli en arrière-plan ou fermée, rien ne compte (D-075, D-253, D-261). Quand le compte atteint 30 min sans déblocage, P-36 couvre aussitôt la page en cours. Le second travail est la question au store, sans rien afficher, à chaque ouverture (D-280). Tant que P-36 est ouverte, même depuis P-20, le minuteur de couleur s'arrête (D-278), mais les bots continuent et le délai d'une invitation court (D-255, D-272). Aucune notification du système.
 
@@ -428,7 +429,7 @@ Fin du flow : le post est en haut du fil (P-03.d) et dans ses posts du Profil (F
 
 ## FL-25 Rechercher des posts
 
-Le Joueur (R-02) ouvre la Recherche (P-14), tape un mot ou touche une suggestion ou une tendance, voit 18 posts sur P-15, puis les fait défiler en plein écran sur P-16, où il like, commente et enregistre comme dans le fil. Le mot devient une graine, un point sur une ligne : les 18 posts les plus proches de ce point sortent (D-307). Tout se passe sur le téléphone, sans réseau (D-220, D-224) ; le texte saisi ne quitte jamais le téléphone (D-087, D-243). Mobile seulement. Décisions : D-010, D-027, D-028, D-043, D-046, D-049, D-050, D-057, D-075, D-086, D-087, D-088, D-089, D-090, D-097, D-118, D-139, D-158, D-200, D-220, D-221, D-223, D-224, D-239, D-243, D-253, D-271, D-276, D-287, D-288, D-293, D-304, D-307, D-308, D-309.
+Le Joueur (R-02) ouvre la Recherche (P-14), tape un mot ou touche une suggestion ou une tendance, voit 18 posts sur P-15, puis les fait défiler en plein écran sur P-16, où il like, commente et enregistre comme dans le fil. Le mot devient une graine, un point sur une ligne : les 18 posts les plus proches de ce point sortent (D-307). Tout se passe sur le téléphone, sans réseau (D-220, D-224) ; le texte saisi ne quitte jamais le téléphone (D-087, D-243). Mobile seulement. Décisions : D-010, D-027, D-028, D-043, D-046, D-049, D-050, D-057, D-075, D-086, D-087, D-088, D-089, D-090, D-097, D-118, D-139, D-158, D-200, D-220, D-221, D-223, D-224, D-239, D-243, D-253, D-271, D-276, D-287, D-288, D-293, D-304, D-307, D-308, D-309, D-340.
 
 ### Entrées
 
@@ -467,7 +468,7 @@ Le travail de fond de ce flow est le dessin de l'art des 18 tuiles et des posts 
 | P-15 | « Vralo », « vralo » et « vralo » suivi d'un espace | Les mêmes résultats : majuscules, accents et espaces aux deux bouts ne comptent pas (D-307) |
 | P-15 | Le même mot, plus tard | Les mêmes 18 posts (D-307) |
 | P-15 | Moins de 18 posts du jeu de couleur très proche de celle du mot (D-310) | Des posts de comptes fictifs inconnus, inventés pour ce mot, complètent jusqu'à 18 ; « Aucun résultat » n'arrive jamais (D-307) |
-| P-15 | Un post qu'il ne peut pas voir, ou d'un compte bloqué | Jamais dans les résultats (D-088, D-276) |
+| P-15 | Un post qu'il ne peut pas voir, ou d'un compte bloqué | Jamais dans les résultats (D-088, D-276) ; ceux d'un compte débloqué y reviennent (D-340) |
 | P-15.a | Dessiner l'art des tuiles prend du temps (D-224) | Grille vide avec un anneau (D-028) |
 | P-15.c | Le dessin de l'art échoue | « La recherche n’a pas abouti. » avec « Réessayer » ; le mot reste dans le champ (D-027, D-243) |
 | P-15 | Le joueur tape pendant le chargement | Les résultats suivent toujours le dernier texte |
