@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/JrVRgnJKXnwGC28FuPVUwz, tab "Tab 1", rev 286, exported 2026-12-14 -->
+<!-- Source: https://claude.ai/artifact/JrVRgnJKXnwGC28FuPVUwz, tab "Tab 1", rev 291, exported 2026-12-14 -->
 # Fake scrolling — inventaire des écrans
 
 Nov 15, 2026 · @Jp
@@ -118,8 +118,8 @@ Panneau qui monte du bas sur un post du fil (P-03) ou un résultat de recherche 
 | Élément | Description | Données | États visibles |
 | --- | --- | --- | --- |
 | Fermer le panneau | Croix ou tap sur le fond assombri | Aucune | — |
-| Envoyer à un ami | Rangée « Envoyer à » en tête du panneau, ses amis du plus récent échange au plus ancien, dans l'ordre des discussions de P-08 (D-321) ; un tap envoie le post à cet ami ; cachée tant que le joueur n'a aucun ami (P-07.b) | Post envoyé en message (reçu dans la conversation de l'ami, D-044) ; message « Envoyé à … » sur P-03, P-16, P-39 ou P-42 | Chargement de la rangée : anneau centré ; erreur : message sur place avec « Réessayer » (D-043, non dessinés) |
-| Partager ailleurs | Ligne vers d'autres apps | Image générée du post, via la feuille de partage du téléphone (D-242) | Message « Partagé. » sur P-03, P-16, P-39 et P-42 (D-051) ; grisé et sans effet tant que l'image du post n'est pas prête, ou après un dessin échoué jusqu'à la fermeture du panneau (P-07.c, D-336) |
+| Envoyer à un ami | Rangée « Envoyer à » en tête du panneau, ses amis du plus récent échange au plus ancien, dans l'ordre des discussions de P-08 (D-321) ; un tap envoie le post à cet ami ; cachée tant que le joueur n'a aucun ami (P-07.b) | Post envoyé en message (reçu dans la conversation de l'ami, D-044) ; message « Envoyé à … » sur P-03, P-16, P-30, P-39 ou P-42 | Chargement de la rangée : anneau centré ; erreur : message sur place avec « Réessayer » (D-043, non dessinés) |
+| Partager ailleurs | Ligne vers d'autres apps | Image générée du post, via la feuille de partage du téléphone (D-242) | Message « Partagé. » sur P-03, P-16, P-30, P-39 et P-42 (D-051) ; grisé et sans effet tant que l'image du post n'est pas prête, ou après un dessin échoué jusqu'à la fermeture du panneau (P-07.c, D-336) |
 | Voir l'app se griser | Toute la page perd 10 % de couleur par cycle | Cycles écoulés | De couleur à noir et blanc |
 
 **États dessinés à part**
@@ -539,9 +539,9 @@ Un post reçu dans une conversation, ouvert seul en plein écran par un tap sur 
 | Revenir à la conversation | Flèche blanche en haut à gauche, ouvre P-09 | Aucune | — |
 | Voir le post | Image plein écran floutée | Photo du post | Couleur ou grisage selon les cycles ; chargement : anneau centré ; erreur : message sur place avec « Réessayer » (D-043, non dessinés) |
 | Liker ou retirer son like | Cœur blanc dans la colonne de droite | Nombre de likes | Vide blanc ; plein rose quand liké |
-| Ouvrir les commentaires | Bulle dans la colonne de droite, ouvre P-05 (D-163) | Nombre de commentaires | Sans effet dans la maquette |
-| Enregistrer un post | Signet dans la colonne de droite, ouvre P-06 (D-163) | Nombre d'enregistrements | Sans effet dans la maquette |
-| Partager un post | Flèche dans la colonne de droite, ouvre P-07 (D-163) | Nombre de partages | Sans effet dans la maquette |
+| Ouvrir les commentaires | Bulle dans la colonne de droite, ouvre P-05 (D-163) | Nombre de commentaires | Sans effet dans la maquette (D-347) |
+| Enregistrer un post | Signet dans la colonne de droite, ouvre P-06 (D-163) | Nombre d'enregistrements | Sans effet dans la maquette (D-347) |
+| Partager un post | Flèche dans la colonne de droite, ouvre P-07 (D-163) | Nombre de partages | Sans effet dans la maquette (D-347) |
 | Voir la photo du publieur | Rond en haut de la colonne de droite | Photo floue du publieur | Non cliquable |
 | Lire le pseudo du publieur | Nom en blanc au-dessus de la légende | Pseudo en charabia | — |
 | Lire la légende | Texte blanc en bas, sans fond | Légende en charabia | — |

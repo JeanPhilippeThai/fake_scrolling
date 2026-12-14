@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1175, exported 2026-12-14 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1178, exported 2026-12-14 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -1299,7 +1299,7 @@ features:
 
   - id: F-075
     nom: Ouvrir un post reçu
-    description: 'Tap sur la carte d''un post reçu dans une conversation (P-09, D-162) : le post s''ouvre seul en plein écran (P-30), avec like, commentaires, enregistrement et partage comme sur P-16 ; la flèche ramène à la conversation (D-163).'
+    description: 'Tap sur la carte d''un post dans une conversation (P-09, D-162), envoyé par l''ami (D-346) ou par le joueur : le post s''ouvre seul en plein écran (P-30), avec like, commentaires, enregistrement et partage comme sur P-16 ; la flèche ramène à la conversation (D-163).'
     pages: [P-09, P-30]
     plateformes: [mobile]
     acces: [R-02]
@@ -1311,8 +1311,7 @@ features:
       - 'chargement : anneau centré (D-043), non dessiné'
       - 'erreur : message sur place avec « Réessayer » (D-043), non dessiné'
       - 'post plus disponible : case grise, rien à ouvrir (D-153)'
-    questions_ouvertes:
-      - 'Sur P-30, Commentaires, Enregistrer et Partager ouvrent P-05, P-06 et P-07 comme sur P-16 (D-163) : l''artboard Messages ne les relie pas'
+    questions_ouvertes: []
 
   - id: F-077
     nom: Retirer un ami
@@ -3582,6 +3581,24 @@ decisions:
     choix: 'Corrige le registre (prompt 5, FL-29). Un post ouvert depuis la recherche (P-16), une conversation (P-30), le Profil (P-39) ou une collection (P-42) se comporte comme un post du fil (D-049, D-163, D-318, D-327) : une vidéo y tourne comme dans le fil (F-011, D-341, D-342), un carrousel s''y fait défiler (F-012, D-167, D-170). F-011 et F-012 sont aussi sur P-16, P-30, P-39 et P-42. Dans la maquette, ces pages montrent une image floutée à la place de l''art (D-224). Le design ne change pas.'
     raison: 'Erreur du registre : F-011 et F-012 ne listaient que P-03, alors que D-049, D-163, D-318 et D-327 disent que ces pages se comportent comme le fil.'
     impacte: [F-011, F-012, P-16, P-30, P-39, P-42, FL-29]
+  - id: D-346
+    sujet: 'FL-30 : un ami envoie parfois un post'
+    choix: 'Précise D-273 et D-275. Environ 1 fois sur 4, la discussion qu''un ami commence de lui-même (D-273) s''ouvre par un post qu''il envoie au joueur au lieu d''un message (F-019.a, fait par le bot comme le dit D-275) : un post récent du fil, d''un compte fictif ou d''un autre ami, que le joueur peut voir (D-088), jamais un des siens. Il arrive comme un message (D-085, D-272) : une carte à gauche dans P-09 (D-162), qui s''ouvre sur P-30 (F-075, D-163). Le design ne change pas : la conversation de la maquette en montre une.'
+    raison: 'Recommandé sur pilote automatique : la maquette dessine des posts envoyés par l''ami, F-075 ouvre un post reçu, et le réseau paraît plus vivant (D-223) sans écrire plus souvent au joueur.'
+    impacte: [F-019, F-075, F-037, F-038, P-09, D-273, D-275, FL-20, FL-30]
+    auto:
+      statut: a_revoir
+      question: 'Un ami peut-il, de lui-même, envoyer un post au joueur dans leur conversation ?'
+      options: ['Oui, de temps en temps : environ une fois sur quatre, un ami qui écrit le premier envoie un post du fil au lieu d''un message, que le joueur ouvre en grand', 'Non : seuls les posts que le joueur envoie apparaissent dans les conversations ; le post envoyé par l''ami, dans la maquette, n''est qu''un exemple']
+  - id: D-347
+    sujet: 'FL-30 : commentaires, enregistrement et partage d''un post ouvert depuis une conversation'
+    choix: 'Règle la question de F-075 et précise D-163. Sur P-30, la bulle, le signet et la flèche ouvrent P-05, P-06 et P-07 par-dessus le post, comme sur P-16 ; à leur fermeture, P-30 revient telle quelle, et « Enregistré dans … », « Envoyé à … » ou « Partagé. » s''affiche en bas du post pendant 2 s, comme sur les autres pages d''un post (FL-27). Ces panneaux sont déjà dessinés : la maquette de Messages ne les relie pas, et le design ne change pas.'
+    raison: 'Recommandé sur pilote automatique : D-163 dit déjà ce que font ces boutons et les panneaux sont dessinés ; les relier dans la maquette de Messages ne montrerait rien de nouveau.'
+    impacte: [F-075, F-017, F-018, F-019, P-30, P-05, P-06, P-07, D-163, FL-27, FL-30]
+    auto:
+      statut: a_revoir
+      question: 'Quand le joueur ouvre en grand un post reçu dans une conversation, faut-il dessiner aussi les commentaires, l''enregistrement et le partage qui s''ouvrent par-dessus ?'
+      options: ['Non, pas besoin : ces boutons marchent comme partout ailleurs, et leurs panneaux sont déjà dessinés', 'Oui : la maquette de Messages ouvre aussi ces panneaux par-dessus le post (à dessiner)']
 ```
 
 ```yaml
