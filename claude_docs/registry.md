@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1233, exported 2026-12-14 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1234, exported 2026-12-14 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -3690,6 +3690,36 @@ decisions:
       statut: a_revoir
       question: 'Un compte inconnu du jeu allait bientôt inviter le joueur, mais le joueur lui demande d''être ami avant. Que se passe-t-il ?'
       options: ['L''invitation prévue est oubliée : le compte accepte la demande du joueur après son délai habituel, comme tout autre', 'L''invitation arrive quand même : ils deviennent amis tout de suite, sans attendre le délai', 'L''invitation arrive quand même et remplace la demande : le joueur doit l''accepter dans Activité']
+
+  - id: D-356
+    sujet: 'Étape 7 : rapidité du jeu hors ligne'
+    choix: 'Précise D-126 tel que D-243 le garde, pour un jeu sans réseau (D-220). Sur les téléphones de référence (iPhone 12 sous iOS, Samsung Galaxy A52 sous Android), en mode avion comme en ligne : le fil montre son premier post au plus 2 s après le toucher de l''icône, sans attendre la réponse du store (D-280) ; les 8 posts suivants, que le téléphone invente (D-269), s''affichent au plus 0,5 s après l''arrivée en bas du fil ; le défilement reste à 60 images par seconde, art généré compris. En plus : l''art généré d''une photo ou d''une vidéo choisie ou prise (F-042, F-044, F-046, F-058) est prêt au plus 2 s après le choix, si bien que P-13.c (D-291) n''attend presque jamais ; les 18 résultats d''une recherche (F-052) s''affichent au plus 1 s après la validation du mot. Ce sont NFR-X-42 à NFR-X-46 de la page transverse (docs/cross-cutting.md). Le design ne change pas.'
+    raison: 'Recommandé sur pilote automatique : le dessin est prêt avant que le joueur ait fini d''écrire sa légende, et une recherche répond aussi vite qu''un tap, sans demander plus qu''un téléphone de 5 ans ne sait faire pour un art dessiné à partir d''une graine.'
+    impacte: [D-126, D-243, D-291, F-042, F-044, F-046, F-052, F-058, P-13.c]
+    auto:
+      statut: a_revoir
+      question: 'Après avoir choisi une photo pour un post, combien de temps au plus le joueur attend-il que son dessin soit prêt ? Et combien pour les résultats d''une recherche ?'
+      options: ['2 s pour le dessin, 1 s pour la recherche : le dessin est prêt avant que le joueur ait fini sa légende, et la recherche répond tout de suite', '5 s pour le dessin, 2 s pour la recherche : plus facile à tenir sur un vieux téléphone, mais le joueur peut attendre en publiant', 'Pas de limite : le dessin et les résultats arrivent quand ils arrivent, et rien ne dit qu''un téléphone lent reste agréable']
+
+  - id: D-357
+    sujet: 'Étape 7 : charge, disponibilité, pertes et lieu des données sans serveur'
+    choix: 'Précise D-220 et D-227. Le jeu n''a pas de serveur : aucune charge à tenir chez nous (charge = 0 req/s), chaque téléphone ne sert qu''un joueur. Tout le jeu marche en mode avion, sauf l''achat et sa restauration, qui demandent le store ; sans réponse du store, le dernier état connu du déblocage reste (D-280). Un geste validé (publier, envoyer un message, liker, régler) est écrit sur le téléphone avant que l''appli ne le montre fait : une fermeture forcée, un plantage ou une batterie vide ne perd rien de ce que le joueur a validé (rpo = 0) ; seuls se perdent le brouillon d''un post ou d''une story (D-243) et les saisies de P-27 avant « Commencer » (D-252). Rouverte, l''appli montre le fil avec toutes ses données en 2 s au plus (rto ≤ 2 s). Sur un nouveau téléphone, le jeu revient tel que l''a gardé la dernière sauvegarde du téléphone (D-227) ; l''appli ne choisit pas quand elle se fait. Les données ne sont gardées que sur le téléphone et dans sa sauvegarde (iCloud ou Google), jamais chez nous. Ce sont NFR-X-30 et NFR-X-32 à NFR-X-35 de la page transverse (docs/cross-cutting.md). Le design ne change pas.'
+    raison: 'Recommandé sur pilote automatique : un jeu où l''on publie et l''on écrit ne doit rien oublier de ce que le joueur a validé ; l''écrire avant de le montrer coûte peu sur un téléphone, et le reste découle de D-220 et D-227.'
+    impacte: [D-220, D-227, D-243, D-252, D-280, D-291]
+    auto:
+      statut: a_revoir
+      question: 'Si le jeu plante ou est fermé de force juste après un geste (un post publié, un message envoyé, un like), le joueur peut-il le perdre ?'
+      options: ['Non : chaque geste est gardé avant d''apparaître comme fait ; seul un brouillon en cours se perd', 'Oui, les toutes dernières secondes : le téléphone garde tout par moments, un peu plus simple, mais un like ou un message tout juste envoyé peut disparaître']
+
+  - id: D-358
+    sujet: 'Étape 7 : la place du jeu sur le téléphone'
+    choix: 'Les données et les caches du jeu prennent au plus 50 Mo sur le téléphone après un an de jeu, l''appli elle-même non comptée, soit 5 Mo de plus par mois au plus : le profil, les posts du joueur et de ses amis, les posts inventés qu''il a gardés (D-351), les messages, les gestes attendus des bots, avec pour chaque média sa graine et son algorithme, jamais une image (D-232). C''est NFR-X-31 de la page transverse (docs/cross-cutting.md). Le design ne change pas.'
+    raison: 'Recommandé sur pilote automatique : le jeu ne garde que des textes courts et des graines, et 50 Mo, moins qu''une appli de réseau social, ne remplit jamais un téléphone ni sa sauvegarde.'
+    impacte: [D-232, D-351, E-03, E-04, E-11]
+    auto:
+      statut: a_revoir
+      question: 'Combien de place le jeu peut-il prendre sur le téléphone après un an de jeu ?'
+      options: ['50 Mo au plus : moins qu''une appli de réseau social, le jeu ne remplit jamais le téléphone ni sa sauvegarde', '200 Mo au plus : plus de marge, par exemple pour garder des dessins tout prêts, au prix de plus de place', 'Pas de limite : le jeu grandit avec ce que le joueur fait']
 ```
 
 ```yaml

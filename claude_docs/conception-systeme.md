@@ -1,9 +1,9 @@
-<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 705, exported 2026-12-14 -->
+<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 713, exported 2026-12-14 -->
 # Conception système – Fake scrolling
 
 Nov 24, 2026 · @Jp
 
-À refaire pour le jeu hors ligne (D-220). La conception d'avant décrivait un réseau social en ligne, avec un serveur : ses flows, son modèle de données, ses flux de données, ses exigences, ses modèles TLA+ et ses contrats de pages sont retirés par D-220. Sa dernière version est la révision 474 de ce document, du 2 décembre 2026.
+À refaire pour le jeu hors ligne (D-220). La conception d'avant décrivait un réseau social en ligne, avec un serveur : ses flows, son modèle de données, ses flux de données, ses exigences, ses modèles TLA+ et ses contrats de pages sont retirés par D-220. Sa dernière version est la révision 474 de ce document, du 2 décembre 2026. Les exigences non fonctionnelles (NFR-X) et les règles (BR-X) de toute l'appli sont dans la page transverse du dépôt, docs/cross-cutting.md (étape 7).
 
 ## FL-18 Premier lancement
 
@@ -885,7 +885,7 @@ Fin du flow : P-08 ou P-09 ; les messages envoyés et la conversation lue sont g
 | E-19 Déblocage du jeu | SM-E-19 | Oui : `SM_E_19.tla` | Le store répond à tout moment : achat, paiement en attente, remboursement, pas de réponse (D-280) |
 | E-20 Geste attendu | SM-E-20 | Dans le modèle de SM-E-09 | Un geste est joué une fois au plus, et jamais après son annulation |
 
-Les modèles TLA+ sont dans `docs/system-design/`, un `.tla` et son `.cfg` chacun ; TLC les vérifie en CI (`.github/workflows/tla-models.yml`). Écrits : `SM_E_09.tla`, avec SM-E-20 ; `SM_E_14.tla` ; `SM_E_19.tla`. Chacun vérifie des règles nommées d'après une règle métier (BR) d'une spec de feature ou de la page transverse (L6-04) : ces specs n'existent pas encore, et chaque règle porte déjà le nom de la BR qu'elle deviendra, listée sous son diagramme.
+Les modèles TLA+ sont dans `docs/system-design/`, un `.tla` et son `.cfg` chacun ; TLC les vérifie en CI (`.github/workflows/tla-models.yml`). Écrits : `SM_E_09.tla`, avec SM-E-20 ; `SM_E_14.tla` ; `SM_E_19.tla`. Chacun vérifie des règles nommées d'après une règle métier (BR) d'une spec de feature ou de la page transverse (L6-04) : chaque règle porte le nom de sa BR, écrite dans la spec de sa feature (docs/features/) ou dans la page transverse (docs/cross-cutting.md), et listée sous son diagramme.
 
 ### SM-E-03 Post
 
@@ -999,9 +999,9 @@ stateDiagram-v2
   X --> [*]: F-079
 ```
 
-Son modèle TLA+ est `docs/system-design/SM_E_09.tla`, avec `SM_E_09.cfg` : la relation de chaque compte, la conversation qui va avec, et les gestes attendus de E-20 (« accepter », « inviter », les gestes d'un ami, ceux de tout compte non bloqué), joués aussitôt appli ouverte, et sinon au retour ou au déblocage de P-36. TLC le vérifie avec 4 comptes et 3 gestes prévus à la fois. Chaque règle porte le nom de la règle métier (BR) qu'elle deviendra dans la spec de sa feature (L6-04) :
+Son modèle TLA+ est `docs/system-design/SM_E_09.tla`, avec `SM_E_09.cfg` : la relation de chaque compte, la conversation qui va avec, et les gestes attendus de E-20 (« accepter », « inviter », les gestes d'un ami, ceux de tout compte non bloqué), joués aussitôt appli ouverte, et sinon au retour ou au déblocage de P-36. TLC le vérifie avec 4 comptes et 3 gestes prévus à la fois. Chaque règle porte le nom de la règle métier (BR) qu'elle vérifie, écrite dans la spec de sa feature ou dans la page transverse (L6-04) :
 
-| Règle du modèle | BR à écrire | Ce qu'elle vérifie | Décisions |
+| Règle du modèle | BR | Ce qu'elle vérifie | Décisions |
 | --- | --- | --- | --- |
 | `BR_034_1` | BR-034-1 (F-034) | Un compte est « Demandé » si et seulement s'il a un et un seul geste « accepter » prévu : une demande annulée ou un compte bloqué n'est jamais accepté, et une demande l'est une fois | D-256, D-264, D-352 |
 | `BR_034_2` | BR-034-2 (F-034) | Appli ouverte, aucun geste dont le moment est passé n'attend : P-11 montre la relation du moment, et un tap sur « Demandé » ne vise jamais une demande déjà acceptée | D-255, D-265 |
@@ -1086,9 +1086,9 @@ stateDiagram-v2
   N --> [*]: F-063
 ```
 
-Son modèle TLA+ est `docs/system-design/SM_E_14.tla`, avec `SM_E_14.cfg` : le minuteur minute par minute, avec les huit durées de F-060, le premier plan, P-36, l'arrière-plan, P-27, « Réinitialiser » et « Effacer mes données ». À chaque retour, 4 h ou plus ont passé ou non, et le modèle essaie les deux. « Arrêté » n'y est pas gardé : le minuteur compte quand l'appli est au premier plan sur une page de F-024 et que P-36 n'est pas ouverte (D-353). TLC le vérifie sur 2 606 états. Chaque règle porte le nom de la règle métier (BR) qu'elle deviendra dans la spec de sa feature (L6-04) :
+Son modèle TLA+ est `docs/system-design/SM_E_14.tla`, avec `SM_E_14.cfg` : le minuteur minute par minute, avec les huit durées de F-060, le premier plan, P-36, l'arrière-plan, P-27, « Réinitialiser » et « Effacer mes données ». À chaque retour, 4 h ou plus ont passé ou non, et le modèle essaie les deux. « Arrêté » n'y est pas gardé : le minuteur compte quand l'appli est au premier plan sur une page de F-024 et que P-36 n'est pas ouverte (D-353). TLC le vérifie sur 2 606 états. Chaque règle porte le nom de la règle métier (BR) qu'elle vérifie, écrite dans la spec de sa feature (L6-04) :
 
-| Règle du modèle | BR à écrire | Ce qu'elle vérifie | Décisions |
+| Règle du modèle | BR | Ce qu'elle vérifie | Décisions |
 | --- | --- | --- | --- |
 | `BR_024_1` | BR-024-1 (F-024) | Le gris ne monte jamais de plus d'un cran à la fois, et ne redescend qu'à 0 % : « Réinitialiser », 4 h sans jouer ou un nouveau profil | D-076, D-286, D-288 |
 | `BR_024_2` | BR-024-2 (F-024, F-059) | 10 cycles au plus ; en noir et blanc, le minuteur ne compte plus | — |
@@ -1115,9 +1115,9 @@ Le pourcentage de gris et le temps restant ne sont pas des règles du modèle : 
 | Débloqué | Essai, ou Essai fini si 30 min sont passées | À l'ouverture, le store dit l'achat remboursé (D-280) | FL-21 |
 | Tous | Le même | Le store ne répond pas : le dernier état connu reste (D-280) ; « Effacer mes données » ne change rien (D-253) | FL-21, FL-28 |
 
-Son modèle TLA+ est `docs/system-design/SM_E_19.tla`, avec `SM_E_19.cfg` : le temps gratuit minute par minute jusqu'à 30 min, le profil (P-27, « Commencer », « Effacer mes données »), le premier plan, l'arrière-plan, une fenêtre du système, P-36 avec ou sans sa croix, l'achat, la restauration et la question au store à chaque ouverture. Une réinstallation sans la sauvegarde du téléphone perd le profil et le déblocage, que le store rend à l'ouverture ; le temps passé reste sur iPhone et revient à 0 sur Android, et le modèle essaie les deux. Le store fait ce qu'il veut à tout moment : un achat fait ailleurs, un remboursement, un paiement en attente qui aboutit ou échoue ; l'appli ne l'apprend que quand il lui répond. Les trois états ne sont pas gardés : ils se déduisent des deux champs de E-19, le temps gratuit passé et « débloqué ». Un paiement en attente n'y est pas non plus : il est au store, que E-19 ne recopie jamais (D-280, D-353). TLC le vérifie sur 1 420 états. Chaque règle porte le nom de la règle métier (BR) qu'elle deviendra dans la spec de sa feature (L6-04) :
+Son modèle TLA+ est `docs/system-design/SM_E_19.tla`, avec `SM_E_19.cfg` : le temps gratuit minute par minute jusqu'à 30 min, le profil (P-27, « Commencer », « Effacer mes données »), le premier plan, l'arrière-plan, une fenêtre du système, P-36 avec ou sans sa croix, l'achat, la restauration et la question au store à chaque ouverture. Une réinstallation sans la sauvegarde du téléphone perd le profil et le déblocage, que le store rend à l'ouverture ; le temps passé reste sur iPhone et revient à 0 sur Android, et le modèle essaie les deux. Le store fait ce qu'il veut à tout moment : un achat fait ailleurs, un remboursement, un paiement en attente qui aboutit ou échoue ; l'appli ne l'apprend que quand il lui répond. Les trois états ne sont pas gardés : ils se déduisent des deux champs de E-19, le temps gratuit passé et « débloqué ». Un paiement en attente n'y est pas non plus : il est au store, que E-19 ne recopie jamais (D-280, D-353). TLC le vérifie sur 1 420 états. Chaque règle porte le nom de la règle métier (BR) qu'elle vérifie, écrite dans la spec de sa feature (L6-04) :
 
-| Règle du modèle | BR à écrire | Ce qu'elle vérifie | Décisions |
+| Règle du modèle | BR | Ce qu'elle vérifie | Décisions |
 | --- | --- | --- | --- |
 | `BR_083_1` | BR-083-1 (F-083) | Appli ouverte sur une page du jeu, P-36 la couvre, sans croix, si et seulement si l'état est Essai fini ; P-27 n'est jamais couverte, et P-36 n'est jamais ouverte une fois le jeu débloqué. Une fenêtre du système ouverte quand le temps gratuit finit reste ouverte, et P-36 couvre la page à sa fermeture | D-259, D-261, D-279, D-299 |
 | `BR_083_2` | BR-083-2 (F-083) | Le temps gratuit compte minute par minute, seulement appli au premier plan avec un profil, P-36 et fenêtres du système comprises : jamais sur P-27, en arrière-plan, appli fermée ou jeu débloqué ; jamais plus de 30 min | D-075, D-253, D-261, D-279, D-287 |
