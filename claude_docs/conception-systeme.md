@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 581, exported 2026-12-10 -->
+<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 600, exported 2026-12-14 -->
 # Conception système – Fake scrolling
 
 Nov 24, 2026 · @Jp
@@ -494,7 +494,7 @@ Fin du flow : le joueur quitte la Recherche par le menu du bas, et la prochaine 
 
 ## FL-26 Modifier son profil
 
-Le Joueur (R-02) ouvre son Profil (P-17), touche « Modifier » pour changer son pseudo et sa description sur P-19 (F-056), ou touche sa photo ronde pour en choisir une autre sur P-18 (F-058), puis revient sur P-17 (F-057, F-062). Le pseudo et la description deviennent du charabia, émojis gardés ; la photo devient de l'art généré (D-098, D-118, D-224). Tout se passe sur le téléphone, sans réseau (D-220) ; le vrai texte et la vraie photo ne sont gardés nulle part (D-098, D-232). Mobile seulement. Décisions : D-024, D-028, D-035, D-049, D-063, D-075, D-086, D-091, D-097, D-098, D-099, D-118, D-155, D-159, D-200, D-210, D-220, D-224, D-232, D-239, D-249, D-259, D-287, D-288, D-291, D-299, D-313, D-314, D-315, D-316, D-317, D-318.
+Le Joueur (R-02) ouvre son Profil (P-17), touche « Modifier » pour changer son pseudo et sa description sur P-19 (F-056), ou touche sa photo ronde pour en choisir une autre sur P-18 (F-058), puis revient sur P-17 (F-057, F-062). Le pseudo et la description deviennent du charabia, émojis gardés ; la photo devient de l'art généré (D-098, D-118, D-224). Tout se passe sur le téléphone, sans réseau (D-220) ; le vrai texte et la vraie photo ne sont gardés nulle part (D-098, D-232). Mobile seulement. Décisions : D-024, D-028, D-035, D-049, D-063, D-075, D-086, D-091, D-097, D-098, D-099, D-118, D-155, D-159, D-200, D-210, D-220, D-224, D-232, D-239, D-249, D-259, D-287, D-288, D-291, D-299, D-313, D-314, D-315, D-316, D-317, D-318, D-331.
 
 ### Entrées
 
@@ -515,9 +515,14 @@ Le Joueur (R-02) ouvre son Profil (P-17), touche « Modifier » pour changer son
 | 8. « Choisir dans ta galerie » | P-18 → fenêtre photo du téléphone → P-17 | F-058 | La photo choisie (D-210) | E-04 (graine et algorithme, D-224, D-232) ; E-01 (photo de profil) |
 | 8 bis. Croix ou fond assombri | P-18 → P-17 | F-027 | — | — |
 | 9. La vraie photo, puis son art | P-17 | F-058 | E-04 | — |
-| 10. Un de ses posts touché | P-17 → P-39, le post en plein écran (D-316, D-318) → P-17 | F-062 | E-03, E-04, E-01 | Comme sur P-16 : E-06, E-05, E-07 (FL-25, étapes 8 à 10) |
+| 10. Un de ses posts touché | P-17 → P-39, le post en plein écran (D-316, D-318) | F-062, F-010.b | E-03, E-04 | — |
+| 11. Défilement de ses posts | P-39 ; les posts suivants comme dans le fil (D-317) | F-009.b, F-010, F-020, F-021 | E-03, E-04, E-01 | — |
+| 12. Like | P-39 | F-016, F-016.a | E-06, E-03 | E-06 ; le compteur de E-03 |
+| 13. Commentaires | P-39 → P-05 → P-39 | F-017, F-030 | E-05, E-03, E-01, E-04 | E-05 (en charabia, D-118) |
+| 14. Enregistrement et partage | P-39 → P-06 ou P-07 → P-39 | F-018, F-019 | E-07, E-03 ; pour le partage, comme FL-27, étape 6 | E-07 (D-057) ; pour le partage, comme FL-27, étapes 7 et 8 ; le détail est dans FL-27 |
+| 15. Retour | P-39 → P-17, la grille telle quelle (D-316) | F-005 | — | — |
 
-Suite simple : silhouette (F-025) → P-17 → « Modifier » (F-056) → P-19, pseudo « Vralo mizé » et description préremplis en charabia → description « J'aime les chats 🐱 » tapée → « Enregistrer » → P-17 : « J'aime les chats 🐱 » moins d'1 s, puis son charabia, « Kazu poli rené 🐱 » ; le pseudo reste « Vralo mizé » (D-313). Puis la photo ronde (F-058) → P-18 → « Choisir dans ta galerie » → fenêtre photo du téléphone → une photo → P-17 : la photo nette environ 1 s, puis son art (D-091, D-315). Les entités suivent les `operations` des features : F-056 lit et écrit ; F-058 écrit ; F-057 et F-062 lisent ; F-005 lit et supprime.
+Suite simple : silhouette (F-025) → P-17 → « Modifier » (F-056) → P-19, pseudo « Vralo mizé » et description préremplis en charabia → description « J'aime les chats 🐱 » tapée → « Enregistrer » → P-17 : « J'aime les chats 🐱 » moins d'1 s, puis son charabia, « Kazu poli rené 🐱 » ; le pseudo reste « Vralo mizé » (D-313). Puis la photo ronde (F-058) → P-18 → « Choisir dans ta galerie » → fenêtre photo du téléphone → une photo → P-17 : la photo nette environ 1 s, puis son art (D-091, D-315). Les entités suivent les `operations` des features : F-056 lit et écrit ; F-058 écrit ; F-057, F-062, F-009, F-010, F-017, F-020 et F-021 lisent ; F-016 et F-018 lisent, écrivent et suppriment ; F-019 lit et écrit ; F-030 écrit ; F-005 lit et supprime.
 
 Le travail de fond de ce flow est le dessin de l'art de la nouvelle photo (D-224, D-232). Aucune notification du système, et les bots ne réagissent pas à un changement du profil : il n'est pas dans les entrées de FL-20.
 
@@ -526,8 +531,8 @@ Le travail de fond de ce flow est le dessin de l'art de la nouvelle photo (D-224
 | Où | Cas | Suite |
 | --- | --- | --- |
 | P-17.a | Le joueur n'a aucun post | « Aucun post pour l’instant » · « Tes posts s’affichent ici. », avec « Créer un post » (F-026, D-035, D-097) : la création d'un post (FL-24) |
-| P-17.b | Dessiner l'art de la grille prend du temps (D-224) | Anneau centré (D-028) |
-| P-17.c | Le dessin de la grille échoue | « Tes posts n’ont pas pu être chargés. » avec « Réessayer » (F-062) |
+| P-17.b | Dessiner l'art de la grille de « Tes posts » prend du temps (D-224) ; l'onglet « Enregistrés » n'a pas cet état (D-331, FL-27) | Anneau centré (D-028) |
+| P-17.c | Le dessin de la grille de « Tes posts » échoue | « Tes posts n’ont pas pu être chargés. » avec « Réessayer » (F-062) |
 | P-17 | Le joueur descend dans la grille | Les posts suivants se chargent par lots (D-155) |
 | P-17 | Le joueur touche un de ses posts | Le post s'ouvre en plein écran, comme un résultat de recherche ; glisser passe à ses autres posts ; la flèche retour ramène à P-17, la grille telle quelle (D-316) : c'est P-39 (D-318). Au-delà de ses posts déjà chargés, les suivants se chargent comme dans le fil : « Chargement des posts suivants… », ou « Les posts suivants n’ont pas pu être chargés. » avec « Réessayer » (F-009.b, D-317) |
 | P-17 | Geste retour d'Android | P-03, comme sur toute page principale sans flèche retour (D-200) |
@@ -550,7 +555,7 @@ Le travail de fond de ce flow est le dessin de l'art de la nouvelle photo (D-224
 | Fenêtre photo du téléphone | Le temps gratuit finit pendant qu'elle est ouverte | Le joueur la finit ; à son retour, P-36 couvre la page, et après l'achat la photo choisie est appliquée (D-299) |
 | P-17 à P-19 | Le minuteur de couleur | Ces pages se grisent comme les autres (F-024, FL-23). La fenêtre photo du téléphone compte comme le jeu (D-287) ; après 4 h sans jouer, les couleurs reviennent (D-288) |
 
-Fin du flow : P-17, avec le nouveau pseudo et la nouvelle description en charabia, et la nouvelle photo en art généré. Le minuteur de P-17 est le flow FL-23 « Les cycles du minuteur de couleur » ; les options (P-20), un flow à écrire.
+Fin du flow : P-17, avec le nouveau pseudo et la nouvelle description en charabia, et la nouvelle photo en art généré. Le minuteur de P-17 est le flow FL-23 « Les cycles du minuteur de couleur » ; les options (P-20), le flow FL-28 « Régler l'appli ».
 
 ### Manques du registre
 
@@ -562,7 +567,7 @@ Fin du flow : P-17, avec le nouveau pseudo et la nouvelle description en charabi
 
 ## FL-27 Enregistrer et partager un post
 
-Le Joueur (R-02) touche le signet d'un post pour le ranger dans une collection sur P-06 (F-018, F-031), ou sa flèche pour l'envoyer à un ami ou à une autre appli sur P-07 (F-019), puis revient au post. Tout se passe sur le téléphone, sans réseau ni échec d'envoi (D-220, D-239) ; seule l'image envoyée par « Partager ailleurs » quitte le jeu, en art généré (D-224, D-242). Mobile seulement. Décisions : D-043, D-044, D-050, D-057, D-058, D-098, D-118, D-153, D-160, D-161, D-162, D-163, D-200, D-220, D-224, D-239, D-242, D-245, D-246, D-259, D-269, D-270, D-276, D-287, D-299, D-307, D-319, D-320, D-321, D-322, D-323, D-324, D-325, D-326, D-327.
+Le Joueur (R-02) touche le signet d'un post pour le ranger dans une collection sur P-06 (F-018, F-031), ou sa flèche pour l'envoyer à un ami ou à une autre appli sur P-07 (F-019), puis revient au post. Tout se passe sur le téléphone, sans réseau ni échec d'envoi (D-220, D-239) ; seule l'image envoyée par « Partager ailleurs » quitte le jeu, en art généré (D-224, D-242). Mobile seulement. Décisions : D-043, D-044, D-050, D-057, D-058, D-098, D-118, D-153, D-160, D-161, D-162, D-163, D-200, D-220, D-224, D-239, D-242, D-245, D-246, D-259, D-269, D-270, D-276, D-287, D-299, D-307, D-319, D-320, D-321, D-322, D-323, D-324, D-325, D-326, D-327, D-328, D-331, D-336, D-337.
 
 ### Entrées
 
@@ -589,7 +594,7 @@ Le Joueur (R-02) touche le signet d'un post pour le ranger dans une collection s
 | 14. « ⋯ » puis « Renommer » | P-40 → P-41 → P-40 | F-086 | E-07 | E-07 : le nom en charabia, émojis gardés, 24 caractères au plus (D-320, D-326) |
 | 15. « ⋯ » puis « Supprimer la collection » et « Supprimer » | P-40 → P-41 → P-17 | F-086 | E-07 | E-07 : la collection et l'enregistrement de ses posts ; E-03 (nombre d'enregistrements) |
 
-Suite simple : signet d'un post du fil (F-018) → P-06, « Favoris » seule (D-161) → « Favoris » touchée → P-03, signet plein, « Enregistré dans « Favoris » » 2 s → signet plein touché → P-06, « Favoris » encadrée → « Nouvelle collection » (F-031) → « Chats 🐱 » tapé → le bouton pour créer → P-03, « Enregistré dans « Kazu 🐱 » » : le post a quitté « Favoris » (D-057, D-320). Puis la flèche (F-019) → P-07, « Envoyer à » avec ses amis, le dernier à qui il a parlé d'abord (D-321) → un ami touché (F-019.a) → P-03, « Envoyé à … » 2 s ; la conversation passe en haut de P-08 avec la carte du post (D-162) ; l'ami répond environ 3 fois sur 4 (D-270). Enfin le Profil → onglet « Enregistrés » (F-085) → la carte de « Kazu 🐱 », 1 post → P-40 → sa tuile → P-42, le post en plein écran (D-324, D-327). Les entités suivent les `operations` des features : F-018 lit, écrit et supprime ; F-031 écrit ; F-019 lit et écrit ; F-027 lit ; F-085 lit ; F-086 écrit et supprime.
+Suite simple : signet d'un post du fil (F-018) → P-06, « Favoris » seule (D-161) → « Favoris » touchée → P-03, signet plein, « Enregistré dans « Favoris » » 2 s → signet plein touché → P-06, « Favoris » encadrée → « Nouvelle collection » (F-031) → « Chats 🐱 » tapé → le bouton pour créer → P-03, « Enregistré dans « Kazu 🐱 » » : le post a quitté « Favoris » (D-057, D-320). Puis la flèche (F-019) → P-07, « Envoyer à » avec ses amis, le dernier à qui il a parlé d'abord (D-321) → un ami touché (F-019.a) → P-03, « Envoyé à … » 2 s ; la conversation passe en haut de P-08 avec la carte du post (D-162) ; l'ami répond environ 3 fois sur 4 (D-270). Enfin le Profil → onglet « Enregistrés » (F-085) → la carte de « Kazu 🐱 », 1 post → P-40 → sa tuile → P-42, le post en plein écran (D-324, D-327). Les entités suivent les `operations` des features : F-018 lit, écrit et supprime ; F-031 écrit ; F-019 lit et écrit ; F-027 lit ; F-085 lit ; F-086 lit, écrit et supprime.
 
 Le travail de fond de ce flow est le dessin des photos des amis de la rangée et de l'image envoyée par « Partager ailleurs » (D-224). Aucune notification du système ; les bots ne réagissent pas à un enregistrement.
 
@@ -608,6 +613,7 @@ Le travail de fond de ce flow est le dessin des photos des amis de la rangée et
 | Profil | Revoir ce qu'il a enregistré | L'onglet « Enregistrés » de P-17, une carte par collection → P-40, ses posts en grille → P-42, un post en plein écran (F-085, D-324, D-327) |
 | P-06 | Un nom de plus de 24 caractères | On ne peut pas taper plus ; compteur « n/24 » sous le champ (D-326) |
 | P-17 | Une collection sans post | Sa carte est à sa couleur avec un signet, « Aucun post » ; ouverte, P-40.a « Aucun post ici » (F-085) |
+| P-17 | Dessiner l'art des tuiles d'une carte prend du temps, ou échoue (D-224) | Les cartes s'affichent tout de suite, avec leur couleur, leur nom et leur nombre de posts ; chaque tuile reste à la couleur de la collection tant que son art n'est pas prêt, et la garde si son dessin échoue. L'onglet « Enregistrés » n'a ni anneau ni message d'erreur : P-17.b et P-17.c sont ceux de « Tes posts » (D-331) |
 | P-40 | Les posts tardent à se charger, ou le chargement échoue | Anneau centré (P-40.b), puis « Les posts n’ont pas pu être chargés. » avec « Réessayer » (P-40.c), comme « Tes posts » (D-327) |
 | P-17, P-40 | Un post enregistré d'un compte ensuite bloqué (D-276) | Caché de sa collection, de sa carte et de son nombre de posts tant que le compte est bloqué ; il revient au déblocage (D-325) |
 | P-42 | Le signet d'un post enregistré | P-06, comme ailleurs ; retiré, le post reste affiché jusqu'au retour sur P-40, où il n'est plus (D-324, D-327) |
@@ -619,13 +625,14 @@ Le travail de fond de ce flow est le dessin des photos des amis de la rangée et
 | P-07 | Un post « Amis proches » | Se partage comme les autres (D-245) |
 | P-07 | Dessiner les photos des amis prend du temps, ou échoue (D-224) | Anneau centré dans la rangée, puis message sur place avec « Réessayer » (D-043, F-019) |
 | P-07 | Un ami touché | P-07 se ferme ; « Envoyé à … » en bas du post 2 s ; envoyé tout de suite, sans échec (D-239) |
+| P-07, P-07.b | Un ami écrit au joueur (FL-20), ou un bot accepte son invitation (FL-19), pendant que le panneau est ouvert | La rangée « Envoyer à » ne bouge pas : un tap envoie toujours à l'ami visé. Le nouvel ordre et le nouvel ami se voient à la prochaine ouverture du panneau ; sur P-07.b, la rangée reste cachée jusque-là (D-321, D-328) |
 | P-09 | L'ami reçoit le post | Une carte : la photo ronde, le pseudo et le @ de l'auteur, puis l'image du post ; un tap l'ouvre sur P-30 (D-162, D-163) |
 | P-09 | Le bot répond, ou non | Environ 3 fois sur 4, de 5 s à 2 min plus tard, après « en train d'écrire » (D-270, FL-20) |
 | P-09 | Le joueur bloque ensuite l'auteur du post envoyé (D-276) | La carte devient la case grise « Ce post n’est plus disponible. » (D-153) |
 | Feuille de partage | Une appli choisie | « Partagé. » en bas du post 2 s ; un partage de plus (D-058, D-322) |
 | Feuille de partage | Fermée sans choisir d'appli | Rien : ni message, ni partage compté (D-322) |
 | Feuille de partage | Un carrousel ou une vidéo | Une seule image fixe : celle à l'écran, l'image en cours ou l'instant de la vidéo (D-323) |
-| Feuille de partage | L'art du post n'est pas prêt, ou son dessin a échoué | Question ouverte de F-019 |
+| P-07, P-07.b | L'art de l'image à l'écran n'est pas prêt, ou son dessin a échoué (D-224) | « Partager ailleurs » est grisé et ne fait rien au toucher ; il s'active dès que l'art est prêt, panneau ouvert. Si le dessin échoue, il reste grisé jusqu'à la fermeture du panneau, sans message ; une nouvelle ouverture le redessine. « Envoyer à » reste actif (D-336, dessiné sur P-07.c) |
 | Feuille de partage | Elle est ouverte par-dessus le jeu | Le minuteur de couleur et le temps gratuit continuent (D-287) ; si le temps gratuit finit, le joueur la finit, puis P-36 couvre la page (D-299) |
 | P-06, P-07 | Geste retour d'Android | Le panneau se ferme, comme sa croix (D-200) |
 | P-06, P-07 | Le temps gratuit finit (F-083) | P-36 couvre la page ; après l'achat, elle revient telle quelle (D-259, FL-21) |
@@ -640,5 +647,75 @@ Fin du flow : la page du post, le signet plein ou vide et les compteurs à jour 
 - F-031 ne liste que l'écriture de E-07, mais il lit E-07 et déplace le post (D-057), et il change le nombre d'enregistrements de E-03 : à revoir à l'étape 6.
 - Le nombre d'enregistrements et le nombre de partages de E-03 : comptés à partir de E-07 et de E-11, ou gardés dans E-03, à voir à l'étape 6. Un partage par « Partager ailleurs » n'écrit rien d'autre : un champ ou une entité pour le compter, à voir à l'étape 6.
 - Un post inventé pour un mot (D-307) ou par le fil (D-269), une fois enregistré ou envoyé, doit être gardé : à voir à l'étape 6 avec E-03, comme dans FL-25.
-- « Partager ailleurs » quand l'art du post n'est pas prêt ou a échoué : question ouverte de F-019.
-- Réglé : la question de F-031 (D-320) ; la partie « Enregistrés » du Profil (D-319) ; la rangée « Envoyer à » (D-321) ; le partage annulé (D-322) ; l'image partagée (D-323) ; la revue, le renommage et la suppression des collections (D-324, D-327) ; un post enregistré d'un compte bloqué (D-325) ; la longueur du nom d'une collection (D-326).
+- Réglé : la question de F-031 (D-320) ; la partie « Enregistrés » du Profil (D-319) ; la rangée « Envoyer à » (D-321) ; le partage annulé (D-322) ; l'image partagée (D-323) ; la revue, le renommage et la suppression des collections (D-324, D-327) ; un post enregistré d'un compte bloqué (D-325) ; la longueur du nom d'une collection (D-326) ; la rangée « Envoyer à » figée tant que le panneau est ouvert (D-328) ; les cartes de l'onglet « Enregistrés » sans attendre l'art de leurs tuiles (D-331) ; « Partager ailleurs » grisé tant que l'art du post n'est pas prêt (D-336), dessiné sur P-07.c (D-337).
+
+## FL-28 Régler l'appli
+
+Le Joueur (R-02) touche l'engrenage de son Profil (P-17) pour ouvrir le panneau Options (P-20, F-055). De là, il choisit le thème de l'icône et les carrousels de pause sur P-23 (F-066, F-067), débloque un compte sur P-32 (F-079) depuis Mon compte (P-21), ou efface ses données pour une nouvelle partie (F-063). Tout se passe sur le téléphone, sans réseau (D-220) ; les réglages appartiennent au téléphone (D-103, D-243). Mobile seulement. Décisions : D-004, D-021, D-023, D-027, D-103, D-153, D-176, D-190, D-197, D-200, D-224, D-226, D-227, D-237, D-239, D-243, D-253, D-259, D-260, D-261, D-273, D-276, D-278, D-279, D-287, D-299, D-325, D-338, D-339, D-340.
+
+### Entrées
+
+- L'engrenage (F-055) de P-17, ouvert par la silhouette du menu du bas (F-025), comme dans FL-26 → P-20.
+
+### Séquence
+
+| Étape | Page | Feature | Entités lues | Entités écrites |
+| --- | --- | --- | --- | --- |
+| 1. Engrenage | P-17 → P-20 | F-055 | E-19 (la ligne « Débloquer le jeu complet », tant que le jeu n'est pas débloqué, F-083) | — |
+| 1 bis. Tap sur la partie assombrie | P-20 → P-17 | F-027.b | — | — |
+| 2. « Interface de l'appli » | P-20 → P-23 | F-055, F-002.b | E-17 (le thème et l'interrupteur, D-103) | — |
+| 3. Un thème touché | P-23 | F-066, F-002, F-002.b | E-17 | E-17 (thème) ; l'icône de l'écran d'accueil du téléphone change (D-338) |
+| 4. Interrupteur « Carrousels de pause » | P-23 | F-067 | E-17 | E-17 (carrousels de pause oui/non) |
+| 5. Flèche retour | P-23 → P-20 | F-005 | — | — |
+| 6. « Gérer mon compte » | P-20 → P-21 | F-055, F-057.a | E-01 (l'identifiant, D-237) ; E-09 (le nombre de comptes bloqués) | — |
+| 7. « Comptes bloqués » | P-21 → P-32 ; P-32.a, P-32.b, P-32.c | F-079 | E-09 (les comptes bloqués) ; E-01 et E-04 (@, pseudo et photo de chacun) | — |
+| 8. « Débloquer » | P-32 | F-079 | E-09 | E-09 : le blocage est retiré, sans amitié (D-190, D-340) |
+| 9. Flèche retour | P-32 → P-21 | F-005 | — | — |
+| 10. « Effacer mes données », puis « Tout effacer » | P-21 → fenêtre de déverrouillage du téléphone → P-27 | F-063 | — | E-01, E-03 à E-12, E-14 et E-17 effacés ; E-19 gardé (D-226, D-253) |
+| 10 bis. « Annuler » | P-21 | F-063 | — | — |
+| 11. Flèche retour | P-21 → P-20 | F-005 | — | — |
+| 12. « Débloquer le jeu complet » | P-20 → P-36, avec sa croix | F-083 | E-19 | Comme FL-21 |
+
+Suite simple : engrenage de P-17 (F-055) → P-20 glisse depuis la gauche → « Interface de l'appli » → P-23, Noir cerclé → « Orange » touché → l'aperçu et l'icône de l'écran d'accueil passent au dégradé orange ; sur iPhone, la fenêtre du téléphone dit que l'icône a changé (D-338) → interrupteur « Carrousels de pause » touché, gris → plus de carrousel de pause dans le fil (F-067) → flèche retour → P-20 (D-023) → « Gérer mon compte » → P-21, « Comptes bloqués » 1 → P-32, une ligne → « Débloquer » → la ligne disparaît, P-32.b « Aucun compte bloqué » (D-239) → flèche retour → P-21, « Comptes bloqués » 0. Les entités suivent les `operations` des features : F-066 et F-067 écrivent ; F-002, F-055 et F-057 lisent ; F-079 lit et supprime ; F-063 supprime ; F-083 lit et écrit ; F-005 lit et supprime.
+
+Le travail de fond de ce flow est le changement de l'icône sur l'écran d'accueil (D-338), le dessin des photos des comptes bloqués (D-224) et l'effacement des données (F-063). Aucune notification du système.
+
+### Points de décision et erreurs
+
+| Où | Cas | Suite |
+| --- | --- | --- |
+| P-20 | Le jeu est déjà débloqué (E-19) | La ligne « Débloquer le jeu complet » n'est pas là : P-20 n'a que deux lignes (F-083) |
+| P-20 | Tap sur la partie assombrie, ou geste retour d'Android | Le panneau glisse vers la gauche, et P-17 revient tel quel (F-027.b, D-200) |
+| P-20 | « Débloquer le jeu complet » | P-36 avec sa croix ; la croix, ou le geste retour d'Android, ramène au Profil (D-259). L'achat, et le temps gratuit qui finit pendant que P-36 est ouverte, sont le flow FL-21 (D-279) |
+| P-21, P-23 | Flèche retour, ou geste retour d'Android | Le panneau Options se rouvre (D-023, D-200) |
+| P-32 | Flèche retour, ou geste retour d'Android | P-21, avec le nouveau nombre de comptes bloqués (D-200) |
+| P-23 | Un thème touché | L'aperçu, la case cerclée et l'icône de l'écran d'accueil changent tout de suite, sans « Enregistrer » ; sur iPhone, la fenêtre du téléphone qui le dit s'ouvre, non dessinée (D-197, D-338) |
+| P-23 | Le thème déjà choisi touché | Rien ne change, et aucune fenêtre du téléphone (D-338) |
+| P-36 | Le thème a changé | L'icône en haut de P-36 suit le thème choisi (F-002, D-339) |
+| P-23 | Interrupteur désactivé | Les carrousels de pause disparaissent du fil, ceux déjà chargés compris (F-067, F-012.a) ; les posts Inspire / Expire restent (D-021). Réactivé, ils reviennent dans les posts suivants, tous les 5 à 8 posts |
+| P-23 | Un nouveau téléphone, ou une réinstallation | Les réglages reviennent avec la sauvegarde du téléphone ; sans elle, thème Noir et carrousels de pause activés (D-103, D-227, D-243) |
+| P-21 | Aucun compte bloqué | La ligne « Comptes bloqués » montre 0 et ouvre P-32.b (F-079) |
+| P-32.a | Dessiner les photos des comptes bloqués prend du temps (D-224) | Anneau centré sous le titre (F-079) |
+| P-32.c | Leur dessin échoue | « La liste n’a pas pu être chargée. » avec « Réessayer » (D-027, D-239) |
+| P-32.b | Aucun compte bloqué | « Aucun compte bloqué » · « Tu peux bloquer un compte depuis une conversation ou depuis « Ajouter un ami ». » ; la phrase sur ce que fait un blocage n'est pas là (F-079) |
+| P-32 | « Débloquer » | Tout de suite, sans confirmation ni échec : la ligne disparaît (D-190, D-239) ; après le dernier compte, P-32.b |
+| Après « Débloquer » | Le compte débloqué | Il redevient un compte fictif inconnu : ses posts reviennent dans le fil et la recherche, ceux que le joueur avait enregistrés dans leur collection, et un de ses posts envoyé dans une conversation se montre de nouveau ; sur P-11, « Ajouter » ; il peut de nouveau inviter le joueur (FL-20). L'amitié, la conversation, les likes, les commentaires, les identifications et les invitations effacés au blocage ne reviennent pas (D-190, D-325, D-340) |
+| P-21 | « Effacer mes données » | La confirmation « Tout effacer ? » ; « Annuler » la ferme, rien n'est effacé (D-237) |
+| Fenêtre de déverrouillage | Annulée ou ratée | La confirmation reste ouverte, rien n'est effacé, aucun message (D-176) |
+| Fenêtre de déverrouillage | Le téléphone n'a pas de verrouillage | L'effacement part sans cette étape (D-176) |
+| P-21.a | L'effacement échoue | Dans la confirmation : « Tes données n’ont pas pu être effacées. Rien n’a été effacé. » avec « Réessayer » (D-237) |
+| Après l'effacement | Une nouvelle partie | P-27 s'ouvre (FL-18) ; le temps gratuit passé et le déblocage restent (E-19, D-253) ; le minuteur de couleur repart avec le nouveau profil (FL-23) ; le thème revient à Noir, sur l'écran d'accueil aussi, et les carrousels de pause sont réactivés (D-243, D-338) |
+| Fenêtre de déverrouillage | Le temps gratuit finit pendant qu'elle est ouverte | Le joueur la finit. Si l'effacement est parti, P-27 s'ouvre, que P-36 ne couvre jamais (D-261) ; sinon, P-36 couvre P-21 à son retour (D-299) |
+| P-20, P-21, P-23, P-32 | Le temps gratuit finit (F-083) | P-36 couvre la page ; après l'achat, elle revient telle quelle (D-259, FL-21) |
+| P-20, P-21, P-23, P-32 | Le minuteur de couleur | Ces pages se grisent comme les autres (F-024, FL-23) ; la fenêtre de déverrouillage compte comme le jeu (D-287). Tant que P-36 est ouverte depuis P-20, il est arrêté (D-278) |
+| Réglage en cours | Appli en arrière-plan, puis de retour | La page est telle quelle ; ce qui a déjà été touché est gardé |
+
+Fin du flow : P-17, ou P-27 après « Effacer mes données ». Les réglages de P-23 valent tout de suite : l'icône de l'écran d'accueil et de P-36, et le fil (FL-20).
+
+### Manques du registre
+
+- F-066 et F-067 ne listent que l'écriture de E-17, mais ils le lisent pour montrer le thème cerclé et l'interrupteur : à revoir à l'étape 6.
+- Les lignes « Gérer mon compte » et « Interface de l'appli » de P-20 ne sont décrites dans aucune feature : F-055 ne dit que l'engrenage et le panneau. Une précision à porter dans F-055.
+- Un compte débloqué (D-340) : E-09 efface la ligne du blocage ou garde le compte sans statut, à voir à l'étape 6 avec la « suppression » de F-079.
+- Le changement de l'icône de l'écran d'accueil (D-338) : comment chaque téléphone le permet (icônes de rechange sur iPhone, alias d'activité sur Android), et ce que le joueur voit pendant le changement sur Android, à voir à l'étape 8.
+- Réglé : la question de F-066 (D-338) ; l'icône de P-36 (D-339) ; ce que devient un compte débloqué (D-340).

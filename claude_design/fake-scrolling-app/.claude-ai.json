@@ -1,7 +1,7 @@
 {
  "url": "https://claude.ai/artifact/9fxJvdH8dPEDrrLKNWerJT",
  "format": 2,
- "synced": "2026-12-10T12:51:26+00:00",
+ "synced": "2026-12-14T16:05:23+00:00",
  "files": {
   "project/Chat.dc.html": "f5f22d0d116c28c19ca7d59212f546009d37c344d54e9d058893cb271f1f19d6",
   "project/Compose.dc.html": "3f254f261c93659ee7e4c92a3155b6ae801812d8236dbbfbcad72083e4c96942",
@@ -14,6 +14,7 @@
   "project/Etat-P05-commentaires-chargement.dc.html": "4ae23aca93f1881ddaaf1eec074506081eb1c765256a398366d773954927e872",
   "project/Etat-P05-commentaires-erreur.dc.html": "f24b4185e254a186aeb13a4cf458a6d0572a4564ed17f56369819daaf4624904",
   "project/Etat-P05-commentaires-vide.dc.html": "2432cf112dd7d2e6d4151783b5eaceed42c65eb60e420c464683a9d838a8400b",
+  "project/Etat-P07-partager-image-en-attente.dc.html": "4a29038748cbec038b5380e648ab2e14d6a50d4567f55e4732074478be348dee",
   "project/Etat-P07-partager-sans-ami.dc.html": "4c77d35bdb36c7f709ce6525bd19f4a1a54dccb94729cf7fee4333ae91c918c7",
   "project/Etat-P08-discussions-chargement.dc.html": "30546422a1e4ff0d6e7b59a5a1894559ea7a86e2d449ab3a82a000f92aa412b5",
   "project/Etat-P08-discussions-erreur.dc.html": "4dd86178aa4907448927b6c08d3b42e10ec65c8f0921758a83da0b9f9949dba8",
@@ -57,6 +58,6 @@
   "project/Main.dc.html": "1d7e1d9bde039f76cfb4665d8392a113bd8c6d0cb6568a436206a0d666688fea",
   "project/Profile.dc.html": "12dcbc04a73b652164e5700ed0781a741f76bea4849b19c0a29afeca10c67cee",
   "project/Search.dc.html": "f1948bc44f276d8e93d28f7dc7f386efbc3f9799cbe9121f279acb91c83c9d04",
-  "project/canvas.json": "07c0ef2867beee24fd734335891b752429ff64f3ddb634ec4b0ea019795ebd29"
+  "project/canvas.json": "6c65a69c14ce394ae4c47ba271546cf001b0a8615493ac519ef9828539e393d9"
  }
 }

@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1149, exported 2026-12-11 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1166, exported 2026-12-14 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -77,6 +77,10 @@ pages:
     nom: Partager sans ami
     plateforme: mobile
     features: [F-019.c, F-024, F-027]
+  - id: P-07.c
+    nom: '« Partager ailleurs » grisé'
+    plateforme: mobile
+    features: [F-019.a, F-019.c, F-024, F-027]
   - id: P-08
     nom: Messages — liste des discussions
     plateforme: mobile
@@ -292,7 +296,7 @@ pages:
   - id: P-36
     nom: Débloquer le jeu
     plateforme: mobile
-    features: [F-083, F-084]
+    features: [F-002, F-083, F-084]
   - id: P-36.a
     nom: Achat en cours
     plateforme: mobile
@@ -352,8 +356,8 @@ features:
 
   - id: F-002
     nom: Afficher l'icône de l'appli
-    description: Carré arrondi avec un F blanc dont la couleur suit le thème choisi sur ce téléphone (D-103).
-    pages: [P-23]
+    description: Carré arrondi avec un F blanc dont la couleur suit le thème choisi sur ce téléphone (D-103), aussi en haut de P-36 (D-339).
+    pages: [P-23, P-36]
     plateformes: [mobile]
     acces: [R-02]
     variantes:
@@ -552,16 +556,16 @@ features:
   - id: F-019
     nom: Partager un post
     description: Flèche du post puis panneau de partage.
-    pages: [P-03, P-07, P-07.b, P-16, P-30, P-39, P-42]
+    pages: [P-03, P-07, P-07.b, P-07.c, P-16, P-30, P-39, P-42]
     plateformes: [mobile]
     acces: [R-02]
     variantes:
       - id: F-019.a
-        pages: [P-07]
+        pages: [P-07, P-07.c]
         plateforme: mobile
         difference: 'Envoyer à un ami : rangée d''amis en tête du panneau, un tap envoie le post à cet ami'
       - id: F-019.c
-        pages: [P-07, P-07.b]
+        pages: [P-07, P-07.b, P-07.c]
         plateforme: mobile
         difference: 'Partager ailleurs : la feuille de partage du téléphone, avec l''image générée du post (D-242)'
     entites: [E-03, E-11, E-10, E-01, E-04, E-09]
@@ -573,8 +577,8 @@ features:
       - 'rangée d''amis : les derniers échanges d''abord, dans l''ordre des discussions de P-08 (D-321)'
       - '« Partager ailleurs » : l''image à l''écran, image en cours d''un carrousel ou instant d''une vidéo (D-323) ; feuille fermée sans appli choisie : ni message ni partage compté (D-322)'
       - 'rangée « Envoyer à » figée tant que le panneau est ouvert : le nouvel ordre et un nouvel ami se voient à la prochaine ouverture (D-328)'
-    questions_ouvertes:
-      - '« Partager ailleurs » quand l''art du post n''est pas encore dessiné, ou que son dessin a échoué (D-224)'
+      - '« Partager ailleurs » grisé et sans effet tant que l''art de l''image à l''écran n''est pas prêt, actif dès qu''il l''est, panneau ouvert ; dessin échoué : reste grisé jusqu''à la fermeture du panneau, sans message (P-07.c, D-336)'
+    questions_ouvertes: []
 
   - id: F-020
     nom: Lire l'auteur et la légende d'un post
@@ -624,7 +628,7 @@ features:
   - id: F-024
     nom: Voir l'app se griser
     description: Toute l'interface perd 10 % de couleur par cycle, noir et blanc après 10 cycles, sans message. Seul le temps passé dans l'appli ouverte compte (D-075), sur ce téléphone (D-230), et jamais pendant que P-36 est ouverte (D-278). Après 4 h d'affilée sans jouer, les couleurs reviennent d'elles-mêmes (D-288).
-    pages: [P-03, P-04, P-05, P-06, P-07, P-07.b, P-08, P-09, P-10, P-11, P-12, P-13, P-14, P-15, P-16, P-17, P-18, P-19, P-20, P-21, P-23, P-24, P-25, P-26, P-28, P-30, P-31, P-32, P-37, P-38, P-39, P-40, P-41, P-42]
+    pages: [P-03, P-04, P-05, P-06, P-07, P-07.b, P-07.c, P-08, P-09, P-10, P-11, P-12, P-13, P-14, P-15, P-16, P-17, P-18, P-19, P-20, P-21, P-23, P-24, P-25, P-26, P-28, P-30, P-31, P-32, P-37, P-38, P-39, P-40, P-41, P-42]
     plateformes: [mobile]
     acces: [R-02]
     variantes: []
@@ -667,7 +671,7 @@ features:
   - id: F-027
     nom: Fermer un panneau
     description: Croix, « OK » ou tap sur le fond assombri autour du panneau.
-    pages: [P-04, P-05, P-06, P-07, P-07.b, P-18, P-20, P-24, P-25, P-26, P-28, P-31, P-37, P-38, P-41]
+    pages: [P-04, P-05, P-06, P-07, P-07.b, P-07.c, P-18, P-20, P-24, P-25, P-26, P-28, P-31, P-37, P-38, P-41]
     plateformes: [mobile]
     acces: [R-02]
     variantes:
@@ -1220,7 +1224,7 @@ features:
 
   - id: F-066
     nom: Choisir le thème de l'icône
-    description: Trois cases Noir, Orange, Rouge.
+    description: 'Trois cases Noir, Orange, Rouge ; le thème touché change aussi l''icône de l''appli sur l''écran d''accueil du téléphone (D-338).'
     pages: [P-23]
     plateformes: [mobile]
     acces: [R-02]
@@ -1229,8 +1233,7 @@ features:
     operations: [écriture]
     etats_ui:
       - case choisie cerclée
-    questions_ouvertes:
-      - Changement réel de l'icône du téléphone
+    questions_ouvertes: []
 
   - id: F-067
     nom: Activer ou désactiver les carrousels de pause
@@ -1426,7 +1429,7 @@ features:
     acces: [R-02]
     variantes: []
     entites: [E-07, E-03]
-    operations: [écriture, suppression]
+    operations: [lecture, écriture, suppression]
     etats_ui:
       - 'bouton « Renommer » gris tant que le nom est vide ou fait seulement d''espaces ; compteur « n/24 » (D-326)'
       - 'confirmation : « Supprimer « … » ? » · « Les N posts qu’elle contient ne seront plus enregistrés. », bouton rouge « Supprimer » et « Annuler »'
@@ -3492,6 +3495,51 @@ decisions:
     choix: 'Règle la question Q-10 et précise D-233. Le jeu n''est pas proposé sur l''App Store de Chine continentale, où un jeu payant ou avec un achat intégré demande un numéro d''approbation du gouvernement ; Google Play n''y est pas disponible. Le chinois simplifié reste l''une des cinq langues (D-233), pour les joueurs sinophones des autres pays. Le design ne change pas.'
     raison: 'Choix du propriétaire, le 2026-12-11 : le numéro d''approbation demande un éditeur chinois, hors de portée d''un fondateur seul.'
     impacte: [D-233, D-253]
+  - id: D-336
+    sujet: 'FL-27 : « Partager ailleurs » attend l''art du post'
+    choix: 'Règle la question de F-019 et le constat #85 du contrôle ; précise D-242 et D-323. Sur le panneau Partager (P-07, P-07.b), tant que l''art de l''image à l''écran n''est pas prêt (D-224), la ligne « Partager ailleurs » (F-019.c) est grisée et ne fait rien au toucher ; elle s''active dès qu''il est prêt, panneau ouvert. Si son dessin échoue, elle reste grisée jusqu''à la fermeture du panneau, sans message ; une nouvelle ouverture du panneau le redessine. « Envoyer à » (F-019.a) reste actif : l''ami reçoit le post, que sa conversation dessine elle-même (P-09). À dessiner : la ligne « Partager ailleurs » grisée sur P-07. F-019 porte design_a_mettre_a_jour: true jusqu''à ce que le prompt 9 constate que le design correspond.'
+    raison: 'Recommandé sur pilote automatique : la feuille de partage du téléphone ne s''ouvre jamais sans image à envoyer, et le joueur voit tout de suite que le partage n''est pas encore possible, comme « Amis proches » grisé (D-292).'
+    impacte: [F-019, F-019.c, P-07, P-07.b, D-242, D-323, FL-27]
+    auto:
+      statut: a_revoir
+      question: 'Quand l''image d''un post n''est pas encore prête, ou n''a pas pu être dessinée, que se passe-t-il si le joueur veut l''envoyer vers une autre appli ?'
+      options: ['Ligne grisée : « Partager ailleurs » reste gris et ne fait rien tant que l''image n''est pas prête, puis s''allume tout seul ; si l''image n''a pas pu être dessinée, il reste gris jusqu''à la prochaine ouverture du panneau', 'Attente puis message : le joueur touche « Partager ailleurs », un petit rond tourne jusqu''à ce que l''image soit prête ; si elle n''a pas pu être dessinée, un message lui propose de réessayer']
+  - id: D-337
+    sujet: 'Prompt 9 : « Partager ailleurs » grisé sur le panneau Partager'
+    choix: 'Le design montre D-336. Nouvel état P-07.c « « Partager ailleurs » grisé » (planche Etat-P07-partager-image-en-attente) : le panneau Partager avec la rangée « Envoyer à » active, et la ligne « Partager ailleurs » en gris pâle (texte et icône TK-11, bord TK-08), sans effet au toucher. Un seul dessin pour l''art pas encore prêt et pour le dessin échoué, que le joueur voit de la même façon (D-336). Sur P-07.b, la ligne grisée est la même, seule sous le titre : pas de planche à part. F-019 ne porte plus design_a_mettre_a_jour.'
+    raison: 'Le design correspond au registre (prompt 9). Recommandé sur pilote automatique : le joueur voit la même ligne grise avec ou sans amis, et elle reprend le gris des éléments éteints, comme « Amis proches » grisé (P-26.a, D-292, D-302).'
+    impacte: [F-019, F-019.a, F-019.c, P-07, P-07.b, P-07.c, D-336, FL-27]
+    auto:
+      statut: a_revoir
+      question: 'Pour montrer « Partager ailleurs » en gris quand l''image du post n''est pas encore prête, faut-il un dessin du panneau avec des amis, et un autre sans amis ?'
+      options: ['Un seul dessin : le panneau avec la rangée d''amis et la ligne grise ; sans amis, le joueur voit la même ligne grise, seule sous le titre', 'Deux dessins : un avec la rangée d''amis, un autre sans amis, pour voir les deux panneaux tels quels']
+  - id: D-338
+    sujet: 'FL-28 : le thème change vraiment l''icône du téléphone'
+    choix: 'Règle la question de F-066 et précise D-004 et D-103. Toucher un thème sur P-23 (F-066) change tout de suite l''aperçu de P-23 (F-002.b) et l''icône de l''appli sur l''écran d''accueil du téléphone, sur iPhone comme sur Android, sans bouton « Enregistrer ». Sur iPhone, le téléphone montre alors sa propre fenêtre, qui dit que l''icône a changé, avec « OK » : une fenêtre du système, non dessinée (D-197). Toucher le thème déjà choisi ne fait rien. « Effacer mes données » (F-063) remet le thème Noir, sur l''écran d''accueil aussi (D-243). Le design ne change pas.'
+    raison: 'Recommandé sur pilote automatique : P-23 annonce une « Nouvelle icône de l''appli » ; le joueur s''attend à la voir sur son écran d''accueil, comme dans les applis qui proposent plusieurs icônes.'
+    impacte: [F-066, F-002, F-002.b, F-063, P-23, E-17, D-004, D-103, D-197, FL-28]
+    auto:
+      statut: a_revoir
+      question: 'Quand le joueur choisit une couleur d''icône dans « Interface de l''appli », l''icône du jeu change-t-elle aussi sur l''écran d''accueil de son téléphone ?'
+      options: ['Oui, sur l''écran d''accueil : l''icône du jeu prend la couleur choisie ; sur iPhone, le téléphone affiche un petit message pour le dire', 'Seulement dans le jeu : la couleur choisie se voit dans le jeu, mais l''icône de l''écran d''accueil reste noire']
+  - id: D-339
+    sujet: 'FL-28 : l''icône de P-36 suit le thème choisi'
+    choix: 'Précise D-338. L''icône de l''appli en haut de P-36 (F-083) prend le thème choisi sur P-23 (F-002), comme celle de l''écran d''accueil. Le design ne change pas : P-36 y est dessinée avec le thème Noir, celui de départ.'
+    raison: 'Recommandé sur pilote automatique : le joueur voit partout la même icône que sur son écran d''accueil.'
+    impacte: [F-002, F-083, P-36, E-17, D-338, FL-28]
+    auto:
+      statut: a_revoir
+      question: 'Sur la page qui débloque le jeu, l''icône du jeu prend-elle la couleur choisie par le joueur ?'
+      options: ['Oui : la page montre l''icône de la couleur choisie, la même que sur l''écran d''accueil', 'Non : la page montre toujours l''icône noire']
+  - id: D-340
+    sujet: 'FL-28 : un compte débloqué redevient un compte inconnu'
+    choix: 'Précise D-190, D-276 et D-325. Après « Débloquer » sur P-32 (F-079), le compte redevient un compte fictif que le joueur ne connaît pas : ses posts reviennent dans le fil et dans la recherche de posts, ceux que le joueur avait enregistrés reviennent dans leur collection (D-325), et un de ses posts envoyé dans une conversation se montre de nouveau à la place de « Ce post n’est plus disponible. » (D-153). Sur « Ajouter un ami » (P-11), il retrouve « Ajouter » (F-034), et il peut de nouveau inviter le joueur, comme tout compte inconnu (D-273). Ce que le blocage a effacé ne revient pas : l''amitié, la conversation, les likes, les commentaires, les identifications et les invitations (D-190). Le design ne change pas.'
+    raison: 'Recommandé sur pilote automatique : débloquer annule le blocage sans rendre l''amitié (D-190), et le compte vit ensuite comme les autres comptes fictifs.'
+    impacte: [F-079, F-009, F-052, F-085, F-019, F-034, E-09, P-32, P-11, D-153, D-190, D-273, D-276, D-325, FL-20, FL-28]
+    auto:
+      statut: a_revoir
+      question: 'Quand le joueur débloque un compte, que devient ce compte ?'
+      options: ['Un compte comme les autres : ses posts reviennent dans le fil et la recherche, le joueur peut l''ajouter de nouveau, et ce compte peut de nouveau l''inviter ; l''amitié et la conversation effacées ne reviennent pas', 'Visible mais muet : ses posts reviennent et le joueur peut l''ajouter, mais ce compte n''invite plus jamais le joueur de lui-même']
 ```
 
 ```yaml

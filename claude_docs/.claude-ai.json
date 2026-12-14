@@ -1,9 +1,9 @@
 {
  "format": 2,
- "synced": "2026-12-11T09:58:34+00:00",
+ "synced": "2026-12-14T16:05:29+00:00",
  "files": {
-  "conception-systeme.md": "7f9670b031d82a71156bdad216daec34598e9d36e6ee44dd18a711171aac6e0b",
-  "inventaire-des-ecrans.md": "713546e753bd87a623e8d6ec678ade4ab22b0d945cb1e51fb3346d268800067e",
-  "registry.md": "4f979168e43d08ac7733917f1785979dcffd205b80502915848f99512bbc86d7"
+  "conception-systeme.md": "0548ab13988173932df7a5883d6a5cb757175d86cbbfa8ef89517b6b121ad5e3",
+  "inventaire-des-ecrans.md": "4585c139dec351f46d700ae3c2f97aa544cfa31fa97c7063110fac2757204cd9",
+  "registry.md": "5c484c5e3b092fdf8677a0d6ac9ca21a21aa0302e5ed75d482d8b89403f4948e"
  }
 }

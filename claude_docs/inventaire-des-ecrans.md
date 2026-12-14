@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/JrVRgnJKXnwGC28FuPVUwz, tab "Tab 1", rev 283, exported 2026-12-10 -->
+<!-- Source: https://claude.ai/artifact/JrVRgnJKXnwGC28FuPVUwz, tab "Tab 1", rev 286, exported 2026-12-14 -->
 # Fake scrolling — inventaire des écrans
 
 Nov 15, 2026 · @Jp
@@ -119,7 +119,7 @@ Panneau qui monte du bas sur un post du fil (P-03) ou un résultat de recherche 
 | --- | --- | --- | --- |
 | Fermer le panneau | Croix ou tap sur le fond assombri | Aucune | — |
 | Envoyer à un ami | Rangée « Envoyer à » en tête du panneau, ses amis du plus récent échange au plus ancien, dans l'ordre des discussions de P-08 (D-321) ; un tap envoie le post à cet ami ; cachée tant que le joueur n'a aucun ami (P-07.b) | Post envoyé en message (reçu dans la conversation de l'ami, D-044) ; message « Envoyé à … » sur P-03, P-16, P-39 ou P-42 | Chargement de la rangée : anneau centré ; erreur : message sur place avec « Réessayer » (D-043, non dessinés) |
-| Partager ailleurs | Ligne vers d'autres apps | Image générée du post, via la feuille de partage du téléphone (D-242) | Message « Partagé. » sur P-03, P-16, P-39 et P-42 (D-051) |
+| Partager ailleurs | Ligne vers d'autres apps | Image générée du post, via la feuille de partage du téléphone (D-242) | Message « Partagé. » sur P-03, P-16, P-39 et P-42 (D-051) ; grisé et sans effet tant que l'image du post n'est pas prête, ou après un dessin échoué jusqu'à la fermeture du panneau (P-07.c, D-336) |
 | Voir l'app se griser | Toute la page perd 10 % de couleur par cycle | Cycles écoulés | De couleur à noir et blanc |
 
 **États dessinés à part**
@@ -127,6 +127,7 @@ Panneau qui monte du bas sur un post du fil (P-03) ou un résultat de recherche 
 | État | Nom | Ce qu'il montre | Artboard |
 | --- | --- | --- | --- |
 | P-07.b | Partager sans ami | Le joueur n'a aucun ami : la rangée « Envoyer à » est cachée, seul « Partager ailleurs » reste (D-321) | `Etat-P07-partager-sans-ami.dc.html` |
+| P-07.c | « Partager ailleurs » grisé | L'image du post n'est pas encore prête, ou son dessin a échoué : « Partager ailleurs » est gris pâle et ne fait rien au toucher ; la rangée « Envoyer à » reste active (D-336, D-337) | `Etat-P07-partager-image-en-attente.dc.html` |
 
 ## P-08 Messages — liste des discussions
 
@@ -460,7 +461,7 @@ Choix du thème de l'icône, puis un interrupteur pour le fil.
 | --- | --- | --- | --- |
 | Revenir aux options | Flèche en haut à gauche, rouvre le panneau Options (P-20) | Aucune | — |
 | Voir la nouvelle icône | Grand carré arrondi avec un F blanc, « fake scrolling » dessous | Thème choisi | Noir ; dégradé orange ; rouge |
-| Choisir un thème | Trois cases Noir, Orange, Rouge avec mini-icône | Thème, gardé sur le téléphone (D-103) (changement réel de l'icône du téléphone : à confirmer) | Case choisie cerclée de noir |
+| Choisir un thème | Trois cases Noir, Orange, Rouge avec mini-icône | Thème, gardé sur le téléphone (D-103) ; il change aussi l'icône de l'écran d'accueil du téléphone, et celle de P-36 (D-338, D-339) | Case choisie cerclée de noir |
 | Activer les carrousels de pause | Interrupteur « Carrousels de pause », « Toutes les 5 à 8 publications. » | Réglage oui/non, gardé sur le téléphone (D-103) | Vert = actif ; gris = inactif : les carrousels de pause disparaissent du fil |
 | Voir l'app se griser | Toute la page perd 10 % de couleur par cycle | Cycles écoulés | De couleur à noir et blanc |
 
@@ -589,7 +590,7 @@ Page qui couvre toute l'appli, sans menu du bas, pour acheter une fois le jeu co
 | --- | --- | --- | --- |
 | Fermer la page | Croix en haut à droite, ramène au Profil ; sur Android, le geste retour fait de même (D-259) | Aucune | Seulement ouverte depuis P-20 ; à la fin du temps gratuit, pas de croix et le geste retour d'Android quitte l'appli |
 | Lire pourquoi la page s'ouvre | « Tes 30 minutes gratuites sont passées. » au-dessus du titre (D-259) | Temps de jeu gratuit passé | Seulement à la fin du temps gratuit |
-| Lire l'offre | Icône de l'appli, titre « Débloque le jeu complet », « Un seul achat, pour toujours. Rien n’est perdu : tu reprends là où tu en étais. », puis trois points cochés : « Tout le jeu, sans limite de temps », « Rien d’autre à acheter, jamais », « Tes amis, tes posts et tes messages restent là » | Texte fixe | — |
+| Lire l'offre | Icône de l'appli, au thème choisi sur P-23 (D-339), titre « Débloque le jeu complet », « Un seul achat, pour toujours. Rien n’est perdu : tu reprends là où tu en étais. », puis trois points cochés : « Tout le jeu, sans limite de temps », « Rien d’autre à acheter, jamais », « Tes amis, tes posts et tes messages restent là » | Texte fixe | — |
 | Acheter le jeu | Bouton vert « Débloquer pour 2,99 € », puis « Paiement unique, par le store de ton téléphone. » ; ouvre la fenêtre d'achat du store | Déblocage du jeu, selon le store | Achat en cours (P-36.a) ; échec (P-36.b) ; paiement en attente (P-36.c) ; achat annulé dans la fenêtre du store : rien ne change ; réussi : P-36 se ferme et le jeu reprend |
 | Restaurer l'achat | Lien vert « Restaurer l’achat » sous le bouton (F-084) | Déblocage déjà payé avec le même compte du store | « Restauration en cours… » (P-36.a) ; aucun achat (P-36.d) ; échec (P-36.b) ; achat trouvé : P-36 se ferme |
 
