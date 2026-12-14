@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1189, exported 2026-12-14 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1222, exported 2026-12-14 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -515,7 +515,7 @@ features:
         pages: [P-05]
         plateforme: mobile
         difference: 'Like d''un commentaire : petit cœur rouge et compteur sous le cœur'
-    entites: [E-06, E-03, E-05, E-08]
+    entites: [E-06, E-03, E-05, E-08, E-20]
     operations: [lecture, écriture, suppression]
     etats_ui:
       - vide
@@ -569,7 +569,7 @@ features:
         pages: [P-07, P-07.b, P-07.c]
         plateforme: mobile
         difference: 'Partager ailleurs : la feuille de partage du téléphone, avec l''image générée du post (D-242)'
-    entites: [E-03, E-11, E-10, E-01, E-04, E-09]
+    entites: [E-03, E-11, E-10, E-01, E-04, E-09, E-20]
     operations: [lecture, écriture]
     etats_ui:
       - message « Envoyé à … » ou « Partagé. » en bas du fil ou du résultat pendant 2 s, sans mention du flou (D-051)
@@ -700,7 +700,7 @@ features:
         pages: [P-04]
         plateforme: mobile
         difference: 'Refuser : la demande est supprimée et la ligne disparaît'
-    entites: [E-09, E-08, E-10]
+    entites: [E-09, E-08, E-10, E-20]
     operations: [écriture, suppression]
     etats_ui:
       - 'Accepter : devient « Ami » en vert'
@@ -713,7 +713,7 @@ features:
     plateformes: [mobile]
     acces: [R-02]
     variantes: []
-    entites: [E-05, E-03, E-08, E-04]
+    entites: [E-05, E-03, E-08, E-04, E-20]
     operations: [écriture]
     etats_ui:
       - bouton gris si vide
@@ -727,8 +727,8 @@ features:
     plateformes: [mobile]
     acces: [R-02]
     variantes: []
-    entites: [E-07]
-    operations: [écriture]
+    entites: [E-07, E-03]
+    operations: [lecture, écriture]
     etats_ui:
       - 'champ du nom ; le bouton pour créer reste gris tant que le nom est vide ou fait seulement d''espaces (D-320)'
       - 'nom tapé changé en charabia à la création, émojis gardés (D-320)'
@@ -763,7 +763,7 @@ features:
         pages: [P-11]
         plateforme: mobile
         difference: 'Annuler : un tap sur « Demandé » efface la demande, sans prévenir le bot ; le bouton redevient « Ajouter » (D-191). Le bot n''accepte jamais une demande annulée ; un nouvel « Ajouter » tire un nouveau délai (D-256, D-264)'
-    entites: [E-09, E-08, E-10]
+    entites: [E-09, E-08, E-10, E-20]
     operations: [lecture, écriture, suppression]
     etats_ui:
       - Ajouter
@@ -778,7 +778,7 @@ features:
     plateformes: [mobile]
     acces: [R-02]
     variantes: []
-    entites: [E-12, E-09, E-01, E-04, E-08]
+    entites: [E-12, E-09, E-01, E-04, E-08, E-20]
     operations: [lecture, écriture, suppression]
     etats_ui:
       - 'cercle vert : une story en cours pas encore vue (D-078, D-081)'
@@ -843,7 +843,7 @@ features:
     acces: [R-02]
     variantes: []
     entites: [E-11]
-    operations: [écriture]
+    operations: [lecture, écriture]
     etats_ui:
       - flèche qui apparaît
       - bandeau « Réponse à … »
@@ -857,7 +857,7 @@ features:
     plateformes: [mobile]
     acces: [R-02]
     variantes: []
-    entites: [E-11, E-10]
+    entites: [E-11, E-10, E-20]
     operations: [écriture]
     etats_ui:
       - texte tapé visible moins d'1 s puis charabia ; seul le charabia part (D-083)
@@ -870,7 +870,7 @@ features:
     plateformes: [mobile]
     acces: [R-02]
     variantes: []
-    entites: [E-11, E-04, E-10]
+    entites: [E-11, E-04, E-10, E-20]
     operations: [écriture]
     etats_ui:
       - visible quand le champ est vide
@@ -1025,7 +1025,7 @@ features:
     plateformes: [mobile]
     acces: [R-02]
     variantes: []
-    entites: [E-03, E-04, E-12, E-08]
+    entites: [E-03, E-04, E-12, E-08, E-20]
     operations: [lecture, écriture]
     etats_ui:
       - libellé selon la destination choisie
@@ -1042,7 +1042,7 @@ features:
     acces: [R-02]
     variantes: []
     entites: [E-13, E-03, E-04, E-09, E-06]
-    operations: [lecture]
+    operations: [lecture, écriture]
     etats_ui:
       - 'champ vide : suggestions'
       - 'champ rempli : résultats'
@@ -1064,7 +1064,7 @@ features:
         plateforme: mobile
         difference: 'Tendance : rang, nombre de posts et 3 bandes de la palette d''arrivée'
     entites: [E-13, E-03, E-04]
-    operations: [lecture]
+    operations: [lecture, écriture]
     etats_ui:
       - 'chargement : anneau centré'
       - 'erreur : « Les suggestions n’ont pas pu être chargées. » avec « Réessayer » ; le champ reste utilisable'
@@ -1138,7 +1138,7 @@ features:
     acces: [R-02]
     variantes: []
     entites: [E-01, E-04]
-    operations: [écriture]
+    operations: [lecture, écriture]
     etats_ui:
       - nette environ 1 s, et tant que son art n'est pas prêt, puis art généré (D-091, D-315)
       - floutée
@@ -1213,7 +1213,7 @@ features:
     plateformes: [mobile]
     acces: [R-02]
     variantes: []
-    entites: [E-01, E-03, E-04, E-05, E-06, E-07, E-08, E-09, E-10, E-11, E-12, E-14, E-17]
+    entites: [E-01, E-03, E-04, E-05, E-06, E-07, E-08, E-09, E-10, E-11, E-12, E-14, E-17, E-20]
     operations: [suppression]
     etats_ui:
       - 'bouton rouge « Effacer mes données » (D-237)'
@@ -1231,7 +1231,7 @@ features:
     acces: [R-02]
     variantes: []
     entites: [E-17]
-    operations: [écriture]
+    operations: [lecture, écriture]
     etats_ui:
       - case choisie cerclée
     questions_ouvertes: []
@@ -1244,7 +1244,7 @@ features:
     acces: [R-02]
     variantes: []
     entites: [E-17]
-    operations: [écriture]
+    operations: [lecture, écriture]
     etats_ui: [vert actif, gris inactif]
     questions_ouvertes: []
 
@@ -1320,7 +1320,7 @@ features:
     plateformes: [mobile]
     acces: [R-02]
     variantes: []
-    entites: [E-09, E-10, E-11, E-01, E-04]
+    entites: [E-09, E-10, E-11, E-01, E-04, E-20]
     operations: [lecture, suppression]
     etats_ui:
       - 'panneau : photo, pseudo et @ de l''ami, « Retirer de mes amis », « Bloquer » en rouge, « Annuler »'
@@ -1335,7 +1335,7 @@ features:
     plateformes: [mobile]
     acces: [R-02]
     variantes: []
-    entites: [E-09, E-10, E-11, E-08, E-06, E-05, E-03, E-01, E-04]
+    entites: [E-09, E-10, E-11, E-08, E-06, E-05, E-03, E-01, E-04, E-20]
     operations: [lecture, écriture, suppression]
     etats_ui:
       - 'confirmation : « Bloquer @… ? » · « Ce compte ne pourra plus te trouver, ni te demander en ami, ni voir tes posts et tes stories. », « Votre amitié et votre discussion seront effacées. » s''ils sont amis, « Il n’en sera pas prévenu. », bouton rouge « Bloquer » et « Annuler »'
@@ -1449,15 +1449,15 @@ entites:
       - identifiant (@), en minuscules, unique (D-145)
       - description, en charabia (D-098)
       - photo de profil (art généré, tirée au hasard à la création du profil, D-314)
-      - nombre de posts
-      - nombre d'amis
-      - nombre de likes reçus
+      - nombre de posts, compté à partir de E-03 (D-159, D-353)
+      - nombre d'amis, compté à partir de E-09 (D-159, D-353)
+      - nombre de likes reçus, compté à partir de E-06 (D-159, D-353)
     utilisee_par: [F-017, F-019, F-020, F-022, F-033, F-036, F-037, F-038, F-043, F-048, F-056, F-057, F-058, F-063, F-070, F-072, F-075, F-077, F-078, F-079]
 
   - id: E-03
     nom: Post
     champs:
-      - auteur (pseudo, photo)
+      - auteur (le @ du compte ; son pseudo et sa photo du moment, D-249, D-353)
       - type (photo, vidéo, carrousel, pause, inspire-expire)
       - légende, en charabia (D-118)
       - nombre de likes
@@ -1468,7 +1468,10 @@ entites:
       - lien
       - personnes identifiées
       - lieu
-    utilisee_par: [F-009, F-010, F-011, F-012, F-014, F-016, F-017, F-018, F-019, F-020, F-021, F-030, F-038, F-044, F-046, F-047, F-048, F-049, F-050, F-051, F-052, F-053, F-054, F-057, F-062, F-063, F-068, F-075, F-078, F-085, F-086]
+      - moment de la publication (D-353)
+      - état : brouillon, inventé ou gardé (SM-E-03, D-351)
+      - pour un post de @fakescrolling : phrases et fonds d'un carrousel de pause, couleur d'un Inspire / Expire (D-343, D-351)
+    utilisee_par: [F-009, F-010, F-011, F-012, F-014, F-016, F-017, F-018, F-019, F-020, F-021, F-030, F-031, F-038, F-044, F-046, F-047, F-048, F-049, F-050, F-051, F-052, F-053, F-054, F-057, F-062, F-063, F-068, F-075, F-078, F-085, F-086]
 
   - id: E-04
     nom: Média
@@ -1477,6 +1480,7 @@ entites:
       - algorithme qui dessine l'art généré, choisi par le téléphone (D-224)
       - durée de la vidéo
       - rang dans le carrousel
+      - état : brouillon, en mémoire, ou rattaché à un post, une story, un message ou un profil ; une seule photo de profil par compte (SM-E-04, D-353)
     utilisee_par: [F-005, F-010, F-011, F-012, F-017, F-019, F-020, F-022, F-030, F-036, F-037, F-038, F-042, F-043, F-044, F-045, F-046, F-048, F-051, F-052, F-053, F-058, F-062, F-063, F-070, F-072, F-075, F-077, F-078, F-079, F-085]
 
   - id: E-05
@@ -1517,15 +1521,15 @@ entites:
   - id: E-09
     nom: Relation d'amitié
     champs:
-      - compte (pseudo, identifiant, photo)
-      - statut (en attente, demandé, ami, bloqué par l'un des deux, D-190)
+      - compte (son @ ; pseudo et photo lus du compte, D-249, D-258, D-353)
+      - statut (en attente, demandé, ami, bloqué par l'un des deux, D-190 ; SM-E-09 ; débloquer efface la relation, D-353)
       - ami proche (oui/non, D-060)
     utilisee_par: [F-019, F-022, F-028, F-034, F-036, F-043, F-048, F-050, F-052, F-057, F-063, F-072, F-077, F-078, F-079, F-085]
 
   - id: E-10
     nom: Conversation
     champs:
-      - contact (pseudo, identifiant, photo)
+      - contact (son @ ; pseudo et photo lus du compte, D-249, D-258, D-353)
       - dernier message
       - heure
       - lu / non lu, pour chacun des deux amis (D-085)
@@ -1533,7 +1537,7 @@ entites:
 
   - id: E-11
     nom: Message
-    champs: [expéditeur, texte en charabia (D-083), photo en graine (D-086), message cité, post partagé, date]
+    champs: [expéditeur, texte en charabia (D-083), photo en graine (D-086), message cité (renvoi au message de la même conversation, D-353), post partagé (D-351), date]
     utilisee_par: [F-019, F-037, F-038, F-040, F-041, F-042, F-063, F-075, F-077, F-078]
 
   - id: E-12
@@ -1545,6 +1549,8 @@ entites:
       - ancienneté
       - vue par (comptes qui l'ont vue, D-078 ; le joueur voit qui a vu les siennes, D-282)
       - fin, 24 h après la publication (D-079)
+      - revue par le joueur, pour sa propre story (D-284, D-353)
+      - état : brouillon ou en cours (SM-E-12)
       - audience (D-059)
       - personnes identifiées
       - lieu
@@ -1556,7 +1562,7 @@ entites:
       - texte saisi (en mémoire seulement, jamais gardé, D-087, D-309)
       - graine obtenue, un point sur une ligne (sur le téléphone, D-139, D-224, D-307)
       - suggestions (8, tirées au hasard à chaque ouverture de la Recherche, sans historique, D-089, D-309)
-      - tendances (6 mots du jour, rang et nombre de posts inventé, D-308)
+      - tendances (6 mots du jour, rang et nombre de posts inventé, D-308 ; gardées avec leur date jusqu'au premier passage sur P-14 d'un autre jour, D-353)
     utilisee_par: [F-052, F-053]
 
   - id: E-14
@@ -1584,8 +1590,18 @@ entites:
     champs:
       - téléphone, gardé à part des données du jeu (D-253)
       - temps de jeu gratuit passé, appli ouverte et au premier plan (D-075), jamais sur P-27 (D-261)
-      - débloqué (oui/non), selon le store, redemandé à chaque ouverture ; sans réponse, le dernier état connu (D-280)
+      - débloqué (oui/non), selon le store, redemandé à chaque ouverture ; sans réponse, le dernier état connu (D-280) ; un paiement en attente n'est pas gardé ici, le store le redit (D-353)
     utilisee_par: [F-083, F-084]
+
+  - id: E-20
+    nom: Geste attendu
+    champs:
+      - compte fictif qui fera le geste (son @, D-258)
+      - geste (accepter une demande, inviter, répondre, écrire le premier, envoyer un post, liker, commenter, regarder une story, publier un post ou une story, identifier le joueur)
+      - cible (la demande, le post, le commentaire, la story ou la conversation visés)
+      - moment où il arrive, tiré au hasard (D-264, D-270, D-271, D-273)
+      - état : prévu (SM-E-20, D-352)
+    utilisee_par: [F-016, F-019, F-028, F-030, F-034, F-036, F-041, F-042, F-051, F-063, F-077, F-078]
 
 ```
 
@@ -3626,6 +3642,34 @@ decisions:
       statut: a_revoir
       question: 'Quand le joueur ouvre un post qu''un ami lui a envoyé dans une conversation, peut-il le liker en tapant deux fois sur l''image, comme dans le fil ?'
       options: ['Oui, comme partout : deux taps likent le post, avec le grand cœur animé', 'Non, seulement avec le bouton cœur : deux taps ne font rien sur ce post', 'Oui, et la maquette des messages est redessinée pour le montrer : un dessin de plus à faire']
+```
+
+```yaml
+  - id: D-351
+    sujet: 'Étape 6 : quand un post inventé est gardé'
+    choix: 'Précise D-269, D-307 et D-343. Un post que le téléphone invente (celui d''un compte fictif inconnu dans le fil, D-269, ou pour un mot de recherche, D-307, et le carrousel de pause ou le post Inspire / Expire de @fakescrolling, D-343) n''est pas gardé tant que le joueur n''y touche pas : la recherche le recompose à l''identique à partir du mot, et le fil en invente d''autres à la prochaine ouverture. Il est gardé sur le téléphone, en entier (auteur, médias, légende, compteurs, phrases et fonds d''un carrousel de pause, couleur d''un Inspire / Expire), dès que le joueur le like (F-016), le commente (F-030), l''enregistre (F-018) ou le partage (F-019), ou qu''un ami le lui envoie (D-346). Il le reste jusqu''à « Effacer mes données » (F-063), même si le joueur retire ensuite son like ou son enregistrement. Les posts du joueur et ceux de ses amis sont gardés dès leur publication (F-051). Le même mot redonne donc les mêmes posts, avec ce que le joueur y a fait (D-307). États : SM-E-03. Le design ne change pas.'
+    raison: 'Recommandé sur pilote automatique : ce que le joueur a liké, enregistré ou envoyé ne doit jamais changer ni disparaître, et garder chaque post montré remplirait le téléphone à mesure que le fil défile sans fin (D-269).'
+    impacte: [E-03, F-009, F-016, F-018, F-019, F-030, F-052, D-269, D-307, D-343, D-346, FL-20, FL-25, FL-27, FL-29, FL-30]
+    auto:
+      statut: a_revoir
+      question: 'Le jeu invente des posts de comptes inconnus, dans le fil et dans la recherche. Quand le téléphone les garde-t-il pour de bon ?'
+      options: ['Dès que le joueur y touche (like, commentaire, enregistrement, envoi) : ces posts-là ne changent plus jamais ; les autres sont oubliés, et le fil en invente de nouveaux à la prochaine ouverture', 'Toujours : chaque post montré est gardé et le fil se retrouve tel quel, mais le téléphone se remplit à mesure que le joueur fait défiler', 'Jamais en entier : le téléphone refait le post à partir de son hasard à chaque fois et ne garde que ce que le joueur y a fait ; une mise à jour du jeu pourrait changer un post enregistré']
+
+  - id: D-352
+    sujet: 'Étape 6 : les gestes attendus des bots'
+    choix: 'Précise D-255, D-264 et D-270 à D-273. Chaque geste qu''un bot doit faire plus tard est noté à l''avance sur le téléphone, avec son moment tiré au hasard, dans la nouvelle entité E-20 « Geste attendu » : accepter une demande d''ami (D-264), répondre (D-270), liker ou commenter un post du joueur, regarder sa story ou y répondre, liker son commentaire (D-271), l''inviter, lui écrire le premier, publier un post ou une story, l''identifier, lui envoyer un post (D-273, D-346). À son moment, appli ouverte, le geste est joué aussitôt (D-265) ; appli en arrière-plan, fermée ou couverte par P-36, il l''est au retour, daté de son moment (D-255, D-272). Il est alors effacé. Un geste est annulé, jamais joué, quand ce qui l''appelait n''est plus : demande annulée (F-034.a, D-256), compte bloqué (F-078), ami retiré pour ses gestes d''ami (F-077), réponse remplacée par celle d''un envoi plus récent (D-277), « Effacer mes données » (F-063). Le moment où le bot accepte, que FL-19 demandait dans E-09, est ce geste. États : SM-E-20. Le design ne change pas.'
+    raison: 'Recommandé sur pilote automatique : un geste noté avec son heure ne se perd pas appli fermée, arrive à la même heure quoi qu''il arrive, et une demande annulée ou un compte bloqué ne peut plus rien faire (D-190, D-256).'
+    impacte: [E-09, E-20, F-016, F-019, F-028, F-030, F-034, F-036, F-041, F-042, F-051, F-063, F-077, F-078, FL-19, FL-20, FL-22]
+    auto:
+      statut: a_revoir
+      question: 'Quand un ami du jeu doit faire quelque chose plus tard (accepter une invitation, répondre, liker un post), le téléphone note-t-il chaque geste à l''avance avec son heure ?'
+      options: ['Oui, chaque geste est noté avec son heure : rien ne se perd appli fermée, et un geste annulé (demande annulée, compte bloqué) n''arrive jamais', 'Non, le téléphone recalcule les gestes à chaque ouverture à partir du hasard : moins de choses gardées, mais une mise à jour du jeu pourrait changer l''heure d''un geste déjà prévu']
+
+  - id: D-353
+    sujet: 'Étape 6 : ce que gardent les entités'
+    choix: 'Accompagne les diagrammes d''états de la Conception système (SM-E-03 à SM-E-20). Rien ne change pour le joueur. (1) Les nombres de posts, d''amis et de likes reçus du profil (E-01) se comptent à partir de E-03, E-09 et E-06 (D-159) : F-016, F-034 et F-051 n''écrivent pas E-01. (2) Les nombres de likes, de commentaires, d''enregistrements et de partages d''un post sont gardés dans E-03 et changés par F-016, F-030, F-018, F-031, F-086 et F-019, « Partager ailleurs » compris (D-322). (3) Un post, une story, une relation et une conversation renvoient au @ de leur compte au lieu d''en copier le pseudo et la photo, comme un commentaire et un message : le pseudo et la photo du moment se voient partout (D-249, D-258). (4) Le brouillon d''un post ou d''une story est l''état Brouillon de E-03 et E-12, et ses médias celui de E-04, en mémoire seulement (D-135) : F-044 à F-050 et F-068 l''écrivent, F-051 le publie. (5) E-03 garde le moment de sa publication ; E-12, si le joueur a revu sa story (D-284). (6) Le téléphone ne garde qu''une photo de profil : l''ancienne graine est effacée quand l''art de la nouvelle est prêt, et reste si son dessin échoue (D-315). (7) Le message cité d''un message (E-11) est un renvoi au message de la même conversation, effacé seulement avec elle. (8) Les 6 tendances du jour sont gardées dans E-13 avec leur date, jusqu''au premier passage sur P-14 d''un autre jour (D-308) ; le texte saisi et les suggestions restent en mémoire (D-309). (9) Débloquer (F-079) efface la relation (E-09) : le compte redevient inconnu (D-340). (10) Un paiement en attente n''est pas gardé dans E-19 : le store le redit à chaque ouverture (D-280). (11) « Arrêté » n''est pas un champ de E-14 : le minuteur compte quand l''appli est au premier plan sur une page de F-024 et que P-36 n''est pas ouverte (D-075, D-278). (12) Supprimer une collection (F-086) retire l''enregistrement de ses posts et baisse leur nombre d''enregistrements ; un post enregistré d''un compte bloqué se cache par l''état de sa relation (SM-E-09), sans rien changer à E-07 (D-325). Opérations corrigées : F-031 lit E-07 et écrit E-03 ; F-040 lit E-11 ; F-052 et F-053 écrivent E-13 ; F-058 lit E-01 et E-04 ; F-066 et F-067 lisent E-17. Règle les manques laissés à l''étape 6 par FL-19 à FL-30.'
+    raison: 'Conception système de l''étape 6 : une seule place pour chaque fait (un nombre compté plutôt que recopié, un renvoi plutôt qu''une copie), sans effet sur ce que voit le joueur ; les choix qui en ont un sont D-351 et D-352.'
+    impacte: [E-01, E-03, E-04, E-07, E-09, E-10, E-11, E-12, E-13, E-14, E-19, F-031, F-040, F-052, F-053, F-058, F-066, F-067, F-079, FL-19, FL-20, FL-21, FL-22, FL-23, FL-24, FL-25, FL-26, FL-27, FL-28, FL-30]
 ```
 
 ```yaml

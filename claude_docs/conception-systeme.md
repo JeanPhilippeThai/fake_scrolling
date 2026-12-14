@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 637, exported 2026-12-14 -->
+<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 639, exported 2026-12-14 -->
 # Conception système – Fake scrolling
 
 Nov 24, 2026 · @Jp
@@ -104,8 +104,8 @@ Fin du flow : le bot est l'ami du joueur (E-09 « ami ») : « Ami » sur P-11, 
 ### Manques du registre
 
 - Aucune feature ne porte l'acceptation par le bot (étape 4) : F-034 la décrit. C'est un travail de fond, sans page, dont la forme (rattrapage au retour au premier plan) revient à la conception système.
-- E-09 n'a pas de champ pour le moment où le bot accepte (la demande plus son délai, D-264) : à ajouter avec le diagramme d'états de E-09 (étape 6).
-- Le nombre d'amis du profil (E-01) grandit d'un à l'acceptation, mais F-034 ne liste pas E-01 : compté à partir de E-09 ou gardé dans E-01, à voir avec le diagramme d'états de E-09 (étape 6).
+- Réglé à l'étape 6 : le moment où le bot accepte est un geste attendu de E-20 (D-352, SM-E-09, SM-E-20).
+- Réglé à l'étape 6 : le nombre d'amis du profil (E-01) se compte à partir des relations « ami » de E-09 (D-159, D-353) ; F-034 n'écrit pas E-01.
 - La ligne « Nouvel ami » de P-08 est dessinée (D-263, D-268).
 
 ## FL-20 La vie des bots
@@ -175,8 +175,8 @@ Fin du flow : aucune. La vie des bots dure tant qu'un profil est sur le téléph
 ### Manques du registre
 
 - Aucune feature n'est propre aux bots : chaque geste d'un bot passe par la feature du joueur qui fait le même geste (D-275). Leur `acces` ne liste que R-02 : les bots ne sont pas un rôle (D-225), c'est le téléphone qui agit pour eux.
-- Le moment tiré pour chaque geste attendu d'un bot (réponse, réaction, invitation, message, publication) n'a pas de champ : à ajouter avec les diagrammes d'états (étape 6), comme le moment d'acceptation de FL-19.
-- Le nombre de likes reçus du profil (E-01) grandit à chaque like d'un bot (D-271), mais F-016 ne liste pas E-01 : compté à partir de E-06 ou gardé dans E-01, à voir à l'étape 6.
+- Réglé à l'étape 6 : chaque geste attendu d'un bot est gardé avec son moment dans E-20 (D-352, SM-E-20).
+- Réglé à l'étape 6 : le nombre de likes reçus du profil (E-01) se compte à partir de E-06 (D-159, D-353) ; F-016 n'écrit pas E-01.
 - Réglé : « Vue par » d'une story du joueur (E-12) est écrit par les bots qui la regardent (D-271), et le joueur le voit en revoyant sa story (D-282, FL-22).
 
 ## FL-21 Fin du temps gratuit
@@ -235,8 +235,8 @@ Fin du flow : le jeu est débloqué (E-19 « débloqué : oui ») : P-36 est fer
 ### Manques du registre
 
 - Aucune feature ne porte le compte du temps gratuit (étape 1) ni la question au store à chaque ouverture (étape 5) : F-083 les décrit. Ce sont des travaux de fond, sans page, dont la forme revient à la conception système.
-- E-19 n'a pas de champ pour un paiement en attente (P-36.c) : le store le garde et le redit à chaque ouverture (D-280). À confirmer avec le diagramme d'états de E-19 (étape 6).
-- Le minuteur de couleur s'arrête quand P-36 est ouverte (D-278), mais E-14 n'a pas de champ pour « arrêté » : déjà relevé pour FL-18, pour le diagramme d'états de E-14 (étape 6).
+- Réglé à l'étape 6 : un paiement en attente (P-36.c) n'est pas gardé dans E-19 ; le store le redit à chaque ouverture (D-280, D-353, SM-E-19).
+- Réglé à l'étape 6 : « arrêté » est un état de SM-E-14, déduit du premier plan et de P-36, sans champ dans E-14 (D-278, D-353).
 - Réglé : F-083, E-19 et F-070 disent maintenant que le temps passé sur P-27 ne compte pas, et que P-36 peut couvrir l'Accueil dès « Commencer » (D-261).
 
 ## FL-22 Fin d'une story
@@ -292,7 +292,7 @@ Fin du flow : la story n'existe plus sur le téléphone : ni rond, ni cercle, ni
 
 - Aucune feature ne porte la fin d'une story (étape 4) : F-036 la décrit. C'est un travail de fond, sans page, dont la forme revient à la conception système.
 - Le cercle de « Ta story », la lecture de sa propre story avec « Vue par » et la liste des amis qui l'ont vue (P-37) sont dessinés (D-284, D-285).
-- E-12 n'a pas d'états (en cours, finie), ni de champ où garder que le joueur a revu sa story (D-284) : à poser avec son diagramme d'états (étape 6).
+- Réglé à l'étape 6 : les états de E-12 sont dans SM-E-12, et E-12 garde si le joueur a revu sa story (D-284, D-353).
 - Réglé : voir sa propre story et qui l'a vue (D-282), et l'ordre des ronds de la rangée (D-283), les deux questions de F-036 ; sa troisième, ce que passe une story du joueur et combien de temps dure une vidéo (D-349).
 
 ## FL-23 Les cycles du minuteur de couleur
@@ -351,7 +351,7 @@ Fin du flow : il ne finit pas, il tourne tant que le joueur joue. Un tour finit 
 
 - Aucune feature ne porte le compte du minuteur ni le retour des couleurs après 4 h (étapes 1, 2, 6 et 7) : F-024 les décrit. Ce sont des travaux de fond, sans page, dont la forme revient à la conception système.
 - E-14 n'avait pas de champ pour le moment où l'appli quitte le premier plan : ajouté (D-288).
-- E-14 n'a pas de champ pour « arrêté » (FL-18 étape 3, D-114, D-278) : pour son diagramme d'états (étape 6).
+- Réglé à l'étape 6 : « arrêté » est un état de SM-E-14, sans champ dans E-14 (D-114, D-278, D-353).
 - La ligne « Les couleurs reviennent après 4 h sans jouer. » sous le minuteur de P-17 est dessinée (D-288, D-289). F-059 ne porte plus `design_a_mettre_a_jour`.
 
 ## FL-24 Publier un post
@@ -424,9 +424,9 @@ Fin du flow : le post est en haut du fil (P-03.d) et dans ses posts du Profil (F
 
 ### Manques du registre
 
-- Le brouillon (sélection, légende lisible, destination, personnes, lieu, audience) n'est dans aucune entité : il reste en mémoire (D-135). F-047, F-048, F-049, F-050 et F-068 listent E-03 et E-12 en écriture, mais seul F-051 les écrit, à la publication : à revoir avec les diagrammes d'états de E-03 et E-12 (étape 6).
-- Le nombre de posts du profil (E-01) grandit à chaque post publié, mais F-051 ne liste pas E-01 : compté à partir de E-03 ou gardé dans E-01, à voir à l'étape 6, comme le nombre d'amis (FL-19).
-- E-03 n'a pas de champ pour le moment de sa publication, dont le fil (D-269), les réactions des bots (D-271) et ses posts du Profil (F-062) ont besoin : à ajouter à l'étape 6.
+- Réglé à l'étape 6 : le brouillon est l'état Brouillon de E-03 et E-12, en mémoire seulement (D-135) ; F-047, F-048, F-049, F-050 et F-068 l'écrivent, F-051 le publie (SM-E-03, SM-E-12, D-353).
+- Réglé à l'étape 6 : le nombre de posts du profil (E-01) se compte à partir de E-03 (D-159, D-353) ; F-051 n'écrit pas E-01.
+- Réglé à l'étape 6 : E-03 garde le moment de sa publication (D-353).
 - Dessinés (D-298) : la liste des albums (P-38, D-295), l'accès à l'appareil photo refusé (P-12.d, P-12.e, D-296) et « Amis proches » grisé (P-26.a, D-292) ; F-045, F-046, F-050 et F-072 ne portent plus `design_a_mettre_a_jour`.
 - Réglé : les questions de F-045 (D-295), F-046 (D-296), F-047 (D-294), F-048 (D-293), F-072 (D-292), F-012 (D-348) et F-036 (D-349).
 
@@ -492,8 +492,8 @@ Fin du flow : le joueur quitte la Recherche par le menu du bas, et la prochaine 
 
 ### Manques du registre
 
-- Les posts inventés pour un mot (D-307) : F-052 ne fait que lire, mais ce que le joueur y fait (like, commentaire, enregistrement) doit se retrouver à la même recherche. Ils sont gardés dès qu'on y touche, ou recréés à l'identique à partir du mot : à voir à l'étape 6 (E-03), comme les posts que le fil invente (D-269).
-- Les tendances du jour (D-308) restent les mêmes toute la journée, appli fermée comprise : gardées dans E-13, ou tirées de la date, à voir à l'étape 6. E-13 ne garde rien d'autre : le texte saisi et les suggestions restent en mémoire (D-309). F-052 et F-053 ne listent que la lecture, alors qu'ils remplissent E-13 en mémoire : à revoir avec E-13 à l'étape 6.
+- Réglé à l'étape 6 : un post inventé pour un mot se recompose à l'identique à partir du mot, et il est gardé dès que le joueur y touche (D-351, SM-E-03).
+- Réglé à l'étape 6 : les tendances du jour sont gardées dans E-13 avec leur date ; le texte saisi et les suggestions restent en mémoire (D-309) ; F-052 et F-053 écrivent E-13 (D-353).
 - Réglé : les questions de F-052 (D-307 ; la couleur du mot range les posts, surtout des comptes inconnus, D-310) et de F-053 (D-308). L'état « Aucun résultat » de P-15 est retiré du design (D-312). Pas de réserve de vidéos en ligne dans la première version (Q-07, D-311).
 
 ## FL-26 Modifier son profil
@@ -565,9 +565,9 @@ Fin du flow : P-17, avec le nouveau pseudo et la nouvelle description en charabi
 
 ### Manques du registre
 
-- E-03 garde « auteur (pseudo, photo) » : un nouveau pseudo ou une nouvelle photo doit se voir sur les anciens posts, commentaires, messages et stories du joueur (D-249). E-03, E-05, E-11 et E-12 renvoient à E-01 plutôt que d'en copier le pseudo et la photo : à voir à l'étape 6.
-- La graine de l'ancienne photo de profil : D-125 l'effaçait sur le serveur, qui n'existe plus (D-220, D-232). Le téléphone ne garde qu'une graine de photo de profil par compte, ou les garde toutes : à voir à l'étape 6 avec E-04.
-- F-058 ne liste que l'écriture, mais il lit E-01 et E-04 pour remettre l'ancienne photo quand l'art échoue (D-315) : à revoir à l'étape 6.
+- Réglé à l'étape 6 : un post, une story, une relation et une conversation renvoient au @ de leur compte, sans copier son pseudo ni sa photo, comme un commentaire et un message (D-249, D-353).
+- Réglé à l'étape 6 : le téléphone ne garde qu'une photo de profil ; l'ancienne graine est effacée quand l'art de la nouvelle est prêt (D-315, D-353, SM-E-04).
+- Réglé à l'étape 6 : F-058 lit et écrit E-01 et E-04 (D-353).
 - D-063 et la description de F-070 disent que la photo de profil se règle sur P-19 ; elle se règle sur P-18 (F-058) : une précision à porter dans le registre.
 - Réglé : la question de F-062 (D-316) ; la page du post ouvert depuis le Profil, dessinée : P-39, avec F-009.b et F-010.b (D-317, D-318) ; la photo de départ (D-314) ; le charabia d'un champ non modifié (D-313) ; l'art lent ou raté de la photo (D-315).
 
@@ -653,10 +653,10 @@ Fin du flow : la page du post, le signet plein ou vide et les compteurs à jour 
 
 ### Manques du registre
 
-- F-085 lit E-09 pour cacher les posts enregistrés d'un compte bloqué (D-325), et F-086 efface l'enregistrement des posts d'une collection supprimée : comment E-07 suit ces deux cas est à voir à l'étape 6.
-- F-031 ne liste que l'écriture de E-07, mais il lit E-07 et déplace le post (D-057), et il change le nombre d'enregistrements de E-03 : à revoir à l'étape 6.
-- Le nombre d'enregistrements et le nombre de partages de E-03 : comptés à partir de E-07 et de E-11, ou gardés dans E-03, à voir à l'étape 6. Un partage par « Partager ailleurs » n'écrit rien d'autre : un champ ou une entité pour le compter, à voir à l'étape 6.
-- Un post inventé pour un mot (D-307) ou par le fil (D-269), ou un post de @fakescrolling (D-343), une fois enregistré ou envoyé, doit être gardé : à voir à l'étape 6 avec E-03, comme dans FL-25 et FL-29.
+- Réglé à l'étape 6 : un post enregistré d'un compte bloqué se cache par l'état de sa relation (SM-E-09), sans rien changer à E-07 ; supprimer une collection retire l'enregistrement de ses posts et baisse leur nombre d'enregistrements (D-325, D-353).
+- Réglé à l'étape 6 : F-031 lit et écrit E-07, et écrit le nombre d'enregistrements de E-03 (D-353).
+- Réglé à l'étape 6 : les nombres d'enregistrements et de partages sont gardés dans E-03, « Partager ailleurs » compris (D-322, D-353).
+- Réglé à l'étape 6 : un post inventé, ou de @fakescrolling, est gardé en entier dès qu'il est enregistré ou envoyé (D-351, SM-E-03).
 - Réglé : la question de F-031 (D-320) ; la partie « Enregistrés » du Profil (D-319) ; la rangée « Envoyer à » (D-321) ; le partage annulé (D-322) ; l'image partagée (D-323) ; la revue, le renommage et la suppression des collections (D-324, D-327) ; un post enregistré d'un compte bloqué (D-325) ; la longueur du nom d'une collection (D-326) ; la rangée « Envoyer à » figée tant que le panneau est ouvert (D-328) ; les cartes de l'onglet « Enregistrés » sans attendre l'art de leurs tuiles (D-331) ; « Partager ailleurs » grisé tant que l'art du post n'est pas prêt (D-336), dessiné sur P-07.c (D-337).
 
 ## FL-28 Régler l'appli
@@ -724,9 +724,9 @@ Fin du flow : P-17, ou P-27 après « Effacer mes données ». Les réglages de 
 
 ### Manques du registre
 
-- F-066 et F-067 ne listent que l'écriture de E-17, mais ils le lisent pour montrer le thème cerclé et l'interrupteur : à revoir à l'étape 6.
+- Réglé à l'étape 6 : F-066 et F-067 lisent et écrivent E-17 (D-353).
 - Les lignes « Gérer mon compte » et « Interface de l'appli » de P-20 ne sont décrites dans aucune feature : F-055 ne dit que l'engrenage et le panneau. Une précision à porter dans F-055.
-- Un compte débloqué (D-340) : E-09 efface la ligne du blocage ou garde le compte sans statut, à voir à l'étape 6 avec la « suppression » de F-079.
+- Réglé à l'étape 6 : débloquer efface la relation (E-09), et le compte redevient inconnu (D-340, D-353, SM-E-09).
 - Le changement de l'icône de l'écran d'accueil (D-338) : comment chaque téléphone le permet (icônes de rechange sur iPhone, alias d'activité sur Android), et ce que le joueur voit pendant le changement sur Android, à voir à l'étape 8.
 - Réglé : la question de F-066 (D-338) ; l'icône de P-36 (D-339) ; ce que devient un compte débloqué (D-340).
 
@@ -785,7 +785,7 @@ Fin du flow : le post suivant, ou la page d'où le post s'est ouvert ; rien n'a 
 
 ### Manques du registre
 
-- Un carrousel de pause ou un post Inspire / Expire, une fois enregistré ou envoyé (D-343), doit être gardé avec ses phrases ou sa couleur : à voir à l'étape 6 avec E-03, comme les posts inventés de FL-25 et FL-27.
+- Réglé à l'étape 6 : il est gardé avec ses phrases ou sa couleur dès qu'il est enregistré ou envoyé (D-351, SM-E-03).
 - Dessiner toutes les images d'un carrousel et toute une vidéo avant de montrer le post, ou seulement l'image à l'écran : à voir à l'étape 8 avec D-126 (posts suivants en 0,5 s, défilement à 60 images par seconde).
 - Ce que l'art généré fait d'une vidéo (ses briques, son mouvement) reste ouvert dans F-042.
 - Réglé : la question de F-011 (D-341) ; la vidéo qui revient à l'écran (D-342) ; les posts de @fakescrolling, et F-012.a et F-014 sur P-30 et P-42 (D-343) ; les tuiles des vidéos et des carrousels (D-344) ; F-011 et F-012 sur P-16, P-30, P-39 et P-42 (D-345) ; la question de F-012, le carrousel du joueur (D-348) ; deux taps likent aussi sur P-30 (D-350).
@@ -863,6 +863,256 @@ Fin du flow : P-08 ou P-09 ; les messages envoyés et la conversation lue sont g
 
 ### Manques du registre
 
-- F-040 ne liste que l'écriture de E-11, mais il lit le message cité : à revoir à l'étape 6, avec la forme du « message cité » de E-11 (un renvoi au message, ou une copie de son début).
-- Un post envoyé dans une conversation, par le joueur ou par un ami (D-346), doit rester lisible tant que la conversation existe, même si c'est un post inventé par le fil (D-269) : à voir à l'étape 6 avec E-03, comme dans FL-27 et FL-29.
+- Réglé à l'étape 6 : le message cité est un renvoi au message de la même conversation, et F-040 lit et écrit E-11 (D-353).
+- Réglé à l'étape 6 : un post envoyé dans une conversation est gardé dès l'envoi (D-351, SM-E-03).
 - Réglé : la question de F-075 (D-347) ; les posts qu'un ami envoie de lui-même (D-346) ; le like par deux taps sur P-30 (D-350).
+
+## Diagrammes d'états
+
+Étape 6. Pour chaque entité qui passe par plusieurs états : ses états, les passages permis entre eux et ce qui déclenche chacun, tirés des flows FL-18 à FL-30. Un diagramme porte l'ID de son entité, comme le veut la méthode : SM-E-03 est celui de E-03. Ceux d'avant le jeu hors ligne, retirés par D-220, décrivaient l'appli en ligne et ne valent plus. Un seul téléphone joue (D-227, D-230) : il n'y a pas de modèle de synchronisation. Ce que gardent les entités est dans D-353 ; quand un post inventé est gardé, dans D-351 ; les gestes attendus des bots, dans D-352. « — » est l'absence : avant la création, ou après l'effacement.
+
+| Entité | Diagramme | Modèle TLA+ | Pourquoi |
+| --- | --- | --- | --- |
+| E-03 Post | SM-E-03 | Non | Des passages simples, sans course entre un geste du joueur et le temps |
+| E-04 Média | SM-E-04 | Non | L'art n'est pas un état : il se redessine à partir de la graine (D-224) |
+| E-08 Notification | SM-E-08 | Non | Deux états |
+| E-09 Relation d'amitié | SM-E-09 | Oui, avec les gestes « accepter » de E-20 | L'acceptation par le bot arrive en fond pendant que le joueur annule, bloque, accepte une invitation ou efface ses données (D-256, D-265, D-073) |
+| E-10 Conversation | SM-E-10 | Non | Trois états, un seul lecteur (D-329) |
+| E-12 Story | SM-E-12 | Non | La fin pendant la lecture se règle à l'écran (D-234) |
+| E-14 Minuteur de couleur | SM-E-14 | Oui | Le temps compte selon le premier plan et P-36, la durée change en cours de cycle, et 4 h sans jouer remettent tout à zéro (D-278, D-286, D-288) |
+| E-19 Déblocage du jeu | SM-E-19 | Oui | Le store répond à tout moment : achat, paiement en attente, remboursement, pas de réponse (D-280) |
+| E-20 Geste attendu | SM-E-20 | Dans le modèle de SM-E-09 | Un geste est joué une fois au plus, et jamais après son annulation |
+
+Les modèles TLA+ vont dans `docs/system-design/`. Chacun vérifie des règles nommées d'après une règle métier (BR) d'une spec de feature (L6-04) : ils s'écrivent avec ces règles.
+
+### SM-E-03 Post
+
+| État | Ce que c'est | Où il se voit |
+| --- | --- | --- |
+| Brouillon | Le post en cours de création, en mémoire seulement : médias, légende lisible, destination, personnes, lieu, audience (D-135, D-353) | P-12, P-13, P-24 à P-26, P-28 |
+| Inventé | Un post que le téléphone invente et ne garde pas : compte fictif inconnu dans le fil (D-269) ou pour un mot (D-307), carrousel de pause ou Inspire / Expire de @fakescrolling (D-343). Sa graine le recompose à l'identique (D-351) | P-03, P-15, P-16 |
+| Gardé | Sur le téléphone, avec tous ses champs | Partout où il paraît |
+
+| De | Vers | Déclencheur | Flow |
+| --- | --- | --- | --- |
+| — | Brouillon | Ouverture de la création (F-026, F-026.a), puis légende, destination, personnes, lieu, audience (F-047, F-068, F-048, F-049, F-050) | FL-24 |
+| Brouillon | — | Croix ou geste retour d'Android sur P-12 (F-005.a, D-045) ; appli fermée (D-135) | FL-24 |
+| Brouillon | Gardé | « Partager dans le fil » (F-051), même avant que l'art soit prêt (D-291) | FL-24 |
+| — | Gardé | Un ami publie un post : F-051 joué par le téléphone, un geste de E-20 (D-273, D-275) | FL-20 |
+| — | Inventé | Le fil arrive près de sa fin (F-009, F-051 au nom des comptes fictifs, D-269) ; une recherche (F-052, D-307) ; le rythme de @fakescrolling (F-012.a, F-014) | FL-20, FL-25, FL-29 |
+| Inventé | — | Il n'est plus montré : le fil se recharge, l'appli se ferme ; la même recherche le recompose (D-351) | FL-25 |
+| Inventé | Gardé | Le joueur le like (F-016), le commente (F-030), l'enregistre (F-018) ou le partage (F-019) ; un ami le lui envoie (D-346) | FL-25, FL-27, FL-29, FL-30 |
+| Gardé | Gardé | Ses nombres changent : likes (F-016), commentaires (F-030), enregistrements (F-018, F-031, F-086), partages (F-019, D-322) ; réactions des bots (E-20, D-271) | FL-20, FL-25, FL-27 |
+| Gardé | — | « Effacer mes données » (F-063) | FL-28 |
+
+```mermaid
+stateDiagram-v2
+  state "Brouillon" as B
+  state "Inventé" as I
+  state "Gardé" as G
+  [*] --> B: F-026
+  B --> [*]: F-005.a, appli fermée
+  B --> G: F-051
+  [*] --> G: F-051 joué pour un ami
+  [*] --> I: F-009, F-052, F-012.a, F-014
+  I --> [*]: plus montré
+  I --> G: F-016, F-030, F-018, F-019, envoyé par un ami
+  G --> [*]: F-063
+```
+
+Un post gardé le reste si le joueur retire son like ou son enregistrement (D-351). Le joueur ne peut pas supprimer un post. « Caché » n'est pas un état du post : un post d'un compte bloqué se cache tant que sa relation (SM-E-09) est Bloqué, et revient au déblocage (D-276, D-325, D-340) ; envoyé dans une conversation, il y devient « Ce post n'est plus disponible. » (D-153).
+
+### SM-E-04 Média
+
+| État | Ce que c'est | Où il se voit |
+| --- | --- | --- |
+| Brouillon | Une photo ou une vidéo choisie ou prise pour un post ou une story, ou une photo de profil choisie dont l'art n'est pas prêt : en mémoire (D-135, D-315) | P-12, P-13, P-17 |
+| Rattaché | Gardé avec son post (E-03), sa story (E-12), son message (E-11) ou le profil (E-01) | Partout où il paraît |
+
+| De | Vers | Déclencheur | Flow |
+| --- | --- | --- | --- |
+| — | Brouillon | Choisie (F-044) ou prise (F-046, F-046.a) ; photo de profil choisie (F-058) | FL-24, FL-26 |
+| Brouillon | — | Retirée de la sélection (F-044) ; brouillon abandonné (F-005.a) ou appli fermée (D-135) ; art de la photo de profil raté, l'ancienne reste (D-315) | FL-24, FL-26 |
+| Brouillon | Rattaché | Publication (F-051, D-291) ; art de la nouvelle photo de profil prêt (F-058, D-315) | FL-24, FL-26 |
+| — | Rattaché | Photo envoyée dans une conversation (F-042) ; photo de profil de départ (F-070, D-314) ; médias d'un post ou d'une story d'un ami, ou d'un post inventé qui devient gardé (F-051, D-351) | FL-18, FL-20, FL-30 |
+| Rattaché | — | Fin de sa story (F-036, D-234) ; story d'un ami retiré ou bloqué (F-077, F-078) ; ancienne photo de profil, quand l'art de la nouvelle est prêt (D-353) ; « Effacer mes données » (F-063) | FL-22, FL-26, FL-28 |
+
+L'art (en préparation, prêt, raté) n'est pas un état du média : le téléphone le dessine à partir de la graine chaque fois qu'il le montre (D-224) ; ses attentes et ses échecs sont des états de pages (P-03.a, P-03.b, P-10.a, P-10.b…). Les médias d'un post inventé vivent et s'oublient avec lui.
+
+### SM-E-08 Notification
+
+| État | Ce que c'est | Où il se voit |
+| --- | --- | --- |
+| Non vue | Comptée dans la pastille de la cloche (D-106) | P-03, P-04 |
+| Vue | Plus comptée | P-04 |
+
+| De | Vers | Déclencheur | Flow |
+| --- | --- | --- | --- |
+| — | Non vue | Un bot accepte une demande ou invite le joueur (F-034 joué), like ou commente un post du joueur (F-016, F-030 joués), l'identifie (F-051 joué, D-293) : un geste de E-20 | FL-19, FL-20 |
+| Non vue | Vue | Ouverture de P-04 (F-022, D-106) | FL-19, FL-20 |
+| Non vue, Vue | — | Invitation acceptée par « Ajouter » (F-034, D-073) ou refusée (F-028.a) ; compte bloqué (F-078, D-190) ; contenu effacé, comme une story finie (D-148) ; « Effacer mes données » (F-063) | FL-19, FL-20, FL-22, FL-28 |
+
+### SM-E-09 Relation d'amitié
+
+Sans relation, un compte fictif est inconnu : rien n'est gardé de lui (D-258).
+
+| État | Ce que c'est | Où il se voit |
+| --- | --- | --- |
+| Demandé | Le joueur a demandé ; un geste « accepter » attend dans E-20 (D-264, D-352) | P-11 « Demandé » |
+| En attente | Le bot a invité le joueur ; 3 au plus (D-273) | P-04 avec « Accepter » et « Refuser » (D-330) ; P-11 « Ajouter » |
+| Ami | Avec « ami proche » oui ou non (D-060) | P-08, P-09, P-11 « Ami », P-07 rangée « Envoyer à », P-24, P-28 |
+| Bloqué | Le joueur a bloqué le compte (D-190) | P-11 « Bloqué », P-32 |
+
+| De | Vers | Déclencheur | Flow |
+| --- | --- | --- | --- |
+| — | Demandé | « Ajouter » (F-034) : un geste « accepter » de 5 s à 5 min plus tard (D-264) | FL-19 |
+| Demandé | — | Tap sur « Demandé » (F-034.a) : le geste est annulé (D-256) | FL-19 |
+| Demandé | Ami | Le moment du geste « accepter » arrive, appli ouverte ou au retour (F-034 joué, D-255, D-265) : conversation vide (E-10), notification (E-08) | FL-19 |
+| — | En attente | Un bot invite le joueur, si moins de 3 attendent (F-034 joué, D-273) : notification | FL-20 |
+| En attente | Ami | « Accepter » (F-028) ; « Ajouter » sur P-11 (F-034, D-073) : conversation vide | FL-19, FL-20 |
+| En attente | — | « Refuser » (F-028.a) | FL-20 |
+| Ami | Ami | Coché ou décoché dans les amis proches (F-072, D-060, D-146) | FL-24 |
+| Ami | — | « Retirer de mes amis » (F-077) : conversation et messages effacés, gestes d'ami annulés (D-186, D-352) | FL-20, FL-30 |
+| —, Demandé, En attente, Ami | Bloqué | « Bloquer » (F-078) : demande, invitation, amitié, conversation, likes, commentaires, identifications et gestes attendus de ce compte effacés (D-190, D-276, D-352) | FL-19, FL-20, FL-30 |
+| Bloqué | — | « Débloquer » (F-079) : la relation est effacée, le compte redevient inconnu (D-340, D-353) | FL-28 |
+| Tous | — | « Effacer mes données » (F-063) | FL-28 |
+
+```mermaid
+stateDiagram-v2
+  state "Demandé" as D
+  state "En attente" as A
+  state "Ami" as M
+  state "Bloqué" as X
+  [*] --> D: F-034
+  D --> [*]: F-034.a
+  D --> M: geste « accepter » (E-20)
+  [*] --> A: invitation d'un bot
+  A --> M: F-028, F-034
+  A --> [*]: F-028.a
+  M --> [*]: F-077
+  [*] --> X: F-078
+  D --> X: F-078
+  A --> X: F-078
+  M --> X: F-078
+  X --> [*]: F-079
+```
+
+Règles que vérifie son modèle, avec SM-E-20 : une demande annulée ou un compte bloqué n'est jamais accepté (D-190, D-256) ; un tap sur « Demandé » ne vise jamais une demande déjà acceptée (D-265) ; jamais plus de 3 invitations en attente (D-273) ; un compte bloqué n'a ni conversation, ni demande, ni invitation, ni geste attendu (D-190) ; le nombre d'amis du profil est le nombre de relations Ami (D-159, D-353).
+
+### SM-E-10 Conversation
+
+| État | Ce que c'est | Où il se voit |
+| --- | --- | --- |
+| Vide | Un nouvel ami, aucun message (D-071) | P-08 « Nouvel ami », P-09.b |
+| Lue | Le joueur a vu le dernier message | P-08 |
+| Non lue | Un message de l'ami attend (D-085) | P-08 en gras avec le point bleu |
+
+| De | Vers | Déclencheur | Flow |
+| --- | --- | --- | --- |
+| — | Vide | La relation passe à Ami (SM-E-09 : F-034, F-028, D-071) | FL-19, FL-20 |
+| Vide, Lue | Non lue | Un message, une photo ou un post de l'ami arrive, P-09 fermée (F-041 et F-019.a joués, F-038, D-085, D-346) | FL-20 |
+| Vide | Lue | Le joueur écrit le premier (F-041, F-042, F-019.a) ; l'ami écrit pendant que P-09 est ouverte (F-038, D-085) | FL-27, FL-30 |
+| Non lue | Lue | Ouverture de la conversation (F-037, D-085) | FL-30 |
+| Tous | — | Ami retiré (F-077) ou bloqué (F-078) ; « Effacer mes données » (F-063) | FL-20, FL-30 |
+
+« Lu / non lu » du côté de l'ami (D-085) ne change rien pour le joueur (D-329).
+
+### SM-E-12 Story
+
+| État | Ce que c'est | Où il se voit |
+| --- | --- | --- |
+| Brouillon | La story en cours de création, en mémoire seulement (D-135, D-353) | P-12, P-13 |
+| En cours, non vue | Publiée, avant sa fin (D-079) ; pas encore vue par le joueur, ou, pour la sienne, pas encore revue (D-284) | Rond ou cercle vert sur P-08 et P-09 |
+| En cours, vue | Vue par le joueur, ou, pour la sienne, revue (D-078, D-284) | Rond ou cercle gris |
+
+| De | Vers | Déclencheur | Flow |
+| --- | --- | --- | --- |
+| — | Brouillon | « Ta story » ou Story choisie (F-026.a, F-068) | FL-24 |
+| Brouillon | — | Croix ou geste retour d'Android sur P-12 (F-005.a) ; appli fermée (D-135) | FL-24 |
+| Brouillon | En cours, non vue | « Partager en story » (F-051) : fin 24 h plus tard (D-079, D-291) | FL-22, FL-24 |
+| — | En cours, non vue | Un ami publie une story : F-051 joué, un geste de E-20 (D-273) | FL-20, FL-22 |
+| En cours, non vue | En cours, vue | Fermeture de P-10 après qu'une de ses images s'est montrée (F-036, D-078, D-081) ; le joueur qui revoit la sienne ne compte pas dans « Vue par » (D-282, D-284) | FL-22 |
+| En cours | En cours | Un ami la regarde : « Vue par » grandit (F-036 joué, un geste de E-20, D-271) ; un ami retiré ou bloqué quitte la liste (D-284) ; un ami décoché des amis proches reste dans « Vue par » (D-297) | FL-20, FL-22 |
+| En cours | — | Sa fin, 24 h après la publication, appli ouverte ou au retour (F-036, D-234, D-281) : images, texte, « vue par » et notifications effacés (D-148) ; story d'un ami retiré ou bloqué (F-077, F-078, D-186, D-276) ; « Effacer mes données » (F-063) | FL-22, FL-28 |
+
+Une story dont la fin arrive pendant sa lecture est lue jusqu'au bout sur P-10, puis n'est plus proposée (D-234).
+
+### SM-E-14 Minuteur de couleur
+
+| État | Ce que c'est | Où il se voit |
+| --- | --- | --- |
+| Arrêté | Il ne compte pas : appli en arrière-plan ou fermée, ou P-36 ouverte (D-075, D-278). Pas un champ de E-14 (D-353) | — |
+| En marche | Il compte le temps du cycle en cours, fenêtres du système comprises (D-075, D-287) ; gris = 10 % par cycle écoulé | Toutes les pages de F-024 ; P-17 (F-059) |
+| Noir et blanc | 10 cycles écoulés : 100 % de gris ; il ne compte plus (F-059) | Toutes les pages de F-024 ; P-17 « Noir et blanc… » |
+
+| De | Vers | Déclencheur | Flow |
+| --- | --- | --- | --- |
+| — | Arrêté | « Commencer » (F-070) : aucun cycle écoulé, cycle de 2 min (D-114, D-243) | FL-18 |
+| Arrêté | En marche | Une page de F-024 au premier plan : ouverture, retour au premier plan, fermeture de P-36 (F-024, F-083). Avant, 4 h ou plus depuis le départ remettent le cycle 1 et 0 % de gris (D-288) | FL-21, FL-23 |
+| En marche | Arrêté | L'appli quitte le premier plan : temps du cycle et moment du départ gardés (F-024, D-288) ; P-36 s'ouvre (F-083, D-278) | FL-21, FL-23 |
+| En marche | En marche | Fin d'un cycle avant le 10e : 10 % de gris de plus (F-024) ; durée changée, le cycle finit aussitôt si elle est dépassée (F-060, D-286) ; « Réinitialiser » (F-061, D-077) | FL-23 |
+| En marche | Noir et blanc | Fin du 10e cycle (F-024) | FL-23 |
+| Noir et blanc | Noir et blanc | Durée changée (F-060, D-288) ; départ ou retour, moment du départ gardé | FL-23 |
+| Noir et blanc | En marche | « Réinitialiser » (F-061, D-077) ; ouverture ou retour au premier plan après 4 h ou plus (D-288) | FL-23 |
+| Tous | — | « Effacer mes données » (F-063) ; le nouveau profil en crée un neuf (D-114) | FL-28 |
+
+```mermaid
+stateDiagram-v2
+  state "Arrêté" as S
+  state "En marche" as R
+  state "Noir et blanc" as N
+  [*] --> S: F-070
+  S --> R: premier plan, P-36 fermée
+  R --> S: arrière-plan, P-36 ouverte
+  R --> R: fin de cycle, F-060, F-061
+  R --> N: fin du 10e cycle
+  N --> R: F-061, 4 h sans jouer
+  S --> [*]: F-063
+```
+
+Règles que vérifie son modèle : le gris ne monte jamais de plus d'un cran à la fois (D-286) ; 10 cycles au plus ; aucun temps compté en arrière-plan, appli fermée, sur P-27 ou P-36 ouverte (D-075, D-261, D-278) ; la durée reste entre 1 et 30 min (F-060) et survit à « Réinitialiser » et aux 4 h (D-077, D-288). Le pourcentage de gris et le temps restant se calculent : cycles écoulés × 10 % ; durée moins temps passé.
+
+### SM-E-19 Déblocage du jeu
+
+| État | Ce que c'est | Où il se voit |
+| --- | --- | --- |
+| Essai | Moins de 30 min de jeu gratuit, jeu pas débloqué (D-253) | P-20, ligne « Débloquer le jeu complet » |
+| Essai fini | 30 min passées, jeu pas débloqué | P-36 couvre l'appli, sauf P-27 (D-259, D-261) |
+| Débloqué | Acheté avec le compte du store du téléphone (D-253, D-280) | P-20 sans la ligne |
+
+| De | Vers | Déclencheur | Flow |
+| --- | --- | --- | --- |
+| — | Essai | Première ouverture ; sur Android, une réinstallation (D-253) | FL-18 |
+| Essai | Essai | Le temps gratuit compte, appli au premier plan, sauf sur P-27 (F-083, D-075, D-261, D-287) | FL-21 |
+| Essai | Essai fini | 30 min atteintes : P-36 couvre la page en cours (F-083, D-259) | FL-21 |
+| Essai, Essai fini | Débloqué | Le store confirme l'achat (F-083), y compris un paiement en attente confirmé plus tard (P-36.c) ; restauration (F-084) ; à l'ouverture, le store trouve un achat (D-280) | FL-21 |
+| Débloqué | Essai, ou Essai fini si 30 min sont passées | À l'ouverture, le store dit l'achat remboursé (D-280) | FL-21 |
+| Tous | Le même | Le store ne répond pas : le dernier état connu reste (D-280) ; « Effacer mes données » ne change rien (D-253) | FL-21, FL-28 |
+
+Règles que vérifie son modèle : P-36 couvre l'appli si et seulement si l'état est Essai fini, jamais sur P-27 (D-259, D-261) ; le temps gratuit ne compte qu'au premier plan (D-075) ; « Effacer mes données » ne change pas E-19 (D-253). Un paiement en attente n'est pas un état gardé : le store le garde et le redit (D-280, D-353).
+
+### SM-E-20 Geste attendu
+
+| État | Ce que c'est | Où il se voit |
+| --- | --- | --- |
+| Prévu | Un geste qu'un bot fera, avec sa cible et son moment (D-352) | Nulle part : il se voit une fois joué |
+
+| De | Vers | Déclencheur | Flow |
+| --- | --- | --- | --- |
+| — | Prévu | Tiré par le téléphone quand le joueur l'appelle : « Ajouter » (F-034, D-264) ; un message, une photo ou un post envoyé (F-041, F-042, F-019.a, D-270) ; un post ou une story publié (F-051, D-271) ; un commentaire sur le post d'un compte fictif (F-030, D-271) ; une nouvelle amitié (F-028, F-034 : premier message, D-273). Ou par le temps : invitations, messages, posts, stories et identifications (D-273) | FL-19, FL-20, FL-22 |
+| Prévu | — (joué) | Son moment arrive, appli ouverte ; ou au retour au premier plan ou à l'ouverture, daté de son moment (D-255, D-265, D-272) : le téléphone joue la feature du joueur qui fait le même geste (D-275) | FL-19, FL-20, FL-22 |
+| Prévu | — (annulé) | Demande annulée (F-034.a, D-256) ; compte bloqué (F-078) ; ami retiré, pour ses gestes d'ami (F-077) ; un nouvel envoi du joueur remplace la réponse prévue (D-277) ; une invitation quand 3 attendent déjà (D-273) ; « Effacer mes données » (F-063) | FL-19, FL-20, FL-28 |
+
+### Entités sans diagramme
+
+Elles existent, changent de valeurs, puis sont effacées, sans états entre les deux.
+
+| Entité | Sa vie |
+| --- | --- |
+| E-01 Compte utilisateur | Créé par « Commencer » (F-070), effacé par F-063 : sans lui, le Nouveau joueur (R-01) ; avec lui, le Joueur (R-02) (D-225). Ses nombres se comptent à partir de E-03, E-09 et E-06 (D-159, D-353) |
+| E-05 Commentaire | Écrit par le joueur ou un bot (F-030) ; effacé avec le compte bloqué qui l'a écrit (F-078, D-190) ou par F-063 |
+| E-06 Like | Mis ou retiré (F-016) ; effacé avec le compte bloqué qui l'a mis (F-078) ou par F-063 |
+| E-07 Collection | « Favoris » créée avec le profil (F-070, D-161), les autres par F-031 ; renommée ou supprimée (F-086), jamais « Favoris » ; F-063. Supprimer une collection retire l'enregistrement de ses posts ; un post enregistré d'un compte bloqué se cache par SM-E-09, sans rien changer à E-07 (D-325, D-353) |
+| E-11 Message | Écrit par le joueur (F-041, F-042, F-019.a) ou un bot ; effacé avec sa conversation (F-077, F-078, F-063). Son message cité est un renvoi (D-353) |
+| E-13 Recherche | Le texte et les suggestions restent en mémoire (D-309) ; les tendances sont gardées pour la journée (D-308, D-353) |
+| E-17 Préférences d'interface | Deux réglages (F-066, F-067), remis au départ par F-063 (D-243) |
