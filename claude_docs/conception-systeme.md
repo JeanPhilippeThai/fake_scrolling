@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 586, exported 2026-12-14 -->
+<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 593, exported 2026-12-14 -->
 # Conception système – Fake scrolling
 
 Nov 24, 2026 · @Jp
@@ -515,9 +515,14 @@ Le Joueur (R-02) ouvre son Profil (P-17), touche « Modifier » pour changer son
 | 8. « Choisir dans ta galerie » | P-18 → fenêtre photo du téléphone → P-17 | F-058 | La photo choisie (D-210) | E-04 (graine et algorithme, D-224, D-232) ; E-01 (photo de profil) |
 | 8 bis. Croix ou fond assombri | P-18 → P-17 | F-027 | — | — |
 | 9. La vraie photo, puis son art | P-17 | F-058 | E-04 | — |
-| 10. Un de ses posts touché | P-17 → P-39, le post en plein écran (D-316, D-318) → P-17 | F-062 | E-03, E-04, E-01 | Comme sur P-16 : E-06, E-05, E-07 (FL-25, étapes 8 à 10) |
+| 10. Un de ses posts touché | P-17 → P-39, le post en plein écran (D-316, D-318) | F-062, F-010.b | E-03, E-04 | — |
+| 11. Défilement de ses posts | P-39 ; les posts suivants comme dans le fil (D-317) | F-009.b, F-010, F-020, F-021 | E-03, E-04, E-01 | — |
+| 12. Like | P-39 | F-016, F-016.a | E-06, E-03 | E-06 ; le compteur de E-03 |
+| 13. Commentaires | P-39 → P-05 → P-39 | F-017, F-030 | E-05, E-03, E-01, E-04 | E-05 (en charabia, D-118) |
+| 14. Enregistrement et partage | P-39 → P-06 ou P-07 → P-39 | F-018, F-019 | E-07, E-03 ; pour le partage, comme FL-27, étape 6 | E-07 (D-057) ; pour le partage, comme FL-27, étapes 7 et 8 ; le détail est dans FL-27 |
+| 15. Retour | P-39 → P-17, la grille telle quelle (D-316) | F-005 | — | — |
 
-Suite simple : silhouette (F-025) → P-17 → « Modifier » (F-056) → P-19, pseudo « Vralo mizé » et description préremplis en charabia → description « J'aime les chats 🐱 » tapée → « Enregistrer » → P-17 : « J'aime les chats 🐱 » moins d'1 s, puis son charabia, « Kazu poli rené 🐱 » ; le pseudo reste « Vralo mizé » (D-313). Puis la photo ronde (F-058) → P-18 → « Choisir dans ta galerie » → fenêtre photo du téléphone → une photo → P-17 : la photo nette environ 1 s, puis son art (D-091, D-315). Les entités suivent les `operations` des features : F-056 lit et écrit ; F-058 écrit ; F-057 et F-062 lisent ; F-005 lit et supprime.
+Suite simple : silhouette (F-025) → P-17 → « Modifier » (F-056) → P-19, pseudo « Vralo mizé » et description préremplis en charabia → description « J'aime les chats 🐱 » tapée → « Enregistrer » → P-17 : « J'aime les chats 🐱 » moins d'1 s, puis son charabia, « Kazu poli rené 🐱 » ; le pseudo reste « Vralo mizé » (D-313). Puis la photo ronde (F-058) → P-18 → « Choisir dans ta galerie » → fenêtre photo du téléphone → une photo → P-17 : la photo nette environ 1 s, puis son art (D-091, D-315). Les entités suivent les `operations` des features : F-056 lit et écrit ; F-058 écrit ; F-057, F-062, F-009, F-010, F-017, F-020 et F-021 lisent ; F-016 et F-018 lisent, écrivent et suppriment ; F-019 lit et écrit ; F-030 écrit ; F-005 lit et supprime.
 
 Le travail de fond de ce flow est le dessin de l'art de la nouvelle photo (D-224, D-232). Aucune notification du système, et les bots ne réagissent pas à un changement du profil : il n'est pas dans les entrées de FL-20.
 
@@ -562,7 +567,7 @@ Fin du flow : P-17, avec le nouveau pseudo et la nouvelle description en charabi
 
 ## FL-27 Enregistrer et partager un post
 
-Le Joueur (R-02) touche le signet d'un post pour le ranger dans une collection sur P-06 (F-018, F-031), ou sa flèche pour l'envoyer à un ami ou à une autre appli sur P-07 (F-019), puis revient au post. Tout se passe sur le téléphone, sans réseau ni échec d'envoi (D-220, D-239) ; seule l'image envoyée par « Partager ailleurs » quitte le jeu, en art généré (D-224, D-242). Mobile seulement. Décisions : D-043, D-044, D-050, D-057, D-058, D-098, D-118, D-153, D-160, D-161, D-162, D-163, D-200, D-220, D-224, D-239, D-242, D-245, D-246, D-259, D-269, D-270, D-276, D-287, D-299, D-307, D-319, D-320, D-321, D-322, D-323, D-324, D-325, D-326, D-327, D-328, D-331.
+Le Joueur (R-02) touche le signet d'un post pour le ranger dans une collection sur P-06 (F-018, F-031), ou sa flèche pour l'envoyer à un ami ou à une autre appli sur P-07 (F-019), puis revient au post. Tout se passe sur le téléphone, sans réseau ni échec d'envoi (D-220, D-239) ; seule l'image envoyée par « Partager ailleurs » quitte le jeu, en art généré (D-224, D-242). Mobile seulement. Décisions : D-043, D-044, D-050, D-057, D-058, D-098, D-118, D-153, D-160, D-161, D-162, D-163, D-200, D-220, D-224, D-239, D-242, D-245, D-246, D-259, D-269, D-270, D-276, D-287, D-299, D-307, D-319, D-320, D-321, D-322, D-323, D-324, D-325, D-326, D-327, D-328, D-331, D-336.
 
 ### Entrées
 
@@ -589,7 +594,7 @@ Le Joueur (R-02) touche le signet d'un post pour le ranger dans une collection s
 | 14. « ⋯ » puis « Renommer » | P-40 → P-41 → P-40 | F-086 | E-07 | E-07 : le nom en charabia, émojis gardés, 24 caractères au plus (D-320, D-326) |
 | 15. « ⋯ » puis « Supprimer la collection » et « Supprimer » | P-40 → P-41 → P-17 | F-086 | E-07 | E-07 : la collection et l'enregistrement de ses posts ; E-03 (nombre d'enregistrements) |
 
-Suite simple : signet d'un post du fil (F-018) → P-06, « Favoris » seule (D-161) → « Favoris » touchée → P-03, signet plein, « Enregistré dans « Favoris » » 2 s → signet plein touché → P-06, « Favoris » encadrée → « Nouvelle collection » (F-031) → « Chats 🐱 » tapé → le bouton pour créer → P-03, « Enregistré dans « Kazu 🐱 » » : le post a quitté « Favoris » (D-057, D-320). Puis la flèche (F-019) → P-07, « Envoyer à » avec ses amis, le dernier à qui il a parlé d'abord (D-321) → un ami touché (F-019.a) → P-03, « Envoyé à … » 2 s ; la conversation passe en haut de P-08 avec la carte du post (D-162) ; l'ami répond environ 3 fois sur 4 (D-270). Enfin le Profil → onglet « Enregistrés » (F-085) → la carte de « Kazu 🐱 », 1 post → P-40 → sa tuile → P-42, le post en plein écran (D-324, D-327). Les entités suivent les `operations` des features : F-018 lit, écrit et supprime ; F-031 écrit ; F-019 lit et écrit ; F-027 lit ; F-085 lit ; F-086 écrit et supprime.
+Suite simple : signet d'un post du fil (F-018) → P-06, « Favoris » seule (D-161) → « Favoris » touchée → P-03, signet plein, « Enregistré dans « Favoris » » 2 s → signet plein touché → P-06, « Favoris » encadrée → « Nouvelle collection » (F-031) → « Chats 🐱 » tapé → le bouton pour créer → P-03, « Enregistré dans « Kazu 🐱 » » : le post a quitté « Favoris » (D-057, D-320). Puis la flèche (F-019) → P-07, « Envoyer à » avec ses amis, le dernier à qui il a parlé d'abord (D-321) → un ami touché (F-019.a) → P-03, « Envoyé à … » 2 s ; la conversation passe en haut de P-08 avec la carte du post (D-162) ; l'ami répond environ 3 fois sur 4 (D-270). Enfin le Profil → onglet « Enregistrés » (F-085) → la carte de « Kazu 🐱 », 1 post → P-40 → sa tuile → P-42, le post en plein écran (D-324, D-327). Les entités suivent les `operations` des features : F-018 lit, écrit et supprime ; F-031 écrit ; F-019 lit et écrit ; F-027 lit ; F-085 lit ; F-086 lit, écrit et supprime.
 
 Le travail de fond de ce flow est le dessin des photos des amis de la rangée et de l'image envoyée par « Partager ailleurs » (D-224). Aucune notification du système ; les bots ne réagissent pas à un enregistrement.
 
@@ -627,7 +632,7 @@ Le travail de fond de ce flow est le dessin des photos des amis de la rangée et
 | Feuille de partage | Une appli choisie | « Partagé. » en bas du post 2 s ; un partage de plus (D-058, D-322) |
 | Feuille de partage | Fermée sans choisir d'appli | Rien : ni message, ni partage compté (D-322) |
 | Feuille de partage | Un carrousel ou une vidéo | Une seule image fixe : celle à l'écran, l'image en cours ou l'instant de la vidéo (D-323) |
-| Feuille de partage | L'art du post n'est pas prêt, ou son dessin a échoué | Question ouverte de F-019 |
+| P-07, P-07.b | L'art de l'image à l'écran n'est pas prêt, ou son dessin a échoué (D-224) | « Partager ailleurs » est grisé et ne fait rien au toucher ; il s'active dès que l'art est prêt, panneau ouvert. Si le dessin échoue, il reste grisé jusqu'à la fermeture du panneau, sans message ; une nouvelle ouverture le redessine. « Envoyer à » reste actif (D-336) |
 | Feuille de partage | Elle est ouverte par-dessus le jeu | Le minuteur de couleur et le temps gratuit continuent (D-287) ; si le temps gratuit finit, le joueur la finit, puis P-36 couvre la page (D-299) |
 | P-06, P-07 | Geste retour d'Android | Le panneau se ferme, comme sa croix (D-200) |
 | P-06, P-07 | Le temps gratuit finit (F-083) | P-36 couvre la page ; après l'achat, elle revient telle quelle (D-259, FL-21) |
@@ -642,5 +647,5 @@ Fin du flow : la page du post, le signet plein ou vide et les compteurs à jour 
 - F-031 ne liste que l'écriture de E-07, mais il lit E-07 et déplace le post (D-057), et il change le nombre d'enregistrements de E-03 : à revoir à l'étape 6.
 - Le nombre d'enregistrements et le nombre de partages de E-03 : comptés à partir de E-07 et de E-11, ou gardés dans E-03, à voir à l'étape 6. Un partage par « Partager ailleurs » n'écrit rien d'autre : un champ ou une entité pour le compter, à voir à l'étape 6.
 - Un post inventé pour un mot (D-307) ou par le fil (D-269), une fois enregistré ou envoyé, doit être gardé : à voir à l'étape 6 avec E-03, comme dans FL-25.
-- « Partager ailleurs » quand l'art du post n'est pas prêt ou a échoué : question ouverte de F-019.
-- Réglé : la question de F-031 (D-320) ; la partie « Enregistrés » du Profil (D-319) ; la rangée « Envoyer à » (D-321) ; le partage annulé (D-322) ; l'image partagée (D-323) ; la revue, le renommage et la suppression des collections (D-324, D-327) ; un post enregistré d'un compte bloqué (D-325) ; la longueur du nom d'une collection (D-326) ; la rangée « Envoyer à » figée tant que le panneau est ouvert (D-328) ; les cartes de l'onglet « Enregistrés » sans attendre l'art de leurs tuiles (D-331).
+- À dessiner : la ligne « Partager ailleurs » grisée sur P-07 (D-336) ; F-019 porte `design_a_mettre_a_jour` jusqu'au prompt 9.
+- Réglé : la question de F-031 (D-320) ; la partie « Enregistrés » du Profil (D-319) ; la rangée « Envoyer à » (D-321) ; le partage annulé (D-322) ; l'image partagée (D-323) ; la revue, le renommage et la suppression des collections (D-324, D-327) ; un post enregistré d'un compte bloqué (D-325) ; la longueur du nom d'une collection (D-326) ; la rangée « Envoyer à » figée tant que le panneau est ouvert (D-328) ; les cartes de l'onglet « Enregistrés » sans attendre l'art de leurs tuiles (D-331) ; « Partager ailleurs » grisé tant que l'art du post n'est pas prêt (D-336).

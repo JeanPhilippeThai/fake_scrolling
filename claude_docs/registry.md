@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1149, exported 2026-12-11 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1152, exported 2026-12-14 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -573,8 +573,9 @@ features:
       - 'rangée d''amis : les derniers échanges d''abord, dans l''ordre des discussions de P-08 (D-321)'
       - '« Partager ailleurs » : l''image à l''écran, image en cours d''un carrousel ou instant d''une vidéo (D-323) ; feuille fermée sans appli choisie : ni message ni partage compté (D-322)'
       - 'rangée « Envoyer à » figée tant que le panneau est ouvert : le nouvel ordre et un nouvel ami se voient à la prochaine ouverture (D-328)'
-    questions_ouvertes:
-      - '« Partager ailleurs » quand l''art du post n''est pas encore dessiné, ou que son dessin a échoué (D-224)'
+      - '« Partager ailleurs » grisé et sans effet tant que l''art de l''image à l''écran n''est pas prêt, actif dès qu''il l''est, panneau ouvert ; dessin échoué : reste grisé jusqu''à la fermeture du panneau, sans message (D-336)'
+    questions_ouvertes: []
+    design_a_mettre_a_jour: true
 
   - id: F-020
     nom: Lire l'auteur et la légende d'un post
@@ -1426,7 +1427,7 @@ features:
     acces: [R-02]
     variantes: []
     entites: [E-07, E-03]
-    operations: [écriture, suppression]
+    operations: [lecture, écriture, suppression]
     etats_ui:
       - 'bouton « Renommer » gris tant que le nom est vide ou fait seulement d''espaces ; compteur « n/24 » (D-326)'
       - 'confirmation : « Supprimer « … » ? » · « Les N posts qu’elle contient ne seront plus enregistrés. », bouton rouge « Supprimer » et « Annuler »'
@@ -3492,6 +3493,15 @@ decisions:
     choix: 'Règle la question Q-10 et précise D-233. Le jeu n''est pas proposé sur l''App Store de Chine continentale, où un jeu payant ou avec un achat intégré demande un numéro d''approbation du gouvernement ; Google Play n''y est pas disponible. Le chinois simplifié reste l''une des cinq langues (D-233), pour les joueurs sinophones des autres pays. Le design ne change pas.'
     raison: 'Choix du propriétaire, le 2026-12-11 : le numéro d''approbation demande un éditeur chinois, hors de portée d''un fondateur seul.'
     impacte: [D-233, D-253]
+  - id: D-336
+    sujet: 'FL-27 : « Partager ailleurs » attend l''art du post'
+    choix: 'Règle la question de F-019 et le constat #85 du contrôle ; précise D-242 et D-323. Sur le panneau Partager (P-07, P-07.b), tant que l''art de l''image à l''écran n''est pas prêt (D-224), la ligne « Partager ailleurs » (F-019.c) est grisée et ne fait rien au toucher ; elle s''active dès qu''il est prêt, panneau ouvert. Si son dessin échoue, elle reste grisée jusqu''à la fermeture du panneau, sans message ; une nouvelle ouverture du panneau le redessine. « Envoyer à » (F-019.a) reste actif : l''ami reçoit le post, que sa conversation dessine elle-même (P-09). À dessiner : la ligne « Partager ailleurs » grisée sur P-07. F-019 porte design_a_mettre_a_jour: true jusqu''à ce que le prompt 9 constate que le design correspond.'
+    raison: 'Recommandé sur pilote automatique : la feuille de partage du téléphone ne s''ouvre jamais sans image à envoyer, et le joueur voit tout de suite que le partage n''est pas encore possible, comme « Amis proches » grisé (D-292).'
+    impacte: [F-019, F-019.c, P-07, P-07.b, D-242, D-323, FL-27]
+    auto:
+      statut: a_revoir
+      question: 'Quand l''image d''un post n''est pas encore prête, ou n''a pas pu être dessinée, que se passe-t-il si le joueur veut l''envoyer vers une autre appli ?'
+      options: ['Ligne grisée : « Partager ailleurs » reste gris et ne fait rien tant que l''image n''est pas prête, puis s''allume tout seul ; si l''image n''a pas pu être dessinée, il reste gris jusqu''à la prochaine ouverture du panneau', 'Attente puis message : le joueur touche « Partager ailleurs », un petit rond tourne jusqu''à ce que l''image soit prête ; si elle n''a pas pu être dessinée, un message lui propose de réessayer']
 ```
 
 ```yaml
