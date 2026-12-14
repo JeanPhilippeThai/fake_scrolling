@@ -28,9 +28,9 @@ Then read the `## Verdict` of `claude_skills_output/design_and_docs_check_output
 
 **A row of a `Query` check is a finding.** Open the file and line it points to, and quote the line as evidence.
 
-**A row of a `Query, then read` check (CODE-02, CODE-07, CODE-09, CODE-12) is a lead.** It names something the docs hold and the code does not hold yet. Read its row in `docs/backlog.md`:
+**A row of a `Query, then read` check (CODE-02, CODE-07, CODE-09, CODE-12, CODE-14) is a lead.** It names something the docs hold and the code does not hold yet. Read its row in `docs/backlog.md`:
 
-- A task that serves it has a done status: a finding.
+- A task that serves it has a done status: a finding. For CODE-14, an entity, the task of a feature in its `used_by` column.
 - No such task, a task not done, or no backlog: it goes under "Not built yet".
 - For CODE-09 only: the requirement's own line says it is checked outside the code (an audit, a penetration test): it goes under "Not built yet", with that reason.
 

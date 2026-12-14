@@ -36,6 +36,7 @@ Names only, from `src/`, as the method's Reference part names them ("Where the I
 | `test_identifier` | Each component ID in a file of `src/ui/` | The component. `feature` is the feature folder it sits in, empty outside `src/ui/features/` |
 | `contract_file` | Each file of `src/shared/` named `DF-07-….ts` | Its data flow |
 | `job_folder` | Each folder of `src/server/jobs/`, and each folder of `src/platform/` named `FL-09-…` | Its background flow, or empty for a folder of `src/server/jobs/` whose name carries none |
+| `entity_folder` | Each folder of `src/server/entities/` (`E-03-cart/`) | Its entity, or empty when its name carries none |
 | `test_name` | Each test title that starts with a `BR`, `AC` or `NFR` ID and a colon, in a `.test.` file | The rule, criterion or requirement. `feature` is the feature folder it sits in |
 | `boundary_test` | Each test title that starts with a `DF` ID and a colon, in a `.test.` file (`it("DF-07: refuses a malformed request")`) | Its data flow. `feature` is the feature folder it sits in |
 | `primitive_folder` | Each folder of `src/ui/primitives/` whose name starts with `UI-` (`UI-03-button/`); the navigation shell and the tokens file carry no ID | Its primitive, or empty when the name breaks the format |
@@ -84,4 +85,5 @@ Names only, from `src/`, as the method's Reference part names them ("Where the I
 - INF-10 compares each store with every app-wide RPO and RTO (`NFR-X`), and with those its sizing entry cites in `raison`: the backup interval must be at most the RPO, the failover time (`bascule_en`) at most the RTO. A duration it cannot read is a finding; a missing one is INF-03's. L7-07 asks for an app-wide RPO and RTO once the infrastructure file exists, and flags an app-wide requirement that names the RPO or the RTO without starting with it.
 - BINF-01: a resource serves what it carries (`flows`), reads (`lit`) or names besides its `raison`, the node whose sizing entry puts it in front (`derriere`), and the queue whose failed messages it holds.
 - CODE-12 lists the primitives and resources not built yet, once a first primitive folder, or a first resource file, exists.
+- CODE-14 lists the entities of every feature with a server folder that have no folder in `src/server/entities/` yet, with no wait for a first one: an app built before the entity layer gets one row per entity to move there. A feature's entities are its `entites` in the registry; a variant's count as its feature's.
 - L10-09 and B10-03 list what a page needs to open (`entree`) when no flow cites the page. L10-09 is a lead, to read which page or flow provides it.
