@@ -1,6 +1,6 @@
 # Building apps with Claude: top to bottom check instruction
 
-Snapshot of the Claude Doc ["Building apps with Claude: top to bottom check instruction"](https://claude.ai/artifact/EstadEuPyWMhdta7gNjwiG), taken on 2026-12-09 (revision 72).
+Snapshot of the Claude Doc ["Building apps with Claude: top to bottom check instruction"](https://claude.ai/artifact/EstadEuPyWMhdta7gNjwiG), taken on 2026-12-14 (revision 73).
 For now the Claude Doc is the source of truth of this check and this file is a copy of it. An app's design is different: its source of truth is the app repo's `claude_design/`, not claude.ai.
 
 These are instructions for an agent. They tell it how to check, layer by layer from the screens of the repo's design down to the feature specs, that every document and every piece of data in a project built with the method is complete, consistent and traceable. It runs in two passes: top to bottom proves that everything in the design made it into the documents, and bottom to top proves that everything in the documents comes from the design or from a decision. Together they make the documents match the design exactly. The check stops before the code: a separate agent checks that the code matches these documents.
@@ -510,6 +510,7 @@ This check ends where the code starts. Another agent checks that the code matche
 | Expectation | Read from | The code checker verifies |
 | --- | --- | --- |
 | One folder per canonical feature at step 10 or beyond, on the UI side and, if it uses the server, on the server side | Registry, data flows | The folders exist under `src/ui/features/` and `src/server/features/`, named after the feature |
+| One folder per entity that such a feature's server folder uses | Registry | A folder named after the entity exists under `src/server/entities/`, e.g. `E-03-cart/`, and every folder there names an entity of the registry |
 | One route per page that holds such a feature | Registry | A route named after the page exists in the navigation shell, e.g. `P-03-cart` |
 | A test identifier for every component of such a feature | Page contracts | The component's ID is a test identifier in its feature's UI folder, e.g. `data-testid="C-D04-03"` |
 | A contract file for every data flow between an app and the server that such a feature triggers | Data flows | A file named after the flow exists under `src/shared/`, e.g. `DF-07-coupon-request.ts` |

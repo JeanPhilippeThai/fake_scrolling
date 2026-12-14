@@ -142,6 +142,7 @@ def nfr_measure(wording):
 # The names in the code that carry an ID (the method's Reference part, "Where the IDs go").
 FEATURE_FOLDER_RE = re.compile(r"(F-\d{3,})(?:-|$)")
 JOB_FOLDER_RE = re.compile(r"(FL-\d{2,})(?:-|$)")
+ENTITY_FOLDER_RE = re.compile(r"(E-\d{2,})(?:-|$)")
 CONTRACT_FILE_RE = re.compile(r"(DF-\d{2,})[-.]")
 # A primitive's folder in src/ui/primitives/ (UI-03-button), an infrastructure resource's file or folder in infra/
 # (IR-02-jobs-queue.tf). Other names there (the navigation shell, the tokens file, main.tf) carry no ID.
@@ -1154,6 +1155,9 @@ class Builder:
                 m = JOB_FOLDER_RE.match(d)
                 if (len(sub) == 3 and sub[:2] == ("server", "jobs")) or (sub[0] == "platform" and m):
                     name("job_folder", m.group(1) if m else None, path, None, d)
+                if len(sub) == 3 and sub[:2] == ("server", "entities"):
+                    m = ENTITY_FOLDER_RE.match(d)
+                    name("entity_folder", m.group(1) if m else None, path, None, d)
                 if shell:
                     for m in ROUTE_RE.finditer(d):
                         name("route", m.group(1), path, None, m.group(0))

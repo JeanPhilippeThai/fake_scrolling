@@ -1,6 +1,6 @@
 # Reference
 
-Part of [the method](../method.md). Snapshot of the "Reference" tab of the Claude Doc ["Building apps with Claude: the method"](https://claude.ai/artifact/CNNN4eUxaLSfQh2ohtNAP4), revision 41, taken on 2026-12-09.
+Part of [the method](../method.md). Snapshot of the "Reference" tab of the Claude Doc ["Building apps with Claude: the method"](https://claude.ai/artifact/CNNN4eUxaLSfQh2ohtNAP4), revision 42, taken on 2026-12-14.
 
 Where each fact lives, how it is named, and how any line of code traces back to it. Every other part relies on these rules: read this one once, then come back to look things up.
 
@@ -117,6 +117,7 @@ Where the IDs go:
 - **Component:** each component of a page contract carries its ID as its test identifier, in its feature's UI folder, e.g. `data-testid="C-D04-03"`.
 - **API contract:** each data flow between an app and the server has the schema of what it carries, and the type derived from it, in a file named after it, e.g. `src/shared/api/DF-07-coupon-request.ts`.
 - **Job:** each background flow is one folder named after it, e.g. `src/server/jobs/FL-09-expire-coupons/`, or under `src/platform/` when it runs on the device.
+- **Entity:** each entity that a feature's server folder uses is one folder named after it, e.g. `src/server/entities/E-03-cart/`, which holds its tables' access and the rules that hold for it whichever feature changes it.
 - **Primitive:** each primitive of the design system is one folder named after it, e.g. `src/ui/primitives/UI-03-button/`.
 - **Infrastructure as code:** each resource is one file or folder of `infra/` named after it, e.g. `infra/IR-02-jobs-queue.tf`.
 - **Migration:** each step is a backlog task whose `Serves` cites the migration and its decision, e.g. `MIG-01, D-12`, and lists what it changes in the docs; the pull request that goes through its door cites the decision on a line `One-way door: D-NN`.

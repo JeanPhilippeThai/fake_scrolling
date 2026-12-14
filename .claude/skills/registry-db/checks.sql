@@ -1866,3 +1866,40 @@ FROM infra_resources x
 WHERE EXISTS (SELECT 1 FROM code WHERE kind = 'infra_file' AND id IS NOT NULL)
   AND NOT EXISTS (SELECT 1 FROM code k WHERE k.kind = 'infra_file' AND idnum(k.id) = idnum(x.id))
 ORDER BY 1;
+
+-- check: CODE-13
+-- title: Every folder of src/server/entities/ is named after an entity of the registry (E-03-cart), one folder per entity
+-- how: Query
+-- severity: Major
+-- needs: code, registry
+SELECT k.written AS folder, k.path,
+  CASE WHEN k.id IS NULL THEN 'its name does not start with an entity ID (E-03-cart)'
+       ELSE 'names ' || k.id || ', which is not an entity of the registry' END AS problem
+FROM code k
+WHERE k.kind = 'entity_folder'
+  AND (k.id IS NULL OR NOT EXISTS (SELECT 1 FROM entities e WHERE e.scope = 'canonical' AND idnum(e.id) = idnum(k.id)))
+UNION ALL
+SELECT GROUP_CONCAT(written, ', '), GROUP_CONCAT(path, ', '), 'several folders for ' || MIN(id)
+FROM code
+WHERE kind = 'entity_folder' AND id IS NOT NULL
+GROUP BY idnum(id)
+HAVING COUNT(*) > 1
+ORDER BY 2;
+
+-- check: CODE-14
+-- title: Every entity of the registry that a feature with a folder in src/server/features/ uses (its `entites`) has its folder in src/server/entities/
+-- how: Query, then read
+-- severity: Minor
+-- needs: code, registry
+-- Each row is an entity not built yet: a finding only when the backlog says a feature that uses it is done.
+WITH server_built AS (SELECT DISTINCT idnum(id) AS f FROM code
+                      WHERE kind = 'feature_folder' AND id IS NOT NULL AND path LIKE '%/server/features/%')
+SELECT r.target AS entity, GROUP_CONCAT(DISTINCT r.source) AS used_by,
+  'no folder in src/server/entities/ is named after it' AS problem
+FROM refs r
+WHERE r.scope = 'canonical' AND r.rel = 'feature_entity'
+  AND idnum(CASE WHEN instr(r.source, '.') > 0 THEN substr(r.source, 1, instr(r.source, '.') - 1) ELSE r.source END)
+      IN (SELECT f FROM server_built)
+  AND NOT EXISTS (SELECT 1 FROM code k WHERE k.kind = 'entity_folder' AND idnum(k.id) = idnum(r.target))
+GROUP BY r.target
+ORDER BY r.target COLLATE idnum;

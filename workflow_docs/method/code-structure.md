@@ -1,6 +1,6 @@
 # Code structure
 
-Part of [the method](../method.md). Snapshot of the "Code structure" tab of the Claude Doc ["Building apps with Claude: the method"](https://claude.ai/artifact/CNNN4eUxaLSfQh2ohtNAP4), revision 25, taken on 2026-12-09.
+Part of [the method](../method.md). Snapshot of the "Code structure" tab of the Claude Doc ["Building apps with Claude: the method"](https://claude.ai/artifact/CNNN4eUxaLSfQh2ohtNAP4), revision 43, taken on 2026-12-14.
 
 How the code is laid out (set up in step 9, the walking skeleton, on the stack decided in step 8) and the rules every agent follows when it writes code. Read this part before touching code.
 
@@ -15,7 +15,7 @@ flowchart TB
     FEAT --> PRIM["primitives/"]
   end
   CLIENT -->|browser APIs, IPC, native bridge| PLAT["platform/ (per-OS code)"]
-  CLIENT -->|network calls only, checked against shared/| SRV["server/ (features/, core/, jobs/)"]
+  CLIENT -->|network calls only, checked against shared/| SRV["server/ (features/, entities/, core/, jobs/)"]
   UI -. types and schemas .-> SHARED["shared/ (types, API contract schemas)"]
   PLAT -. types and schemas .-> SHARED
   SRV -. types and schemas .-> SHARED
@@ -27,9 +27,10 @@ flowchart TB
 | `ui/client/` | The only code that talks to the platform side (browser APIs on the web, IPC on desktop, the native bridge on mobile) and to the server (network calls) | `shared/` |
 | `ui/primitives/` | UI building blocks and the navigation shell, used by every feature: one folder per primitive of the design system, named after it (UI-03-button/), and the tokens in one file generated from docs/design-system.yaml | `shared/` |
 | `platform/` | Per-platform code, one folder per capability: `startup/`, `notifications/`, `update/`. On-device background jobs found in step 5 live here too. On the web, this side is what the browser offers: service worker, web push, local storage | `shared/`. Never `ui/` or `server/` |
-| `server/features/` | One folder per registry feature that needs the server, named like its UI folder (`F-012-apply-coupon/`): its API handlers, logic, data access and tests | `server/core/`, `shared/`. Never another feature; never `ui/` or `platform/` |
+| `server/features/` | One folder per registry feature that needs the server, named like its UI folder (`F-012-apply-coupon/`): its API handlers, the logic of its own use case and its tests; it reads and writes data only through the entities | `server/core/`, `server/entities/`, `shared/`. Never another feature; never `ui/` or `platform/` |
+| `server/entities/` | One folder per registry entity that the server stores, e.g. `E-03-cart/`: access to its tables, its states (`SM-E-03`), the rules that hold whichever feature changes it, and their tests | `server/core/`, `shared/`. Never a feature or another entity; never `ui/` or `platform/` |
 | `server/core/` | The server framework: HTTP, auth, database access, logging, feature flags | `shared/` |
-| `server/jobs/` | Server background jobs found in step 5: expiry, cleanup, scheduled sends | `server/core/`, `shared/` |
+| `server/jobs/` | Server background jobs found in step 5: expiry, cleanup, scheduled sends | `server/core/`, `server/entities/`, `shared/` |
 | `shared/` | Types that cross a boundary, including the API contracts between client and server, each written as a schema that its type is derived from and that the server checks every request against, and nothing else | Nothing |
 | `tools/app/` | The app command that drives the real app for runtime verification. Never shipped | `shared/`. Nothing in `src/` imports it |
 | `verify/lean/` | Lean reference versions and their proofs, only where a decision asks for one. Never shipped | Nothing. Nothing in `src/` imports it |
@@ -48,7 +49,8 @@ When two features must talk, they go through the framework: a route or a message
 
 | Rule | Why it helps Claude | How it holds |
 | --- | --- | --- |
-| One folder per feature | One folder holds the whole context, and parallel sessions do not collide | A task changes one feature's folders (its UI side, its server side, or both); needing another feature's folder means splitting the task |
+| One folder per feature | One folder holds the whole context, and parallel sessions do not collide | A task changes one feature's folders (its UI side, its server side, or both); needing another feature's folder means splitting the task. It may also change the entities its feature's spec lists, and then runs the tests of every feature that uses them |
+| One folder per entity | Logic that several features share is written once, and an entity's rule changes in one place | Features and jobs reach the data only through the entities; lint fails the build when an entity imports a feature or another entity |
 | Import bans (the folder table) | No hidden coupling: a change cannot break code it does not touch, on any platform | Lint rules run in CI; a banned import fails the build |
 | No comments in code | Comments go stale, and Claude trusts what it reads | A lint rule or the review rejects any comment |
 | Names carry rules | Claude knows a file's constraints from its name, before opening it | The markers below, listed in `CLAUDE.md`; lint checks what it can |
@@ -71,6 +73,7 @@ TypeScript shown; the same idea works in any language.
 | Pitfall | Why it hurts | Instead |
 | --- | --- | --- |
 | Features importing each other | A change in one feature breaks another, and Claude must read the whole app | Talk through the framework; import bans fail the build |
+| The same entity rule written in two features | The copies drift: one feature lets through what the other refuses | The rule lives in the entity's folder, and both features call it |
 | Importing a type from the other side | The UI starts to depend on platform code, and one side's change breaks the other's build | Types that cross live in `shared/`, and only there |
 | Platform checks inside a feature ("if iOS…") | Every feature fills up with branches for every platform | Per-platform code in `platform/`, picked by file suffix; the feature calls `ui/client/` |
 | Comments as documentation | They drift from the code, and Claude believes them | Clear names, types and tests; the why in the registry's decisions |
