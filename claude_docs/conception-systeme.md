@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 755, exported 2026-12-15 -->
+<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 764, exported 2026-12-15 -->
 # Conception système – Fake scrolling
 
 Nov 24, 2026 · @Jp
@@ -358,7 +358,7 @@ Fin du flow : il ne finit pas, il tourne tant que le joueur joue. Un tour finit 
 
 ## FL-24 Publier un post
 
-Le Joueur (R-02) choisit des photos ou des vidéos sur P-12, ou en prend une, écrit sa légende et règle ses options sur P-13, puis publie dans le fil ou en story (F-051). Le post arrive aussitôt en haut de l'Accueil (P-03.d) et dans ses posts du Profil (F-062), ou la story dans Messages (P-08.b). Tout se passe sur le téléphone, sans réseau (D-220) ; la vraie photo et la vraie légende ne quittent jamais le brouillon (D-118, D-224). Mobile seulement. Décisions : D-031, D-034, D-035, D-043, D-045, D-059, D-060, D-062, D-067, D-068, D-075, D-079, D-080, D-081, D-088, D-090, D-118, D-120, D-135, D-146, D-157, D-165, D-167, D-169, D-197, D-199, D-200, D-224, D-232, D-239, D-253, D-254, D-269, D-271, D-282, D-287, D-288, D-291, D-292, D-293, D-294, D-295, D-296, D-300, D-341, D-344, D-345, D-348, D-349, D-367.
+Le Joueur (R-02) choisit des photos ou des vidéos sur P-12, ou en prend une, écrit sa légende et règle ses options sur P-13, puis publie dans le fil ou en story (F-051). Le post arrive aussitôt en haut de l'Accueil (P-03.d) et dans ses posts du Profil (F-062), ou la story dans Messages (P-08.b). Tout se passe sur le téléphone, sans réseau (D-220) ; la vraie photo et la vraie légende ne quittent jamais le brouillon (D-118, D-224). Mobile seulement. Décisions : D-031, D-034, D-035, D-043, D-045, D-059, D-060, D-062, D-067, D-068, D-075, D-079, D-080, D-081, D-088, D-090, D-118, D-120, D-135, D-146, D-157, D-165, D-167, D-169, D-197, D-199, D-200, D-224, D-232, D-239, D-253, D-254, D-269, D-271, D-282, D-287, D-288, D-291, D-292, D-293, D-294, D-295, D-296, D-300, D-341, D-344, D-345, D-348, D-349, D-367, D-368.
 
 ### Entrées
 
@@ -370,8 +370,8 @@ Le Joueur (R-02) choisit des photos ou des vidéos sur P-12, ou en prend une, é
 | Étape | Page | Feature | Entités lues | Entités écrites |
 | --- | --- | --- | --- | --- |
 | 1. Ouverture de la création | P-03, P-08, P-14 à P-17 → P-12 | F-026, F-026.a | E-12 et E-01 (F-026.a : le joueur a-t-il une story en cours ? D-282, D-367) | — |
-| 2. Accès à la galerie | P-12 ; P-12.a, P-12.b ou P-12.c | F-044 | La galerie du téléphone (D-254) | — |
-| 3. Choix d'un album | P-12 → P-38 → P-12 | F-045 | La galerie du téléphone (D-295) | — |
+| 2. Accès à la galerie | P-12 ; P-12.a, P-12.b ou P-12.c | F-044 | La galerie du téléphone, ou seulement les photos que le joueur partage avec l'appli si l'accès est limité (D-254, D-368) | — |
+| 3. Choix d'un album | P-12 → P-38 → P-12 | F-045 | Les albums du téléphone, ou seulement les photos que le joueur partage avec l'appli si l'accès est limité (D-295, D-368) | — |
 | 4. Choix des photos et des vidéos | P-12 | F-044 | — | E-04 (graine, algorithme, durée d'une vidéo, rang ; l'art se prépare en arrière-plan, D-224, D-232) ; une photo retirée de la sélection efface son média |
 | 4 bis. Prise d'une photo | P-12 ou P-12.a → appareil photo du téléphone → P-12 | F-046, F-046.a | — | E-04 (la photo prise, D-296) |
 | 5. « Suivant » | P-12 → P-13 | F-044 | — | — |
@@ -392,7 +392,7 @@ Le travail de fond de ce flow est la préparation de l'art. Dès qu'une photo ou
 
 | Où | Cas | Suite |
 | --- | --- | --- |
-| P-12 | Première ouverture | Le téléphone demande l'accès aux photos par sa propre fenêtre (D-197) ; accepté, la grille montre la galerie (D-254) |
+| P-12 | Première ouverture | Le téléphone demande l'accès aux photos par sa propre fenêtre (D-197) ; accepté, la grille montre la galerie ; accepté pour certaines photos seulement (l'accès limité de l'iPhone et d'Android 14 et plus), la grille et les albums ne montrent que celles-là, sans bandeau ni bouton de plus, et le joueur en change dans les réglages du téléphone (D-254, D-368) |
 | P-12.b, P-12.c | Accès aux photos refusé | Message avec un bouton qui ouvre les réglages du téléphone ; « paramètres » sur Android (D-034, D-199) |
 | P-12.a | Galerie vide | « Ouvrir l'appareil photo » (F-046.a) : seule une photo prise mène à P-13 |
 | P-12.d, P-12.e | Accès à l'appareil photo refusé | « Accès à l'appareil photo refusé » avec un bouton vers les réglages du téléphone, dans un bandeau entre les boutons et la grille ; « paramètres » sur Android ; les photos restent choisissables (D-296, D-298) |
@@ -430,7 +430,7 @@ Fin du flow : le post est en haut du fil (P-03.d) et dans ses posts du Profil (F
 - Réglé à l'étape 6 : le nombre de posts du profil (E-01) se compte à partir de E-03 (D-159, D-353) ; F-051 n'écrit pas E-01.
 - Réglé à l'étape 6 : E-03 garde le moment de sa publication (D-353).
 - Dessinés (D-298) : la liste des albums (P-38, D-295), l'accès à l'appareil photo refusé (P-12.d, P-12.e, D-296) et « Amis proches » grisé (P-26.a, D-292) ; F-045, F-046, F-050 et F-072 ne portent plus `design_a_mettre_a_jour`.
-- Réglé : les questions de F-045 (D-295), F-046 (D-296), F-047 (D-294), F-048 (D-293), F-072 (D-292), F-012 (D-348) et F-036 (D-349).
+- Réglé : les questions de F-045 (D-295), F-046 (D-296), F-047 (D-294), F-048 (D-293), F-072 (D-292), F-012 (D-348) et F-036 (D-349) ; Q-16, l'accès aux photos de la grille et des albums (D-368).
 
 ## FL-25 Rechercher des posts
 
@@ -794,7 +794,7 @@ Fin du flow : le post suivant, ou la page d'où le post s'est ouvert ; rien n'a 
 
 ## FL-30 Discuter dans une conversation
 
-Le Joueur (R-02) retrouve une discussion sur P-08 avec la loupe (F-033), l'ouvre sur P-09, cite un message en le glissant vers la droite (F-040) avant d'écrire (F-041, F-042), et ouvre en plein écran sur P-30 un post envoyé dans la conversation (F-075), puis revient à P-09. Seuls ses amis, des bots, ont une conversation avec lui (D-082, D-222). Tout se passe sur le téléphone, sans réseau ni échec d'envoi (D-220, D-239). Mobile seulement. Décisions : D-014, D-035, D-043, D-071, D-082, D-083, D-085, D-153, D-162, D-163, D-186, D-190, D-200, D-220, D-222, D-224, D-239, D-259, D-269, D-270, D-272, D-273, D-276, D-277, D-325, D-343, D-345, D-346, D-347, D-350, D-367.
+Le Joueur (R-02) retrouve une discussion sur P-08 avec la loupe (F-033), l'ouvre sur P-09, cite un message en le glissant vers la droite (F-040) avant d'écrire (F-041, F-042), et ouvre en plein écran sur P-30 un post envoyé dans la conversation (F-075), puis revient à P-09. Seuls ses amis, des bots, ont une conversation avec lui (D-082, D-222). Tout se passe sur le téléphone, sans réseau ni échec d'envoi (D-220, D-239). Mobile seulement. Décisions : D-014, D-035, D-043, D-071, D-082, D-083, D-085, D-153, D-162, D-163, D-186, D-190, D-200, D-220, D-222, D-224, D-239, D-259, D-269, D-270, D-272, D-273, D-276, D-277, D-325, D-343, D-345, D-346, D-347, D-350, D-367, D-369.
 
 ### Entrées
 
@@ -812,7 +812,7 @@ Le Joueur (R-02) retrouve une discussion sur P-08 avec la loupe (F-033), l'ouvre
 | 4. Une discussion touchée | P-08 → P-09 | F-037, F-038 | E-10 ; E-11 (les messages en charabia, D-083) ; E-20 (« en train d'écrire » avant une réponse prévue, D-270, D-367) ; E-01 et E-04 (pseudo, photo, art des photos) ; E-03 et E-04 (les posts des cartes, D-162) | E-10 (lue, D-085) |
 | 5. Glisser un message vers la droite | P-09 | F-040 | E-11 (le message à citer) | — : le bandeau « Réponse à … », en mémoire |
 | 6. Croix du bandeau | P-09 | F-040 | — | — : la citation est annulée |
-| 7. « Envoyer », ou l'icône image | P-09 | F-041, F-042, F-040 | E-11 | E-11 (le message en charabia ou la photo en graine, avec le message cité s'il y en a un) ; E-10 (dernier message, heure, non lu chez l'ami, D-085) |
+| 7. « Envoyer », ou l'icône image puis une photo choisie dans la fenêtre photo du téléphone (D-369) | P-09 | F-041, F-042, F-040 | E-11 | E-11 (le message en charabia ou la photo en graine, avec le message cité s'il y en a un) ; E-10 (dernier message, heure, non lu chez l'ami, D-085) |
 | 8. L'ami répond, ou non | P-09 | F-041 (le bot), F-038 | E-20 (« en train d'écrire » avant la réponse prévue, D-270, D-367) ; E-11, E-10 | Comme FL-20, étape 2 (D-270, D-277) |
 | 9. La carte d'un post touchée | P-09 → P-30 | F-075 | E-11 (le post partagé) ; E-03 ; E-04 ; E-01 (l'auteur) ; E-09 (son auteur bloqué : la case grise, rien ne s'ouvre, D-153, D-325, D-367) | — |
 | 10. Cœur, ou deux taps | P-30 | F-016, F-016.a | E-06, E-03, E-01 (l'@ du joueur, D-367) | E-06 ; le nombre de likes de E-03 |
@@ -840,7 +840,10 @@ Le travail de fond de ce flow est le dessin de l'art des photos, des cartes et d
 | P-09 | Glisser moins loin que le seuil, ou vers la gauche | La bulle revient à sa place ; rien n'est cité |
 | P-09 | Un autre message glissé, bandeau ouvert | Il remplace le premier dans le bandeau |
 | P-09 | Le message cité | En charabia, comme il s'affiche (D-083) ; un tap sur la petite bulle citée ne fait rien, comme dans la maquette |
-| P-09 | Une photo envoyée, bandeau ouvert | Elle porte la citation, comme un texte (F-042) ; le choix de la photo reste ouvert dans F-042 |
+| P-09 | Une photo envoyée, bandeau ouvert | Elle porte la citation, comme un texte (F-042) ; elle vient de la fenêtre photo du téléphone (D-369) |
+| Fenêtre photo du téléphone | Elle ne demande pas l'accès aux photos | Aucun refus possible ; P-09 n'a pas d'état « accès refusé » (D-369) |
+| Fenêtre photo du téléphone | Le joueur annule | Retour à P-09, rien n'est envoyé (D-369) |
+| Fenêtre photo du téléphone | Le minuteur de couleur et le temps gratuit | Ils comptent, comme sur les pages de l'appli (D-287) |
 | P-09 | Envoyer | Tout de suite, sans anneau ni échec (D-239) |
 | P-09 | Le bot répond à un message qui en cite un autre | Comme à tout message (D-270, D-277) ; le bot ne cite jamais, comme dans la maquette |
 | P-09 | Un ami écrit pendant que P-09 est ouverte | « En train d'écrire », puis sa bulle ; la conversation reste lue (D-085, FL-20) |
@@ -867,7 +870,7 @@ Fin du flow : P-08 ou P-09 ; les messages envoyés et la conversation lue sont g
 
 - Réglé à l'étape 6 : le message cité est un renvoi au message de la même conversation, et F-040 lit et écrit E-11 (D-353).
 - Réglé à l'étape 6 : un post envoyé dans une conversation est gardé dès l'envoi (D-351, SM-E-03).
-- Réglé : la question de F-075 (D-347) ; les posts qu'un ami envoie de lui-même (D-346) ; le like par deux taps sur P-30 (D-350).
+- Réglé : la question de F-075 (D-347) ; celle de F-042 sur le choix de la photo (D-369) ; les posts qu'un ami envoie de lui-même (D-346) ; le like par deux taps sur P-30 (D-350).
 
 ## Diagrammes d'états
 

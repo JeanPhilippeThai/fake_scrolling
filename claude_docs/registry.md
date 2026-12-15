@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1266, exported 2026-12-15 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1267, exported 2026-12-15 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -931,6 +931,7 @@ features:
       - nom de l'album choisi
       - 'liste des albums ouverte : panneau P-38 qui monte du bas, chaque album avec sa vignette, son nom et son nombre de photos et vidéos, l''album choisi coché en vert ; un tap le choisit et ferme le panneau (D-298)'
       - 'un album sans photo ni vidéo n''est pas dans la liste ; la liste s''affiche aussitôt, sans chargement ni erreur (D-300)'
+      - 'accès limité : seulement les albums et les photos que le joueur partage avec l''appli (D-368)'
     questions_ouvertes: []
 
   - id: F-046
