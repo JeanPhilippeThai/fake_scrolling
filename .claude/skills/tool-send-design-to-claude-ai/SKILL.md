@@ -1,5 +1,5 @@
 ---
-name: publish-claude-design
+name: tool-send-design-to-claude-ai
 description: Publish the repo's design (./claude_design) back to its Claude Design canvases on claude.ai; refuses when claude.ai changed since the last import. Use when the user asks to publish, push or send the design back to claude.ai, and after Claude has drawn screens in the repo.
 ---
 

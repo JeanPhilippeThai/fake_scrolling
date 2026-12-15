@@ -1,6 +1,6 @@
 # Review the decisions with claude.ai
 
-Paste this in a claude.ai chat, the review doc's link in place of `<link>`, then talk it through, out loud or typed. The next `/review-auto-decisions`, or the next autopilot run, applies what claude.ai wrote.
+Paste this in a claude.ai chat, the review doc's link in place of `<link>`, then talk it through, out loud or typed. The next `/3-check-autopilot-choices`, or the next autopilot run, applies what claude.ai wrote.
 
 ---
 

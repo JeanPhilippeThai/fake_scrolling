@@ -1,11 +1,11 @@
 ---
-name: tackle-next-build-task
+name: 4-build-next-task
 description: Take the next item of the method's steps 9 and 10 (a code conformity finding, a walking-skeleton task, or the next feature through the feature loop) and carry it out with the owner until it is merged. Use when the user asks to build the app, do the next build task, or continue the walking skeleton or the feature loop.
 ---
 
 # Tackle the next build task
 
-Steps 9 and 10 of `workflow_docs/method.md`, one item per run (`tackle-first-docs-prompt`, for steps 1 to 8, does up to 5). The method is the reference: `workflow_docs/method/build.md` (the loop), `code-structure.md` (folders, bans, markers), `verification.md` (proofs, tests Claude cannot game), `reference.md` (where each ID goes in the code).
+Steps 9 and 10 of `workflow_docs/method.md`, one item per run (`2-do-next-docs-task`, for steps 1 to 8, does up to 5). The method is the reference: `workflow_docs/method/build.md` (the loop), `code-structure.md` (folders, bans, markers), `verification.md` (proofs, tests Claude cannot game), `reference.md` (where each ID goes in the code).
 
 Every run keeps the five rules of `build.md` ("Five rules"): done means proven, use it like a real person, the builder never grades, guard the one-way doors, every correction becomes a check. Sections 4 and 5 say where each one holds.
 
@@ -15,24 +15,24 @@ There is no list file: progress lives in the backlog's `Status` column (`docs/ba
 
 ## 1. Can the build start?
 
-Read `claude_skills_output/what_are_the_next_docs_prompts_output.md`. If it does not say "The docs are clean", stop: the docs come first, with `tackle-first-docs-prompt`. Do not rerun the doc tests here: they are slow, and from step 10 on the docs change at every feature. The fast checks below catch a broken link.
+Read `claude_skills_output/2a-list-next-docs-tasks.md`. If it does not say "The docs are clean", stop: the docs come first, with `2-do-next-docs-task`. Do not rerun the doc tests here: they are slow, and from step 10 on the docs change at every feature. The fast checks below catch a broken link.
 
 ## 2. Find the next item
 
 Run, from the main checkout, up to date:
 
 ```bash
-python3 .claude/skills/registry-db/registry_db.py check --no-fail > "$TMPDIR/checks.md"
+python3 .claude/skills/tool-id-database/registry_db.py check --no-fail > "$TMPDIR/checks.md"
 ```
 
 For each task `Blocked` on the owner, on `main` or on its branch, ask the owner whether what it waits for is there. If so, it is unblocked. If not, skip it and say so.
 
 The first of these is the item. Tell the owner in one line what it is and why it comes first.
 
-1. **A row of a `Query` check that is not CODE**: the docs are broken. Fix it as [A finding](../shared_scripts/do-a-docs-item.md#a-finding) says. Ask the owner yourself, with AskUserQuestion, as its [Asking the owner](../shared_scripts/do-a-docs-item.md#asking-the-owner) says; when something only the owner can do stops you, stop the run there and say in your report what only the owner can do.
-2. **A row of a `Query` CODE check**: the code and the docs disagree. Sort it as `test-code-conformity` says ([Sort the rows](../test-code-conformity/SKILL.md#2-sort-the-rows)), then fix the side that is wrong. The code is wrong: fix it, on a branch of its own, through section 5. The code names an ID the docs lack: ask the owner whether the name is wrong or the docs lack the item; a change to the docs goes through "When the design changes" in `build.md`, never straight into the code.
+1. **A row of a `Query` check that is not CODE**: the docs are broken. Fix it as [A finding](../shared_scripts/do-one-docs-task.md#a-finding) says. Ask the owner yourself, with AskUserQuestion, as its [Asking the owner](../shared_scripts/do-one-docs-task.md#asking-the-owner) says; when something only the owner can do stops you, stop the run there and say in your report what only the owner can do.
+2. **A row of a `Query` CODE check**: the code and the docs disagree. Sort it as `4a-check-code-matches-docs` says ([Sort the rows](../4a-check-code-matches-docs/SKILL.md#2-sort-the-rows)), then fix the side that is wrong. The code is wrong: fix it, on a branch of its own, through section 5. The code names an ID the docs lack: ask the owner whether the name is wrong or the docs lack the item; a change to the docs goes through "When the design changes" in `build.md`, never straight into the code.
 3. **A task begun**: `In progress` in the backlog, a `task/` branch or worktree (`git branch -a --list '*task/*'`, `git worktree list`), or an open pull request (`gh pr list`): finish it, from where it stopped (section 4 says how to tell).
-4. **A line under `## For the build`** in `claude_skills_output/what_are_the_next_docs_prompts_output.md`: a change in the docs the code must follow (a primitive whose tokens changed, a resource of `infra/`, a node's sizing entry that `infra/` applies to each environment, the test or the spec of a requirement whose wording changed). Write it as a task (section 3) whose `Serves` cites the changed ID, and delete its line from the list file in the same pull request (the only change this skill makes to it: [next-docs-prompts-list.md](../shared_scripts/next-docs-prompts-list.md)); lines about the same changed ID make one task. Then do it.
+4. **A line under `## For the build`** in `claude_skills_output/2a-list-next-docs-tasks.md`: a change in the docs the code must follow (a primitive whose tokens changed, a resource of `infra/`, a node's sizing entry that `infra/` applies to each environment, the test or the spec of a requirement whose wording changed). Write it as a task (section 3) whose `Serves` cites the changed ID, and delete its line from the list file in the same pull request (the only change this skill makes to it: [next-docs-tasks-list.md](../shared_scripts/next-docs-tasks-list.md)); lines about the same changed ID make one task. Then do it.
 5. **A migration step** (`docs/migrations/`, once the app is in production): the task of a migration's first step that is not `Done`. Production runs between two states until the migration ends, so its steps come before any feature task. Do it as section 4 says for a migration step.
 6. **No backlog yet**: write the step 9 tasks (section 3).
 7. **A step 9 task of section 3 that the backlog lacks** (the method added it after the backlog was written): write it, then do it.
@@ -79,7 +79,7 @@ Branch `task/<task>-<name>`, in its own worktree. Set its `Status` to `In progre
 5. **Prove it** yourself, not the builder: with the `app` command, on every platform the feature is on, follow each proof block, check the snapshot, save each screenshot as `<criterion>.<platform>.png`. A failing proof goes back to the builder with what failed.
 6. **Use it like a real person**, by a user agent subagent (below), once the proofs pass. Each problem it reports goes back to the builder; a behaviour the spec never settled is a question for the owner, never a fix on your own.
 7. **Attack it**, by an attacker subagent (below), when the feature has a server side, against the worktree's server or staging with test accounts, never production. Create the two test accounts per role it needs. Each problem it reports goes back to the builder; who may see a record or the limit of a field that the spec never settled is a question for the owner.
-8. **Conformity.** Run `test-code-conformity`. A finding on this feature is fixed now: by the builder if the code is wrong, by the test writer if a test is.
+8. **Conformity.** Run `4a-check-code-matches-docs`. A finding on this feature is fixed now: by the builder if the code is wrong, by the test writer if a test is.
 9. **Review**, by a reviewer subagent (below). Each finding goes back to the builder, and blocks the merge until fixed.
 10. **Fix the docs.** When the code proved a doc wrong: list the change, ask the owner, record the decision, as "When the design changes" in `build.md` says. A change to a rule goes to the test writer first, then the builder.
 11. **Turn corrections into checks.** Each mistake corrected in this task (a failing proof, a user agent problem, an attacker agent problem, a conformity or reviewer finding, a failing CI check, an owner's comment) gets the cheapest check that would have caught it, as "Corrections become checks" in `build.md` says. A test: the test writer writes it from the spec and the mistake told in one line, never the code; its commit is moved before the first code commit (rebase the code commits onto it), so the tests-first check still holds, and it must fail on the code before the fix. A lint rule or a gaming-scan pattern: you write it, never the builder, and prove it on a planted defect. A registry check: tell the owner it goes to the method (workflow_claude), and write it down as an open question. Otherwise a line in `docs/review-checklist.md`. Log each in `docs/corrections.md`. A failing hidden test is never turned into a visible test.

@@ -527,7 +527,7 @@ class Builder:
         self.db_path.parent.mkdir(parents=True, exist_ok=True)
         ignore = self.db_path.parent / ".gitignore"
         if not ignore.exists():
-            ignore.write_text("# Built by .claude/skills/registry-db from the docs; never committed.\n*\n")
+            ignore.write_text("# Built by .claude/skills/tool-id-database from the docs; never committed.\n*\n")
         tmp = self.db_path.with_suffix(".tmp")
         if tmp.exists():
             tmp.unlink()
@@ -1568,7 +1568,7 @@ def cmd_diff(args):
 
 # The prompt (describe.md) that writes each kind of ID, and its step: what to run again when something it
 # depends on changed. An empty prompt is a step written by hand (6, 7); "build" is the feature spec, the backlog
-# or the code, which tackle-next-build-task follows. Notes (Q, W) follow nothing.
+# or the code, which 4-build-next-task follows. Notes (Q, W) follow nothing.
 PROMPT_OF = {
     "role": ("4", 3), "page": ("4", 3), "page_state": ("4", 3), "feature": ("4", 3), "variant": ("4", 3),
     "entity": ("4", 3), "decision": ("4", 3),
@@ -1597,8 +1597,8 @@ def id_contents(con):
     for id_, kind, name, data in con.execute("SELECT id, kind, name, data FROM defs WHERE scope = 'canonical'"):
         content = json.loads(data) if data else {}
         if kind == "decision" and isinstance(content, dict):
-            # `auto` only says who chose it and whether the owner reviewed it (tackle-first-docs-prompt's autopilot,
-            # review-auto-decisions): marking it reviewed changes nothing the next layers read.
+            # `auto` only says who chose it and whether the owner reviewed it (2-do-next-docs-task's autopilot,
+            # 3-check-autopilot-choices): marking it reviewed changes nothing the next layers read.
             content.pop("auto", None)
         out.setdefault(id_, (kind, name, content))
     for row in con.execute("SELECT table_id, name, type, key, reference, required, reason FROM table_columns"):
