@@ -8,12 +8,17 @@
 # The session cannot ask for a permission, and a refused tool does not make it fail: pass every one the runs need.
 # After each run, this script names the tools the session was refused.
 #
-# From the app repo: bash .claude/skills/2-do-next-docs-task/autopilot.sh [runs, default 20] [claude options]
+# Each run works in its own worktree, .claude/worktrees/tackle-docs-refresh, and lands it. The script runs the sessions
+# from the main checkout, which only moves forward with main: they load its skills, and it reads the landed list there.
+#
+# From the app's main checkout or any of its worktrees:
+#                    bash .claude/skills/2-do-next-docs-task/autopilot.sh [runs, default 20] [claude options]
 # e.g.               bash .claude/skills/2-do-next-docs-task/autopilot.sh 10 --permission-mode acceptEdits \
 #                      --allowedTools "Bash(git:*)" "Bash(gh:*)" "Bash(python3:*)" "Bash(bash:*)" "mcp__claude_ai_Claude_Docs__*"
 set -uo pipefail
 
-cd "$(git rev-parse --show-toplevel)" || exit 2
+main_checkout=$(git worktree list --porcelain 2>/dev/null | sed -n '1s/^worktree //p')
+[[ -n $main_checkout ]] && cd "$main_checkout" || exit 2
 list=claude_skills_output/2a-list-next-docs-tasks.md
 runs=20
 if [[ ${1:-} =~ ^[0-9]+$ ]]; then
