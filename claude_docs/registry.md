@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1243, exported 2026-12-15 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1244, exported 2026-12-15 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -3771,6 +3771,22 @@ decisions:
     choix: 'Le modèle de données est dans la Conception système, section « Modèle de données » : 20 tables, TB-40 à TB-59, dans la base SQLite du jeu (N-16) et le coffre du téléphone (N-17), les deux stockages de D-359. TB-01 à TB-39 et N-01 à N-15 restent retirés (D-220). Règles : un compte fictif n''a pas de ligne, et chaque table renvoie à un compte par son @, celui du joueur compris (D-258, D-275, D-353) ; un post ou un commentaire inventé a pour clé une valeur tirée de sa graine, si bien que le hasard qui le recompose retombe sur la ligne gardée (D-351, D-363) ; un geste validé et tout ce qu''il change (nombres, notifications, gestes attendus) s''écrivent en une seule transaction (D-359) ; ce qui dépend d''un post, d''une story, d''une conversation ou d''une relation est effacé avec lui, et ce qui vient d''un compte bloqué dans la transaction du blocage (D-190, D-352) ; les heures sont des millisecondes de l''horloge du téléphone ; le profil, le minuteur et les préférences n''ont qu''une ligne. Le registre suit : E-03 perd son champ « lien », qui ne sert plus depuis D-242 ; le « lu / non lu » de E-10 n''est gardé que pour le joueur, celui de l''ami ne changeant rien pour lui (D-329). Le design ne change pas.'
     raison: 'Choix technique, sans effet pour le joueur : une table par fait, sans copie, avec ce que gardent les entités (D-353) ; le graphe des flux de données et les contrats de pages partent de ces tables.'
     impacte: [D-242, D-329, D-353, D-359, E-03, E-10, N-16, N-17]
+
+  - id: D-365
+    sujet: 'Étape 8 : le graphe des flux de données'
+    choix: 'Le graphe des flux de données est dans la Conception système, section « Flux de données » : 13 nœuds, N-16 à N-28, et 30 flux, DF-89 à DF-118. N-01 à N-15 et DF-01 à DF-88 restent retirés (D-220). Une appli par téléphone (iOS, Android), même si leur code est commun (D-362), parce que chacune parle à son store et à sa sauvegarde. Les deux rôles ne parlent qu''à l''appli. Sont des nœuds tiers les services hors de l''appli qui reçoivent ou donnent des données d''entité : l''App Store et Google Play (D-361) ; la galerie et l''appareil photo du téléphone (F-042, F-044 à F-046, F-058) ; la feuille de partage (F-019.c) ; l''écran d''accueil, pour l''icône (F-066, D-338) ; la sauvegarde iCloud et la sauvegarde Google, qui emportent la base du jeu (D-227). Le déverrouillage du téléphone (D-176), la langue du téléphone (D-233) et la réponse de la feuille de partage (D-322) ne portent aucune donnée d''entité : ni nœud ni flux. Un flux est sensible dès qu''il porte une donnée du joueur (profil, posts, lieu, personnes identifiées, amis, messages, temps de jeu), une vraie photo, un achat, ou une copie qui quitte le téléphone ; seuls ne le sont pas les deux flux de l''icône (E-17). Le design ne change pas.'
+    raison: 'Choix technique, sans effet pour le joueur : le graphe suit les deux stockages de D-359, les briques de D-362 et le modèle de données (D-364), et donne au modèle de menaces chaque chemin par lequel une donnée du jeu entre dans l''appli ou en sort.'
+    impacte: [D-220, D-227, D-359, D-361, D-362, D-364, N-16, N-17]
+
+  - id: D-366
+    sujet: 'Étape 8 : le temps gratuit ne suit pas la sauvegarde'
+    choix: 'Précise D-253 et D-359. Le coffre du téléphone (N-17), qui garde le temps gratuit passé et le déblocage (E-19), n''entre pas dans la sauvegarde du téléphone : sur iPhone, ses clés ne valent que pour ce téléphone ; sur Android, l''appli l''exclut de la sauvegarde Google. Sur un nouveau téléphone, le jeu revient avec la sauvegarde (D-227), le déblocage revient par le store à la première ouverture (D-280), et un joueur qui n''a pas acheté retrouve 30 min gratuites. Sur le même iPhone, le temps passé survit toujours à une réinstallation (D-253). Le design ne change pas.'
+    raison: 'Recommandé sur pilote automatique : l''iPhone et Android se comportent pareil (sur Android, le coffre ne peut de toute façon pas revenir d''une sauvegarde, sa clé restant sur l''ancien téléphone) ; un joueur qui a payé ne perd rien, puisque le store rend l''achat ; seul qui change de téléphone sans avoir payé regagne 30 min de jeu.'
+    impacte: [D-227, D-253, D-280, D-359, E-19, FL-21, N-17]
+    auto:
+      statut: a_revoir
+      question: 'Un joueur qui n''a pas encore acheté le jeu change de téléphone. Les minutes gratuites qu''il a déjà jouées le suivent-elles ?'
+      options: ['Non, sur iPhone comme sur Android : sur le nouveau téléphone, il a de nouveau 30 minutes gratuites ; un joueur qui a payé retrouve son achat', 'Oui, sur iPhone seulement : le temps déjà joué suit la sauvegarde iCloud ; sur Android, il ne peut pas suivre, et les 30 minutes reviennent']
 ```
 
 ```yaml

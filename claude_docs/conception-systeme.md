@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 714, exported 2026-12-15 -->
+<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 716, exported 2026-12-15 -->
 # Conception système – Fake scrolling
 
 Nov 24, 2026 · @Jp
@@ -1500,9 +1500,62 @@ Réglé par ce modèle : les commentaires d'un post inventé (D-363) ; le champ 
 
 ## Flux de données
 
-À écrire au prompt 12 : les nœuds des rôles, des applis et des tiers, et les flux. Pour l'instant, seuls les deux stockages du modèle de données y sont déclarés.
+Étape 8, prompt 12 de la méthode ; ses choix sont dans D-365. 13 nœuds (N-16 à N-28) et 30 flux (DF-89 à DF-118) : les deux rôles, une appli par téléphone (iOS, Android), les deux stockages du modèle de données, les deux stores, trois fenêtres du système et les deux sauvegardes du téléphone. Aucun serveur (D-220). Chaque flux va dans un seul sens et cite les entités qu'il porte, et les features qui le déclenchent ou, pour un travail de fond, son flow. N-01 à N-15 et DF-01 à DF-88 restent retirés (D-220).
+
+### Le graphe
+
+Tiré du YAML ci-dessous : un trait par flux. Les flux de la base du jeu (DF-97 à DF-100) portent aussi les travaux de fond de FL-19, FL-20, FL-22 et FL-23, qui tournent appli ouverte ou au retour au premier plan (D-272) ; ceux du coffre et des stores, celui de FL-21. Le déverrouillage du téléphone (D-176), la langue du téléphone (D-233) et la réponse de la feuille de partage, une appli choisie ou non (D-322), ne portent aucune donnée d'entité : ni nœud ni flux.
+
+```mermaid
+flowchart LR
+    N16[("N-16 Base SQLite du jeu")]
+    N17[("N-17 Coffre du téléphone")]
+    N18(["N-18 Nouveau joueur"])
+    N19(["N-19 Joueur"])
+    N20["N-20 Appli iOS"]
+    N21["N-21 Appli Android"]
+    N22{{"N-22 App Store"}}
+    N23{{"N-23 Google Play"}}
+    N24{{"N-24 Galerie et appareil photo"}}
+    N25{{"N-25 Feuille de partage"}}
+    N26{{"N-26 Écran d'accueil"}}
+    N27{{"N-27 Sauvegarde iCloud"}}
+    N28{{"N-28 Sauvegarde Google"}}
+    N18 -->|DF-89| N20
+    N20 -->|DF-90| N18
+    N18 -->|DF-91| N21
+    N21 -->|DF-92| N18
+    N19 -->|DF-93| N20
+    N20 -->|DF-94| N19
+    N19 -->|DF-95| N21
+    N21 -->|DF-96| N19
+    N20 -->|DF-97| N16
+    N16 -->|DF-98| N20
+    N21 -->|DF-99| N16
+    N16 -->|DF-100| N21
+    N20 -->|DF-101| N17
+    N17 -->|DF-102| N20
+    N21 -->|DF-103| N17
+    N17 -->|DF-104| N21
+    N20 -->|DF-105| N22
+    N22 -->|DF-106| N20
+    N21 -->|DF-107| N23
+    N23 -->|DF-108| N21
+    N24 -->|DF-109| N20
+    N24 -->|DF-110| N21
+    N20 -->|DF-111| N25
+    N21 -->|DF-112| N25
+    N20 -->|DF-113| N26
+    N21 -->|DF-114| N26
+    N16 -->|DF-115| N27
+    N27 -->|DF-116| N16
+    N16 -->|DF-117| N28
+    N28 -->|DF-118| N16
+```
 
 ### Nœuds et flux
+
+Les flux sont rangés comme le graphe : acteurs, base du jeu, coffre, stores, fenêtres du système, sauvegardes.
 
 ```yaml
 noeuds:
@@ -1512,6 +1565,122 @@ noeuds:
     modele: SQL
   - id: N-17
     type: stockage
-    nom: "Coffre du téléphone : Trousseau sur iPhone, Keystore sur Android (expo-secure-store, D-359)"
+    nom: "Coffre du téléphone : Trousseau sur iPhone, Keystore sur Android (expo-secure-store, D-359), hors de la sauvegarde (D-366)"
     modele: NoSQL
+  - id: N-18
+    type: acteur
+    nom: "Nouveau joueur"
+    role: R-01
+  - id: N-19
+    type: acteur
+    nom: "Joueur"
+    role: R-02
+  - id: N-20
+    type: infra
+    nom: "Appli iOS (Expo, D-362)"
+  - id: N-21
+    type: infra
+    nom: "Appli Android (Expo, D-362)"
+  - id: N-22
+    type: tiers
+    nom: "App Store : l'achat par StoreKit 2 (react-native-iap, D-361)"
+  - id: N-23
+    type: tiers
+    nom: "Google Play : l'achat par Google Play Billing (react-native-iap, D-361)"
+  - id: N-24
+    type: tiers
+    nom: "Galerie et appareil photo du téléphone, et la fenêtre photo du système (D-210, D-254, D-296)"
+  - id: N-25
+    type: tiers
+    nom: "Feuille de partage du téléphone, puis l'appli que choisit le joueur (expo-sharing, F-019.c, D-242)"
+  - id: N-26
+    type: tiers
+    nom: "Écran d'accueil du téléphone : l'icône de l'appli (expo-alternate-app-icons, D-338)"
+  - id: N-27
+    type: tiers
+    nom: "Sauvegarde iCloud de l'iPhone (D-227)"
+  - id: N-28
+    type: tiers
+    nom: "Sauvegarde Google d'Android (D-227)"
+
+flux:
+  # acteurs
+  - {id: DF-89, de: N-18, vers: N-20, donnees: [E-01], features: [F-070], flows: [], protocole: "écran tactile", sensible: true}
+  - {id: DF-90, de: N-20, vers: N-18, donnees: [E-01, E-04], features: [F-070], flows: [], protocole: "écran", sensible: true}
+  - {id: DF-91, de: N-18, vers: N-21, donnees: [E-01], features: [F-070], flows: [], protocole: "écran tactile", sensible: true}
+  - {id: DF-92, de: N-21, vers: N-18, donnees: [E-01, E-04], features: [F-070], flows: [], protocole: "écran", sensible: true}
+  - {id: DF-93, de: N-19, vers: N-20, donnees: [E-01, E-03, E-04, E-05, E-06, E-07, E-08, E-09, E-10, E-11, E-12, E-13, E-14, E-17, E-19], features: [F-005, F-016, F-018, F-019, F-022, F-024, F-028, F-030, F-031, F-034, F-036, F-037, F-038, F-040, F-041, F-042, F-044, F-046, F-047, F-048, F-049, F-050, F-051, F-052, F-053, F-056, F-058, F-060, F-061, F-063, F-066, F-067, F-068, F-072, F-077, F-078, F-079, F-083, F-084, F-086], flows: [], protocole: "écran tactile", sensible: true}
+  - {id: DF-94, de: N-20, vers: N-19, donnees: [E-01, E-03, E-04, E-05, E-06, E-07, E-08, E-09, E-10, E-11, E-12, E-13, E-14, E-17, E-19], features: [F-002, F-005, F-009, F-010, F-011, F-012, F-014, F-016, F-017, F-018, F-019, F-020, F-021, F-022, F-024, F-025, F-026, F-027, F-030, F-031, F-033, F-034, F-036, F-037, F-038, F-040, F-041, F-042, F-043, F-044, F-045, F-048, F-049, F-050, F-051, F-052, F-053, F-054, F-055, F-056, F-057, F-058, F-059, F-062, F-066, F-067, F-072, F-075, F-077, F-078, F-079, F-083, F-084, F-085, F-086], flows: [], protocole: "écran", sensible: true}
+  - {id: DF-95, de: N-19, vers: N-21, donnees: [E-01, E-03, E-04, E-05, E-06, E-07, E-08, E-09, E-10, E-11, E-12, E-13, E-14, E-17, E-19], features: [F-005, F-016, F-018, F-019, F-022, F-024, F-028, F-030, F-031, F-034, F-036, F-037, F-038, F-040, F-041, F-042, F-044, F-046, F-047, F-048, F-049, F-050, F-051, F-052, F-053, F-056, F-058, F-060, F-061, F-063, F-066, F-067, F-068, F-072, F-077, F-078, F-079, F-083, F-084, F-086], flows: [], protocole: "écran tactile", sensible: true}
+  - {id: DF-96, de: N-21, vers: N-19, donnees: [E-01, E-03, E-04, E-05, E-06, E-07, E-08, E-09, E-10, E-11, E-12, E-13, E-14, E-17, E-19], features: [F-002, F-005, F-009, F-010, F-011, F-012, F-014, F-016, F-017, F-018, F-019, F-020, F-021, F-022, F-024, F-025, F-026, F-027, F-030, F-031, F-033, F-034, F-036, F-037, F-038, F-040, F-041, F-042, F-043, F-044, F-045, F-048, F-049, F-050, F-051, F-052, F-053, F-054, F-055, F-056, F-057, F-058, F-059, F-062, F-066, F-067, F-072, F-075, F-077, F-078, F-079, F-083, F-084, F-085, F-086], flows: [], protocole: "écran", sensible: true}
+  # base du jeu : écritures, puis lectures
+  - {id: DF-97, de: N-20, vers: N-16, donnees: [E-01, E-03, E-04, E-05, E-06, E-07, E-08, E-09, E-10, E-11, E-12, E-13, E-14, E-17, E-20], features: [F-016, F-018, F-019, F-022, F-024, F-028, F-030, F-031, F-034, F-036, F-037, F-038, F-040, F-041, F-042, F-051, F-052, F-053, F-056, F-058, F-060, F-061, F-063, F-066, F-067, F-070, F-072, F-077, F-078, F-079, F-086], flows: [FL-19, FL-20, FL-22, FL-23], protocole: "expo-sqlite, appel local ; une transaction par geste validé (D-359, NFR-X-33)", sensible: true}
+  - {id: DF-98, de: N-16, vers: N-20, donnees: [E-01, E-03, E-04, E-05, E-06, E-07, E-08, E-09, E-10, E-11, E-12, E-13, E-14, E-17, E-20], features: [F-002, F-009, F-010, F-011, F-012, F-014, F-016, F-017, F-018, F-019, F-020, F-021, F-022, F-024, F-030, F-031, F-033, F-034, F-036, F-037, F-038, F-040, F-041, F-042, F-043, F-048, F-050, F-051, F-052, F-053, F-054, F-056, F-057, F-058, F-059, F-062, F-066, F-067, F-070, F-072, F-075, F-077, F-078, F-079, F-085, F-086], flows: [FL-19, FL-20, FL-22, FL-23], protocole: "expo-sqlite, appel local", sensible: true}
+  - {id: DF-99, de: N-21, vers: N-16, donnees: [E-01, E-03, E-04, E-05, E-06, E-07, E-08, E-09, E-10, E-11, E-12, E-13, E-14, E-17, E-20], features: [F-016, F-018, F-019, F-022, F-024, F-028, F-030, F-031, F-034, F-036, F-037, F-038, F-040, F-041, F-042, F-051, F-052, F-053, F-056, F-058, F-060, F-061, F-063, F-066, F-067, F-070, F-072, F-077, F-078, F-079, F-086], flows: [FL-19, FL-20, FL-22, FL-23], protocole: "expo-sqlite, appel local ; une transaction par geste validé (D-359, NFR-X-33)", sensible: true}
+  - {id: DF-100, de: N-16, vers: N-21, donnees: [E-01, E-03, E-04, E-05, E-06, E-07, E-08, E-09, E-10, E-11, E-12, E-13, E-14, E-17, E-20], features: [F-002, F-009, F-010, F-011, F-012, F-014, F-016, F-017, F-018, F-019, F-020, F-021, F-022, F-024, F-030, F-031, F-033, F-034, F-036, F-037, F-038, F-040, F-041, F-042, F-043, F-048, F-050, F-051, F-052, F-053, F-054, F-056, F-057, F-058, F-059, F-062, F-066, F-067, F-070, F-072, F-075, F-077, F-078, F-079, F-085, F-086], flows: [FL-19, FL-20, FL-22, FL-23], protocole: "expo-sqlite, appel local", sensible: true}
+  # coffre du téléphone
+  - {id: DF-101, de: N-20, vers: N-17, donnees: [E-19], features: [F-083, F-084], flows: [FL-21], protocole: "expo-secure-store, appel local ; le temps gratuit toutes les 5 s et au passage en arrière-plan (D-359)", sensible: true}
+  - {id: DF-102, de: N-17, vers: N-20, donnees: [E-19], features: [F-083, F-084], flows: [FL-21], protocole: "expo-secure-store, appel local", sensible: true}
+  - {id: DF-103, de: N-21, vers: N-17, donnees: [E-19], features: [F-083, F-084], flows: [FL-21], protocole: "expo-secure-store, appel local ; le temps gratuit toutes les 5 s et au passage en arrière-plan (D-359)", sensible: true}
+  - {id: DF-104, de: N-17, vers: N-21, donnees: [E-19], features: [F-083, F-084], flows: [FL-21], protocole: "expo-secure-store, appel local", sensible: true}
+  # stores : l'achat, sa restauration et la question à chaque ouverture (D-280)
+  - {id: DF-105, de: N-20, vers: N-22, donnees: [E-19], features: [F-083, F-084], flows: [FL-21], protocole: "StoreKit 2 par react-native-iap, le réseau du store (D-361)", sensible: true}
+  - {id: DF-106, de: N-22, vers: N-20, donnees: [E-19], features: [F-083, F-084], flows: [FL-21], protocole: "StoreKit 2 par react-native-iap, réponse signée par Apple (D-361)", sensible: true}
+  - {id: DF-107, de: N-21, vers: N-23, donnees: [E-19], features: [F-083, F-084], flows: [FL-21], protocole: "Google Play Billing par react-native-iap, le réseau du store (D-361)", sensible: true}
+  - {id: DF-108, de: N-23, vers: N-21, donnees: [E-19], features: [F-083, F-084], flows: [FL-21], protocole: "Google Play Billing par react-native-iap (D-361)", sensible: true}
+  # fenêtres du système
+  - {id: DF-109, de: N-24, vers: N-20, donnees: [E-04], features: [F-042, F-044, F-045, F-046, F-058], flows: [], protocole: "galerie et appareil photo du système, fenêtre photo (expo-image-picker) ; un fichier temporaire, effacé dès que la graine est tirée (NFR-X-39)", sensible: true}
+  - {id: DF-110, de: N-24, vers: N-21, donnees: [E-04], features: [F-042, F-044, F-045, F-046, F-058], flows: [], protocole: "galerie et appareil photo du système, fenêtre photo (expo-image-picker) ; un fichier temporaire, effacé dès que la graine est tirée (NFR-X-39)", sensible: true}
+  - {id: DF-111, de: N-20, vers: N-25, donnees: [E-03, E-04], features: [F-019], flows: [], protocole: "expo-sharing ; une image fixe en art généré, dans un fichier temporaire effacé après le partage (D-323, NFR-X-37, NFR-X-39)", sensible: true}
+  - {id: DF-112, de: N-21, vers: N-25, donnees: [E-03, E-04], features: [F-019], flows: [], protocole: "expo-sharing ; une image fixe en art généré, dans un fichier temporaire effacé après le partage (D-323, NFR-X-37, NFR-X-39)", sensible: true}
+  - {id: DF-113, de: N-20, vers: N-26, donnees: [E-17], features: [F-063, F-066], flows: [], protocole: "expo-alternate-app-icons, appel local (D-338)", sensible: false}
+  - {id: DF-114, de: N-21, vers: N-26, donnees: [E-17], features: [F-063, F-066], flows: [], protocole: "expo-alternate-app-icons, appel local (D-338)", sensible: false}
+  # sauvegarde du téléphone : la base du jeu, jamais le coffre (D-366)
+  - {id: DF-115, de: N-16, vers: N-27, donnees: [E-01, E-03, E-04, E-05, E-06, E-07, E-08, E-09, E-10, E-11, E-12, E-13, E-14, E-17, E-20], features: [], flows: [FL-18, FL-23, FL-28], protocole: "sauvegarde iCloud du téléphone, faite par le système quand le joueur l'a activée (D-227)", sensible: true}
+  - {id: DF-116, de: N-27, vers: N-16, donnees: [E-01, E-03, E-04, E-05, E-06, E-07, E-08, E-09, E-10, E-11, E-12, E-13, E-14, E-17, E-20], features: [], flows: [FL-18, FL-23, FL-28], protocole: "restauration iCloud, sur un nouvel iPhone ou après une réinstallation (D-227)", sensible: true}
+  - {id: DF-117, de: N-16, vers: N-28, donnees: [E-01, E-03, E-04, E-05, E-06, E-07, E-08, E-09, E-10, E-11, E-12, E-13, E-14, E-17, E-20], features: [], flows: [FL-18, FL-23, FL-28], protocole: "sauvegarde Google du téléphone, faite par le système quand le joueur l'a activée (D-227, D-360)", sensible: true}
+  - {id: DF-118, de: N-28, vers: N-16, donnees: [E-01, E-03, E-04, E-05, E-06, E-07, E-08, E-09, E-10, E-11, E-12, E-13, E-14, E-17, E-20], features: [], flows: [FL-18, FL-23, FL-28], protocole: "restauration Google, sur un nouveau téléphone Android ou après une réinstallation (D-227)", sensible: true}
 ```
+
+### Features et stockages sans flux
+
+Aucune feature qui lit ou écrit des données ne manque, et chaque stockage est atteint. F-025, F-026, F-027 et F-055 ne lisent aucune entité : elles ne sont que dans les flux de l'écran (DF-94, DF-96). F-005, F-044 à F-050 et F-068 ne passent que par l'écran et, pour les photos, par la galerie (DF-109, DF-110) : le brouillon reste en mémoire (D-353), et seule la publication (F-051) écrit dans la base. Les flux des sauvegardes ne citent aucune feature : le système les fait seul, et FL-18, FL-23 et FL-28 disent ce qu'elles rendent sur un nouveau téléphone.
+
+### Flux sensibles
+
+28 des 30 flux sont sensibles (D-365) ; seuls DF-113 et DF-114, le thème de l'icône (E-17), ne le sont pas. À reprendre dans le modèle de menaces :
+
+| Ce qu'ils portent | Entre | Flux |
+| --- | --- | --- |
+| Tout ce que le joueur voit et fait, son profil compris | Le joueur ou le nouveau joueur et l'appli | DF-89 à DF-96 |
+| Toutes les données du jeu : profil, posts avec leur lieu et leurs personnes identifiées, amis, messages, temps de jeu (E-14) | L'appli et la base du jeu | DF-97 à DF-100 |
+| Le déblocage et le temps gratuit passé (E-19) | L'appli et le coffre | DF-101 à DF-104 |
+| L'achat et sa restauration, avec le compte du store du téléphone (E-19), par le réseau | L'appli et l'App Store ou Google Play | DF-105 à DF-108 |
+| Les vraies photos et vidéos du joueur, avant que le téléphone n'en tire la graine (E-04, NFR-X-39) | La galerie et l'appareil photo, et l'appli | DF-109, DF-110 |
+| Une image en art généré d'un post, qui quitte le jeu pour l'appli choisie (NFR-X-37) | L'appli et la feuille de partage | DF-111, DF-112 |
+| Une copie de toute la base du jeu, hors du téléphone ; une sauvegarde faite avant « Effacer mes données » (F-063) la garde jusqu'à la suivante | La base du jeu et la sauvegarde iCloud ou Google | DF-115 à DF-118 |
+
+### Propriétaire de chaque enregistrement
+
+Un téléphone n'a qu'un joueur (D-227, D-230) et aucun compte en ligne (D-225) : tout ce que garde le jeu est au joueur du téléphone. Qui tient le téléphone déverrouillé est ce joueur (R-02) ; seul « Effacer mes données » redemande le déverrouillage (D-176). Le nouveau joueur (R-01) n'a que F-070 et n'écrit que le nouveau profil. Les comptes fictifs ne sont pas des rôles : ce qu'ils font, le téléphone l'écrit (D-221, D-352).
+
+| Entité | Écrite par | Ce que le joueur en fait quand il n'en est pas l'auteur |
+| --- | --- | --- |
+| E-01 Compte | Le joueur, une seule ligne (TB-40) | — |
+| E-03 Post | Le joueur, ou le téléphone pour un ami ou un compte fictif (F-051, D-351) | Le lire, le liker, le commenter, l'enregistrer, le partager, ce qui change ses nombres (D-353) ; le cacher en bloquant son auteur (D-325) |
+| E-04 Média | Celui qui écrit le post, la story, le message ou le profil qui le porte | Le voir ; il est effacé avec ce qui le porte |
+| E-05 Commentaire | Le joueur, ou le téléphone pour un bot (D-271, D-363) | Le lire, le liker ; ceux d'un compte bloqué sont effacés (F-078) |
+| E-06 Like | Le joueur, ou le téléphone pour un ami (D-271) | Le voir compté ; ceux d'un compte bloqué sont effacés (F-078) |
+| E-07 Collection | Le joueur | — |
+| E-08 Notification | Le téléphone, pour un bot (D-221, D-271) | La marquer vue (F-022) ; accepter ou refuser une invitation (F-028) |
+| E-09 Relation d'amitié | Le joueur, et le téléphone quand un bot accepte ou invite (FL-19, FL-20) | Accepter, refuser, retirer, bloquer, débloquer (F-028, F-077 à F-079) |
+| E-10 Conversation | Le téléphone, avec l'amitié (D-071) | La lire, ce qui la marque lue (F-038) |
+| E-11 Message | Le joueur, ou le téléphone pour l'ami (D-270) | Le lire, y répondre ; effacé avec la conversation (F-077, F-078) |
+| E-12 Story | Le joueur, ou le téléphone pour un ami (FL-20) | La voir, ce qui la marque vue (F-036) ; le téléphone note quels amis ont vu celles du joueur (D-284) |
+| E-13 Recherche | Le téléphone : graine et tendances du jour (D-307, D-308) | La lancer (F-052, F-053) |
+| E-14 Minuteur de couleur | Le téléphone (D-230) | Régler la durée, réinitialiser (F-060, F-061) |
+| E-17 Préférences d'interface | Le joueur, sur le téléphone (D-103) | — |
+| E-19 Déblocage du jeu | Le téléphone, à part, d'après le store (D-253, D-280) ; l'achat est au compte du store | Acheter, restaurer (F-083, F-084) ; « Effacer mes données » n'y touche pas (D-253) |
+| E-20 Geste attendu | Le téléphone, pour un bot (D-352) | Rien : le joueur ne le voit pas, et ses gestes l'annulent (D-352, D-355) |
+
+Le registre règle chaque cas : ce graphe ne laisse aucune question ouverte. Une incohérence trouvée en l'écrivant est ouverte à part : Q-16, la galerie de P-12 et la permission des photos (docs/questions.md).
