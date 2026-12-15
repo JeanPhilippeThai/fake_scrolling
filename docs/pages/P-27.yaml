@@ -1,4 +1,4 @@
-# Contrat de page (prompt 13, étape 8 ; D-367). Une ligne par composant : les règles détaillées iront dans la spec de la feature (étape 10).
+# Contrat de page (prompt 13, étape 8 ; D-367). Noms accessibles : D-193 à D-196, que D-243 garde (les aria-label du design sont des brouillons). Une ligne par composant : les règles détaillées iront dans la spec de la feature (étape 10).
 # Élément du prompt 1 sans composant à lui : Pas de grisage ni de P-36 sur cette page (D-052, D-261) : F-024 n'y est pas.
 page: P-27
 nom: "Création du profil"
