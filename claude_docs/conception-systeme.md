@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 777, exported 2026-12-15 -->
+<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 785, exported 2026-12-15 -->
 # Conception système – Fake scrolling
 
 Nov 24, 2026 · @Jp
@@ -183,7 +183,7 @@ Fin du flow : aucune. La vie des bots dure tant qu'un profil est sur le téléph
 
 ## FL-21 Fin du temps gratuit
 
-Le Joueur (R-02) a joué 30 min sans payer : P-36 couvre la page en cours, et le jeu reprend là où il en était dès qu'il l'achète (F-083) ou restaure un achat déjà payé (F-084). L'achat passe par le store du téléphone, seule partie de l'appli qui utilise le réseau (D-253). Mobile seulement. Décisions : D-075, D-135, D-220, D-226, D-253, D-255, D-259, D-261, D-272, D-278, D-279, D-280, D-287, D-299, D-339.
+Le Joueur (R-02) a joué 30 min sans payer : P-36 couvre la page en cours, et le jeu reprend là où il en était dès qu'il l'achète (F-083) ou restaure un achat déjà payé (F-084). L'achat passe par le store du téléphone, seule partie de l'appli qui utilise le réseau (D-253). Mobile seulement. Décisions : D-075, D-135, D-210, D-220, D-226, D-253, D-255, D-259, D-261, D-272, D-278, D-279, D-280, D-287, D-299, D-339, D-368, D-369.
 
 ### Entrées
 
@@ -222,7 +222,7 @@ Le travail de fond de ce flow est le compte du temps gratuit. Appli ouverte et a
 | P-36 ouverte depuis P-20 | Le temps gratuit finit pendant qu'elle est ouverte | Elle ne se ferme pas : la croix disparaît et « Tes 30 minutes gratuites sont passées. » s'affiche ; sur Android, le geste retour quitte l'appli (D-279) |
 | P-27 | Le temps gratuit est déjà passé | P-27 n'est jamais couverte ; P-36 couvre P-03 dès « Commencer » (D-261, FL-18) |
 | Page en cours | Le joueur écrivait un post, un message ou un commentaire | P-36 la couvre sans rien effacer, et elle revient telle quelle au déblocage. Si l'appli est fermée entre-temps, ce qui n'était gardé qu'en mémoire, comme le brouillon d'un post, se perd (D-135) |
-| Fenêtre du système : appareil photo, photos, partage, déverrouillage | Les 30 min gratuites finissent pendant qu'elle est ouverte | Elle reste ouverte jusqu'à ce que le joueur la finisse, et ce qu'il y fait reste : la photo prise devient celle du post (D-296). À son retour, P-36 couvre déjà la page en cours ; après l'achat, elle revient avec ce qu'il a fait (D-299) |
+| Fenêtre du système : appareil photo, fenêtre photo du téléphone (F-042, F-058), demande d'accès aux photos ou à l'appareil photo (D-368), partage, déverrouillage | Les 30 min gratuites finissent pendant qu'elle est ouverte | Elle reste ouverte jusqu'à ce que le joueur la finisse, et ce qu'il y fait reste : la photo prise devient celle du post (D-296), la photo choisie part dans la conversation (D-369) ou devient la photo de profil (D-210). À son retour, P-36 couvre déjà la page en cours ; après l'achat, elle revient avec ce qu'il a fait (D-299) |
 | Appli en arrière-plan ou fermée | Le temps passe | Le temps gratuit ne compte pas (D-075, D-253) |
 | P-36 couvre l'appli | Le minuteur de couleur | Arrêté, comme sur P-36 ouverte depuis P-20 : après l'achat, l'appli est aussi grise qu'à l'ouverture de P-36 (D-278) |
 | P-36 couvre l'appli | Les bots, et les invitations du joueur | Ils continuent ; tout est là au déblocage (D-255, D-272) |
@@ -299,7 +299,7 @@ Fin du flow : la story n'existe plus sur le téléphone : ni rond, ni cercle, ni
 
 ## FL-23 Les cycles du minuteur de couleur
 
-Le Joueur (R-02) joue : appli ouverte et au premier plan, le minuteur de couleur (E-14) compte le temps passé, et à la fin de chaque cycle toute l'appli perd 10 % de couleur (F-024), jusqu'au noir et blanc après 10 cycles. Sur P-17, il suit le minuteur (F-059), règle la durée du cycle (F-060) et retrouve les couleurs avec « Réinitialiser » (F-061) ; après 4 h sans jouer, elles reviennent d'elles-mêmes (D-288). Tout se passe sur le téléphone, sans réseau (D-220, D-230). Mobile seulement. Décisions : D-009, D-075, D-076, D-077, D-114, D-130, D-226, D-227, D-230, D-243, D-253, D-259, D-261, D-278, D-286, D-287, D-288, D-296.
+Le Joueur (R-02) joue : appli ouverte et au premier plan, le minuteur de couleur (E-14) compte le temps passé, et à la fin de chaque cycle toute l'appli perd 10 % de couleur (F-024), jusqu'au noir et blanc après 10 cycles. Sur P-17, il suit le minuteur (F-059), règle la durée du cycle (F-060) et retrouve les couleurs avec « Réinitialiser » (F-061) ; après 4 h sans jouer, elles reviennent d'elles-mêmes (D-288). Tout se passe sur le téléphone, sans réseau (D-220, D-230). Mobile seulement. Décisions : D-009, D-075, D-076, D-077, D-114, D-130, D-226, D-227, D-230, D-243, D-253, D-259, D-261, D-278, D-286, D-287, D-288, D-296, D-368.
 
 ### Entrées
 
@@ -335,7 +335,7 @@ Le travail de fond de ce flow est le compte du minuteur. Appli ouverte et au pre
 | P-17 | Flèche haut à 30 min, flèche bas à 1 min | Elle est grisée, rien ne change (F-060) |
 | P-17 | Le joueur change la durée en noir et blanc | La durée change ; le gris reste jusqu'à « Réinitialiser » ou 4 h sans jouer (D-288) |
 | P-17 | « Réinitialiser » | Tout de suite, sans confirmation ni message : cycle 1, 0 % de gris, couleurs partout ; la durée reste (F-061, D-077) |
-| Fenêtre du système : partage, photos, appareil photo, déverrouillage | Le temps passe | Il compte, comme sur les pages de l'appli (D-287, D-296) |
+| Fenêtre du système : partage, fenêtre photo du téléphone (F-042, F-058), appareil photo, demande d'accès aux photos ou à l'appareil photo (D-368), déverrouillage | Le temps passe | Il compte, comme sur les pages de l'appli (D-287, D-296) |
 | Appli en arrière-plan ou fermée, écran verrouillé | Le temps passe | Rien ne compte ; au retour, le cycle reprend où il en était (D-075) |
 | Ouverture ou retour au premier plan | 4 h ou plus sans jouer | Couleurs partout, cycle 1, avant que la première page se montre, sans message ; la durée reste (D-288) |
 | Ouverture ou retour au premier plan | Moins de 4 h sans jouer | Le gris et le cycle sont ceux du départ (D-075) |
@@ -415,7 +415,7 @@ Le travail de fond de ce flow est la préparation de l'art. Dès qu'une photo ou
 | Création en cours | Appli en arrière-plan, puis de retour | Le brouillon est là (D-135) |
 | Création en cours | Appli fermée | Le brouillon est perdu ; la prochaine création repart de zéro (D-045, D-135) |
 | Création en cours | Le temps gratuit finit (F-083) | P-36 couvre la page ; le brouillon revient tel quel au déblocage, sauf si l'appli est fermée entre-temps (D-135, FL-21) |
-| P-12, P-13, P-24 à P-26, P-28 | Le minuteur de couleur | Ces pages se grisent comme les autres (F-024, FL-23). La fenêtre d'accès aux photos et l'appareil photo comptent comme le jeu (D-287) ; les réglages du téléphone mettent l'appli en arrière-plan, et rien ne compte (D-075) ; après 4 h sans jouer, les couleurs reviennent (D-288) |
+| P-12, P-13, P-24 à P-26, P-28 | Le minuteur de couleur | Ces pages se grisent comme les autres (F-024, FL-23). La fenêtre où le téléphone demande l'accès aux photos (D-368) et l'appareil photo (D-296) comptent comme le jeu (D-287) ; les réglages du téléphone mettent l'appli en arrière-plan, et rien ne compte (D-075) ; après 4 h sans jouer, les couleurs reviennent (D-288) |
 | Post publié | Audience « Amis » ou « Amis proches » sans ami qui puisse le voir | Seul le joueur le voit ; aucune réaction (D-088, D-146, D-271) |
 | Post publié | Des amis sont identifiés | Leur @ est sur le post ; aucune notification pour eux ; ils réagissent comme les autres amis (D-271, D-293) |
 | Story publiée | Le joueur a déjà une story en cours | Elle s'ajoute ; P-10 les lit de la plus ancienne à la plus récente (D-081, D-282) |
@@ -794,7 +794,7 @@ Fin du flow : le post suivant, ou la page d'où le post s'est ouvert ; rien n'a 
 
 ## FL-30 Discuter dans une conversation
 
-Le Joueur (R-02) retrouve une discussion sur P-08 avec la loupe (F-033), l'ouvre sur P-09, cite un message en le glissant vers la droite (F-040) avant d'écrire (F-041, F-042), et ouvre en plein écran sur P-30 un post envoyé dans la conversation (F-075), puis revient à P-09. Seuls ses amis, des bots, ont une conversation avec lui (D-082, D-222). Tout se passe sur le téléphone, sans réseau ni échec d'envoi (D-220, D-239). Mobile seulement. Décisions : D-014, D-035, D-043, D-071, D-082, D-083, D-085, D-153, D-162, D-163, D-186, D-190, D-200, D-220, D-222, D-224, D-239, D-259, D-269, D-270, D-272, D-273, D-276, D-277, D-325, D-343, D-345, D-346, D-347, D-350, D-367, D-369.
+Le Joueur (R-02) retrouve une discussion sur P-08 avec la loupe (F-033), l'ouvre sur P-09, cite un message en le glissant vers la droite (F-040) avant d'écrire (F-041, F-042), et ouvre en plein écran sur P-30 un post envoyé dans la conversation (F-075), puis revient à P-09. Seuls ses amis, des bots, ont une conversation avec lui (D-082, D-222). Tout se passe sur le téléphone, sans réseau ni échec d'envoi (D-220, D-239). Mobile seulement. Décisions : D-014, D-035, D-043, D-071, D-082, D-083, D-085, D-153, D-162, D-163, D-186, D-190, D-200, D-220, D-222, D-224, D-239, D-259, D-269, D-270, D-272, D-273, D-276, D-277, D-287, D-299, D-325, D-343, D-345, D-346, D-347, D-350, D-367, D-369.
 
 ### Entrées
 
@@ -844,6 +844,7 @@ Le travail de fond de ce flow est le dessin de l'art des photos, des cartes et d
 | Fenêtre photo du téléphone | Elle ne demande pas l'accès aux photos | Aucun refus possible ; P-09 n'a pas d'état « accès refusé » (D-369) |
 | Fenêtre photo du téléphone | Le joueur annule | Retour à P-09, rien n'est envoyé (D-369) |
 | Fenêtre photo du téléphone | Le minuteur de couleur et le temps gratuit | Ils comptent, comme sur les pages de l'appli (D-287) |
+| Fenêtre photo du téléphone | Le temps gratuit finit pendant qu'elle est ouverte | Le joueur la finit, et la photo choisie part dans la conversation ; à son retour, P-36 couvre P-09, et après l'achat P-09 revient avec la photo envoyée (D-299, D-369) |
 | P-09 | Envoyer | Tout de suite, sans anneau ni échec (D-239) |
 | P-09 | Le bot répond à un message qui en cite un autre | Comme à tout message (D-270, D-277) ; le bot ne cite jamais, comme dans la maquette |
 | P-09 | Un ami écrit pendant que P-09 est ouverte | « En train d'écrire », puis sa bulle ; la conversation reste lue (D-085, FL-20) |
@@ -871,6 +872,7 @@ Fin du flow : P-08 ou P-09 ; les messages envoyés et la conversation lue sont g
 - Réglé à l'étape 6 : le message cité est un renvoi au message de la même conversation, et F-040 lit et écrit E-11 (D-353).
 - Réglé à l'étape 6 : un post envoyé dans une conversation est gardé dès l'envoi (D-351, SM-E-03).
 - Réglé : la question de F-075 (D-347) ; celle de F-042 sur le choix de la photo (D-369) ; les posts qu'un ami envoie de lui-même (D-346) ; le like par deux taps sur P-30 (D-350).
+- D-299 nomme la fenêtre photo de la photo de profil (D-210), pas celle d'une conversation (D-369), que sa règle couvre aussi : une précision à porter dans le registre.
 
 ## Diagrammes d'états
 
