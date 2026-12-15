@@ -34,6 +34,8 @@ The task is done when its result is written and each question is answered or rec
 
 In the list file, delete the task and renumber the rest of its section, as [next-docs-tasks-list.md](../shared_scripts/next-docs-tasks-list.md) gives the helper. Change nothing else: leave the two header lines as they are.
 
+Commit nothing, and never switch branches: the manager commits your files on its branch, from the paths your `DONE` report gives.
+
 If your work flagged a feature `design_a_mettre_a_jour` (`registry_db.py check L1-04` lists it) or added to `claude_design/` something the registry lacks, a redraw now comes before any other task: end your `DONE` report with a line `Redraw needed: <each feature, and the decision that says what to redraw>`. The manager rebuilds the list, which puts the redraw first.
 
 Then reply `DONE`.
@@ -70,7 +72,7 @@ QUESTIONS
 ```
 ````
 
-`DONE`: two or three lines: what was done, the files and IDs changed, the open questions settled or left open, and the next task. If the list has no task left, say so. If the list says "The docs are clean", give that line. Last, the `Redraw needed:` line when step 4 calls for one.
+`DONE`: two or three lines: what was done, the IDs changed and the path of each file changed in the repo, the open questions settled or left open, and the next task. If the list has no task left, say so. If the list says "The docs are clean", give that line. Last, the `Redraw needed:` line when step 4 calls for one.
 
 `OUTDATED`: one line: why the list is outdated.
 
