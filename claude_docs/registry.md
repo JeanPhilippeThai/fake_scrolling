@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1268, exported 2026-12-15 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1270, exported 2026-12-15 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -3243,7 +3243,7 @@ decisions:
 
   - id: D-287
     sujet: 'Les fenêtres du téléphone comptent comme le jeu'
-    choix: 'Précise D-075 et D-253. Quand l''appli ouvre une fenêtre du système (la feuille de partage, F-019.c ; la fenêtre photo du téléphone, F-044 et F-058, D-210 ; le déverrouillage, F-063, D-176 ; la fenêtre du store, P-36.a), le minuteur de couleur (E-14) et le temps gratuit (E-19) continuent de compter, comme sur les pages de l''appli, sauf là où ils sont déjà arrêtés (P-27, D-261 ; P-36 pour le minuteur, D-278). Seuls l''arrière-plan et la fermeture de l''appli les arrêtent. Le design ne change pas.'
+    choix: 'Précise D-075 et D-253. Quand l''appli ouvre une fenêtre du système (la feuille de partage, F-019.c ; la fenêtre photo du téléphone, F-042 et F-058, D-210, D-369 ; le déverrouillage, F-063, D-176 ; la fenêtre du store, P-36.a), le minuteur de couleur (E-14) et le temps gratuit (E-19) continuent de compter, comme sur les pages de l''appli, sauf là où ils sont déjà arrêtés (P-27, D-261 ; P-36 pour le minuteur, D-278). Seuls l''arrière-plan et la fermeture de l''appli les arrêtent. Le design ne change pas.'
     raison: 'Choix du propriétaire, le 2026-12-09 : le joueur est toujours occupé par le jeu ; seul le fait de poser le téléphone arrête le compte.'
     impacte: [D-075, D-253, F-024, F-083, E-14, E-19, FL-21, FL-23]
 
@@ -3755,7 +3755,7 @@ decisions:
     sujet: 'Étape 8 : les briques de l''appli'
     choix: 'Précise D-132 et D-143, que D-243 garde, pour le jeu hors ligne. L''appli est une seule appli Expo (React Native, TypeScript), lancée en version de développement et non dans Expo Go, parce que l''achat et l''icône demandent du code propre au téléphone. Elle n''a ni serveur ni paquet partagé avec un serveur (D-133 ne s''applique plus, D-220). Ses briques : Skia (react-native-skia) dessine l''art des photos et des vidéos et fait l''image fixe de « Partager ailleurs » (D-323) ; expo-sqlite et expo-secure-store gardent les données (D-359) ; react-native-iap parle au store (D-361) ; expo-image-picker ouvre la fenêtre photo (D-210, D-369) et l''appareil photo (D-296) ; expo-media-library montre dans l''appli la galerie et les albums du téléphone, et donne la durée d''une vidéo (D-169, D-254, D-295, D-368) ; expo-sharing ouvre la feuille de partage (F-019.c) ; expo-local-authentication demande le déverrouillage du téléphone (D-176) ; expo-localization donne la langue du téléphone (D-233) ; expo-alternate-app-icons change l''icône de l''écran d''accueil (D-338). Aucune bibliothèque réseau, de notifications ni de tâche de fond : rien ne tourne appli fermée (D-272). Les permissions que ces briques ajoutent d''elles-mêmes sont retirées de la configuration, sauf l''appareil photo et les photos (NFR-X-41, D-368). Maestro pilote l''appli sur un simulateur iPhone et un émulateur Android (D-143). Le design ne change pas.'
     raison: 'Choix technique, sans effet pour le joueur : chaque brique est celle qu''Expo propose, ou qui marche avec Expo, pour une fenêtre du système déjà décidée ; la liste sert de liste blanche au lint des dépendances de NFR-X-36.'
-    impacte: [D-132, D-133, D-143, D-169, D-176, D-210, D-233, D-272, D-296, D-323, D-338]
+    impacte: [D-132, D-133, D-143, D-169, D-176, D-210, D-233, D-254, D-272, D-295, D-296, D-323, D-338, D-368, D-369]
 
   - id: D-363
     sujet: 'Étape 8 : les commentaires d''un post inventé'
