@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 764, exported 2026-12-15 -->
+<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 765, exported 2026-12-15 -->
 # Conception système – Fake scrolling
 
 Nov 24, 2026 · @Jp
@@ -939,10 +939,12 @@ Un post gardé le reste si le joueur retire son like ou son enregistrement (D-35
 | — | Brouillon | Choisie (F-044) ou prise (F-046, F-046.a) ; photo de profil choisie (F-058) | FL-24, FL-26 |
 | Brouillon | — | Retirée de la sélection (F-044) ; brouillon abandonné (F-005.a) ou appli fermée (D-135) ; art de la photo de profil raté, l'ancienne reste (D-315) | FL-24, FL-26 |
 | Brouillon | Rattaché | Publication (F-051, D-291) ; art de la nouvelle photo de profil prêt (F-058, D-315) | FL-24, FL-26 |
-| — | Rattaché | Photo envoyée dans une conversation (F-042) ; photo de profil de départ (F-070, D-314) ; médias d'un post ou d'une story d'un ami, ou d'un post inventé qui devient gardé (F-051, D-351) | FL-18, FL-20, FL-30 |
+| — | Rattaché | Photo choisie dans la fenêtre photo du téléphone et envoyée dans une conversation, sans brouillon ; la fenêtre annulée ne crée rien (F-042, D-369) ; photo de profil de départ (F-070, D-314) ; médias d'un post ou d'une story d'un ami, ou d'un post inventé qui devient gardé (F-051, D-351) | FL-18, FL-20, FL-30 |
 | Rattaché | — | Fin de sa story (F-036, D-234) ; story d'un ami retiré ou bloqué, photo d'un message effacé avec sa conversation (F-077, F-078) ; ancienne photo de profil, quand l'art de la nouvelle est prêt (D-353) ; « Effacer mes données » (F-063) | FL-22, FL-26, FL-28 |
 
 L'art (en préparation, prêt, raté) n'est pas un état du média : le téléphone le dessine à partir de la graine chaque fois qu'il le montre (D-224) ; ses attentes et ses échecs sont des états de pages (P-03.a, P-03.b, P-10.a, P-10.b…). Les médias d'un post inventé vivent et s'oublient avec lui.
+
+Le média ne lit la photo ou la vidéo du téléphone qu'une fois, quand elle est choisie ou prise : le téléphone en tire alors sa graine et, pour une vidéo, sa durée (D-224, D-232, D-362). La grille et les albums de P-12 demandent l'accès aux photos, et ne montrent que celles que le joueur partage avec l'appli si l'accès est limité (F-044, F-045, D-368) ; la fenêtre photo d'une conversation ou de la photo de profil ne le demande pas (D-210, D-369). Un accès changé ensuite dans les réglages du téléphone ne change l'état d'aucun média : le brouillon est là au retour, comme après tout passage en arrière-plan (D-135), et ne se perd que si le téléphone ferme l'appli.
 
 ### SM-E-08 Notification
 
