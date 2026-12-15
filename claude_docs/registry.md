@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1267, exported 2026-12-15 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1268, exported 2026-12-15 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -3806,6 +3806,16 @@ decisions:
     choix: 'Règle la question de F-042. L''icône image de P-09 ouvre la fenêtre photo du téléphone, comme pour la photo de profil (D-210) : une fenêtre du système non dessinée, qui ne demande pas l''accès aux photos, où le joueur choisit une photo. Annuler ramène à la conversation sans rien envoyer. La photo choisie devient un art généré sur le téléphone (D-086, D-224). Le design ne change pas.'
     raison: 'Choix du propriétaire, le 2026-12-15 : pour une seule photo, la fenêtre du téléphone suffit, sans écran à dessiner.'
     impacte: [D-210, F-042, P-09]
+
+  - id: D-370
+    sujet: 'Étape 7 : la galerie lue sans réseau, et rien d''elle gardé'
+    choix: 'Précise D-232, D-362 et D-368. (1) L''appli lit la galerie et les albums du téléphone (expo-media-library) sans jamais demander le réseau : une photo ou une vidéo que l''iPhone ne garde en entier que dans iCloud n''est pas téléchargée. L''appli prend ce que le téléphone en garde : sa vignette pour la grille, l''aperçu de P-12 et la graine (D-232), et la durée d''une vidéo que donne le téléphone (D-169). Une telle vidéo ne joue pas dans l''aperçu (D-168) : il montre son image fixe. Le jeu fait ainsi la même chose en ligne et en mode avion (NFR-X-32). Sur Android, la galerie ne montre que les photos gardées sur le téléphone. (2) Ce que la grille et la liste des albums lisent (vignettes, noms et nombres des albums, identifiants des photos) ne reste qu''en mémoire, tant que P-12 ou P-38 est ouverte : aucun fichier de l''appli ne le garde, cache d''images compris ; seules la graine et la durée d''un média choisi le sont (D-232). (3) L''accès aux photos est en lecture seule : ni écriture dans la galerie (NFR-X-40), ni lieu des photos, ni son. Ce sont NFR-X-36, NFR-X-39 et NFR-X-41 de la page transverse (docs/cross-cutting.md). Le design ne change pas.'
+    raison: 'Recommandé sur pilote automatique : le jeu est hors ligne (D-220) et doit marcher en mode avion (NFR-X-32), où une photo restée dans iCloud ne se télécharge de toute façon pas ; ne rien télécharger ni garder de la galerie tient la promesse que rien d''une vraie photo ne reste dans le jeu, et le dessin naît d''une graine, que la vignette suffit à donner.'
+    impacte: [D-168, D-169, D-232, D-362, D-368, F-044, F-045, P-12, P-38]
+    auto:
+      statut: a_revoir
+      question: 'Sur iPhone, beaucoup de photos ne sont gardées en entier que dans iCloud. Quand le joueur en choisit une pour un post, le jeu la télécharge-t-il ?'
+      options: ['Jamais : le jeu prend ce que le téléphone garde de la photo ; tout marche pareil en mode avion, et une vidéo restée dans iCloud ne joue pas dans l''aperçu, son image reste fixe', 'Quand le téléphone est en ligne : l''aperçu est net et la vidéo joue, mais le choix attend le téléchargement, le jeu se sert du réseau, et en mode avion il fait comme dans le premier choix']
 ```
 
 ```yaml
