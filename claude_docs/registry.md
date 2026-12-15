@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1267, exported 2026-12-15 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1270, exported 2026-12-15 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -3243,7 +3243,7 @@ decisions:
 
   - id: D-287
     sujet: 'Les fenêtres du téléphone comptent comme le jeu'
-    choix: 'Précise D-075 et D-253. Quand l''appli ouvre une fenêtre du système (la feuille de partage, F-019.c ; la fenêtre photo du téléphone, F-044 et F-058, D-210 ; le déverrouillage, F-063, D-176 ; la fenêtre du store, P-36.a), le minuteur de couleur (E-14) et le temps gratuit (E-19) continuent de compter, comme sur les pages de l''appli, sauf là où ils sont déjà arrêtés (P-27, D-261 ; P-36 pour le minuteur, D-278). Seuls l''arrière-plan et la fermeture de l''appli les arrêtent. Le design ne change pas.'
+    choix: 'Précise D-075 et D-253. Quand l''appli ouvre une fenêtre du système (la feuille de partage, F-019.c ; la fenêtre photo du téléphone, F-042 et F-058, D-210, D-369 ; le déverrouillage, F-063, D-176 ; la fenêtre du store, P-36.a), le minuteur de couleur (E-14) et le temps gratuit (E-19) continuent de compter, comme sur les pages de l''appli, sauf là où ils sont déjà arrêtés (P-27, D-261 ; P-36 pour le minuteur, D-278). Seuls l''arrière-plan et la fermeture de l''appli les arrêtent. Le design ne change pas.'
     raison: 'Choix du propriétaire, le 2026-12-09 : le joueur est toujours occupé par le jeu ; seul le fait de poser le téléphone arrête le compte.'
     impacte: [D-075, D-253, F-024, F-083, E-14, E-19, FL-21, FL-23]
 
@@ -3755,7 +3755,7 @@ decisions:
     sujet: 'Étape 8 : les briques de l''appli'
     choix: 'Précise D-132 et D-143, que D-243 garde, pour le jeu hors ligne. L''appli est une seule appli Expo (React Native, TypeScript), lancée en version de développement et non dans Expo Go, parce que l''achat et l''icône demandent du code propre au téléphone. Elle n''a ni serveur ni paquet partagé avec un serveur (D-133 ne s''applique plus, D-220). Ses briques : Skia (react-native-skia) dessine l''art des photos et des vidéos et fait l''image fixe de « Partager ailleurs » (D-323) ; expo-sqlite et expo-secure-store gardent les données (D-359) ; react-native-iap parle au store (D-361) ; expo-image-picker ouvre la fenêtre photo (D-210, D-369) et l''appareil photo (D-296) ; expo-media-library montre dans l''appli la galerie et les albums du téléphone, et donne la durée d''une vidéo (D-169, D-254, D-295, D-368) ; expo-sharing ouvre la feuille de partage (F-019.c) ; expo-local-authentication demande le déverrouillage du téléphone (D-176) ; expo-localization donne la langue du téléphone (D-233) ; expo-alternate-app-icons change l''icône de l''écran d''accueil (D-338). Aucune bibliothèque réseau, de notifications ni de tâche de fond : rien ne tourne appli fermée (D-272). Les permissions que ces briques ajoutent d''elles-mêmes sont retirées de la configuration, sauf l''appareil photo et les photos (NFR-X-41, D-368). Maestro pilote l''appli sur un simulateur iPhone et un émulateur Android (D-143). Le design ne change pas.'
     raison: 'Choix technique, sans effet pour le joueur : chaque brique est celle qu''Expo propose, ou qui marche avec Expo, pour une fenêtre du système déjà décidée ; la liste sert de liste blanche au lint des dépendances de NFR-X-36.'
-    impacte: [D-132, D-133, D-143, D-169, D-176, D-210, D-233, D-272, D-296, D-323, D-338]
+    impacte: [D-132, D-133, D-143, D-169, D-176, D-210, D-233, D-254, D-272, D-295, D-296, D-323, D-338, D-368, D-369]
 
   - id: D-363
     sujet: 'Étape 8 : les commentaires d''un post inventé'
@@ -3806,6 +3806,16 @@ decisions:
     choix: 'Règle la question de F-042. L''icône image de P-09 ouvre la fenêtre photo du téléphone, comme pour la photo de profil (D-210) : une fenêtre du système non dessinée, qui ne demande pas l''accès aux photos, où le joueur choisit une photo. Annuler ramène à la conversation sans rien envoyer. La photo choisie devient un art généré sur le téléphone (D-086, D-224). Le design ne change pas.'
     raison: 'Choix du propriétaire, le 2026-12-15 : pour une seule photo, la fenêtre du téléphone suffit, sans écran à dessiner.'
     impacte: [D-210, F-042, P-09]
+
+  - id: D-370
+    sujet: 'Étape 7 : la galerie lue sans réseau, et rien d''elle gardé'
+    choix: 'Précise D-232, D-362 et D-368. (1) L''appli lit la galerie et les albums du téléphone (expo-media-library) sans jamais demander le réseau : une photo ou une vidéo que l''iPhone ne garde en entier que dans iCloud n''est pas téléchargée. L''appli prend ce que le téléphone en garde : sa vignette pour la grille, l''aperçu de P-12 et la graine (D-232), et la durée d''une vidéo que donne le téléphone (D-169). Une telle vidéo ne joue pas dans l''aperçu (D-168) : il montre son image fixe. Le jeu fait ainsi la même chose en ligne et en mode avion (NFR-X-32). Sur Android, la galerie ne montre que les photos gardées sur le téléphone. (2) Ce que la grille et la liste des albums lisent (vignettes, noms et nombres des albums, identifiants des photos) ne reste qu''en mémoire, tant que P-12 ou P-38 est ouverte : aucun fichier de l''appli ne le garde, cache d''images compris ; seules la graine et la durée d''un média choisi le sont (D-232). (3) L''accès aux photos est en lecture seule : ni écriture dans la galerie (NFR-X-40), ni lieu des photos, ni son. Ce sont NFR-X-36, NFR-X-39 et NFR-X-41 de la page transverse (docs/cross-cutting.md). Le design ne change pas.'
+    raison: 'Recommandé sur pilote automatique : le jeu est hors ligne (D-220) et doit marcher en mode avion (NFR-X-32), où une photo restée dans iCloud ne se télécharge de toute façon pas ; ne rien télécharger ni garder de la galerie tient la promesse que rien d''une vraie photo ne reste dans le jeu, et le dessin naît d''une graine, que la vignette suffit à donner.'
+    impacte: [D-168, D-169, D-232, D-362, D-368, F-044, F-045, P-12, P-38]
+    auto:
+      statut: a_revoir
+      question: 'Sur iPhone, beaucoup de photos ne sont gardées en entier que dans iCloud. Quand le joueur en choisit une pour un post, le jeu la télécharge-t-il ?'
+      options: ['Jamais : le jeu prend ce que le téléphone garde de la photo ; tout marche pareil en mode avion, et une vidéo restée dans iCloud ne joue pas dans l''aperçu, son image reste fixe', 'Quand le téléphone est en ligne : l''aperçu est net et la vidéo joue, mais le choix attend le téléchargement, le jeu se sert du réseau, et en mode avion il fait comme dans le premier choix']
 ```
 
 ```yaml
