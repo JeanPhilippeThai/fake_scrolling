@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 722, exported 2026-12-15 -->
+<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 727, exported 2026-12-15 -->
 # Conception système – Fake scrolling
 
 Nov 24, 2026 · @Jp
@@ -1592,7 +1592,7 @@ noeuds:
     nom: "Google Play : l'achat par Google Play Billing (react-native-iap, D-361)"
   - id: N-24
     type: tiers
-    nom: "Galerie et appareil photo du téléphone, et la fenêtre photo du système (D-210, D-254, D-296)"
+    nom: "Galerie et appareil photo du téléphone, et la fenêtre photo du système (D-210, D-254, D-296, D-368, D-369)"
   - id: N-25
     type: tiers
     nom: "Feuille de partage du téléphone, puis l'appli que choisit le joueur (expo-sharing, F-019.c, D-242)"
@@ -1632,8 +1632,8 @@ flux:
   - {id: DF-107, de: N-21, vers: N-23, donnees: [E-19], features: [F-083, F-084], flows: [FL-21], protocole: "Google Play Billing par react-native-iap, le réseau du store (D-361)", sensible: true}
   - {id: DF-108, de: N-23, vers: N-21, donnees: [E-19], features: [F-083, F-084], flows: [FL-21], protocole: "Google Play Billing par react-native-iap (D-361)", sensible: true}
   # fenêtres du système
-  - {id: DF-109, de: N-24, vers: N-20, donnees: [E-04], features: [F-042, F-044, F-045, F-046, F-058], flows: [], protocole: "galerie et appareil photo du système, fenêtre photo (expo-image-picker) ; un fichier temporaire, effacé dès que la graine est tirée (NFR-X-39)", sensible: true}
-  - {id: DF-110, de: N-24, vers: N-21, donnees: [E-04], features: [F-042, F-044, F-045, F-046, F-058], flows: [], protocole: "galerie et appareil photo du système, fenêtre photo (expo-image-picker) ; un fichier temporaire, effacé dès que la graine est tirée (NFR-X-39)", sensible: true}
+  - {id: DF-109, de: N-24, vers: N-20, donnees: [E-04], features: [F-042, F-044, F-045, F-046, F-058], flows: [], protocole: "galerie et albums du téléphone (expo-media-library, D-368), appareil photo et fenêtre photo du système (expo-image-picker) ; un fichier temporaire, effacé dès que la graine est tirée (NFR-X-39)", sensible: true}
+  - {id: DF-110, de: N-24, vers: N-21, donnees: [E-04], features: [F-042, F-044, F-045, F-046, F-058], flows: [], protocole: "galerie et albums du téléphone (expo-media-library, D-368), appareil photo et fenêtre photo du système (expo-image-picker) ; un fichier temporaire, effacé dès que la graine est tirée (NFR-X-39)", sensible: true}
   - {id: DF-111, de: N-20, vers: N-25, donnees: [E-03, E-04], features: [F-019], flows: [], protocole: "expo-sharing ; une image fixe en art généré, dans un fichier temporaire effacé après le partage (D-323, NFR-X-37, NFR-X-39)", sensible: true}
   - {id: DF-112, de: N-21, vers: N-25, donnees: [E-03, E-04], features: [F-019], flows: [], protocole: "expo-sharing ; une image fixe en art généré, dans un fichier temporaire effacé après le partage (D-323, NFR-X-37, NFR-X-39)", sensible: true}
   - {id: DF-113, de: N-20, vers: N-26, donnees: [E-17], features: [F-063, F-066], flows: [], protocole: "expo-alternate-app-icons, appel local (D-338)", sensible: false}
@@ -1686,7 +1686,7 @@ Un téléphone n'a qu'un joueur (D-227, D-230) et aucun compte en ligne (D-225) 
 | E-19 Déblocage du jeu | Le téléphone, à part, d'après le store (D-253, D-280) ; l'achat est au compte du store | Acheter, restaurer (F-083, F-084) ; « Effacer mes données » n'y touche pas (D-253) |
 | E-20 Geste attendu | Le téléphone, pour un bot (D-352) | Rien : le joueur ne le voit pas, et ses gestes l'annulent (D-352, D-355) |
 
-Le registre règle chaque cas : ce graphe ne laisse aucune question ouverte. Une incohérence trouvée en l'écrivant est ouverte à part : Q-16, la galerie de P-12 et la permission des photos (docs/questions.md).
+Le registre règle chaque cas : ce graphe ne laisse aucune question ouverte. L'incohérence trouvée en l'écrivant, Q-16 (la galerie de P-12 et la permission des photos, docs/questions.md), est réglée par D-368.
 
 ## Contrats de pages
 
@@ -1712,4 +1712,4 @@ Les contrôles du registre sur les contrats passent (L10-01 à L10-13, B10-02, B
 | TB-57.id : aucun écran ne la lit, et sa raison manquait | Sa raison dit à quoi elle sert |
 | Des composants lisent ou écrivent une entité que leur feature ne cite pas : F-009, F-016, F-018, F-026, F-031, F-038, F-062, F-075 | Le registre ajoute ces entités aux features, et ces features aux entités (D-367) |
 
-Q-16, la galerie de P-12 et la permission des photos, reste ouverte (docs/questions.md) : les contrats de P-12 et de P-38 la citent.
+Q-16, la galerie de P-12 et la permission des photos, est réglée par D-368, que citent les contrats de P-12 et de P-38.
