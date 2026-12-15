@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 713, exported 2026-12-14 -->
+<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 714, exported 2026-12-15 -->
 # Conception système – Fake scrolling
 
 Nov 24, 2026 · @Jp
@@ -1152,3 +1152,366 @@ Elles existent, changent de valeurs, puis sont effacées, sans états entre les 
 | E-11 Message | Écrit par le joueur (F-041, F-042, F-019.a) ou un bot ; effacé avec sa conversation (F-077, F-078, F-063). Son message cité est un renvoi (D-353) |
 | E-13 Recherche | Le texte et les suggestions restent en mémoire (D-309) ; les tendances sont gardées pour la journée (D-308, D-353) |
 | E-17 Préférences d'interface | Deux réglages (F-066, F-067), remis au départ par F-063 (D-243) |
+
+## Modèle de données
+
+Étape 8, prompt 11 de la méthode. 20 tables, TB-40 à TB-59, dans les deux stockages de D-359 : la base SQLite du jeu (N-16), qui garde toutes les données du jeu, et le coffre du téléphone (N-17), qui ne garde que le déblocage (E-19). Les stockages sont des nœuds de la section « Flux de données ». Les règles du modèle sont dans D-364 ; les commentaires inventés, dans D-363. Les tables sont STRICT : les types sont ceux de SQLite (INTEGER, TEXT, BLOB), une heure est un nombre de millisecondes de l'horloge du téléphone, un oui/non vaut 0 ou 1. Un compte, du joueur ou fictif, est désigné par son @, sans clé étrangère : seul le joueur a une ligne (TB-40). Une clé étrangère efface avec elle ce qui en dépend (ON DELETE CASCADE).
+
+### Tables
+
+```yaml
+tables:
+  - id: TB-40
+    nom: profil
+    type: table
+    stockage: N-16
+    entite: E-01
+    raison: "Le profil du joueur, une seule ligne, créée par « Commencer » (F-070) et effacée par « Effacer mes données » (F-063, D-226). Les comptes fictifs n'ont pas de ligne : ils se déduisent de leur @ (D-258, D-275), et les autres tables renvoient à un compte par son @, celui du joueur compris, qui ne change jamais (F-056). Sans colonne : « photo de profil (art généré, tirée au hasard à la création du profil, D-314) », le média de TB-43 dont profil vaut 1 ; « nombre de posts, compté à partir de E-03 (D-159, D-353) », « nombre d'amis, compté à partir de E-09 (D-159, D-353) » et « nombre de likes reçus, compté à partir de E-06 (D-159, D-353) », comptés à la demande dans TB-41, TB-49 et TB-45."
+    colonnes:
+      - {nom: id, type: "INTEGER CHECK (id = 1)", cle: primaire, reference: '', raison: "Une seule ligne : un seul joueur par téléphone (D-227, D-230)", obligatoire: true}
+      - {nom: identifiant, type: TEXT, cle: unique, reference: '', obligatoire: true}
+      - {nom: pseudo, type: TEXT, cle: '', reference: '', obligatoire: true}
+      - {nom: description, type: TEXT, cle: '', reference: '', obligatoire: false}
+    index: []
+
+  - id: TB-41
+    nom: posts
+    type: table
+    stockage: N-16
+    entite: E-03
+    raison: "Un post gardé (SM-E-03) : celui du joueur ou d'un ami dès sa publication (F-051), un post inventé dès que le joueur y touche ou qu'un ami le lui envoie (D-351). Le brouillon reste en mémoire (D-353) ; un post inventé qui n'est pas gardé n'a pas de ligne : sa graine le recompose. Photo, vidéo ou carrousel se déduit de ses médias (TB-43) : type ne distingue que les posts de @fakescrolling, carrousel de pause et Inspire / Expire (D-343). Les quatre nombres sont gardés et changent dans la transaction du geste qui les change (D-353, NFR-X-33). Les « personnes identifiées » sont dans TB-42. Jamais effacé, sauf par F-063 : un post d'un compte bloqué se cache par TB-49 (D-276, D-325)."
+    colonnes:
+      - {nom: id, type: TEXT, cle: primaire, reference: '', raison: "Un uuid tiré au hasard pour un post publié ; pour un post inventé, la clé tirée de sa graine, si bien que le fil ou la recherche qui le recompose retombe sur la ligne gardée, avec ce que le joueur y a fait (D-307, D-351)", obligatoire: true}
+      - {nom: auteur, type: TEXT, cle: '', reference: '', obligatoire: true}
+      - {nom: type, type: "TEXT CHECK (type IN ('medias', 'pause', 'inspire_expire'))", cle: '', reference: '', obligatoire: true}
+      - {nom: legende, type: TEXT, cle: '', reference: '', obligatoire: false}
+      - {nom: nb_likes, type: INTEGER, cle: '', reference: '', obligatoire: true}
+      - {nom: nb_commentaires, type: INTEGER, cle: '', reference: '', obligatoire: true}
+      - {nom: nb_enregistrements, type: INTEGER, cle: '', reference: '', obligatoire: true}
+      - {nom: nb_partages, type: INTEGER, cle: '', reference: '', obligatoire: true}
+      - {nom: audience, type: "TEXT CHECK (audience IN ('tout_le_monde', 'amis', 'amis_proches'))", cle: '', reference: '', obligatoire: true}
+      - {nom: lieu, type: "TEXT CHECK (length(lieu) <= 60)", cle: '', reference: '', obligatoire: false}
+      - {nom: publie_le, type: INTEGER, cle: '', reference: '', obligatoire: true}
+      - {nom: pause_diapos, type: TEXT, cle: '', reference: '', obligatoire: false}
+      - {nom: inspire_couleur, type: TEXT, cle: '', reference: '', obligatoire: false}
+    index: [publie_le, '(auteur, publie_le)']
+
+  - id: TB-42
+    nom: post_identifications
+    type: table
+    stockage: N-16
+    entite: E-03
+    raison: "Les personnes identifiées d'un post (F-048), une ligne par @ : des amis du joueur sur ses posts (D-293), le joueur sur le post d'un ami (D-273). Effacées avec le post, ou par le blocage du compte qui a identifié le joueur (F-078, D-190)."
+    colonnes:
+      - {nom: post_id, type: TEXT, cle: primaire, reference: TB-41.id, obligatoire: true}
+      - {nom: compte, type: TEXT, cle: primaire, reference: '', obligatoire: true}
+    index: [compte]
+
+  - id: TB-43
+    nom: medias
+    type: table
+    stockage: N-16
+    entite: E-04
+    raison: "Un média rattaché (SM-E-04) à un post, une story, un message ou au profil ; un média en brouillon reste en mémoire (D-353). La graine et l'algorithme suffisent à redessiner l'art, jamais gardé en image (D-224, D-232, D-359). Effacé avec ce qui le porte ; l'ancienne photo de profil l'est quand l'art de la nouvelle est prêt (D-315, D-353)."
+    colonnes:
+      - {nom: id, type: INTEGER, cle: primaire, reference: '', obligatoire: true}
+      - {nom: graine, type: BLOB, cle: '', reference: '', obligatoire: true}
+      - {nom: algorithme, type: TEXT, cle: '', reference: '', obligatoire: true}
+      - {nom: duree_video_ms, type: "INTEGER CHECK (duree_video_ms <= 60000)", cle: '', reference: '', obligatoire: false}
+      - {nom: rang, type: INTEGER, cle: '', reference: '', obligatoire: true}
+      - {nom: post_id, type: TEXT, cle: '', reference: TB-41.id, obligatoire: false}
+      - {nom: story_id, type: TEXT, cle: '', reference: TB-52.id, obligatoire: false}
+      - {nom: message_id, type: INTEGER, cle: '', reference: TB-51.id, obligatoire: false}
+      - {nom: profil, type: "INTEGER CHECK (profil = 1)", cle: unique, reference: '', obligatoire: false}
+    index: ['(post_id, rang)', '(story_id, rang)', message_id]
+
+  - id: TB-44
+    nom: commentaires
+    type: table
+    stockage: N-16
+    entite: E-05
+    raison: "Un commentaire gardé : celui du joueur (F-030), celui d'un bot sur un post du joueur (D-271), ou un commentaire inventé que le joueur a liké (D-363). Les autres commentaires inventés d'un post n'ont pas de ligne : la graine du post les recompose (D-363). L'ancienneté se calcule d'après publie_le. Effacé par le blocage de son auteur (F-078, D-190) ou F-063."
+    colonnes:
+      - {nom: id, type: TEXT, cle: primaire, reference: '', raison: "Un uuid tiré au hasard ; pour un commentaire inventé, la clé tirée de la graine du post et de son rang, si bien qu'il se retrouve quand la graine le recompose (D-363)", obligatoire: true}
+      - {nom: post_id, type: TEXT, cle: '', reference: TB-41.id, obligatoire: true}
+      - {nom: auteur, type: TEXT, cle: '', reference: '', obligatoire: true}
+      - {nom: texte, type: TEXT, cle: '', reference: '', obligatoire: true}
+      - {nom: publie_le, type: INTEGER, cle: '', reference: '', obligatoire: true}
+      - {nom: nb_likes, type: INTEGER, cle: '', reference: '', obligatoire: true}
+    index: ['(post_id, publie_le)', auteur]
+
+  - id: TB-45
+    nom: likes
+    type: table
+    stockage: N-16
+    entite: E-06
+    raison: "Un like du joueur sur un post ou un commentaire (F-016), ou d'un bot sur un post ou un commentaire du joueur (D-271) : un par compte et par cible. Retiré par F-016, effacé avec sa cible ou par le blocage de son auteur (F-078, D-190). Les likes inventés d'un post ou d'un commentaire ne sont que dans son nombre (TB-41.nb_likes, TB-44.nb_likes)."
+    colonnes:
+      - {nom: id, type: INTEGER, cle: primaire, reference: '', obligatoire: true}
+      - {nom: post_id, type: TEXT, cle: '', reference: TB-41.id, obligatoire: false}
+      - {nom: commentaire_id, type: TEXT, cle: '', reference: TB-44.id, obligatoire: false}
+      - {nom: auteur, type: TEXT, cle: '', reference: '', obligatoire: true}
+      - {nom: like_le, type: INTEGER, cle: '', reference: '', obligatoire: true}
+    index: ['unique (post_id, auteur)', 'unique (commentaire_id, auteur)', auteur]
+
+  - id: TB-46
+    nom: collections
+    type: table
+    stockage: N-16
+    entite: E-07
+    raison: "Une collection du joueur (F-031), rangée par id, dans l'ordre de création. « Favoris » est créée avec le profil (F-070, D-161), ni renommée ni supprimée (F-086). Les posts enregistrés sont dans TB-47."
+    colonnes:
+      - {nom: id, type: INTEGER, cle: primaire, reference: '', obligatoire: true}
+      - {nom: nom, type: "TEXT CHECK (length(nom) <= 24)", cle: '', reference: '', obligatoire: false}
+      - {nom: couleur, type: TEXT, cle: '', reference: '', obligatoire: true}
+      - {nom: favoris, type: "INTEGER CHECK (favoris IN (0, 1))", cle: '', reference: '', raison: "1 pour « Favoris », dont le nom est un texte de l'appli dans la langue du téléphone (D-233) : son nom reste vide ; une seule ligne vaut 1 (D-161)", obligatoire: true}
+    index: []
+
+  - id: TB-47
+    nom: enregistrements
+    type: table
+    stockage: N-16
+    entite: E-07
+    raison: "Les posts enregistrés d'une collection (F-018) : un post dans une collection au plus (D-057). Supprimer la collection efface ses lignes et baisse le nombre d'enregistrements de leurs posts (F-086, D-353). Un post enregistré d'un compte bloqué se cache par TB-49, sans rien changer ici (D-325)."
+    colonnes:
+      - {nom: post_id, type: TEXT, cle: primaire, reference: TB-41.id, obligatoire: true}
+      - {nom: collection_id, type: INTEGER, cle: '', reference: TB-46.id, obligatoire: true}
+      - {nom: enregistre_le, type: INTEGER, cle: '', reference: '', raison: "L'ordre des posts dans leur collection (F-085) et sur sa carte (P-06)", obligatoire: true}
+    index: ['(collection_id, enregistre_le)']
+
+  - id: TB-48
+    nom: notifications
+    type: table
+    stockage: N-16
+    entite: E-08
+    raison: "Une notification de P-04 (SM-E-08), toujours d'un bot pour le joueur (D-221, D-271, D-273, D-293). L'ancienneté se calcule d'après cree_le. Effacée avec son post ou sa story (D-148), par le blocage de son auteur (F-078), et, pour une invitation, quand elle est acceptée ou refusée (F-028, F-034)."
+    colonnes:
+      - {nom: id, type: INTEGER, cle: primaire, reference: '', obligatoire: true}
+      - {nom: type, type: "TEXT CHECK (type IN ('like', 'commentaire', 'invitation', 'invitation_acceptee', 'identification'))", cle: '', reference: '', obligatoire: true}
+      - {nom: auteur, type: TEXT, cle: '', reference: '', obligatoire: true}
+      - {nom: cree_le, type: INTEGER, cle: '', reference: '', obligatoire: true}
+      - {nom: post_id, type: TEXT, cle: '', reference: TB-41.id, obligatoire: false}
+      - {nom: story_id, type: TEXT, cle: '', reference: TB-52.id, obligatoire: false}
+      - {nom: vue, type: "INTEGER CHECK (vue IN (0, 1))", cle: '', reference: '', obligatoire: true}
+    index: [cree_le, auteur, vue]
+
+  - id: TB-49
+    nom: relations
+    type: table
+    stockage: N-16
+    entite: E-09
+    raison: "La relation du joueur avec un compte fictif (SM-E-09) ; sans ligne, le compte est inconnu (D-258). La clé est le « compte (son @ ; pseudo et photo lus du compte, D-249, D-258, D-353) » : pseudo et photo se déduisent du @. Débloquer efface la ligne (F-079, D-340, D-353)."
+    colonnes:
+      - {nom: compte, type: TEXT, cle: primaire, reference: '', obligatoire: true}
+      - {nom: statut, type: "TEXT CHECK (statut IN ('demande', 'en_attente', 'ami', 'bloque'))", cle: '', reference: '', obligatoire: true}
+      - {nom: ami_proche, type: "INTEGER CHECK (ami_proche IN (0, 1))", cle: '', reference: '', obligatoire: true}
+    index: [statut]
+
+  - id: TB-50
+    nom: conversations
+    type: table
+    stockage: N-16
+    entite: E-10
+    raison: "La conversation avec un ami (SM-E-10, D-082), née avec l'amitié (D-071) et effacée avec elle (F-077, F-078). Le dernier message et son heure se lisent dans TB-51 ; une conversation vide montre « Nouvel ami » et l'heure de cree_le (D-263). Seul le « lu » du joueur est gardé : celui de l'ami ne change rien pour le joueur (D-329, D-364)."
+    colonnes:
+      - {nom: contact, type: TEXT, cle: primaire, reference: TB-49.compte, obligatoire: true}
+      - {nom: lue, type: "INTEGER CHECK (lue IN (0, 1))", cle: '', reference: '', obligatoire: true}
+      - {nom: cree_le, type: INTEGER, cle: '', reference: '', obligatoire: true}
+    index: []
+
+  - id: TB-51
+    nom: messages
+    type: table
+    stockage: N-16
+    entite: E-11
+    raison: "Un message d'une conversation, du joueur ou de l'ami (F-041, F-042, F-019.a, D-270, D-346). Sa photo est le média de TB-43 dont message_id est le sien. Effacé avec sa conversation (F-077, F-078, F-063), message cité compris (D-353)."
+    colonnes:
+      - {nom: id, type: INTEGER, cle: primaire, reference: '', obligatoire: true}
+      - {nom: conversation, type: TEXT, cle: '', reference: TB-50.contact, obligatoire: true}
+      - {nom: expediteur, type: "TEXT CHECK (expediteur IN ('joueur', 'ami'))", cle: '', reference: '', obligatoire: true}
+      - {nom: texte, type: TEXT, cle: '', reference: '', obligatoire: false}
+      - {nom: cite_id, type: INTEGER, cle: '', reference: TB-51.id, obligatoire: false}
+      - {nom: post_id, type: TEXT, cle: '', reference: TB-41.id, obligatoire: false}
+      - {nom: envoye_le, type: INTEGER, cle: '', reference: '', obligatoire: true}
+    index: ['(conversation, envoye_le)']
+
+  - id: TB-52
+    nom: stories
+    type: table
+    stockage: N-16
+    entite: E-12
+    raison: "Une story en cours (SM-E-12), du joueur ou d'un ami (F-051) ; le brouillon reste en mémoire (D-353). Calculées d'après publiee_le : l'ancienneté, et la « fin, 24 h après la publication (D-079) » ; elle est alors effacée avec ses images, sa liste « vue par » et ses notifications (D-148, D-234). Ses images sont les médias de TB-43 dont story_id est le sien."
+    colonnes:
+      - {nom: id, type: TEXT, cle: primaire, reference: '', obligatoire: true}
+      - {nom: auteur, type: TEXT, cle: '', reference: '', obligatoire: true}
+      - {nom: texte, type: TEXT, cle: '', reference: '', obligatoire: false}
+      - {nom: publiee_le, type: INTEGER, cle: '', reference: '', obligatoire: true}
+      - {nom: vue, type: "INTEGER CHECK (vue IN (0, 1))", cle: '', reference: '', obligatoire: true}
+      - {nom: audience, type: "TEXT CHECK (audience IN ('tout_le_monde', 'amis', 'amis_proches'))", cle: '', reference: '', obligatoire: true}
+      - {nom: lieu, type: "TEXT CHECK (length(lieu) <= 60)", cle: '', reference: '', obligatoire: false}
+    index: [publiee_le, auteur]
+
+  - id: TB-53
+    nom: story_vues
+    type: table
+    stockage: N-16
+    entite: E-12
+    raison: "« vue par (comptes qui l'ont vue, D-078 ; le joueur voit qui a vu les siennes, D-282) » : une ligne par ami qui a regardé une story du joueur (D-271, D-284). Un ami retiré ou bloqué en est effacé (D-284) ; un ami décoché des amis proches y reste (D-297)."
+    colonnes:
+      - {nom: story_id, type: TEXT, cle: primaire, reference: TB-52.id, obligatoire: true}
+      - {nom: compte, type: TEXT, cle: primaire, reference: '', obligatoire: true}
+    index: [compte]
+
+  - id: TB-54
+    nom: story_identifications
+    type: table
+    stockage: N-16
+    entite: E-12
+    raison: "Les personnes identifiées d'une story (F-048, D-059), une ligne par @ ; effacées avec la story ou par le blocage du compte (F-078, D-190)."
+    colonnes:
+      - {nom: story_id, type: TEXT, cle: primaire, reference: TB-52.id, obligatoire: true}
+      - {nom: compte, type: TEXT, cle: primaire, reference: '', obligatoire: true}
+    index: [compte]
+
+  - id: TB-55
+    nom: tendances
+    type: table
+    stockage: N-16
+    entite: E-13
+    raison: "Les 6 tendances du jour de P-14 (D-308), remplacées au premier passage sur P-14 d'un autre jour (D-353). Leur nombre de posts et leurs 3 couleurs se calculent à partir du mot (D-308), la graine aussi (D-307). Sans colonne, en mémoire seulement (D-309) : « texte saisi (en mémoire seulement, jamais gardé, D-087, D-309) » et « suggestions (8, tirées au hasard à chaque ouverture de la Recherche, sans historique, D-089, D-309) »."
+    colonnes:
+      - {nom: rang, type: "INTEGER CHECK (rang BETWEEN 1 AND 6)", cle: primaire, reference: '', obligatoire: true}
+      - {nom: mot, type: TEXT, cle: '', reference: '', obligatoire: true}
+      - {nom: jour, type: TEXT, cle: '', reference: '', obligatoire: true}
+    index: []
+
+  - id: TB-56
+    nom: minuteur
+    type: table
+    stockage: N-16
+    entite: E-14
+    raison: "Le minuteur de couleur (SM-E-14), une seule ligne, créée par F-070 (D-114). « téléphone, pas le compte (D-230) » : la table est sur le téléphone. Calculés : « pourcentage de gris », 10 % par cycle écoulé, et « temps restant », durée moins temps passé. Le temps compté est écrit toutes les 5 s et au passage en arrière-plan (D-359)."
+    colonnes:
+      - {nom: id, type: "INTEGER CHECK (id = 1)", cle: primaire, reference: '', obligatoire: true}
+      - {nom: duree_cycle_min, type: "INTEGER CHECK (duree_cycle_min IN (1, 2, 3, 5, 10, 15, 20, 30))", cle: '', reference: '', obligatoire: true}
+      - {nom: temps_cycle_ms, type: INTEGER, cle: '', reference: '', obligatoire: true}
+      - {nom: cycles_ecoules, type: "INTEGER CHECK (cycles_ecoules BETWEEN 0 AND 10)", cle: '', reference: '', obligatoire: true}
+      - {nom: quitte_le, type: INTEGER, cle: '', reference: '', obligatoire: false}
+    index: []
+
+  - id: TB-57
+    nom: preferences
+    type: table
+    stockage: N-16
+    entite: E-17
+    raison: "Les préférences d'interface, une seule ligne, remises au départ par F-063 (D-243, D-338). « téléphone, pas le compte (D-103) » : la table est sur le téléphone."
+    colonnes:
+      - {nom: id, type: "INTEGER CHECK (id = 1)", cle: primaire, reference: '', obligatoire: true}
+      - {nom: theme_icone, type: "TEXT CHECK (theme_icone IN ('noir', 'orange', 'rouge'))", cle: '', reference: '', obligatoire: true}
+      - {nom: carrousels_pause, type: "INTEGER CHECK (carrousels_pause IN (0, 1))", cle: '', reference: '', obligatoire: true}
+    index: []
+
+  - id: TB-58
+    nom: gestes_attendus
+    type: table
+    stockage: N-16
+    entite: E-20
+    raison: "Un geste qu'un bot fera (SM-E-20, D-352) ; joué ou annulé, il est effacé. Sa cible est le post, le commentaire ou la story visé ; pour accepter une demande, répondre ou écrire le premier, c'est la relation ou la conversation du compte. Un geste dont la cible est effacée l'est avec elle ; les gestes d'un compte bloqué, et les gestes d'ami d'un ami retiré, le sont dans la même transaction (F-077, F-078). Un geste venu du temps (D-273) tire, joué ou annulé, le suivant de sa sorte : la ligne suivante existe toujours, si bien que le retour au premier plan rattrape tout (D-272)."
+    colonnes:
+      - {nom: id, type: INTEGER, cle: primaire, reference: '', obligatoire: true}
+      - {nom: compte, type: TEXT, cle: '', reference: '', obligatoire: true}
+      - {nom: geste, type: "TEXT CHECK (geste IN ('accepter', 'inviter', 'repondre', 'ecrire_premier', 'envoyer_post', 'liker', 'commenter', 'regarder_story', 'publier_post', 'publier_story', 'identifier'))", cle: '', reference: '', obligatoire: true}
+      - {nom: cible_post_id, type: TEXT, cle: '', reference: TB-41.id, obligatoire: false}
+      - {nom: cible_commentaire_id, type: TEXT, cle: '', reference: TB-44.id, obligatoire: false}
+      - {nom: cible_story_id, type: TEXT, cle: '', reference: TB-52.id, obligatoire: false}
+      - {nom: moment, type: INTEGER, cle: '', reference: '', obligatoire: true}
+    index: [moment, compte]
+
+  - id: TB-59
+    nom: deblocage
+    type: collection
+    stockage: N-17
+    entite: E-19
+    raison: "Le déblocage du jeu (SM-E-19) : deux clés du coffre du téléphone, gardées hors de la base pour que « Effacer mes données » n'y touche pas (D-253, D-359). « téléphone, gardé à part des données du jeu (D-253) ». Le coffre ne garde que du texte : chaque valeur est écrite en texte. Le temps est écrit toutes les 5 s et au passage en arrière-plan (D-359). Les trois états se déduisent des deux clés ; un paiement en attente reste au store (D-280, D-353)."
+    colonnes:
+      - {nom: temps_gratuit_ms, type: "TEXT (un entier, en ms, de 0 à 1 800 000)", cle: '', reference: '', obligatoire: true}
+      - {nom: debloque, type: "TEXT ('oui' | 'non')", cle: '', reference: '', obligatoire: true}
+    index: []
+```
+
+### Champs d'entité sans colonne
+
+| Entité | Champ | Où il est, ou comment il se calcule |
+| --- | --- | --- |
+| E-01 | photo de profil | Le média de TB-43 dont profil vaut 1 (D-353) |
+| E-01 | nombres de posts, d'amis, de likes reçus | Comptés à la demande : posts du joueur dans TB-41, relations « ami » dans TB-49, likes de TB-45 sur ses posts (D-159) |
+| E-03 | type | Photo, vidéo ou carrousel : d'après ses médias (un sans durée, un avec durée, plusieurs) ; pause et inspire-expire : TB-41.type |
+| E-03 | personnes identifiées | TB-42 |
+| E-03 | état | Gardé : une ligne de TB-41 ; Brouillon et Inventé : pas de ligne (SM-E-03) |
+| E-04 | état | Rattaché : post\_id, story\_id, message\_id ou profil rempli ; Brouillon : en mémoire (SM-E-04) |
+| E-05 | ancienneté | Calculée d'après TB-44.publie\_le |
+| E-06 | cible | TB-45.post\_id ou commentaire\_id |
+| E-07 | posts enregistrés | TB-47 |
+| E-08 | ancienneté ; post concerné | Calculée d'après TB-48.cree\_le ; TB-48.post\_id |
+| E-09 | compte | TB-49.compte, la clé ; pseudo et photo se déduisent du @ (D-258) |
+| E-10 | dernier message, heure | Le dernier message de la conversation dans TB-51 ; sans message, « Nouvel ami » et TB-50.cree\_le (D-263) |
+| E-11 | photo en graine | Le média de TB-43 dont message\_id est le sien |
+| E-12 | images ; ancienneté ; fin | Les médias de TB-43 dont story\_id est le sien ; calculées d'après publiee\_le, la fin 24 h après (D-079) |
+| E-12 | vue par ; personnes identifiées | TB-53 ; TB-54 |
+| E-12 | revue par le joueur | TB-52.vue, pour une story du joueur (D-284) |
+| E-13 | texte saisi ; suggestions | En mémoire seulement (D-309) |
+| E-13 | graine obtenue | Calculée à partir du texte saisi (D-307) |
+| E-13 | nombre de posts et couleurs d'une tendance | Calculés à partir du mot (D-308) |
+| E-14 | téléphone, pas le compte | TB-56 est sur le téléphone, une seule ligne |
+| E-14 | pourcentage de gris ; temps restant | Calculés : cycles\_ecoules × 10 % ; durée moins temps\_cycle\_ms |
+| E-17 | téléphone, pas le compte | TB-57 est sur le téléphone, une seule ligne |
+| E-19 | téléphone, gardé à part | TB-59 est dans le coffre (N-17), hors de la base vidée par F-063 (D-253) |
+| E-20 | cible | TB-58.cible\_post\_id, cible\_commentaire\_id ou cible\_story\_id ; pour accepter une demande, répondre ou écrire le premier, la relation ou la conversation de TB-58.compte |
+| E-20 | état | Prévu : une ligne de TB-58 |
+
+### Colonnes sans champ d'entité
+
+| Colonnes | Pourquoi |
+| --- | --- |
+| id de TB-40, TB-56, TB-57 | Une seule ligne, id = 1 |
+| id de TB-41 et TB-44 | Clé tirée de la graine pour ce qui est inventé, si bien que le hasard qui le recompose retombe sur la ligne gardée (D-351, D-363) ; un uuid sinon |
+| id de TB-43, TB-45, TB-46, TB-48, TB-51, TB-58 | Numéro de ligne de SQLite |
+| TB-43.post\_id, story\_id, message\_id, profil | Ce à quoi le média est rattaché (SM-E-04) |
+| TB-46.favoris | « Favoris », dont le nom est un texte de l'appli dans la langue du téléphone (D-161, D-233) |
+| TB-47.enregistre\_le | L'ordre des posts dans leur collection (F-085) |
+| TB-50.cree\_le | L'heure de « Nouvel ami » (D-263) |
+| TB-55.jour | Le jour des tendances, pour les remplacer le lendemain (D-308, D-353) |
+
+### États dans les tables
+
+| Diagramme | Où se lit chaque état |
+| --- | --- |
+| SM-E-03 | Gardé : une ligne de TB-41. Brouillon : en mémoire (D-353). Inventé : pas de ligne, la graine le recompose (D-351) |
+| SM-E-04 | Rattaché : une ligne de TB-43. Brouillon : en mémoire (D-353) |
+| SM-E-08 | Non vue, Vue : TB-48.vue, 0 ou 1 |
+| SM-E-09 | Demandé, En attente, Ami, Bloqué : TB-49.statut, « demande », « en\_attente », « ami » ou « bloque » ; sans ligne, le compte est inconnu |
+| SM-E-10 | Vide : aucune ligne de TB-51 pour la conversation. Lue, Non lue : TB-50.lue, 1 ou 0 |
+| SM-E-12 | En cours, non vue ; En cours, vue : une ligne de TB-52, avec vue à 0 ou 1. Brouillon : en mémoire. Finie : effacée (D-234) |
+| SM-E-14 | Arrêté, En marche : pas gardés (D-353) ; le minuteur compte quand l'appli est au premier plan sur une page de F-024 et que P-36 n'est pas ouverte. Noir et blanc : TB-56.cycles\_ecoules = 10 |
+| SM-E-19 | Essai, Essai fini, Débloqué : déduits de TB-59.debloque et de TB-59.temps\_gratuit\_ms (30 min = 1 800 000 ms) ; un paiement en attente reste au store (D-280) |
+| SM-E-20 | Prévu : une ligne de TB-58 ; joué ou annulé, elle est effacée |
+
+Réglé par ce modèle : les commentaires d'un post inventé (D-363) ; le champ « lien » de E-03, retiré, et le « lu / non lu » de E-10, gardé pour le joueur seulement (D-364). Aucune question n'est laissée ouverte.
+
+## Flux de données
+
+À écrire au prompt 12 : les nœuds des rôles, des applis et des tiers, et les flux. Pour l'instant, seuls les deux stockages du modèle de données y sont déclarés.
+
+### Nœuds et flux
+
+```yaml
+noeuds:
+  - id: N-16
+    type: stockage
+    nom: "Base SQLite du jeu, dans le dossier privé de l'appli (expo-sqlite, D-359)"
+    modele: SQL
+  - id: N-17
+    type: stockage
+    nom: "Coffre du téléphone : Trousseau sur iPhone, Keystore sur Android (expo-secure-store, D-359)"
+    modele: NoSQL
+```

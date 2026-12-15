@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1235, exported 2026-12-14 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1243, exported 2026-12-15 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -1465,12 +1465,11 @@ entites:
       - nombre d'enregistrements
       - nombre de partages
       - audience
-      - lien
       - personnes identifiées
       - lieu
       - moment de la publication (D-353)
-      - état : brouillon, inventé ou gardé (SM-E-03, D-351)
-      - pour un post de @fakescrolling : phrases et fonds d'un carrousel de pause, couleur d'un Inspire / Expire (D-343, D-351)
+      - 'état : brouillon, inventé ou gardé (SM-E-03, D-351)'
+      - 'pour un post de @fakescrolling : phrases et fonds d''un carrousel de pause, couleur d''un Inspire / Expire (D-343, D-351)'
     utilisee_par: [F-009, F-010, F-011, F-012, F-014, F-016, F-017, F-018, F-019, F-020, F-021, F-030, F-031, F-038, F-044, F-046, F-047, F-048, F-049, F-050, F-051, F-052, F-053, F-054, F-057, F-062, F-063, F-068, F-075, F-078, F-085, F-086]
 
   - id: E-04
@@ -1480,7 +1479,7 @@ entites:
       - algorithme qui dessine l'art généré, choisi par le téléphone (D-224)
       - durée de la vidéo
       - rang dans le carrousel
-      - état : brouillon, en mémoire, ou rattaché à un post, une story, un message ou un profil ; une seule photo de profil par compte (SM-E-04, D-353)
+      - 'état : brouillon, en mémoire, ou rattaché à un post, une story, un message ou un profil ; une seule photo de profil par compte (SM-E-04, D-353)'
     utilisee_par: [F-005, F-010, F-011, F-012, F-017, F-019, F-020, F-022, F-030, F-036, F-037, F-038, F-042, F-043, F-044, F-045, F-046, F-048, F-051, F-052, F-053, F-058, F-062, F-063, F-070, F-072, F-075, F-077, F-078, F-079, F-085]
 
   - id: E-05
@@ -1532,12 +1531,12 @@ entites:
       - contact (son @ ; pseudo et photo lus du compte, D-249, D-258, D-353)
       - dernier message
       - heure
-      - lu / non lu, pour chacun des deux amis (D-085)
+      - lu / non lu par le joueur (D-085, D-329, D-364)
     utilisee_par: [F-019, F-028, F-033, F-034, F-037, F-038, F-041, F-042, F-063, F-077, F-078]
 
   - id: E-11
     nom: Message
-    champs: [expéditeur, texte en charabia (D-083), photo en graine (D-086), message cité (renvoi au message de la même conversation, D-353), post partagé (D-351), date]
+    champs: [expéditeur, texte en charabia (D-083), photo en graine (D-086), 'message cité (renvoi au message de la même conversation, D-353)', post partagé (D-351), date]
     utilisee_par: [F-019, F-037, F-038, F-040, F-041, F-042, F-063, F-075, F-077, F-078]
 
   - id: E-12
@@ -1550,7 +1549,7 @@ entites:
       - vue par (comptes qui l'ont vue, D-078 ; le joueur voit qui a vu les siennes, D-282)
       - fin, 24 h après la publication (D-079)
       - revue par le joueur, pour sa propre story (D-284, D-353)
-      - état : brouillon ou en cours (SM-E-12)
+      - 'état : brouillon ou en cours (SM-E-12)'
       - audience (D-059)
       - personnes identifiées
       - lieu
@@ -1600,7 +1599,7 @@ entites:
       - geste (accepter une demande, inviter, répondre, écrire le premier, envoyer un post, liker, commenter, regarder une story, publier un post ou une story, identifier le joueur)
       - cible (la demande, le post, le commentaire, la story ou la conversation visés)
       - moment où il arrive, tiré au hasard (D-264, D-270, D-271, D-273)
-      - état : prévu (SM-E-20, D-352)
+      - 'état : prévu (SM-E-20, D-352)'
     utilisee_par: [F-016, F-019, F-028, F-030, F-034, F-036, F-041, F-042, F-051, F-063, F-077, F-078]
 
 ```
@@ -3756,6 +3755,22 @@ decisions:
     choix: 'Précise D-132 et D-143, que D-243 garde, pour le jeu hors ligne. L''appli est une seule appli Expo (React Native, TypeScript), lancée en version de développement et non dans Expo Go, parce que l''achat et l''icône demandent du code propre au téléphone. Elle n''a ni serveur ni paquet partagé avec un serveur (D-133 ne s''applique plus, D-220). Ses briques : Skia (react-native-skia) dessine l''art des photos et des vidéos et fait l''image fixe de « Partager ailleurs » (D-323) ; expo-sqlite et expo-secure-store gardent les données (D-359) ; react-native-iap parle au store (D-361) ; expo-image-picker ouvre la fenêtre photo (D-210) et l''appareil photo (D-296), et donne la durée d''une vidéo (D-169) ; expo-sharing ouvre la feuille de partage (F-019.c) ; expo-local-authentication demande le déverrouillage du téléphone (D-176) ; expo-localization donne la langue du téléphone (D-233) ; expo-alternate-app-icons change l''icône de l''écran d''accueil (D-338). Aucune bibliothèque réseau, de notifications ni de tâche de fond : rien ne tourne appli fermée (D-272). Les permissions que ces briques ajoutent d''elles-mêmes sont retirées de la configuration, sauf l''appareil photo (NFR-X-41). Maestro pilote l''appli sur un simulateur iPhone et un émulateur Android (D-143). Le design ne change pas.'
     raison: 'Choix technique, sans effet pour le joueur : chaque brique est celle qu''Expo propose, ou qui marche avec Expo, pour une fenêtre du système déjà décidée ; la liste sert de liste blanche au lint des dépendances de NFR-X-36.'
     impacte: [D-132, D-133, D-143, D-169, D-176, D-210, D-233, D-272, D-296, D-323, D-338]
+
+  - id: D-363
+    sujet: 'Étape 8 : les commentaires d''un post inventé'
+    choix: 'Précise D-351. Un post que le téléphone invente (D-269, D-307, D-343) a un nombre de commentaires inventé avec lui. Ouvrir ses commentaires (P-05, F-017) en montre autant, que le téléphone invente à partir de la graine du post : des comptes fictifs, des textes en charabia, les mêmes à chaque ouverture. Un commentaire inventé est gardé, avec son post, dès que le joueur le like (F-016) ; les autres sont recomposés à chaque fois et ne prennent aucune place. Un commentaire du joueur (F-030) s''ajoute à eux et au nombre. Le design ne change pas.'
+    raison: 'Recommandé sur pilote automatique : un post qui affiche « 12 commentaires » et n''en montre aucun trahirait le faux réseau ; les recomposer à partir de la graine ne prend aucune place, et garder celui que le joueur a liké le fige, comme un post gardé (D-351).'
+    impacte: [D-351, E-03, E-05, F-016, F-017, F-030]
+    auto:
+      statut: a_revoir
+      question: 'Un post d''un compte inventé par le jeu affiche par exemple « 12 commentaires ». Quand le joueur ouvre ses commentaires, que voit-il ?'
+      options: ['Les 12 commentaires, inventés par le jeu en charabia, les mêmes à chaque fois ; celui que le joueur like est gardé pour toujours', 'Aucun commentaire inventé, seulement ceux écrits dans le jeu : le nombre affiché ne compte que ceux-là, souvent zéro', 'Quelques commentaires inventés seulement : moins à inventer, mais la liste ne correspond pas au nombre affiché']
+
+  - id: D-364
+    sujet: 'Étape 8 : le modèle de données'
+    choix: 'Le modèle de données est dans la Conception système, section « Modèle de données » : 20 tables, TB-40 à TB-59, dans la base SQLite du jeu (N-16) et le coffre du téléphone (N-17), les deux stockages de D-359. TB-01 à TB-39 et N-01 à N-15 restent retirés (D-220). Règles : un compte fictif n''a pas de ligne, et chaque table renvoie à un compte par son @, celui du joueur compris (D-258, D-275, D-353) ; un post ou un commentaire inventé a pour clé une valeur tirée de sa graine, si bien que le hasard qui le recompose retombe sur la ligne gardée (D-351, D-363) ; un geste validé et tout ce qu''il change (nombres, notifications, gestes attendus) s''écrivent en une seule transaction (D-359) ; ce qui dépend d''un post, d''une story, d''une conversation ou d''une relation est effacé avec lui, et ce qui vient d''un compte bloqué dans la transaction du blocage (D-190, D-352) ; les heures sont des millisecondes de l''horloge du téléphone ; le profil, le minuteur et les préférences n''ont qu''une ligne. Le registre suit : E-03 perd son champ « lien », qui ne sert plus depuis D-242 ; le « lu / non lu » de E-10 n''est gardé que pour le joueur, celui de l''ami ne changeant rien pour lui (D-329). Le design ne change pas.'
+    raison: 'Choix technique, sans effet pour le joueur : une table par fait, sans copie, avec ce que gardent les entités (D-353) ; le graphe des flux de données et les contrats de pages partent de ces tables.'
+    impacte: [D-242, D-329, D-353, D-359, E-03, E-10, N-16, N-17]
 ```
 
 ```yaml
