@@ -10,7 +10,7 @@ Copied from workflow_claude by its sync: change it there, never here. The app's 
 
 ## How to work
 
-- Product choices are the owner's: anything that changes what the app is or does (the registry, a decision, the design, a rule of a feature). Propose it with your recommendation first, and ask. Everything else (tooling, file layout, wording of a report, the order of the work): decide, act, and say what you did. This rule wins over any older rule or memory that says to apply your own recommendation without asking. One exception: on autopilot (`tackle-first-docs-prompt autopilot`, which only the owner starts), take your recommendation as that skill says, and mark it for the owner's review.
+- Product choices are the owner's: anything that changes what the app is or does (the registry, a decision, the design, a rule of a feature). Propose it with your recommendation first, and ask. Everything else (tooling, file layout, wording of a report, the order of the work): decide, act, and say what you did. This rule wins over any older rule or memory that says to apply your own recommendation without asking. One exception: on autopilot (`2-do-next-docs-task autopilot`, which only the owner starts), take your recommendation as that skill says, and mark it for the owner's review.
 - One fact in one place, with its ID; link to it instead of copying it.
 - Nothing about the app lives only in the chat. Before a task ends, every point raised about the app and not settled (a question, a small problem noticed in the design or the docs, a choice left for later) is written down as an open question: in its feature's `questions_ouvertes`, or in `docs/questions.md` for the whole app, in its Claude Doc when the app keeps it in one. Say in the last message what was written where.
 - IDs are never renumbered. An ID is a number: `D-01` and `D-001` are the same ID.
@@ -21,12 +21,12 @@ Copied from workflow_claude by its sync: change it there, never here. The app's 
 The repo's `claude_design/` is the design's source of truth, not claude.ai: claude.ai is only where the next version is drafted. When the two differ, the repo is right, and what is only on claude.ai is not part of the design until it is imported and promoted. The docs are the other way round: their source of truth is their Claude Doc. One round of the design cycle (`workflow_docs/method/describe.md`, "The design cycle"):
 
 1. The owner draws on claude.ai.
-2. `pull-claude-files` imports it, compares it with the current version, and promotes it only when nothing is waiting. When the owner removed or changed on claude.ai what the repo drew, or removed an ID, the comparison asks them whether it was on purpose: never guess, and never promote before they answer.
-3. The doc tests (`what-are-the-next-docs-prompts`) list what is missing.
+2. `1-get-latest-design-and-docs` imports it, compares it with the current version, and promotes it only when nothing is waiting. When the owner removed or changed on claude.ai what the repo drew, or removed an ID, the comparison asks them whether it was on purpose: never guess, and never promote before they answer.
+3. The doc tests (`2a-list-next-docs-tasks`) list what is missing.
 4. Claude draws what is missing in `claude_design/`, then runs prompt 9 (`workflow_docs/method/describe.md`) on what it drew, so that the registry has everything drawn: new IDs, flags cleared.
-5. `publish-claude-design` sends it back to claude.ai. Never skip it: the next import would undo the drawing, and promotion refuses it.
+5. `tool-send-design-to-claude-ai` sends it back to claude.ai. Never skip it: the next import would undo the drawing, and promotion refuses it.
 
-The docs are edited in their Claude Doc first (one edit call takes at most 64 operations), then imported and promoted. Never edit `claude_docs/` by hand. Before landing a docs change, `python3 .claude/skills/registry-db/registry_db.py check` must exit 0; the CI runs it too.
+The docs are edited in their Claude Doc first (one edit call takes at most 64 operations), then imported and promoted. Never edit `claude_docs/` by hand. Before landing a docs change, `python3 .claude/skills/tool-id-database/registry_db.py check` must exit 0; the CI runs it too.
 
 ## Landing a task
 

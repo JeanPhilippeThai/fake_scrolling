@@ -1,6 +1,6 @@
 # Verification
 
-Part of [the method](../method.md). Snapshot of the "Verification" tab of the Claude Doc ["Building apps with Claude: the method"](https://claude.ai/artifact/CNNN4eUxaLSfQh2ohtNAP4), revision 43, taken on 2026-12-09.
+Part of [the method](../method.md). Snapshot of the "Verification" tab of the Claude Doc ["Building apps with Claude: the method"](https://claude.ai/artifact/CNNN4eUxaLSfQh2ohtNAP4), revision 44, taken on 2026-12-15.
 
 How Claude checks its own work before anything reaches users. TLA+ models check the design (step 6), runtime proofs check the running app (step 10), and a set of automated checks guards the code in CI. What happens once code reaches users is in [Release and watch](release.md). Read this part when writing a state model or a feature's proof blocks, and before shipping a feature.
 
@@ -111,7 +111,7 @@ Rules:
 
 All tests green must mean the code follows the spec, not that it was shaped to the tests. So the agent that builds a feature never writes its tests, cannot change them and cannot see all of them, and every test must fail before the code that makes it pass exists. No guard alone makes cheating impossible; together they leave one way to turn the suite green: code that applies the rules.
 
-Two agents work on each feature, each with its own context: two subagents that the shared skill tackle-next-build-task starts one after the other, never the session that runs it, or two separate sessions (step 10, in [Build the app](build.md)):
+Two agents work on each feature, each with its own context: two subagents that the shared skill 4-build-next-task starts one after the other, never the session that runs it, or two separate sessions (step 10, in [Build the app](build.md)):
 
 | Agent | Reads | Writes | Never |
 | --- | --- | --- | --- |

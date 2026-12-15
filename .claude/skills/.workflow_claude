@@ -1,13 +1,13 @@
 # Skills copied from workflow_claude by its sync. Change them there, not here: the next sync replaces them.
 # To make one of them this project's own, delete its line: the sync then leaves that folder alone.
+1-get-latest-design-and-docs
+2-do-next-docs-task
+2a-list-next-docs-tasks
+3-check-autopilot-choices
+4-build-next-task
+4a-check-code-matches-docs
 doc_tests
-preview-live-designs
-publish-claude-design
-pull-claude-files
-registry-db
-review-auto-decisions
 shared_scripts
-tackle-first-docs-prompt
-tackle-next-build-task
-test-code-conformity
-what-are-the-next-docs-prompts
+tool-id-database
+tool-send-design-to-claude-ai
+tool-show-designs

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Print what differs between the current and the newest imported design and docs.
+"""Print what differs between the current and the incoming imported design and docs.
 
 Usage: diff_report.py [<repo dir>]   (default: the current directory)
 
-Compares claude_design/ with newest_claude_design/ and claude_docs/ with newest_claude_docs/.
+Compares claude_design/ with claude_design_incoming/ and claude_docs/ with claude_docs_incoming/.
 Skips what the import generates (support.js, the runtime, viewer pages, READMEs, INDEX.md),
 pretty-prints JSON before diffing (canvas.json is one minified line), drops the
 "<!-- Source: ... exported ... -->" line of each doc but reports its rev, and compares
@@ -18,7 +18,7 @@ import re
 import sys
 from pathlib import Path
 
-PAIRS = [("claude_design", "newest_claude_design"), ("claude_docs", "newest_claude_docs")]
+PAIRS = [("claude_design", "claude_design_incoming"), ("claude_docs", "claude_docs_incoming")]
 MAX_NEW_LINES = 300
 SOURCE = re.compile(r"^<!-- Source: (.*?), rev (\S+), exported \S+ -->\n?")
 

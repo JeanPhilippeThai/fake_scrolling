@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Live preview of the claude_design/ of several projects, as each is on origin/main.
 
-    python3 .claude/skills/preview-live-designs/live_design.py            # every project next to this one
-    python3 .claude/skills/preview-live-designs/live_design.py ~/a ~/b    # these projects only
+    python3 .claude/skills/tool-show-designs/live_design.py            # every project next to this one
+    python3 .claude/skills/tool-show-designs/live_design.py ~/a ~/b    # these projects only
 
 Then open http://localhost:8765: the list of projects, each one a link to its own preview.
 

@@ -33,7 +33,7 @@ from pathlib import Path
 
 STAMP = ".claude-ai.json"
 FORMAT = 2  # a stamp of another format is read as no stamp: import again
-PAIRS = [("claude_design", "newest_claude_design"), ("claude_docs", "newest_claude_docs")]
+PAIRS = [("claude_design", "claude_design_incoming"), ("claude_docs", "claude_docs_incoming")]
 GENERATED = {"support.js", "README.md", "INDEX.md", STAMP}
 # The import's build_viewer.py points /_blob/<id> at the saved file (/_blob/<id>.svg) for the local
 # viewer. claude.ai holds /_blob/<id>: files are compared, and published, in claude.ai's form.
@@ -184,7 +184,7 @@ def cmd_check_promote(args):
                     print(f"  {unit}/{p}")
                 lost = 1
     if lost:
-        print("\nStop. Design: publish them first (publish-claude-design), then import again. "
+        print("\nStop. Design: publish them first (tool-send-design-to-claude-ai), then import again. "
               "Docs: make the same change in the Claude Doc, then import again. "
               "If claude.ai changed too, merge the two by hand with the owner.")
     else:
@@ -193,7 +193,7 @@ def cmd_check_promote(args):
 
 
 def cmd_undone(args):
-    """What the repo drew in the last round that the newest import removed, changed or brought back."""
+    """What the repo drew in the last round that the incoming import removed, changed or brought back."""
     cur, new = Path(PAIRS[0][0]), Path(PAIRS[0][1])
     if not new.is_dir():
         print(f"No {new}: nothing imported to compare with.")

@@ -1,6 +1,6 @@
 # Building apps with Claude: top to bottom check instruction
 
-Snapshot of the Claude Doc ["Building apps with Claude: top to bottom check instruction"](https://claude.ai/artifact/EstadEuPyWMhdta7gNjwiG), taken on 2026-12-14 (revision 73).
+Snapshot of the Claude Doc ["Building apps with Claude: top to bottom check instruction"](https://claude.ai/artifact/EstadEuPyWMhdta7gNjwiG), taken on 2026-12-15 (revision 75).
 For now the Claude Doc is the source of truth of this check and this file is a copy of it. An app's design is different: its source of truth is the app repo's `claude_design/`, not claude.ai.
 
 These are instructions for an agent. They tell it how to check, layer by layer from the screens of the repo's design down to the feature specs, that every document and every piece of data in a project built with the method is complete, consistent and traceable. It runs in two passes: top to bottom proves that everything in the design made it into the documents, and bottom to top proves that everything in the documents comes from the design or from a decision. Together they make the documents match the design exactly. The check stops before the code: a separate agent checks that the code matches these documents.
@@ -30,7 +30,7 @@ Read the method doc first, "Building apps with Claude: the method" ([method.md](
 
 **Mode A, documents only.** Before any check, build your own index: every ID in every document, with its kind and the file it is defined in. Then run the checks by reading.
 
-**Mode B, documents and the registry database.** The default whenever the app has the shared skill `registry-db`. Run `python3 .claude/skills/registry-db/registry_db.py check --all --no-fail`: it rebuilds the database when a document changed, so it always matches the documents, then runs every check that has a query in its `checks.sql`, under the check's ID. A row of a Query check is a finding; a row of a "Query, then read" check is a lead to read first. Use `where`, `impact` and `query` from the same script to find what to read for the other checks, and `schema` before writing a query of your own: the queries in this doc are sketches. If the script is missing or fails, fall back to mode A and say so in the report. Read the files only for the checks that need judgment, and to quote evidence. If the database and a file disagree, the script misread the file: report it.
+**Mode B, documents and the registry database.** The default whenever the app has the shared skill `tool-id-database`. Run `python3 .claude/skills/tool-id-database/registry_db.py check --all --no-fail`: it rebuilds the database when a document changed, so it always matches the documents, then runs every check that has a query in its `checks.sql`, under the check's ID. A row of a Query check is a finding; a row of a "Query, then read" check is a lead to read first. Use `where`, `impact` and `query` from the same script to find what to read for the other checks, and `schema` before writing a query of your own: the queries in this doc are sketches. If the script is missing or fails, fall back to mode A and say so in the report. Read the files only for the checks that need judgment, and to quote evidence. If the database and a file disagree, the script misread the file: report it.
 
 ### Rules for the checker
 

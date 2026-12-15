@@ -1,5 +1,5 @@
 -- The checks of workflow_docs/design_and_docs_check.md that a query can answer, then, under CODE-xx, the checks
--- of the code against the docs (.claude/skills/test-code-conformity): the names in the code that carry an ID.
+-- of the code against the docs (.claude/skills/4a-check-code-matches-docs): the names in the code that carry an ID.
 -- Each block starts with its header; each row it returns is a finding (how: Query)
 -- or a lead to read before it becomes one (how: Query, then read).
 -- needs: the docs content the check reads; without it the check is "not reached".

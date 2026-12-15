@@ -1,5 +1,5 @@
 ---
-name: registry-db
+name: tool-id-database
 description: Build and query this app's registry database (.registry/registry.db), an index of every ID in the docs and the code and the links between them, and run the method's automated checks on it. Use to find where an ID is defined and what cites it, list a change's impact, compare two versions of the docs, or check the links.
 ---
 
@@ -7,7 +7,7 @@ description: Build and query this app's registry database (.registry/registry.db
 
 The docs are the source of truth. The database is an index built from them, so that you query links instead of reading and matching every file yourself. Never edit it: change the doc, and the next command rebuilds it.
 
-Script: `python3 .claude/skills/registry-db/registry_db.py <command>`, run from anywhere in the app repo. It needs PyYAML (`pip install pyyaml` if the import fails).
+Script: `python3 .claude/skills/tool-id-database/registry_db.py <command>`, run from anywhere in the app repo. It needs PyYAML (`pip install pyyaml` if the import fails).
 
 It reads `docs/` and `claude_docs/`: every `*.yaml` file, the ```` ```yaml ```` blocks of every `*.md` file, the flows (`FL`) written as Markdown headings, the rules, criteria and requirements (`BR`, `AC`, `NFR`) of the feature specs and the cross-cutting page with their proof blocks, the rules the TLA+ models check, the backlog's tasks (`T`), the questions (`Q`) and workarounds (`W`), the threat model's findings, the design system's tokens (`TK`) and primitives (`UI`), the infrastructure's sizing entries and resources (`IR`), the migrations (`MIG`) with their steps, and every ID cited in prose. An archived per-platform registry ("archive" in its file name or title) is loaded in its own scope, next to the `canonical` one. [reference.md](reference.md) says exactly how each doc is read: read it when a row looks wrong, or before querying `mentions`, `aliases` or a flow.
 
@@ -27,9 +27,9 @@ Every command except `build` and `diff` first rebuilds the database if a doc, or
 | `impact ID …` | Everything a change to those IDs can reach through the `links` view, nearest first, with the file and line of each, then the files that cite them |
 | `query "SQL"` | One read-only SQL query, printed as a table |
 | `schema` | The tables and views, with their columns and row counts |
-| `changes REV` | What changed in the docs since the git revision REV (IDs changed, added, removed, the one-way changes no migration step carries once the app is in production (G-06), and the sizing entries of the infrastructure, named by their node), then, for each changed ID, the first items of a later layer it reaches through the links, each with the prompt that writes it and its step: the prompts to run again. Last, the code names, feature specs and tasks it reaches, and the sizing entries that changed, for the build. `what-are-the-next-docs-prompts` runs it from the commit of the last list. Exit 2 when REV is not a commit |
+| `changes REV` | What changed in the docs since the git revision REV (IDs changed, added, removed, the one-way changes no migration step carries once the app is in production (G-06), and the sizing entries of the infrastructure, named by their node), then, for each changed ID, the first items of a later layer it reaches through the links, each with the prompt that writes it and its step: the prompts to run again. Last, the code names, feature specs and tasks it reaches, and the sizing entries that changed, for the build. `2a-list-next-docs-tasks` runs it from the commit of the last list. Exit 2 when REV is not a commit |
 | `auto-decisions [--count]` | The decisions of the canonical registry chosen on autopilot that wait for the owner's review (`auto.statut: a_revoir`): ID, file, line and the decision as JSON; with `--count`, only how many. An archived registry's are left out: archives are frozen. Use it rather than a query of your own, so that every skill counts the same ones |
-| `diff BASE HEAD` | IDs added, removed or changed, and links added or removed, between two docs folders, e.g. `claude_docs newest_claude_docs`. Then G-03 with BASE as the previous version: exit 1 when an ID is gone without being retired, 2 on an error |
+| `diff BASE HEAD` | IDs added, removed or changed, and links added or removed, between two docs folders, e.g. `claude_docs claude_docs_incoming`. Then G-03 with BASE as the previous version: exit 1 when an ID is gone without being retired, 2 on an error |
 
 Start with `schema` before writing a query. An ID is a number: `D-01` and `D-001` are the same ID, and `ORDER BY id COLLATE idnum` sorts IDs by number (`D-200` before `D-1000`). The main tables:
 
@@ -45,7 +45,7 @@ Start with `schema` before writing a query. An ID is a number: `D-01` and `D-001
 
 `checks.sql` holds one query per check of `workflow_docs/design_and_docs_check.md` that a query can answer, under that check's ID, then the checks of the code against the docs, under `CODE-01` to `CODE-12`. Each block's header gives its title, its How column (`Query`, or `Query, then read`) and its severity.
 
-- The CODE checks compare the code with the docs: a route for each page of a built feature, a test identifier for each of its components, a test for each of its rules, a boundary test for each of its contract files, a folder for each primitive and a file of `infra/` for each resource. They are "not reached" until `src/` exists, and `test-code-conformity` reads their rows.
+- The CODE checks compare the code with the docs: a route for each page of a built feature, a test identifier for each of its components, a test for each of its rules, a boundary test for each of its contract files, a folder for each primitive and a file of `infra/` for each resource. They are "not reached" until `src/` exists, and `4a-check-code-matches-docs` reads their rows.
 - A `Query` row is a finding.
 - A `Query, then read` row is a lead to read before it becomes a finding or not.
 - "not reached" means the docs do not hold that layer yet.
