@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1271, exported 2026-12-15 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1272, exported 2026-12-15 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -3836,6 +3836,16 @@ decisions:
       statut: a_revoir
       question: 'Quand le joueur écrit dans le jeu, son clavier (avec sa correction automatique, ou un clavier comme Gboard ou SwiftKey) peut retenir ce qu''il tape. Le jeu doit-il l''en empêcher ?'
       options: ['Non : le joueur garde son clavier, sa correction automatique et ses suggestions, comme dans toute appli', 'Couper la correction automatique et les suggestions dans les champs du jeu : le clavier retient moins, mais écrire est moins confortable', 'Sur iPhone, n''ouvrir que le clavier d''Apple dans le jeu : les claviers d''autres entreprises ne s''ouvrent pas']
+
+  - id: D-373
+    sujet: 'Étape 8 : l''infrastructure d''un jeu sans serveur'
+    choix: 'Précise D-220, D-357 et D-359 : ce que le prompt 16 garde pour un jeu sans serveur. L''infrastructure est dans la Conception système, onglet « Infrastructure ». (1) Aucun hébergeur ni aucune région à choisir : la région principale est le téléphone du joueur, celle de secours sa sauvegarde iCloud ou Google, là où son compte la garde (NFR-X-35, D-227). (2) Chaque appli (N-20, N-21) tient le rôle du serveur pour un seul joueur : une instance par téléphone, sans répartiteur de charge ni mise à l''échelle (NFR-X-30). (3) La base du jeu (N-16) et le coffre (N-17) ont chacun un seul primaire, sans replica ni bascule : l''appli rouverte relit le même stockage dans les 2 s de NFR-X-34. (4) Leur sauvegarde est continue : chaque écriture est terminée sur le téléphone avant que l''appli ne la montre faite, la base en journal WAL avec synchronous = FULL, pour qu''une batterie vide ne perde pas le dernier geste (NFR-X-33). La copie hors du téléphone est la sauvegarde du téléphone, au moment qu''il choisit (D-227), et ne porte que la base (D-366) ; NFR-X-33 ne la compte pas dans son rpo. (5) Aucune file ni aucun worker : les travaux de fond (FL-19, FL-20, FL-21, FL-22, FL-23) tournent dans l''appli, au premier plan ou au retour (D-272, D-362) ; les gestes à venir des bots sont les lignes de E-20 dans la base (D-352), chacun joué et effacé dans la même transaction, donc une fois au plus (BR-X-1, SM-E-20). La sauvegarde du téléphone, que portent FL-18 et FL-28, est faite par le téléphone, pas par l''appli. (6) Aucun dossier infra/ : rien n''est déployé hors des deux stores. Le design ne change pas.'
+    raison: 'Recommandé sur pilote automatique : le jeu n''a pas de serveur (D-220) et ses six mesures d''infrastructure se tiennent sur le téléphone seul (D-357) ; louer quoi que ce soit, ou garder une copie de la partie chez nous, contredirait le jeu hors ligne et la promesse que les données restent sur le téléphone (NFR-X-35).'
+    impacte: [D-220, D-227, D-272, D-352, D-357, D-359, D-362, D-366, N-16, N-17, N-20, N-21, FL-18, FL-19, FL-20, FL-21, FL-22, FL-23, FL-28]
+    auto:
+      statut: a_revoir
+      question: 'Le jeu n''a pas de serveur : tout se passe sur le téléphone du joueur. Faut-il quand même louer quelque chose en ligne, par exemple pour garder une copie de sa partie ?'
+      options: ['Rien à louer : la partie reste sur le téléphone et dans sa sauvegarde iCloud ou Google ; sur un nouveau téléphone, le joueur la retrouve telle que la dernière sauvegarde du téléphone l''a gardée, souvent celle de la veille', 'Un service en ligne garde une copie de chaque partie : le joueur la retrouve à la minute près sur un nouveau téléphone, mais le jeu a besoin du réseau, ses données quittent le téléphone, et le service coûte chaque mois']
 ```
 
 ```yaml
