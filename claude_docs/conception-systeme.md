@@ -1,9 +1,9 @@
-<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 705, exported 2026-12-14 -->
+<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 722, exported 2026-12-15 -->
 # Conception système – Fake scrolling
 
 Nov 24, 2026 · @Jp
 
-À refaire pour le jeu hors ligne (D-220). La conception d'avant décrivait un réseau social en ligne, avec un serveur : ses flows, son modèle de données, ses flux de données, ses exigences, ses modèles TLA+ et ses contrats de pages sont retirés par D-220. Sa dernière version est la révision 474 de ce document, du 2 décembre 2026.
+À refaire pour le jeu hors ligne (D-220). La conception d'avant décrivait un réseau social en ligne, avec un serveur : ses flows, son modèle de données, ses flux de données, ses exigences, ses modèles TLA+ et ses contrats de pages sont retirés par D-220. Sa dernière version est la révision 474 de ce document, du 2 décembre 2026. Les exigences non fonctionnelles (NFR-X) et les règles (BR-X) de toute l'appli sont dans la page transverse du dépôt, docs/cross-cutting.md (étape 7).
 
 ## FL-18 Premier lancement
 
@@ -885,7 +885,7 @@ Fin du flow : P-08 ou P-09 ; les messages envoyés et la conversation lue sont g
 | E-19 Déblocage du jeu | SM-E-19 | Oui : `SM_E_19.tla` | Le store répond à tout moment : achat, paiement en attente, remboursement, pas de réponse (D-280) |
 | E-20 Geste attendu | SM-E-20 | Dans le modèle de SM-E-09 | Un geste est joué une fois au plus, et jamais après son annulation |
 
-Les modèles TLA+ sont dans `docs/system-design/`, un `.tla` et son `.cfg` chacun ; TLC les vérifie en CI (`.github/workflows/tla-models.yml`). Écrits : `SM_E_09.tla`, avec SM-E-20 ; `SM_E_14.tla` ; `SM_E_19.tla`. Chacun vérifie des règles nommées d'après une règle métier (BR) d'une spec de feature ou de la page transverse (L6-04) : ces specs n'existent pas encore, et chaque règle porte déjà le nom de la BR qu'elle deviendra, listée sous son diagramme.
+Les modèles TLA+ sont dans `docs/system-design/`, un `.tla` et son `.cfg` chacun ; TLC les vérifie en CI (`.github/workflows/tla-models.yml`). Écrits : `SM_E_09.tla`, avec SM-E-20 ; `SM_E_14.tla` ; `SM_E_19.tla`. Chacun vérifie des règles nommées d'après une règle métier (BR) d'une spec de feature ou de la page transverse (L6-04) : chaque règle porte le nom de sa BR, écrite dans la spec de sa feature (docs/features/) ou dans la page transverse (docs/cross-cutting.md), et listée sous son diagramme.
 
 ### SM-E-03 Post
 
@@ -999,9 +999,9 @@ stateDiagram-v2
   X --> [*]: F-079
 ```
 
-Son modèle TLA+ est `docs/system-design/SM_E_09.tla`, avec `SM_E_09.cfg` : la relation de chaque compte, la conversation qui va avec, et les gestes attendus de E-20 (« accepter », « inviter », les gestes d'un ami, ceux de tout compte non bloqué), joués aussitôt appli ouverte, et sinon au retour ou au déblocage de P-36. TLC le vérifie avec 4 comptes et 3 gestes prévus à la fois. Chaque règle porte le nom de la règle métier (BR) qu'elle deviendra dans la spec de sa feature (L6-04) :
+Son modèle TLA+ est `docs/system-design/SM_E_09.tla`, avec `SM_E_09.cfg` : la relation de chaque compte, la conversation qui va avec, et les gestes attendus de E-20 (« accepter », « inviter », les gestes d'un ami, ceux de tout compte non bloqué), joués aussitôt appli ouverte, et sinon au retour ou au déblocage de P-36. TLC le vérifie avec 4 comptes et 3 gestes prévus à la fois. Chaque règle porte le nom de la règle métier (BR) qu'elle vérifie, écrite dans la spec de sa feature ou dans la page transverse (L6-04) :
 
-| Règle du modèle | BR à écrire | Ce qu'elle vérifie | Décisions |
+| Règle du modèle | BR | Ce qu'elle vérifie | Décisions |
 | --- | --- | --- | --- |
 | `BR_034_1` | BR-034-1 (F-034) | Un compte est « Demandé » si et seulement s'il a un et un seul geste « accepter » prévu : une demande annulée ou un compte bloqué n'est jamais accepté, et une demande l'est une fois | D-256, D-264, D-352 |
 | `BR_034_2` | BR-034-2 (F-034) | Appli ouverte, aucun geste dont le moment est passé n'attend : P-11 montre la relation du moment, et un tap sur « Demandé » ne vise jamais une demande déjà acceptée | D-255, D-265 |
@@ -1086,9 +1086,9 @@ stateDiagram-v2
   N --> [*]: F-063
 ```
 
-Son modèle TLA+ est `docs/system-design/SM_E_14.tla`, avec `SM_E_14.cfg` : le minuteur minute par minute, avec les huit durées de F-060, le premier plan, P-36, l'arrière-plan, P-27, « Réinitialiser » et « Effacer mes données ». À chaque retour, 4 h ou plus ont passé ou non, et le modèle essaie les deux. « Arrêté » n'y est pas gardé : le minuteur compte quand l'appli est au premier plan sur une page de F-024 et que P-36 n'est pas ouverte (D-353). TLC le vérifie sur 2 606 états. Chaque règle porte le nom de la règle métier (BR) qu'elle deviendra dans la spec de sa feature (L6-04) :
+Son modèle TLA+ est `docs/system-design/SM_E_14.tla`, avec `SM_E_14.cfg` : le minuteur minute par minute, avec les huit durées de F-060, le premier plan, P-36, l'arrière-plan, P-27, « Réinitialiser » et « Effacer mes données ». À chaque retour, 4 h ou plus ont passé ou non, et le modèle essaie les deux. « Arrêté » n'y est pas gardé : le minuteur compte quand l'appli est au premier plan sur une page de F-024 et que P-36 n'est pas ouverte (D-353). TLC le vérifie sur 2 606 états. Chaque règle porte le nom de la règle métier (BR) qu'elle vérifie, écrite dans la spec de sa feature (L6-04) :
 
-| Règle du modèle | BR à écrire | Ce qu'elle vérifie | Décisions |
+| Règle du modèle | BR | Ce qu'elle vérifie | Décisions |
 | --- | --- | --- | --- |
 | `BR_024_1` | BR-024-1 (F-024) | Le gris ne monte jamais de plus d'un cran à la fois, et ne redescend qu'à 0 % : « Réinitialiser », 4 h sans jouer ou un nouveau profil | D-076, D-286, D-288 |
 | `BR_024_2` | BR-024-2 (F-024, F-059) | 10 cycles au plus ; en noir et blanc, le minuteur ne compte plus | — |
@@ -1115,9 +1115,9 @@ Le pourcentage de gris et le temps restant ne sont pas des règles du modèle : 
 | Débloqué | Essai, ou Essai fini si 30 min sont passées | À l'ouverture, le store dit l'achat remboursé (D-280) | FL-21 |
 | Tous | Le même | Le store ne répond pas : le dernier état connu reste (D-280) ; « Effacer mes données » ne change rien (D-253) | FL-21, FL-28 |
 
-Son modèle TLA+ est `docs/system-design/SM_E_19.tla`, avec `SM_E_19.cfg` : le temps gratuit minute par minute jusqu'à 30 min, le profil (P-27, « Commencer », « Effacer mes données »), le premier plan, l'arrière-plan, une fenêtre du système, P-36 avec ou sans sa croix, l'achat, la restauration et la question au store à chaque ouverture. Une réinstallation sans la sauvegarde du téléphone perd le profil et le déblocage, que le store rend à l'ouverture ; le temps passé reste sur iPhone et revient à 0 sur Android, et le modèle essaie les deux. Le store fait ce qu'il veut à tout moment : un achat fait ailleurs, un remboursement, un paiement en attente qui aboutit ou échoue ; l'appli ne l'apprend que quand il lui répond. Les trois états ne sont pas gardés : ils se déduisent des deux champs de E-19, le temps gratuit passé et « débloqué ». Un paiement en attente n'y est pas non plus : il est au store, que E-19 ne recopie jamais (D-280, D-353). TLC le vérifie sur 1 420 états. Chaque règle porte le nom de la règle métier (BR) qu'elle deviendra dans la spec de sa feature (L6-04) :
+Son modèle TLA+ est `docs/system-design/SM_E_19.tla`, avec `SM_E_19.cfg` : le temps gratuit minute par minute jusqu'à 30 min, le profil (P-27, « Commencer », « Effacer mes données »), le premier plan, l'arrière-plan, une fenêtre du système, P-36 avec ou sans sa croix, l'achat, la restauration et la question au store à chaque ouverture. Une réinstallation sans la sauvegarde du téléphone perd le profil et le déblocage, que le store rend à l'ouverture ; le temps passé reste sur iPhone et revient à 0 sur Android, et le modèle essaie les deux. Le store fait ce qu'il veut à tout moment : un achat fait ailleurs, un remboursement, un paiement en attente qui aboutit ou échoue ; l'appli ne l'apprend que quand il lui répond. Les trois états ne sont pas gardés : ils se déduisent des deux champs de E-19, le temps gratuit passé et « débloqué ». Un paiement en attente n'y est pas non plus : il est au store, que E-19 ne recopie jamais (D-280, D-353). TLC le vérifie sur 1 420 états. Chaque règle porte le nom de la règle métier (BR) qu'elle vérifie, écrite dans la spec de sa feature (L6-04) :
 
-| Règle du modèle | BR à écrire | Ce qu'elle vérifie | Décisions |
+| Règle du modèle | BR | Ce qu'elle vérifie | Décisions |
 | --- | --- | --- | --- |
 | `BR_083_1` | BR-083-1 (F-083) | Appli ouverte sur une page du jeu, P-36 la couvre, sans croix, si et seulement si l'état est Essai fini ; P-27 n'est jamais couverte, et P-36 n'est jamais ouverte une fois le jeu débloqué. Une fenêtre du système ouverte quand le temps gratuit finit reste ouverte, et P-36 couvre la page à sa fermeture | D-259, D-261, D-279, D-299 |
 | `BR_083_2` | BR-083-2 (F-083) | Le temps gratuit compte minute par minute, seulement appli au premier plan avec un profil, P-36 et fenêtres du système comprises : jamais sur P-27, en arrière-plan, appli fermée ou jeu débloqué ; jamais plus de 30 min | D-075, D-253, D-261, D-279, D-287 |
@@ -1152,3 +1152,564 @@ Elles existent, changent de valeurs, puis sont effacées, sans états entre les 
 | E-11 Message | Écrit par le joueur (F-041, F-042, F-019.a) ou un bot ; effacé avec sa conversation (F-077, F-078, F-063). Son message cité est un renvoi (D-353) |
 | E-13 Recherche | Le texte et les suggestions restent en mémoire (D-309) ; les tendances sont gardées pour la journée (D-308, D-353) |
 | E-17 Préférences d'interface | Deux réglages (F-066, F-067), remis au départ par F-063 (D-243) |
+
+## Modèle de données
+
+Étape 8, prompt 11 de la méthode. 20 tables, TB-40 à TB-59, dans les deux stockages de D-359 : la base SQLite du jeu (N-16), qui garde toutes les données du jeu, et le coffre du téléphone (N-17), qui ne garde que le déblocage (E-19). Les stockages sont des nœuds de la section « Flux de données ». Les règles du modèle sont dans D-364 ; les commentaires inventés, dans D-363. Les tables sont STRICT : les types sont ceux de SQLite (INTEGER, TEXT, BLOB), une heure est un nombre de millisecondes de l'horloge du téléphone, un oui/non vaut 0 ou 1. Un compte, du joueur ou fictif, est désigné par son @, sans clé étrangère : seul le joueur a une ligne (TB-40). Une clé étrangère efface avec elle ce qui en dépend (ON DELETE CASCADE).
+
+### Tables
+
+```yaml
+tables:
+  - id: TB-40
+    nom: profil
+    type: table
+    stockage: N-16
+    entite: E-01
+    raison: "Le profil du joueur, une seule ligne, créée par « Commencer » (F-070) et effacée par « Effacer mes données » (F-063, D-226). Les comptes fictifs n'ont pas de ligne : ils se déduisent de leur @ (D-258, D-275), et les autres tables renvoient à un compte par son @, celui du joueur compris, qui ne change jamais (F-056). Sans colonne : « photo de profil (art généré, tirée au hasard à la création du profil, D-314) », le média de TB-43 dont profil vaut 1 ; « nombre de posts, compté à partir de E-03 (D-159, D-353) », « nombre d'amis, compté à partir de E-09 (D-159, D-353) » et « nombre de likes reçus, compté à partir de E-06 (D-159, D-353) », comptés à la demande dans TB-41, TB-49 et TB-45."
+    colonnes:
+      - {nom: id, type: "INTEGER CHECK (id = 1)", cle: primaire, reference: '', raison: "Une seule ligne : un seul joueur par téléphone (D-227, D-230)", obligatoire: true}
+      - {nom: identifiant, type: TEXT, cle: unique, reference: '', obligatoire: true}
+      - {nom: pseudo, type: TEXT, cle: '', reference: '', obligatoire: true}
+      - {nom: description, type: TEXT, cle: '', reference: '', obligatoire: false}
+    index: []
+
+  - id: TB-41
+    nom: posts
+    type: table
+    stockage: N-16
+    entite: E-03
+    raison: "Un post gardé (SM-E-03) : celui du joueur ou d'un ami dès sa publication (F-051), un post inventé dès que le joueur y touche ou qu'un ami le lui envoie (D-351). Le brouillon reste en mémoire (D-353) ; un post inventé qui n'est pas gardé n'a pas de ligne : sa graine le recompose. Photo, vidéo ou carrousel se déduit de ses médias (TB-43) : type ne distingue que les posts de @fakescrolling, carrousel de pause et Inspire / Expire (D-343). Les quatre nombres sont gardés et changent dans la transaction du geste qui les change (D-353, NFR-X-33). Les « personnes identifiées » sont dans TB-42. Jamais effacé, sauf par F-063 : un post d'un compte bloqué se cache par TB-49 (D-276, D-325)."
+    colonnes:
+      - {nom: id, type: TEXT, cle: primaire, reference: '', raison: "Un uuid tiré au hasard pour un post publié ; pour un post inventé, la clé tirée de sa graine, si bien que le fil ou la recherche qui le recompose retombe sur la ligne gardée, avec ce que le joueur y a fait (D-307, D-351)", obligatoire: true}
+      - {nom: auteur, type: TEXT, cle: '', reference: '', obligatoire: true}
+      - {nom: type, type: "TEXT CHECK (type IN ('medias', 'pause', 'inspire_expire'))", cle: '', reference: '', obligatoire: true}
+      - {nom: legende, type: TEXT, cle: '', reference: '', obligatoire: false}
+      - {nom: nb_likes, type: INTEGER, cle: '', reference: '', obligatoire: true}
+      - {nom: nb_commentaires, type: INTEGER, cle: '', reference: '', obligatoire: true}
+      - {nom: nb_enregistrements, type: INTEGER, cle: '', reference: '', obligatoire: true}
+      - {nom: nb_partages, type: INTEGER, cle: '', reference: '', obligatoire: true}
+      - {nom: audience, type: "TEXT CHECK (audience IN ('tout_le_monde', 'amis', 'amis_proches'))", cle: '', reference: '', obligatoire: true}
+      - {nom: lieu, type: "TEXT CHECK (length(lieu) <= 60)", cle: '', reference: '', obligatoire: false}
+      - {nom: publie_le, type: INTEGER, cle: '', reference: '', obligatoire: true}
+      - {nom: pause_diapos, type: TEXT, cle: '', reference: '', obligatoire: false}
+      - {nom: inspire_couleur, type: TEXT, cle: '', reference: '', obligatoire: false}
+    index: [publie_le, '(auteur, publie_le)']
+
+  - id: TB-42
+    nom: post_identifications
+    type: table
+    stockage: N-16
+    entite: E-03
+    raison: "Les personnes identifiées d'un post (F-048), une ligne par @ : des amis du joueur sur ses posts (D-293), le joueur sur le post d'un ami (D-273). Effacées avec le post, ou par le blocage du compte qui a identifié le joueur (F-078, D-190)."
+    colonnes:
+      - {nom: post_id, type: TEXT, cle: primaire, reference: TB-41.id, obligatoire: true}
+      - {nom: compte, type: TEXT, cle: primaire, reference: '', obligatoire: true}
+    index: [compte]
+
+  - id: TB-43
+    nom: medias
+    type: table
+    stockage: N-16
+    entite: E-04
+    raison: "Un média rattaché (SM-E-04) à un post, une story, un message ou au profil ; un média en brouillon reste en mémoire (D-353). La graine et l'algorithme suffisent à redessiner l'art, jamais gardé en image (D-224, D-232, D-359). Effacé avec ce qui le porte ; l'ancienne photo de profil l'est quand l'art de la nouvelle est prêt (D-315, D-353)."
+    colonnes:
+      - {nom: id, type: INTEGER, cle: primaire, reference: '', obligatoire: true}
+      - {nom: graine, type: BLOB, cle: '', reference: '', obligatoire: true}
+      - {nom: algorithme, type: TEXT, cle: '', reference: '', obligatoire: true}
+      - {nom: duree_video_ms, type: "INTEGER CHECK (duree_video_ms <= 60000)", cle: '', reference: '', obligatoire: false}
+      - {nom: rang, type: INTEGER, cle: '', reference: '', obligatoire: true}
+      - {nom: post_id, type: TEXT, cle: '', reference: TB-41.id, obligatoire: false}
+      - {nom: story_id, type: TEXT, cle: '', reference: TB-52.id, obligatoire: false}
+      - {nom: message_id, type: INTEGER, cle: '', reference: TB-51.id, obligatoire: false}
+      - {nom: profil, type: "INTEGER CHECK (profil = 1)", cle: unique, reference: '', obligatoire: false}
+    index: ['(post_id, rang)', '(story_id, rang)', message_id]
+
+  - id: TB-44
+    nom: commentaires
+    type: table
+    stockage: N-16
+    entite: E-05
+    raison: "Un commentaire gardé : celui du joueur (F-030), celui d'un bot sur un post du joueur (D-271), ou un commentaire inventé que le joueur a liké (D-363). Les autres commentaires inventés d'un post n'ont pas de ligne : la graine du post les recompose (D-363). L'ancienneté se calcule d'après publie_le. Effacé par le blocage de son auteur (F-078, D-190) ou F-063."
+    colonnes:
+      - {nom: id, type: TEXT, cle: primaire, reference: '', raison: "Un uuid tiré au hasard ; pour un commentaire inventé, la clé tirée de la graine du post et de son rang, si bien qu'il se retrouve quand la graine le recompose (D-363)", obligatoire: true}
+      - {nom: post_id, type: TEXT, cle: '', reference: TB-41.id, obligatoire: true}
+      - {nom: auteur, type: TEXT, cle: '', reference: '', obligatoire: true}
+      - {nom: texte, type: TEXT, cle: '', reference: '', obligatoire: true}
+      - {nom: publie_le, type: INTEGER, cle: '', reference: '', obligatoire: true}
+      - {nom: nb_likes, type: INTEGER, cle: '', reference: '', obligatoire: true}
+    index: ['(post_id, publie_le)', auteur]
+
+  - id: TB-45
+    nom: likes
+    type: table
+    stockage: N-16
+    entite: E-06
+    raison: "Un like du joueur sur un post ou un commentaire (F-016), ou d'un bot sur un post ou un commentaire du joueur (D-271) : un par compte et par cible. Retiré par F-016, effacé avec sa cible ou par le blocage de son auteur (F-078, D-190). Les likes inventés d'un post ou d'un commentaire ne sont que dans son nombre (TB-41.nb_likes, TB-44.nb_likes)."
+    colonnes:
+      - {nom: id, type: INTEGER, cle: primaire, reference: '', obligatoire: true}
+      - {nom: post_id, type: TEXT, cle: '', reference: TB-41.id, obligatoire: false}
+      - {nom: commentaire_id, type: TEXT, cle: '', reference: TB-44.id, obligatoire: false}
+      - {nom: auteur, type: TEXT, cle: '', reference: '', obligatoire: true}
+      - {nom: like_le, type: INTEGER, cle: '', reference: '', obligatoire: true}
+    index: ['unique (post_id, auteur)', 'unique (commentaire_id, auteur)', auteur]
+
+  - id: TB-46
+    nom: collections
+    type: table
+    stockage: N-16
+    entite: E-07
+    raison: "Une collection du joueur (F-031), rangée par id, dans l'ordre de création. « Favoris » est créée avec le profil (F-070, D-161), ni renommée ni supprimée (F-086). Les posts enregistrés sont dans TB-47."
+    colonnes:
+      - {nom: id, type: INTEGER, cle: primaire, reference: '', obligatoire: true}
+      - {nom: nom, type: "TEXT CHECK (length(nom) <= 24)", cle: '', reference: '', obligatoire: false}
+      - {nom: couleur, type: TEXT, cle: '', reference: '', obligatoire: true}
+      - {nom: favoris, type: "INTEGER CHECK (favoris IN (0, 1))", cle: '', reference: '', raison: "1 pour « Favoris », dont le nom est un texte de l'appli dans la langue du téléphone (D-233) : son nom reste vide ; une seule ligne vaut 1 (D-161)", obligatoire: true}
+    index: []
+
+  - id: TB-47
+    nom: enregistrements
+    type: table
+    stockage: N-16
+    entite: E-07
+    raison: "Les posts enregistrés d'une collection (F-018) : un post dans une collection au plus (D-057). Supprimer la collection efface ses lignes et baisse le nombre d'enregistrements de leurs posts (F-086, D-353). Un post enregistré d'un compte bloqué se cache par TB-49, sans rien changer ici (D-325)."
+    colonnes:
+      - {nom: post_id, type: TEXT, cle: primaire, reference: TB-41.id, obligatoire: true}
+      - {nom: collection_id, type: INTEGER, cle: '', reference: TB-46.id, obligatoire: true}
+      - {nom: enregistre_le, type: INTEGER, cle: '', reference: '', raison: "L'ordre des posts dans leur collection (F-085) et sur sa carte (P-06)", obligatoire: true}
+    index: ['(collection_id, enregistre_le)']
+
+  - id: TB-48
+    nom: notifications
+    type: table
+    stockage: N-16
+    entite: E-08
+    raison: "Une notification de P-04 (SM-E-08), toujours d'un bot pour le joueur (D-221, D-271, D-273, D-293). L'ancienneté se calcule d'après cree_le. Effacée avec son post (D-148) ou le commentaire qu'elle cite, par le blocage de son auteur (F-078), et, pour une invitation, quand elle est acceptée ou refusée (F-028, F-034)."
+    colonnes:
+      - {nom: id, type: INTEGER, cle: primaire, reference: '', obligatoire: true}
+      - {nom: type, type: "TEXT CHECK (type IN ('like', 'commentaire', 'invitation', 'invitation_acceptee', 'identification'))", cle: '', reference: '', obligatoire: true}
+      - {nom: auteur, type: TEXT, cle: '', reference: '', obligatoire: true}
+      - {nom: cree_le, type: INTEGER, cle: '', reference: '', obligatoire: true}
+      - {nom: post_id, type: TEXT, cle: '', reference: TB-41.id, obligatoire: false}
+      - {nom: commentaire_id, type: TEXT, cle: '', reference: TB-44.id, raison: "Pour une notification « commentaire », le commentaire qu'elle cite sur P-04 (D-367)", obligatoire: false}
+      - {nom: vue, type: "INTEGER CHECK (vue IN (0, 1))", cle: '', reference: '', obligatoire: true}
+    index: [cree_le, auteur, vue]
+
+  - id: TB-49
+    nom: relations
+    type: table
+    stockage: N-16
+    entite: E-09
+    raison: "La relation du joueur avec un compte fictif (SM-E-09) ; sans ligne, le compte est inconnu (D-258). La clé est le « compte (son @ ; pseudo et photo lus du compte, D-249, D-258, D-353) » : pseudo et photo se déduisent du @. Débloquer efface la ligne (F-079, D-340, D-353)."
+    colonnes:
+      - {nom: compte, type: TEXT, cle: primaire, reference: '', obligatoire: true}
+      - {nom: statut, type: "TEXT CHECK (statut IN ('demande', 'en_attente', 'ami', 'bloque'))", cle: '', reference: '', obligatoire: true}
+      - {nom: ami_proche, type: "INTEGER CHECK (ami_proche IN (0, 1))", cle: '', reference: '', obligatoire: true}
+    index: [statut]
+
+  - id: TB-50
+    nom: conversations
+    type: table
+    stockage: N-16
+    entite: E-10
+    raison: "La conversation avec un ami (SM-E-10, D-082), née avec l'amitié (D-071) et effacée avec elle (F-077, F-078). Le dernier message et son heure se lisent dans TB-51 ; une conversation vide montre « Nouvel ami » et l'heure de cree_le (D-263). Seul le « lu » du joueur est gardé : celui de l'ami ne change rien pour le joueur (D-329, D-364)."
+    colonnes:
+      - {nom: contact, type: TEXT, cle: primaire, reference: TB-49.compte, obligatoire: true}
+      - {nom: lue, type: "INTEGER CHECK (lue IN (0, 1))", cle: '', reference: '', obligatoire: true}
+      - {nom: cree_le, type: INTEGER, cle: '', reference: '', obligatoire: true}
+    index: []
+
+  - id: TB-51
+    nom: messages
+    type: table
+    stockage: N-16
+    entite: E-11
+    raison: "Un message d'une conversation, du joueur ou de l'ami (F-041, F-042, F-019.a, D-270, D-346). Sa photo est le média de TB-43 dont message_id est le sien. Effacé avec sa conversation (F-077, F-078, F-063), message cité compris (D-353)."
+    colonnes:
+      - {nom: id, type: INTEGER, cle: primaire, reference: '', obligatoire: true}
+      - {nom: conversation, type: TEXT, cle: '', reference: TB-50.contact, obligatoire: true}
+      - {nom: expediteur, type: "TEXT CHECK (expediteur IN ('joueur', 'ami'))", cle: '', reference: '', obligatoire: true}
+      - {nom: texte, type: TEXT, cle: '', reference: '', obligatoire: false}
+      - {nom: cite_id, type: INTEGER, cle: '', reference: TB-51.id, obligatoire: false}
+      - {nom: post_id, type: TEXT, cle: '', reference: TB-41.id, obligatoire: false}
+      - {nom: envoye_le, type: INTEGER, cle: '', reference: '', obligatoire: true}
+    index: ['(conversation, envoye_le)']
+
+  - id: TB-52
+    nom: stories
+    type: table
+    stockage: N-16
+    entite: E-12
+    raison: "Une story en cours (SM-E-12), du joueur ou d'un ami (F-051) ; le brouillon reste en mémoire (D-353). Calculées d'après publiee_le : l'ancienneté, et la « fin, 24 h après la publication (D-079) » ; elle est alors effacée avec ses images et sa liste « vue par » (D-234) ; aucune notification ne vise une story (FL-22). Ses images sont les médias de TB-43 dont story_id est le sien."
+    colonnes:
+      - {nom: id, type: TEXT, cle: primaire, reference: '', obligatoire: true}
+      - {nom: auteur, type: TEXT, cle: '', reference: '', obligatoire: true}
+      - {nom: texte, type: TEXT, cle: '', reference: '', obligatoire: false}
+      - {nom: publiee_le, type: INTEGER, cle: '', reference: '', obligatoire: true}
+      - {nom: vue, type: "INTEGER CHECK (vue IN (0, 1))", cle: '', reference: '', obligatoire: true}
+      - {nom: audience, type: "TEXT CHECK (audience IN ('tout_le_monde', 'amis', 'amis_proches'))", cle: '', reference: '', obligatoire: true}
+      - {nom: lieu, type: "TEXT CHECK (length(lieu) <= 60)", cle: '', reference: '', obligatoire: false}
+    index: [publiee_le, auteur]
+
+  - id: TB-53
+    nom: story_vues
+    type: table
+    stockage: N-16
+    entite: E-12
+    raison: "« vue par (comptes qui l'ont vue, D-078 ; le joueur voit qui a vu les siennes, D-282) » : une ligne par ami qui a regardé une story du joueur (D-271, D-284). Un ami retiré ou bloqué en est effacé (D-284) ; un ami décoché des amis proches y reste (D-297)."
+    colonnes:
+      - {nom: story_id, type: TEXT, cle: primaire, reference: TB-52.id, obligatoire: true}
+      - {nom: compte, type: TEXT, cle: primaire, reference: '', obligatoire: true}
+      - {nom: vue_le, type: INTEGER, cle: '', reference: '', raison: "L'ordre de « Vue par » sur P-37, le dernier venu en haut (D-367)", obligatoire: true}
+    index: [compte]
+
+  - id: TB-54
+    nom: story_identifications
+    type: table
+    stockage: N-16
+    entite: E-12
+    raison: "Les personnes identifiées d'une story (F-048, D-059), une ligne par @ ; effacées avec la story ou par le blocage du compte (F-078, D-190)."
+    colonnes:
+      - {nom: story_id, type: TEXT, cle: primaire, reference: TB-52.id, obligatoire: true}
+      - {nom: compte, type: TEXT, cle: primaire, reference: '', obligatoire: true}
+    index: [compte]
+
+  - id: TB-55
+    nom: tendances
+    type: table
+    stockage: N-16
+    entite: E-13
+    raison: "Les 6 tendances du jour de P-14 (D-308), remplacées au premier passage sur P-14 d'un autre jour (D-353). Leur nombre de posts et leurs 3 couleurs se calculent à partir du mot (D-308), la graine aussi (D-307). Sans colonne, en mémoire seulement (D-309) : « texte saisi (en mémoire seulement, jamais gardé, D-087, D-309) » et « suggestions (8, tirées au hasard à chaque ouverture de la Recherche, sans historique, D-089, D-309) »."
+    colonnes:
+      - {nom: rang, type: "INTEGER CHECK (rang BETWEEN 1 AND 6)", cle: primaire, reference: '', obligatoire: true}
+      - {nom: mot, type: TEXT, cle: '', reference: '', obligatoire: true}
+      - {nom: jour, type: TEXT, cle: '', reference: '', obligatoire: true}
+    index: []
+
+  - id: TB-56
+    nom: minuteur
+    type: table
+    stockage: N-16
+    entite: E-14
+    raison: "Le minuteur de couleur (SM-E-14), une seule ligne, créée par F-070 (D-114). « téléphone, pas le compte (D-230) » : la table est sur le téléphone. Calculés : « pourcentage de gris », 10 % par cycle écoulé, et « temps restant », durée moins temps passé. Le temps compté est écrit toutes les 5 s et au passage en arrière-plan (D-359)."
+    colonnes:
+      - {nom: id, type: "INTEGER CHECK (id = 1)", cle: primaire, reference: '', obligatoire: true}
+      - {nom: duree_cycle_min, type: "INTEGER CHECK (duree_cycle_min IN (1, 2, 3, 5, 10, 15, 20, 30))", cle: '', reference: '', obligatoire: true}
+      - {nom: temps_cycle_ms, type: INTEGER, cle: '', reference: '', obligatoire: true}
+      - {nom: cycles_ecoules, type: "INTEGER CHECK (cycles_ecoules BETWEEN 0 AND 10)", cle: '', reference: '', obligatoire: true}
+      - {nom: quitte_le, type: INTEGER, cle: '', reference: '', obligatoire: false}
+    index: []
+
+  - id: TB-57
+    nom: preferences
+    type: table
+    stockage: N-16
+    entite: E-17
+    raison: "Les préférences d'interface, une seule ligne, remises au départ par F-063 (D-243, D-338). « téléphone, pas le compte (D-103) » : la table est sur le téléphone."
+    colonnes:
+      - {nom: id, type: "INTEGER CHECK (id = 1)", cle: primaire, reference: '', raison: "Une seule ligne, créée avec les valeurs de départ en même temps que la base du jeu ; P-23 et le fil lisent ses deux réglages (D-243, D-367)", obligatoire: true}
+      - {nom: theme_icone, type: "TEXT CHECK (theme_icone IN ('noir', 'orange', 'rouge'))", cle: '', reference: '', obligatoire: true}
+      - {nom: carrousels_pause, type: "INTEGER CHECK (carrousels_pause IN (0, 1))", cle: '', reference: '', obligatoire: true}
+    index: []
+
+  - id: TB-58
+    nom: gestes_attendus
+    type: table
+    stockage: N-16
+    entite: E-20
+    raison: "Un geste qu'un bot fera (SM-E-20, D-352) ; joué ou annulé, il est effacé. Sa cible est le post, le commentaire ou la story visé ; pour accepter une demande, répondre ou écrire le premier, c'est la relation ou la conversation du compte. Un geste dont la cible est effacée l'est avec elle ; les gestes d'un compte bloqué, et les gestes d'ami d'un ami retiré, le sont dans la même transaction (F-077, F-078). Un geste venu du temps (D-273) tire, joué ou annulé, le suivant de sa sorte : la ligne suivante existe toujours, si bien que le retour au premier plan rattrape tout (D-272)."
+    colonnes:
+      - {nom: id, type: INTEGER, cle: primaire, reference: '', obligatoire: true}
+      - {nom: compte, type: TEXT, cle: '', reference: '', obligatoire: true}
+      - {nom: geste, type: "TEXT CHECK (geste IN ('accepter', 'inviter', 'repondre', 'ecrire_premier', 'envoyer_post', 'liker', 'commenter', 'regarder_story', 'publier_post', 'publier_story', 'identifier'))", cle: '', reference: '', obligatoire: true}
+      - {nom: cible_post_id, type: TEXT, cle: '', reference: TB-41.id, obligatoire: false}
+      - {nom: cible_commentaire_id, type: TEXT, cle: '', reference: TB-44.id, obligatoire: false}
+      - {nom: cible_story_id, type: TEXT, cle: '', reference: TB-52.id, obligatoire: false}
+      - {nom: moment, type: INTEGER, cle: '', reference: '', obligatoire: true}
+    index: [moment, compte]
+
+  - id: TB-59
+    nom: deblocage
+    type: collection
+    stockage: N-17
+    entite: E-19
+    raison: "Le déblocage du jeu (SM-E-19) : deux clés du coffre du téléphone, gardées hors de la base pour que « Effacer mes données » n'y touche pas (D-253, D-359). « téléphone, gardé à part des données du jeu (D-253) ». Le coffre ne garde que du texte : chaque valeur est écrite en texte. Le temps est écrit toutes les 5 s et au passage en arrière-plan (D-359). Les trois états se déduisent des deux clés ; un paiement en attente reste au store (D-280, D-353)."
+    colonnes:
+      - {nom: temps_gratuit_ms, type: "TEXT (un entier, en ms, de 0 à 1 800 000)", cle: '', reference: '', obligatoire: true}
+      - {nom: debloque, type: "TEXT ('oui' | 'non')", cle: '', reference: '', obligatoire: true}
+    index: []
+```
+
+### Champs d'entité sans colonne
+
+| Entité | Champ | Où il est, ou comment il se calcule |
+| --- | --- | --- |
+| E-01 | photo de profil | Le média de TB-43 dont profil vaut 1 (D-353) |
+| E-01 | nombres de posts, d'amis, de likes reçus | Comptés à la demande : posts du joueur dans TB-41, relations « ami » dans TB-49, likes de TB-45 sur ses posts (D-159) |
+| E-03 | type | Photo, vidéo ou carrousel : d'après ses médias (un sans durée, un avec durée, plusieurs) ; pause et inspire-expire : TB-41.type |
+| E-03 | personnes identifiées | TB-42 |
+| E-03 | état | Gardé : une ligne de TB-41 ; Brouillon et Inventé : pas de ligne (SM-E-03) |
+| E-04 | état | Rattaché : post\_id, story\_id, message\_id ou profil rempli ; Brouillon : en mémoire (SM-E-04) |
+| E-05 | ancienneté | Calculée d'après TB-44.publie\_le |
+| E-06 | cible | TB-45.post\_id ou commentaire\_id |
+| E-07 | posts enregistrés | TB-47 |
+| E-08 | ancienneté ; post concerné | Calculée d'après TB-48.cree\_le ; TB-48.post\_id |
+| E-09 | compte | TB-49.compte, la clé ; pseudo et photo se déduisent du @ (D-258) |
+| E-10 | dernier message, heure | Le dernier message de la conversation dans TB-51 ; sans message, « Nouvel ami » et TB-50.cree\_le (D-263) |
+| E-11 | photo en graine | Le média de TB-43 dont message\_id est le sien |
+| E-12 | images ; ancienneté ; fin | Les médias de TB-43 dont story\_id est le sien ; calculées d'après publiee\_le, la fin 24 h après (D-079) |
+| E-12 | vue par ; personnes identifiées | TB-53 ; TB-54 |
+| E-12 | revue par le joueur | TB-52.vue, pour une story du joueur (D-284) |
+| E-13 | texte saisi ; suggestions | En mémoire seulement (D-309) |
+| E-13 | graine obtenue | Calculée à partir du texte saisi (D-307) |
+| E-13 | nombre de posts et couleurs d'une tendance | Calculés à partir du mot (D-308) |
+| E-14 | téléphone, pas le compte | TB-56 est sur le téléphone, une seule ligne |
+| E-14 | pourcentage de gris ; temps restant | Calculés : cycles\_ecoules × 10 % ; durée moins temps\_cycle\_ms |
+| E-17 | téléphone, pas le compte | TB-57 est sur le téléphone, une seule ligne |
+| E-19 | téléphone, gardé à part | TB-59 est dans le coffre (N-17), hors de la base vidée par F-063 (D-253) |
+| E-20 | cible | TB-58.cible\_post\_id, cible\_commentaire\_id ou cible\_story\_id ; pour accepter une demande, répondre ou écrire le premier, la relation ou la conversation de TB-58.compte |
+| E-20 | état | Prévu : une ligne de TB-58 |
+
+### Colonnes sans champ d'entité
+
+| Colonnes | Pourquoi |
+| --- | --- |
+| id de TB-40, TB-56, TB-57 | Une seule ligne, id = 1 |
+| id de TB-41 et TB-44 | Clé tirée de la graine pour ce qui est inventé, si bien que le hasard qui le recompose retombe sur la ligne gardée (D-351, D-363) ; un uuid sinon |
+| id de TB-43, TB-45, TB-46, TB-48, TB-51, TB-58 | Numéro de ligne de SQLite |
+| TB-43.post\_id, story\_id, message\_id, profil | Ce à quoi le média est rattaché (SM-E-04) |
+| TB-46.favoris | « Favoris », dont le nom est un texte de l'appli dans la langue du téléphone (D-161, D-233) |
+| TB-47.enregistre\_le | L'ordre des posts dans leur collection (F-085) |
+| TB-50.cree\_le | L'heure de « Nouvel ami » (D-263) |
+| TB-48.commentaire\_id | Le commentaire que cite une notification « commentaire » sur P-04 (D-367) |
+| TB-53.vue\_le | L'ordre de « Vue par » sur P-37, le dernier venu en haut (D-367) |
+| TB-55.jour | Le jour des tendances, pour les remplacer le lendemain (D-308, D-353) |
+
+### États dans les tables
+
+| Diagramme | Où se lit chaque état |
+| --- | --- |
+| SM-E-03 | Gardé : une ligne de TB-41. Brouillon : en mémoire (D-353). Inventé : pas de ligne, la graine le recompose (D-351) |
+| SM-E-04 | Rattaché : une ligne de TB-43. Brouillon : en mémoire (D-353) |
+| SM-E-08 | Non vue, Vue : TB-48.vue, 0 ou 1 |
+| SM-E-09 | Demandé, En attente, Ami, Bloqué : TB-49.statut, « demande », « en\_attente », « ami » ou « bloque » ; sans ligne, le compte est inconnu |
+| SM-E-10 | Vide : aucune ligne de TB-51 pour la conversation. Lue, Non lue : TB-50.lue, 1 ou 0 |
+| SM-E-12 | En cours, non vue ; En cours, vue : une ligne de TB-52, avec vue à 0 ou 1. Brouillon : en mémoire. Finie : effacée (D-234) |
+| SM-E-14 | Arrêté, En marche : pas gardés (D-353) ; le minuteur compte quand l'appli est au premier plan sur une page de F-024 et que P-36 n'est pas ouverte. Noir et blanc : TB-56.cycles\_ecoules = 10 |
+| SM-E-19 | Essai, Essai fini, Débloqué : déduits de TB-59.debloque et de TB-59.temps\_gratuit\_ms (30 min = 1 800 000 ms) ; un paiement en attente reste au store (D-280) |
+| SM-E-20 | Prévu : une ligne de TB-58 ; joué ou annulé, elle est effacée |
+
+Les contrats de pages ont ajouté TB-48.commentaire\_id et TB-53.vue\_le, et retiré TB-48.story\_id (D-367). Réglé par ce modèle : les commentaires d'un post inventé (D-363) ; le champ « lien » de E-03, retiré, et le « lu / non lu » de E-10, gardé pour le joueur seulement (D-364). Aucune question n'est laissée ouverte.
+
+## Flux de données
+
+Étape 8, prompt 12 de la méthode ; ses choix sont dans D-365. 13 nœuds (N-16 à N-28) et 30 flux (DF-89 à DF-118) : les deux rôles, une appli par téléphone (iOS, Android), les deux stockages du modèle de données, les deux stores, trois fenêtres du système et les deux sauvegardes du téléphone. Aucun serveur (D-220). Chaque flux va dans un seul sens et cite les entités qu'il porte, et les features qui le déclenchent ou, pour un travail de fond, son flow. N-01 à N-15 et DF-01 à DF-88 restent retirés (D-220).
+
+### Le graphe
+
+Tiré du YAML ci-dessous : un trait par flux. Les flux de la base du jeu (DF-97 à DF-100) portent aussi les travaux de fond de FL-19, FL-20, FL-22 et FL-23, qui tournent appli ouverte ou au retour au premier plan (D-272) ; ceux du coffre et des stores, celui de FL-21. Le déverrouillage du téléphone (D-176), la langue du téléphone (D-233) et la réponse de la feuille de partage, une appli choisie ou non (D-322), ne portent aucune donnée d'entité : ni nœud ni flux.
+
+```mermaid
+flowchart LR
+    N16[("N-16 Base SQLite du jeu")]
+    N17[("N-17 Coffre du téléphone")]
+    N18(["N-18 Nouveau joueur"])
+    N19(["N-19 Joueur"])
+    N20["N-20 Appli iOS"]
+    N21["N-21 Appli Android"]
+    N22{{"N-22 App Store"}}
+    N23{{"N-23 Google Play"}}
+    N24{{"N-24 Galerie et appareil photo"}}
+    N25{{"N-25 Feuille de partage"}}
+    N26{{"N-26 Écran d'accueil"}}
+    N27{{"N-27 Sauvegarde iCloud"}}
+    N28{{"N-28 Sauvegarde Google"}}
+    N18 -->|DF-89| N20
+    N20 -->|DF-90| N18
+    N18 -->|DF-91| N21
+    N21 -->|DF-92| N18
+    N19 -->|DF-93| N20
+    N20 -->|DF-94| N19
+    N19 -->|DF-95| N21
+    N21 -->|DF-96| N19
+    N20 -->|DF-97| N16
+    N16 -->|DF-98| N20
+    N21 -->|DF-99| N16
+    N16 -->|DF-100| N21
+    N20 -->|DF-101| N17
+    N17 -->|DF-102| N20
+    N21 -->|DF-103| N17
+    N17 -->|DF-104| N21
+    N20 -->|DF-105| N22
+    N22 -->|DF-106| N20
+    N21 -->|DF-107| N23
+    N23 -->|DF-108| N21
+    N24 -->|DF-109| N20
+    N24 -->|DF-110| N21
+    N20 -->|DF-111| N25
+    N21 -->|DF-112| N25
+    N20 -->|DF-113| N26
+    N21 -->|DF-114| N26
+    N16 -->|DF-115| N27
+    N27 -->|DF-116| N16
+    N16 -->|DF-117| N28
+    N28 -->|DF-118| N16
+```
+
+### Nœuds et flux
+
+Les flux sont rangés comme le graphe : acteurs, base du jeu, coffre, stores, fenêtres du système, sauvegardes.
+
+```yaml
+noeuds:
+  - id: N-16
+    type: stockage
+    nom: "Base SQLite du jeu, dans le dossier privé de l'appli (expo-sqlite, D-359)"
+    modele: SQL
+  - id: N-17
+    type: stockage
+    nom: "Coffre du téléphone : Trousseau sur iPhone, Keystore sur Android (expo-secure-store, D-359), hors de la sauvegarde (D-366)"
+    modele: NoSQL
+  - id: N-18
+    type: acteur
+    nom: "Nouveau joueur"
+    role: R-01
+  - id: N-19
+    type: acteur
+    nom: "Joueur"
+    role: R-02
+  - id: N-20
+    type: infra
+    nom: "Appli iOS (Expo, D-362)"
+  - id: N-21
+    type: infra
+    nom: "Appli Android (Expo, D-362)"
+  - id: N-22
+    type: tiers
+    nom: "App Store : l'achat par StoreKit 2 (react-native-iap, D-361)"
+  - id: N-23
+    type: tiers
+    nom: "Google Play : l'achat par Google Play Billing (react-native-iap, D-361)"
+  - id: N-24
+    type: tiers
+    nom: "Galerie et appareil photo du téléphone, et la fenêtre photo du système (D-210, D-254, D-296)"
+  - id: N-25
+    type: tiers
+    nom: "Feuille de partage du téléphone, puis l'appli que choisit le joueur (expo-sharing, F-019.c, D-242)"
+  - id: N-26
+    type: tiers
+    nom: "Écran d'accueil du téléphone : l'icône de l'appli (expo-alternate-app-icons, D-338)"
+  - id: N-27
+    type: tiers
+    nom: "Sauvegarde iCloud de l'iPhone (D-227)"
+  - id: N-28
+    type: tiers
+    nom: "Sauvegarde Google d'Android (D-227)"
+
+flux:
+  # acteurs
+  - {id: DF-89, de: N-18, vers: N-20, donnees: [E-01], features: [F-070], flows: [], protocole: "écran tactile", sensible: true}
+  - {id: DF-90, de: N-20, vers: N-18, donnees: [E-01, E-04], features: [F-070], flows: [], protocole: "écran", sensible: true}
+  - {id: DF-91, de: N-18, vers: N-21, donnees: [E-01], features: [F-070], flows: [], protocole: "écran tactile", sensible: true}
+  - {id: DF-92, de: N-21, vers: N-18, donnees: [E-01, E-04], features: [F-070], flows: [], protocole: "écran", sensible: true}
+  - {id: DF-93, de: N-19, vers: N-20, donnees: [E-01, E-03, E-04, E-05, E-06, E-07, E-08, E-09, E-10, E-11, E-12, E-13, E-14, E-17, E-19], features: [F-005, F-016, F-018, F-019, F-022, F-024, F-028, F-030, F-031, F-034, F-036, F-037, F-038, F-040, F-041, F-042, F-044, F-046, F-047, F-048, F-049, F-050, F-051, F-052, F-053, F-056, F-058, F-060, F-061, F-063, F-066, F-067, F-068, F-072, F-077, F-078, F-079, F-083, F-084, F-086], flows: [], protocole: "écran tactile", sensible: true}
+  - {id: DF-94, de: N-20, vers: N-19, donnees: [E-01, E-03, E-04, E-05, E-06, E-07, E-08, E-09, E-10, E-11, E-12, E-13, E-14, E-17, E-19], features: [F-002, F-005, F-009, F-010, F-011, F-012, F-014, F-016, F-017, F-018, F-019, F-020, F-021, F-022, F-024, F-025, F-026, F-027, F-030, F-031, F-033, F-034, F-036, F-037, F-038, F-040, F-041, F-042, F-043, F-044, F-045, F-048, F-049, F-050, F-051, F-052, F-053, F-054, F-055, F-056, F-057, F-058, F-059, F-062, F-066, F-067, F-072, F-075, F-077, F-078, F-079, F-083, F-084, F-085, F-086], flows: [], protocole: "écran", sensible: true}
+  - {id: DF-95, de: N-19, vers: N-21, donnees: [E-01, E-03, E-04, E-05, E-06, E-07, E-08, E-09, E-10, E-11, E-12, E-13, E-14, E-17, E-19], features: [F-005, F-016, F-018, F-019, F-022, F-024, F-028, F-030, F-031, F-034, F-036, F-037, F-038, F-040, F-041, F-042, F-044, F-046, F-047, F-048, F-049, F-050, F-051, F-052, F-053, F-056, F-058, F-060, F-061, F-063, F-066, F-067, F-068, F-072, F-077, F-078, F-079, F-083, F-084, F-086], flows: [], protocole: "écran tactile", sensible: true}
+  - {id: DF-96, de: N-21, vers: N-19, donnees: [E-01, E-03, E-04, E-05, E-06, E-07, E-08, E-09, E-10, E-11, E-12, E-13, E-14, E-17, E-19], features: [F-002, F-005, F-009, F-010, F-011, F-012, F-014, F-016, F-017, F-018, F-019, F-020, F-021, F-022, F-024, F-025, F-026, F-027, F-030, F-031, F-033, F-034, F-036, F-037, F-038, F-040, F-041, F-042, F-043, F-044, F-045, F-048, F-049, F-050, F-051, F-052, F-053, F-054, F-055, F-056, F-057, F-058, F-059, F-062, F-066, F-067, F-072, F-075, F-077, F-078, F-079, F-083, F-084, F-085, F-086], flows: [], protocole: "écran", sensible: true}
+  # base du jeu : écritures, puis lectures
+  - {id: DF-97, de: N-20, vers: N-16, donnees: [E-01, E-03, E-04, E-05, E-06, E-07, E-08, E-09, E-10, E-11, E-12, E-13, E-14, E-17, E-20], features: [F-016, F-018, F-019, F-022, F-024, F-028, F-030, F-031, F-034, F-036, F-037, F-038, F-040, F-041, F-042, F-051, F-052, F-053, F-056, F-058, F-060, F-061, F-063, F-066, F-067, F-070, F-072, F-077, F-078, F-079, F-086], flows: [FL-19, FL-20, FL-22, FL-23], protocole: "expo-sqlite, appel local ; une transaction par geste validé (D-359, NFR-X-33)", sensible: true}
+  - {id: DF-98, de: N-16, vers: N-20, donnees: [E-01, E-03, E-04, E-05, E-06, E-07, E-08, E-09, E-10, E-11, E-12, E-13, E-14, E-17, E-20], features: [F-002, F-009, F-010, F-011, F-012, F-014, F-016, F-017, F-018, F-019, F-020, F-021, F-022, F-024, F-030, F-031, F-033, F-034, F-036, F-037, F-038, F-040, F-041, F-042, F-043, F-048, F-050, F-051, F-052, F-053, F-054, F-056, F-057, F-058, F-059, F-062, F-066, F-067, F-070, F-072, F-075, F-077, F-078, F-079, F-085, F-086], flows: [FL-19, FL-20, FL-22, FL-23], protocole: "expo-sqlite, appel local", sensible: true}
+  - {id: DF-99, de: N-21, vers: N-16, donnees: [E-01, E-03, E-04, E-05, E-06, E-07, E-08, E-09, E-10, E-11, E-12, E-13, E-14, E-17, E-20], features: [F-016, F-018, F-019, F-022, F-024, F-028, F-030, F-031, F-034, F-036, F-037, F-038, F-040, F-041, F-042, F-051, F-052, F-053, F-056, F-058, F-060, F-061, F-063, F-066, F-067, F-070, F-072, F-077, F-078, F-079, F-086], flows: [FL-19, FL-20, FL-22, FL-23], protocole: "expo-sqlite, appel local ; une transaction par geste validé (D-359, NFR-X-33)", sensible: true}
+  - {id: DF-100, de: N-16, vers: N-21, donnees: [E-01, E-03, E-04, E-05, E-06, E-07, E-08, E-09, E-10, E-11, E-12, E-13, E-14, E-17, E-20], features: [F-002, F-009, F-010, F-011, F-012, F-014, F-016, F-017, F-018, F-019, F-020, F-021, F-022, F-024, F-030, F-031, F-033, F-034, F-036, F-037, F-038, F-040, F-041, F-042, F-043, F-048, F-050, F-051, F-052, F-053, F-054, F-056, F-057, F-058, F-059, F-062, F-066, F-067, F-070, F-072, F-075, F-077, F-078, F-079, F-085, F-086], flows: [FL-19, FL-20, FL-22, FL-23], protocole: "expo-sqlite, appel local", sensible: true}
+  # coffre du téléphone
+  - {id: DF-101, de: N-20, vers: N-17, donnees: [E-19], features: [F-083, F-084], flows: [FL-21], protocole: "expo-secure-store, appel local ; le temps gratuit toutes les 5 s et au passage en arrière-plan (D-359)", sensible: true}
+  - {id: DF-102, de: N-17, vers: N-20, donnees: [E-19], features: [F-083, F-084], flows: [FL-21], protocole: "expo-secure-store, appel local", sensible: true}
+  - {id: DF-103, de: N-21, vers: N-17, donnees: [E-19], features: [F-083, F-084], flows: [FL-21], protocole: "expo-secure-store, appel local ; le temps gratuit toutes les 5 s et au passage en arrière-plan (D-359)", sensible: true}
+  - {id: DF-104, de: N-17, vers: N-21, donnees: [E-19], features: [F-083, F-084], flows: [FL-21], protocole: "expo-secure-store, appel local", sensible: true}
+  # stores : l'achat, sa restauration et la question à chaque ouverture (D-280)
+  - {id: DF-105, de: N-20, vers: N-22, donnees: [E-19], features: [F-083, F-084], flows: [FL-21], protocole: "StoreKit 2 par react-native-iap, le réseau du store (D-361)", sensible: true}
+  - {id: DF-106, de: N-22, vers: N-20, donnees: [E-19], features: [F-083, F-084], flows: [FL-21], protocole: "StoreKit 2 par react-native-iap, réponse signée par Apple (D-361)", sensible: true}
+  - {id: DF-107, de: N-21, vers: N-23, donnees: [E-19], features: [F-083, F-084], flows: [FL-21], protocole: "Google Play Billing par react-native-iap, le réseau du store (D-361)", sensible: true}
+  - {id: DF-108, de: N-23, vers: N-21, donnees: [E-19], features: [F-083, F-084], flows: [FL-21], protocole: "Google Play Billing par react-native-iap (D-361)", sensible: true}
+  # fenêtres du système
+  - {id: DF-109, de: N-24, vers: N-20, donnees: [E-04], features: [F-042, F-044, F-045, F-046, F-058], flows: [], protocole: "galerie et appareil photo du système, fenêtre photo (expo-image-picker) ; un fichier temporaire, effacé dès que la graine est tirée (NFR-X-39)", sensible: true}
+  - {id: DF-110, de: N-24, vers: N-21, donnees: [E-04], features: [F-042, F-044, F-045, F-046, F-058], flows: [], protocole: "galerie et appareil photo du système, fenêtre photo (expo-image-picker) ; un fichier temporaire, effacé dès que la graine est tirée (NFR-X-39)", sensible: true}
+  - {id: DF-111, de: N-20, vers: N-25, donnees: [E-03, E-04], features: [F-019], flows: [], protocole: "expo-sharing ; une image fixe en art généré, dans un fichier temporaire effacé après le partage (D-323, NFR-X-37, NFR-X-39)", sensible: true}
+  - {id: DF-112, de: N-21, vers: N-25, donnees: [E-03, E-04], features: [F-019], flows: [], protocole: "expo-sharing ; une image fixe en art généré, dans un fichier temporaire effacé après le partage (D-323, NFR-X-37, NFR-X-39)", sensible: true}
+  - {id: DF-113, de: N-20, vers: N-26, donnees: [E-17], features: [F-063, F-066], flows: [], protocole: "expo-alternate-app-icons, appel local (D-338)", sensible: false}
+  - {id: DF-114, de: N-21, vers: N-26, donnees: [E-17], features: [F-063, F-066], flows: [], protocole: "expo-alternate-app-icons, appel local (D-338)", sensible: false}
+  # sauvegarde du téléphone : la base du jeu, jamais le coffre (D-366)
+  - {id: DF-115, de: N-16, vers: N-27, donnees: [E-01, E-03, E-04, E-05, E-06, E-07, E-08, E-09, E-10, E-11, E-12, E-13, E-14, E-17, E-20], features: [], flows: [FL-18, FL-23, FL-28], protocole: "sauvegarde iCloud du téléphone, faite par le système quand le joueur l'a activée (D-227)", sensible: true}
+  - {id: DF-116, de: N-27, vers: N-16, donnees: [E-01, E-03, E-04, E-05, E-06, E-07, E-08, E-09, E-10, E-11, E-12, E-13, E-14, E-17, E-20], features: [], flows: [FL-18, FL-23, FL-28], protocole: "restauration iCloud, sur un nouvel iPhone ou après une réinstallation (D-227)", sensible: true}
+  - {id: DF-117, de: N-16, vers: N-28, donnees: [E-01, E-03, E-04, E-05, E-06, E-07, E-08, E-09, E-10, E-11, E-12, E-13, E-14, E-17, E-20], features: [], flows: [FL-18, FL-23, FL-28], protocole: "sauvegarde Google du téléphone, faite par le système quand le joueur l'a activée (D-227, D-360)", sensible: true}
+  - {id: DF-118, de: N-28, vers: N-16, donnees: [E-01, E-03, E-04, E-05, E-06, E-07, E-08, E-09, E-10, E-11, E-12, E-13, E-14, E-17, E-20], features: [], flows: [FL-18, FL-23, FL-28], protocole: "restauration Google, sur un nouveau téléphone Android ou après une réinstallation (D-227)", sensible: true}
+```
+
+### Features et stockages sans flux
+
+Aucune feature qui lit ou écrit des données ne manque, et chaque stockage est atteint. F-025, F-026, F-027 et F-055 ne lisent aucune entité : elles ne sont que dans les flux de l'écran (DF-94, DF-96). F-005, F-044 à F-050 et F-068 ne passent que par l'écran et, pour les photos, par la galerie (DF-109, DF-110) : le brouillon reste en mémoire (D-353), et seule la publication (F-051) écrit dans la base. Les flux des sauvegardes ne citent aucune feature : le système les fait seul, et FL-18, FL-23 et FL-28 disent ce qu'elles rendent sur un nouveau téléphone.
+
+### Flux sensibles
+
+28 des 30 flux sont sensibles (D-365) ; seuls DF-113 et DF-114, le thème de l'icône (E-17), ne le sont pas. À reprendre dans le modèle de menaces :
+
+| Ce qu'ils portent | Entre | Flux |
+| --- | --- | --- |
+| Tout ce que le joueur voit et fait, son profil compris | Le joueur ou le nouveau joueur et l'appli | DF-89 à DF-96 |
+| Toutes les données du jeu : profil, posts avec leur lieu et leurs personnes identifiées, amis, messages, temps de jeu (E-14) | L'appli et la base du jeu | DF-97 à DF-100 |
+| Le déblocage et le temps gratuit passé (E-19) | L'appli et le coffre | DF-101 à DF-104 |
+| L'achat et sa restauration, avec le compte du store du téléphone (E-19), par le réseau | L'appli et l'App Store ou Google Play | DF-105 à DF-108 |
+| Les vraies photos et vidéos du joueur, avant que le téléphone n'en tire la graine (E-04, NFR-X-39) | La galerie et l'appareil photo, et l'appli | DF-109, DF-110 |
+| Une image en art généré d'un post, qui quitte le jeu pour l'appli choisie (NFR-X-37) | L'appli et la feuille de partage | DF-111, DF-112 |
+| Une copie de toute la base du jeu, hors du téléphone ; une sauvegarde faite avant « Effacer mes données » (F-063) la garde jusqu'à la suivante | La base du jeu et la sauvegarde iCloud ou Google | DF-115 à DF-118 |
+
+### Propriétaire de chaque enregistrement
+
+Un téléphone n'a qu'un joueur (D-227, D-230) et aucun compte en ligne (D-225) : tout ce que garde le jeu est au joueur du téléphone. Qui tient le téléphone déverrouillé est ce joueur (R-02) ; seul « Effacer mes données » redemande le déverrouillage (D-176). Le nouveau joueur (R-01) n'a que F-070 et n'écrit que le nouveau profil. Les comptes fictifs ne sont pas des rôles : ce qu'ils font, le téléphone l'écrit (D-221, D-352).
+
+| Entité | Écrite par | Ce que le joueur en fait quand il n'en est pas l'auteur |
+| --- | --- | --- |
+| E-01 Compte | Le joueur, une seule ligne (TB-40) | — |
+| E-03 Post | Le joueur, ou le téléphone pour un ami ou un compte fictif (F-051, D-351) | Le lire, le liker, le commenter, l'enregistrer, le partager, ce qui change ses nombres (D-353) ; le cacher en bloquant son auteur (D-325) |
+| E-04 Média | Celui qui écrit le post, la story, le message ou le profil qui le porte | Le voir ; il est effacé avec ce qui le porte |
+| E-05 Commentaire | Le joueur, ou le téléphone pour un bot (D-271, D-363) | Le lire, le liker ; ceux d'un compte bloqué sont effacés (F-078) |
+| E-06 Like | Le joueur, ou le téléphone pour un ami (D-271) | Le voir compté ; ceux d'un compte bloqué sont effacés (F-078) |
+| E-07 Collection | Le joueur | — |
+| E-08 Notification | Le téléphone, pour un bot (D-221, D-271) | La marquer vue (F-022) ; accepter ou refuser une invitation (F-028) |
+| E-09 Relation d'amitié | Le joueur, et le téléphone quand un bot accepte ou invite (FL-19, FL-20) | Accepter, refuser, retirer, bloquer, débloquer (F-028, F-077 à F-079) |
+| E-10 Conversation | Le téléphone, avec l'amitié (D-071) | La lire, ce qui la marque lue (F-038) |
+| E-11 Message | Le joueur, ou le téléphone pour l'ami (D-270) | Le lire, y répondre ; effacé avec la conversation (F-077, F-078) |
+| E-12 Story | Le joueur, ou le téléphone pour un ami (FL-20) | La voir, ce qui la marque vue (F-036) ; le téléphone note quels amis ont vu celles du joueur (D-284) |
+| E-13 Recherche | Le téléphone : graine et tendances du jour (D-307, D-308) | La lancer (F-052, F-053) |
+| E-14 Minuteur de couleur | Le téléphone (D-230) | Régler la durée, réinitialiser (F-060, F-061) |
+| E-17 Préférences d'interface | Le joueur, sur le téléphone (D-103) | — |
+| E-19 Déblocage du jeu | Le téléphone, à part, d'après le store (D-253, D-280) ; l'achat est au compte du store | Acheter, restaurer (F-083, F-084) ; « Effacer mes données » n'y touche pas (D-253) |
+| E-20 Geste attendu | Le téléphone, pour un bot (D-352) | Rien : le joueur ne le voit pas, et ses gestes l'annulent (D-352, D-355) |
+
+Le registre règle chaque cas : ce graphe ne laisse aucune question ouverte. Une incohérence trouvée en l'écrivant est ouverte à part : Q-16, la galerie de P-12 et la permission des photos (docs/questions.md).
+
+## Contrats de pages
+
+Étape 8, prompts 13 et 14 de la méthode ; leurs choix sont dans D-367. Les 35 contrats sont dans le dépôt, un fichier par page, de docs/pages/P-03.yaml à docs/pages/P-42.yaml : 409 composants, chacun avec sa feature, la primitive qui le dessine (UI-01 à UI-33), les colonnes qu'il lit ou écrit, les flux qui les portent et les conditions qui le montrent ou l'activent. Les IDs de composants retirés par D-220 ne sont pas repris.
+
+### Manques trouvés (prompt 13)
+
+Aucun MANQUANT ne reste : chaque manque trouvé en écrivant les contrats est réglé.
+
+| Page | Manque | Réglé par |
+| --- | --- | --- |
+| Toutes, sauf P-27 et P-36 | Aucune primitive ne dessinait le grisage (F-024) | UI-33 « filtre-gris », dans docs/design-system.yaml |
+| P-04 | Une notification « commentaire » ne disait pas quel commentaire elle cite | TB-48.commentaire\_id |
+| P-37 | « Vue par » met le dernier venu en haut, et TB-53 ne gardait aucun ordre | TB-53.vue\_le |
+
+### Contrôle des contrats (prompt 14)
+
+Les contrôles du registre sur les contrats passent (L10-01 à L10-13, B10-02, B10-03, BDS-02). Les écarts lus en plus sont de classe A et corrigés :
+
+| Écart | Correction |
+| --- | --- |
+| TB-48.story\_id : aucun écran ne la lit, et aucune notification ne vise une story (FL-22) | Colonne retirée |
+| TB-57.id : aucun écran ne la lit, et sa raison manquait | Sa raison dit à quoi elle sert |
+| Des composants lisent ou écrivent une entité que leur feature ne cite pas : F-009, F-016, F-018, F-026, F-031, F-038, F-062, F-075 | Le registre ajoute ces entités aux features, et ces features aux entités (D-367) |
+
+Q-16, la galerie de P-12 et la permission des photos, reste ouverte (docs/questions.md) : les contrats de P-12 et de P-38 la citent.

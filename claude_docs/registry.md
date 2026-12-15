@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1233, exported 2026-12-14 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1259, exported 2026-12-15 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -412,7 +412,7 @@ features:
         pages: [P-42]
         plateforme: mobile
         difference: 'Posts d''une collection, ouverts depuis P-40 : du dernier enregistré au premier, à partir de celui qu''on a touché ; les suivants chargés par lots, avec le chargement et l''erreur de posts suivants du fil (D-327)'
-    entites: [E-03]
+    entites: [E-03, E-01, E-07, E-09]
     operations: [lecture]
     etats_ui:
       - en cours de glisser
@@ -515,7 +515,7 @@ features:
         pages: [P-05]
         plateforme: mobile
         difference: 'Like d''un commentaire : petit cœur rouge et compteur sous le cœur'
-    entites: [E-06, E-03, E-05, E-08, E-20]
+    entites: [E-06, E-03, E-05, E-08, E-20, E-01, E-04]
     operations: [lecture, écriture, suppression]
     etats_ui:
       - vide
@@ -545,7 +545,7 @@ features:
     plateformes: [mobile]
     acces: [R-02]
     variantes: []
-    entites: [E-07, E-03]
+    entites: [E-07, E-03, E-04]
     operations: [lecture, écriture, suppression]
     etats_ui:
       - signet vide
@@ -664,7 +664,7 @@ features:
         pages: [P-08]
         plateforme: mobile
         difference: 'Depuis le + du rond « Ta story », ou depuis le rond entier quand le joueur n''a aucune story en cours : la création s''ouvre avec Story présélectionnée (D-282)'
-    entites: []
+    entites: [E-01, E-12]
     operations: [lecture]
     etats_ui: []
     questions_ouvertes: []
@@ -727,7 +727,7 @@ features:
     plateformes: [mobile]
     acces: [R-02]
     variantes: []
-    entites: [E-07, E-03]
+    entites: [E-07, E-03, E-04]
     operations: [lecture, écriture]
     etats_ui:
       - 'champ du nom ; le bouton pour créer reste gris tant que le nom est vide ou fait seulement d''espaces (D-320)'
@@ -823,7 +823,7 @@ features:
     plateformes: [mobile]
     acces: [R-02]
     variantes: []
-    entites: [E-11, E-10, E-01, E-04, E-03]
+    entites: [E-11, E-10, E-01, E-04, E-03, E-20]
     operations: [lecture, écriture]
     etats_ui:
       - bot en train d'écrire (D-222)
@@ -1197,7 +1197,7 @@ features:
     plateformes: [mobile]
     acces: [R-02]
     variantes: []
-    entites: [E-03, E-04]
+    entites: [E-03, E-04, E-01]
     operations: [lecture]
     etats_ui:
       - 'touché : ouvert en plein écran sur P-39, puis ses autres posts en glissant (D-316, D-318)'
@@ -1304,7 +1304,7 @@ features:
     plateformes: [mobile]
     acces: [R-02]
     variantes: []
-    entites: [E-11, E-03, E-04, E-01]
+    entites: [E-11, E-03, E-04, E-01, E-09]
     operations: [lecture]
     etats_ui:
       - 'post en plein écran, flèche « Retour à la conversation »'
@@ -1452,7 +1452,7 @@ entites:
       - nombre de posts, compté à partir de E-03 (D-159, D-353)
       - nombre d'amis, compté à partir de E-09 (D-159, D-353)
       - nombre de likes reçus, compté à partir de E-06 (D-159, D-353)
-    utilisee_par: [F-017, F-019, F-020, F-022, F-033, F-036, F-037, F-038, F-043, F-048, F-056, F-057, F-058, F-063, F-070, F-072, F-075, F-077, F-078, F-079]
+    utilisee_par: [F-009, F-016, F-017, F-019, F-020, F-022, F-026, F-033, F-036, F-037, F-038, F-043, F-048, F-056, F-057, F-058, F-062, F-063, F-070, F-072, F-075, F-077, F-078, F-079]
 
   - id: E-03
     nom: Post
@@ -1465,12 +1465,11 @@ entites:
       - nombre d'enregistrements
       - nombre de partages
       - audience
-      - lien
       - personnes identifiées
       - lieu
       - moment de la publication (D-353)
-      - état : brouillon, inventé ou gardé (SM-E-03, D-351)
-      - pour un post de @fakescrolling : phrases et fonds d'un carrousel de pause, couleur d'un Inspire / Expire (D-343, D-351)
+      - 'état : brouillon, inventé ou gardé (SM-E-03, D-351)'
+      - 'pour un post de @fakescrolling : phrases et fonds d''un carrousel de pause, couleur d''un Inspire / Expire (D-343, D-351)'
     utilisee_par: [F-009, F-010, F-011, F-012, F-014, F-016, F-017, F-018, F-019, F-020, F-021, F-030, F-031, F-038, F-044, F-046, F-047, F-048, F-049, F-050, F-051, F-052, F-053, F-054, F-057, F-062, F-063, F-068, F-075, F-078, F-085, F-086]
 
   - id: E-04
@@ -1480,8 +1479,8 @@ entites:
       - algorithme qui dessine l'art généré, choisi par le téléphone (D-224)
       - durée de la vidéo
       - rang dans le carrousel
-      - état : brouillon, en mémoire, ou rattaché à un post, une story, un message ou un profil ; une seule photo de profil par compte (SM-E-04, D-353)
-    utilisee_par: [F-005, F-010, F-011, F-012, F-017, F-019, F-020, F-022, F-030, F-036, F-037, F-038, F-042, F-043, F-044, F-045, F-046, F-048, F-051, F-052, F-053, F-058, F-062, F-063, F-070, F-072, F-075, F-077, F-078, F-079, F-085]
+      - 'état : brouillon, en mémoire, ou rattaché à un post, une story, un message ou un profil ; une seule photo de profil par compte (SM-E-04, D-353)'
+    utilisee_par: [F-005, F-010, F-011, F-012, F-016, F-017, F-018, F-019, F-020, F-022, F-030, F-031, F-036, F-037, F-038, F-042, F-043, F-044, F-045, F-046, F-048, F-051, F-052, F-053, F-058, F-062, F-063, F-070, F-072, F-075, F-077, F-078, F-079, F-085]
 
   - id: E-05
     nom: Commentaire
@@ -1506,7 +1505,7 @@ entites:
       - nom
       - couleur
       - posts enregistrés
-    utilisee_par: [F-018, F-031, F-063, F-070, F-085, F-086]
+    utilisee_par: [F-009, F-018, F-031, F-063, F-070, F-085, F-086]
 
   - id: E-08
     nom: Notification
@@ -1524,7 +1523,7 @@ entites:
       - compte (son @ ; pseudo et photo lus du compte, D-249, D-258, D-353)
       - statut (en attente, demandé, ami, bloqué par le joueur, D-190 ; SM-E-09 ; débloquer efface la relation, D-353)
       - ami proche (oui/non, D-060)
-    utilisee_par: [F-019, F-022, F-028, F-034, F-036, F-043, F-048, F-050, F-052, F-057, F-063, F-072, F-077, F-078, F-079, F-085]
+    utilisee_par: [F-009, F-019, F-022, F-028, F-034, F-036, F-043, F-048, F-050, F-052, F-057, F-063, F-072, F-075, F-077, F-078, F-079, F-085]
 
   - id: E-10
     nom: Conversation
@@ -1532,12 +1531,12 @@ entites:
       - contact (son @ ; pseudo et photo lus du compte, D-249, D-258, D-353)
       - dernier message
       - heure
-      - lu / non lu, pour chacun des deux amis (D-085)
+      - lu / non lu par le joueur (D-085, D-329, D-364)
     utilisee_par: [F-019, F-028, F-033, F-034, F-037, F-038, F-041, F-042, F-063, F-077, F-078]
 
   - id: E-11
     nom: Message
-    champs: [expéditeur, texte en charabia (D-083), photo en graine (D-086), message cité (renvoi au message de la même conversation, D-353), post partagé (D-351), date]
+    champs: [expéditeur, texte en charabia (D-083), photo en graine (D-086), 'message cité (renvoi au message de la même conversation, D-353)', post partagé (D-351), date]
     utilisee_par: [F-019, F-037, F-038, F-040, F-041, F-042, F-063, F-075, F-077, F-078]
 
   - id: E-12
@@ -1550,11 +1549,11 @@ entites:
       - vue par (comptes qui l'ont vue, D-078 ; le joueur voit qui a vu les siennes, D-282)
       - fin, 24 h après la publication (D-079)
       - revue par le joueur, pour sa propre story (D-284, D-353)
-      - état : brouillon ou en cours (SM-E-12)
+      - 'état : brouillon ou en cours (SM-E-12)'
       - audience (D-059)
       - personnes identifiées
       - lieu
-    utilisee_par: [F-036, F-044, F-046, F-047, F-048, F-049, F-050, F-051, F-063, F-068, F-077, F-078]
+    utilisee_par: [F-026, F-036, F-044, F-046, F-047, F-048, F-049, F-050, F-051, F-063, F-068, F-077, F-078]
 
   - id: E-13
     nom: Recherche
@@ -1600,8 +1599,8 @@ entites:
       - geste (accepter une demande, inviter, répondre, écrire le premier, envoyer un post, liker, commenter, regarder une story, publier un post ou une story, identifier le joueur)
       - cible (la demande, le post, le commentaire, la story ou la conversation visés)
       - moment où il arrive, tiré au hasard (D-264, D-270, D-271, D-273)
-      - état : prévu (SM-E-20, D-352)
-    utilisee_par: [F-016, F-019, F-028, F-030, F-034, F-036, F-041, F-042, F-051, F-063, F-077, F-078]
+      - 'état : prévu (SM-E-20, D-352)'
+    utilisee_par: [F-016, F-019, F-028, F-030, F-034, F-036, F-038, F-041, F-042, F-051, F-063, F-077, F-078]
 
 ```
 
@@ -3690,6 +3689,110 @@ decisions:
       statut: a_revoir
       question: 'Un compte inconnu du jeu allait bientôt inviter le joueur, mais le joueur lui demande d''être ami avant. Que se passe-t-il ?'
       options: ['L''invitation prévue est oubliée : le compte accepte la demande du joueur après son délai habituel, comme tout autre', 'L''invitation arrive quand même : ils deviennent amis tout de suite, sans attendre le délai', 'L''invitation arrive quand même et remplace la demande : le joueur doit l''accepter dans Activité']
+
+  - id: D-356
+    sujet: 'Étape 7 : rapidité du jeu hors ligne'
+    choix: 'Précise D-126 tel que D-243 le garde, pour un jeu sans réseau (D-220). Sur les téléphones de référence (iPhone 12 sous iOS, Samsung Galaxy A52 sous Android), en mode avion comme en ligne : le fil montre son premier post au plus 2 s après le toucher de l''icône, sans attendre la réponse du store (D-280) ; les 8 posts suivants, que le téléphone invente (D-269), s''affichent au plus 0,5 s après l''arrivée en bas du fil ; le défilement reste à 60 images par seconde, art généré compris. En plus : l''art généré d''une photo ou d''une vidéo choisie ou prise (F-042, F-044, F-046, F-058) est prêt au plus 2 s après le choix, si bien que P-13.c (D-291) n''attend presque jamais ; les 18 résultats d''une recherche (F-052) s''affichent au plus 1 s après la validation du mot. Ce sont NFR-X-42 à NFR-X-46 de la page transverse (docs/cross-cutting.md). Le design ne change pas.'
+    raison: 'Recommandé sur pilote automatique : le dessin est prêt avant que le joueur ait fini d''écrire sa légende, et une recherche répond aussi vite qu''un tap, sans demander plus qu''un téléphone de 5 ans ne sait faire pour un art dessiné à partir d''une graine.'
+    impacte: [D-126, D-243, D-291, F-042, F-044, F-046, F-052, F-058, P-13.c]
+    auto:
+      statut: a_revoir
+      question: 'Après avoir choisi une photo pour un post, combien de temps au plus le joueur attend-il que son dessin soit prêt ? Et combien pour les résultats d''une recherche ?'
+      options: ['2 s pour le dessin, 1 s pour la recherche : le dessin est prêt avant que le joueur ait fini sa légende, et la recherche répond tout de suite', '5 s pour le dessin, 2 s pour la recherche : plus facile à tenir sur un vieux téléphone, mais le joueur peut attendre en publiant', 'Pas de limite : le dessin et les résultats arrivent quand ils arrivent, et rien ne dit qu''un téléphone lent reste agréable']
+
+  - id: D-357
+    sujet: 'Étape 7 : charge, disponibilité, pertes et lieu des données sans serveur'
+    choix: 'Précise D-220 et D-227. Le jeu n''a pas de serveur : aucune charge à tenir chez nous (charge = 0 req/s), chaque téléphone ne sert qu''un joueur. Tout le jeu marche en mode avion, sauf l''achat et sa restauration, qui demandent le store ; sans réponse du store, le dernier état connu du déblocage reste (D-280). Un geste validé (publier, envoyer un message, liker, régler) est écrit sur le téléphone avant que l''appli ne le montre fait : une fermeture forcée, un plantage ou une batterie vide ne perd rien de ce que le joueur a validé (rpo = 0) ; seuls se perdent le brouillon d''un post ou d''une story (D-243) et les saisies de P-27 avant « Commencer » (D-252). Rouverte, l''appli montre le fil avec toutes ses données en 2 s au plus (rto ≤ 2 s). Sur un nouveau téléphone, le jeu revient tel que l''a gardé la dernière sauvegarde du téléphone (D-227) ; l''appli ne choisit pas quand elle se fait. Les données ne sont gardées que sur le téléphone et dans sa sauvegarde (iCloud ou Google), jamais chez nous. Ce sont NFR-X-30 et NFR-X-32 à NFR-X-35 de la page transverse (docs/cross-cutting.md). Le design ne change pas.'
+    raison: 'Recommandé sur pilote automatique : un jeu où l''on publie et l''on écrit ne doit rien oublier de ce que le joueur a validé ; l''écrire avant de le montrer coûte peu sur un téléphone, et le reste découle de D-220 et D-227.'
+    impacte: [D-220, D-227, D-243, D-252, D-280, D-291]
+    auto:
+      statut: a_revoir
+      question: 'Si le jeu plante ou est fermé de force juste après un geste (un post publié, un message envoyé, un like), le joueur peut-il le perdre ?'
+      options: ['Non : chaque geste est gardé avant d''apparaître comme fait ; seul un brouillon en cours se perd', 'Oui, les toutes dernières secondes : le téléphone garde tout par moments, un peu plus simple, mais un like ou un message tout juste envoyé peut disparaître']
+
+  - id: D-358
+    sujet: 'Étape 7 : la place du jeu sur le téléphone'
+    choix: 'Les données et les caches du jeu prennent au plus 50 Mo sur le téléphone après un an de jeu, l''appli elle-même non comptée, soit 5 Mo de plus par mois au plus : le profil, les posts du joueur et de ses amis, les posts inventés qu''il a gardés (D-351), les messages, les gestes attendus des bots, avec pour chaque média sa graine et son algorithme, jamais une image (D-232). C''est NFR-X-31 de la page transverse (docs/cross-cutting.md). Le design ne change pas.'
+    raison: 'Recommandé sur pilote automatique : le jeu ne garde que des textes courts et des graines, et 50 Mo, moins qu''une appli de réseau social, ne remplit jamais un téléphone ni sa sauvegarde.'
+    impacte: [D-232, D-351, E-03, E-04, E-11]
+    auto:
+      statut: a_revoir
+      question: 'Combien de place le jeu peut-il prendre sur le téléphone après un an de jeu ?'
+      options: ['50 Mo au plus : moins qu''une appli de réseau social, le jeu ne remplit jamais le téléphone ni sa sauvegarde', '200 Mo au plus : plus de marge, par exemple pour garder des dessins tout prêts, au prix de plus de place', 'Pas de limite : le jeu grandit avec ce que le joueur fait']
+
+  - id: D-359
+    sujet: 'Étape 8 : où le téléphone garde le jeu'
+    choix: 'Remplace ce que D-135 disait du stockage du téléphone, sauf le brouillon en mémoire que D-243 garde. Le jeu a deux lieux de stockage, tous deux sur le téléphone. (1) Une base SQLite (expo-sqlite), dans le dossier privé de l''appli, garde toutes les données du jeu : profil (E-01), posts (E-03), médias avec leur graine et leur algorithme (E-04), commentaires (E-05), likes (E-06), collections (E-07), notifications (E-08), relations (E-09), conversations (E-10), messages (E-11), stories (E-12), graine et tendances de la recherche (E-13), minuteur de couleur (E-14), préférences d''interface (E-17) et gestes attendus (E-20). Chaque geste validé y est écrit en une seule transaction, terminée avant que l''appli ne le montre fait (NFR-X-33). La sauvegarde du téléphone emporte cette base (D-227) ; « Effacer mes données » (F-063) la vide. (2) Le coffre du téléphone (Trousseau sur iPhone, Keystore sur Android), par expo-secure-store, garde le déblocage et le temps gratuit passé (E-19), à part des données du jeu (D-253) : « Effacer mes données » n''y touche pas ; sur iPhone, il survit à une réinstallation ; sur Android, une réinstallation l''efface et rend les 30 min. Le temps compté (E-14, E-19) est écrit toutes les 5 s et au passage en arrière-plan : un plantage en perd 5 s au plus. Rien d''autre n''est gardé : le brouillon reste en mémoire (D-243, D-353) ; l''art est redessiné à partir de sa graine (D-132), sans fichier d''image ; la photo choisie ou prise et l''image partagée (F-019.c) ne passent que par un fichier temporaire, effacé dès que sa graine est tirée ou le partage fait (NFR-X-39). Le design ne change pas.'
+    raison: 'Recommandé sur pilote automatique : une seule base garde ensemble ce qui doit rester d''accord (un compte bloqué disparaît partout d''un coup, un compteur suit ses likes), et une transaction terminée avant l''affichage tient rpo = 0 (D-357) ; seul le coffre du téléphone garde le temps gratuit hors des données effacées et, sur iPhone, après une réinstallation, comme le veut D-253.'
+    impacte: [D-135, D-227, D-243, D-253, D-357, E-01, E-03, E-04, E-05, E-06, E-07, E-08, E-09, E-10, E-11, E-12, E-13, E-14, E-17, E-19, E-20, F-063]
+    auto:
+      statut: a_revoir
+      question: 'Où le jeu garde-t-il ce que fait le joueur, et le temps gratuit qu''il a déjà joué ?'
+      options: ['Tout le jeu dans une seule base du téléphone, écrite à chaque geste avant de l''afficher, et le temps gratuit à part, dans le coffre du téléphone : un plantage ne perd rien, et ni « Effacer mes données » ni, sur iPhone, une réinstallation ne rendent les 30 min gratuites', 'Tout dans la même base, temps gratuit compris : un peu plus simple, mais une réinstallation rendrait les 30 min gratuites, sur iPhone aussi', 'Plusieurs petits fichiers, un par sorte de chose : après un plantage, un compteur de likes pourrait ne plus correspondre aux likes']
+
+  - id: D-360
+    sujet: 'Étape 8 : la partie dans la sauvegarde du téléphone'
+    choix: 'Précise D-358 et D-227. Sur Android, la sauvegarde Google ne garde pas plus de 25 Mo par appli : au-delà, elle cesse de sauvegarder le jeu. La base du jeu (D-359), que la sauvegarde emporte, reste donc sous 20 Mo après un an de jeu, dans les 50 Mo de D-358 ; les caches, que la sauvegarde n''emporte pas, prennent le reste. C''est NFR-X-31 de la page transverse (docs/cross-cutting.md). Le design ne change pas.'
+    raison: 'Recommandé sur pilote automatique : la partie revient toujours sur un nouveau téléphone Android (D-227), et 20 Mo suffisent à un an de textes courts et de graines (D-232), sans rien changer à ce que voit le joueur.'
+    impacte: [D-227, D-358, D-359]
+    auto:
+      statut: a_revoir
+      question: 'Sur Android, la sauvegarde Google ne garde pas un jeu qui prend plus de 25 Mo. La partie doit-elle rester en dessous ?'
+      options: ['Oui, 20 Mo au plus après un an : la partie revient toujours sur un nouveau téléphone, et rien ne change à l''écran', 'Non, 50 Mo comme prévu : sur Android, un joueur qui joue beaucoup peut perdre sa partie en changeant de téléphone']
+
+  - id: D-361
+    sujet: 'Étape 8 : l''achat sans serveur'
+    choix: 'Précise D-253 et D-280. L''appli parle directement au store du téléphone, par react-native-iap : StoreKit 2 sur iPhone, Google Play Billing sur Android. Aucun service d''achat d''une autre entreprise, aucun serveur à nous (D-220, NFR-X-36). Le téléphone croit la réponse du store (sur iPhone, il en vérifie la signature d''Apple ; sur Android, il lit l''état de l''achat que donne Google Play), puis garde le déblocage dans E-19 (D-359). Un téléphone trafiqué peut donc débloquer le jeu sans payer : c''est accepté. Dans les preuves automatiques (Maestro, D-143), un faux store remplace le vrai dans la version de test : rien n''est payé, et aucun compte de store n''est nécessaire pour les faire tourner. Le vrai achat est vérifié à la main sur de vrais téléphones, avec les comptes de test des stores, avant chaque version. Le design ne change pas.'
+    raison: 'Recommandé sur pilote automatique : vérifier chaque achat demanderait un serveur, ou de faire passer les achats du joueur par une autre entreprise, contre D-220 ; pour un achat de 2,99 €, la triche de quelques téléphones trafiqués coûte moins qu''un serveur. Le faux store garde les preuves en local et gratuites, comme la phase « tout en local » du plan d''affaires.'
+    impacte: [D-143, D-220, D-253, D-280, E-19, F-083, F-084]
+    auto:
+      statut: a_revoir
+      question: 'Sans serveur, seul le téléphone vérifie qu''un achat a bien été payé. Accepte-t-on qu''un tricheur qui trafique son téléphone débloque le jeu sans payer ?'
+      options: ['Oui : l''achat ne passe que par le téléphone et le store, personne d''autre ne voit les achats du joueur ; quelques tricheurs peuvent jouer sans payer', 'Non : un service d''achat en ligne d''une autre entreprise vérifie chaque achat ; la triche devient très difficile, mais les achats du joueur passent par cette entreprise et le jeu n''est plus tout à fait hors ligne']
+
+  - id: D-362
+    sujet: 'Étape 8 : les briques de l''appli'
+    choix: 'Précise D-132 et D-143, que D-243 garde, pour le jeu hors ligne. L''appli est une seule appli Expo (React Native, TypeScript), lancée en version de développement et non dans Expo Go, parce que l''achat et l''icône demandent du code propre au téléphone. Elle n''a ni serveur ni paquet partagé avec un serveur (D-133 ne s''applique plus, D-220). Ses briques : Skia (react-native-skia) dessine l''art des photos et des vidéos et fait l''image fixe de « Partager ailleurs » (D-323) ; expo-sqlite et expo-secure-store gardent les données (D-359) ; react-native-iap parle au store (D-361) ; expo-image-picker ouvre la fenêtre photo (D-210) et l''appareil photo (D-296), et donne la durée d''une vidéo (D-169) ; expo-sharing ouvre la feuille de partage (F-019.c) ; expo-local-authentication demande le déverrouillage du téléphone (D-176) ; expo-localization donne la langue du téléphone (D-233) ; expo-alternate-app-icons change l''icône de l''écran d''accueil (D-338). Aucune bibliothèque réseau, de notifications ni de tâche de fond : rien ne tourne appli fermée (D-272). Les permissions que ces briques ajoutent d''elles-mêmes sont retirées de la configuration, sauf l''appareil photo (NFR-X-41). Maestro pilote l''appli sur un simulateur iPhone et un émulateur Android (D-143). Le design ne change pas.'
+    raison: 'Choix technique, sans effet pour le joueur : chaque brique est celle qu''Expo propose, ou qui marche avec Expo, pour une fenêtre du système déjà décidée ; la liste sert de liste blanche au lint des dépendances de NFR-X-36.'
+    impacte: [D-132, D-133, D-143, D-169, D-176, D-210, D-233, D-272, D-296, D-323, D-338]
+
+  - id: D-363
+    sujet: 'Étape 8 : les commentaires d''un post inventé'
+    choix: 'Précise D-351. Un post que le téléphone invente (D-269, D-307, D-343) a un nombre de commentaires inventé avec lui. Ouvrir ses commentaires (P-05, F-017) en montre autant, que le téléphone invente à partir de la graine du post : des comptes fictifs, des textes en charabia, les mêmes à chaque ouverture. Un commentaire inventé est gardé, avec son post, dès que le joueur le like (F-016) ; les autres sont recomposés à chaque fois et ne prennent aucune place. Un commentaire du joueur (F-030) s''ajoute à eux et au nombre. Le design ne change pas.'
+    raison: 'Recommandé sur pilote automatique : un post qui affiche « 12 commentaires » et n''en montre aucun trahirait le faux réseau ; les recomposer à partir de la graine ne prend aucune place, et garder celui que le joueur a liké le fige, comme un post gardé (D-351).'
+    impacte: [D-351, E-03, E-05, F-016, F-017, F-030]
+    auto:
+      statut: a_revoir
+      question: 'Un post d''un compte inventé par le jeu affiche par exemple « 12 commentaires ». Quand le joueur ouvre ses commentaires, que voit-il ?'
+      options: ['Les 12 commentaires, inventés par le jeu en charabia, les mêmes à chaque fois ; celui que le joueur like est gardé pour toujours', 'Aucun commentaire inventé, seulement ceux écrits dans le jeu : le nombre affiché ne compte que ceux-là, souvent zéro', 'Quelques commentaires inventés seulement : moins à inventer, mais la liste ne correspond pas au nombre affiché']
+
+  - id: D-364
+    sujet: 'Étape 8 : le modèle de données'
+    choix: 'Le modèle de données est dans la Conception système, section « Modèle de données » : 20 tables, TB-40 à TB-59, dans la base SQLite du jeu (N-16) et le coffre du téléphone (N-17), les deux stockages de D-359. TB-01 à TB-39 et N-01 à N-15 restent retirés (D-220). Règles : un compte fictif n''a pas de ligne, et chaque table renvoie à un compte par son @, celui du joueur compris (D-258, D-275, D-353) ; un post ou un commentaire inventé a pour clé une valeur tirée de sa graine, si bien que le hasard qui le recompose retombe sur la ligne gardée (D-351, D-363) ; un geste validé et tout ce qu''il change (nombres, notifications, gestes attendus) s''écrivent en une seule transaction (D-359) ; ce qui dépend d''un post, d''une story, d''une conversation ou d''une relation est effacé avec lui, et ce qui vient d''un compte bloqué dans la transaction du blocage (D-190, D-352) ; les heures sont des millisecondes de l''horloge du téléphone ; le profil, le minuteur et les préférences n''ont qu''une ligne. Le registre suit : E-03 perd son champ « lien », qui ne sert plus depuis D-242 ; le « lu / non lu » de E-10 n''est gardé que pour le joueur, celui de l''ami ne changeant rien pour lui (D-329). Le design ne change pas.'
+    raison: 'Choix technique, sans effet pour le joueur : une table par fait, sans copie, avec ce que gardent les entités (D-353) ; le graphe des flux de données et les contrats de pages partent de ces tables.'
+    impacte: [D-242, D-329, D-353, D-359, E-03, E-10, N-16, N-17]
+
+  - id: D-365
+    sujet: 'Étape 8 : le graphe des flux de données'
+    choix: 'Le graphe des flux de données est dans la Conception système, section « Flux de données » : 13 nœuds, N-16 à N-28, et 30 flux, DF-89 à DF-118. N-01 à N-15 et DF-01 à DF-88 restent retirés (D-220). Une appli par téléphone (iOS, Android), même si leur code est commun (D-362), parce que chacune parle à son store et à sa sauvegarde. Les deux rôles ne parlent qu''à l''appli. Sont des nœuds tiers les services hors de l''appli qui reçoivent ou donnent des données d''entité : l''App Store et Google Play (D-361) ; la galerie et l''appareil photo du téléphone (F-042, F-044 à F-046, F-058) ; la feuille de partage (F-019.c) ; l''écran d''accueil, pour l''icône (F-066, D-338) ; la sauvegarde iCloud et la sauvegarde Google, qui emportent la base du jeu (D-227). Le déverrouillage du téléphone (D-176), la langue du téléphone (D-233) et la réponse de la feuille de partage (D-322) ne portent aucune donnée d''entité : ni nœud ni flux. Un flux est sensible dès qu''il porte une donnée du joueur (profil, posts, lieu, personnes identifiées, amis, messages, temps de jeu), une vraie photo, un achat, ou une copie qui quitte le téléphone ; seuls ne le sont pas les deux flux de l''icône (E-17). Le design ne change pas.'
+    raison: 'Choix technique, sans effet pour le joueur : le graphe suit les deux stockages de D-359, les briques de D-362 et le modèle de données (D-364), et donne au modèle de menaces chaque chemin par lequel une donnée du jeu entre dans l''appli ou en sort.'
+    impacte: [D-220, D-227, D-359, D-361, D-362, D-364, N-16, N-17]
+
+  - id: D-366
+    sujet: 'Étape 8 : le temps gratuit ne suit pas la sauvegarde'
+    choix: 'Précise D-253 et D-359. Le coffre du téléphone (N-17), qui garde le temps gratuit passé et le déblocage (E-19), n''entre pas dans la sauvegarde du téléphone : sur iPhone, ses clés ne valent que pour ce téléphone ; sur Android, l''appli l''exclut de la sauvegarde Google. Sur un nouveau téléphone, le jeu revient avec la sauvegarde (D-227), le déblocage revient par le store à la première ouverture (D-280), et un joueur qui n''a pas acheté retrouve 30 min gratuites. Sur le même iPhone, le temps passé survit toujours à une réinstallation (D-253). Le design ne change pas.'
+    raison: 'Recommandé sur pilote automatique : l''iPhone et Android se comportent pareil (sur Android, le coffre ne peut de toute façon pas revenir d''une sauvegarde, sa clé restant sur l''ancien téléphone) ; un joueur qui a payé ne perd rien, puisque le store rend l''achat ; seul qui change de téléphone sans avoir payé regagne 30 min de jeu.'
+    impacte: [D-227, D-253, D-280, D-359, E-19, FL-21, N-17]
+    auto:
+      statut: a_revoir
+      question: 'Un joueur qui n''a pas encore acheté le jeu change de téléphone. Les minutes gratuites qu''il a déjà jouées le suivent-elles ?'
+      options: ['Non, sur iPhone comme sur Android : sur le nouveau téléphone, il a de nouveau 30 minutes gratuites ; un joueur qui a payé retrouve son achat', 'Oui, sur iPhone seulement : le temps déjà joué suit la sauvegarde iCloud ; sur Android, il ne peut pas suivre, et les 30 minutes reviennent']
+
+  - id: D-367
+    sujet: 'Étape 8 : les contrats de pages'
+    choix: 'Les contrats des 35 pages sont dans le dépôt, un fichier par page, docs/pages/P-NN.yaml (prompts 13 et 14) : 409 composants, chacun avec sa feature, la primitive qui le dessine, les colonnes qu''il lit ou écrit et les flux qui les portent. Leurs IDs reprennent après ceux que D-220 a retirés : C-03-31 pour P-03, C-36-01 pour P-36 à P-42, qui n''en avaient pas. Le grisage de toute l''interface (F-024) est un composant de chaque page du jeu, sauf P-27 et P-36 (D-052, D-259), dessiné par une nouvelle primitive, UI-33 « filtre-gris », qui prend TK-88 (docs/design-system.yaml). Ce qui ne vit qu''à l''écran (chargement, art pas encore prêt, texte tapé) est dans les états d''un composant, jamais dans ses conditions, qui ne testent qu''un rôle, un état d''un SM-E ou une colonne. Le modèle de données suit : TB-48 gagne commentaire_id, le commentaire que cite une notification « commentaire » sur P-04, et perd story_id, qu''aucune notification n''emploie (FL-22) ; TB-53 gagne vue_le, qui range « Vue par » sur P-37, le dernier venu en haut ; TB-57.id dit sa raison. Le registre suit : F-009 lit E-01, E-07 et E-09 (ses posts, ceux d''une collection, les comptes bloqués cachés, D-276) ; F-016, F-018 et F-031 écrivent E-04 (les médias d''un post inventé qui devient gardé, D-351) ; F-016, F-026 et F-062 lisent E-01 (l''@ du joueur) ; F-026 lit E-12 (« Ta story », D-282) ; F-038 lit E-20 (« en train d''écrire », D-270) ; F-075 lit E-09 (un post d''un compte bloqué n''est plus disponible, D-153, D-325). Le design ne change pas.'
+    raison: 'Choix technique, sans effet pour le joueur : chaque élément dessiné devient un composant avec ses données exactes, et les manques trouvés en écrivant les contrats sont réglés dans le modèle de données et le registre plutôt que laissés en MANQUANT.'
+    impacte: [D-220, D-364, D-365, E-01, E-04, E-07, E-09, E-12, E-20, F-009, F-016, F-018, F-024, F-026, F-031, F-038, F-062, F-075]
 ```
 
 ```yaml

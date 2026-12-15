@@ -1,0 +1,14 @@
+# Contrat de page (prompt 13, étape 8 ; D-367). Une ligne par composant : les règles détaillées iront dans la spec de la feature (étape 10).
+# Élément du prompt 1 sans composant à lui : Pas de grisage ni de P-36 sur cette page (D-052, D-261) : F-024 n'y est pas.
+page: P-27
+nom: "Création du profil"
+acces: [R-01]
+entree:
+  parametres: []
+  conditions: ["aucun profil sur ce téléphone : aucune ligne TB-40 (R-01), au premier lancement ou après « Effacer mes données » (D-225, D-226)"]
+composants:
+  - {id: C-27-08, nom_accessible: "Crée ton profil", type: "titre", primitive: UI-17, feature: F-070, lit: [], ecrit: [], flux: [], visible_si: [], actif_si: [], etats: ["avec « Choisis comment les autres te verront. » (D-235)"], questions_ouvertes: []}
+  - {id: C-27-09, nom_accessible: "Pseudo", type: "champ", primitive: UI-05, feature: F-070, lit: [], ecrit: [], flux: [], visible_si: [], actif_si: [], etats: ["vide ; rempli, 16 caractères au plus"], questions_ouvertes: []}
+  - {id: C-27-10, nom_accessible: "Identifiant", type: "champ", primitive: UI-05, feature: F-070, lit: [], ecrit: [], flux: [], visible_si: [], actif_si: [], etats: ["précédé d'un @, avec « 3 à 20 caractères : minuscules, chiffres, point et tiret bas. Tes amis te trouvent avec. » (D-236)", "une autre touche ne s'écrit pas ; jamais celui d'un compte fictif, donc toujours libre (D-145, D-236)"], questions_ouvertes: []}
+  - {id: C-27-11, nom_accessible: "Commencer", type: "bouton", primitive: UI-02, feature: F-070, lit: [], ecrit: [TB-40.id, TB-40.identifiant, TB-40.pseudo, TB-43.graine, TB-43.algorithme, TB-43.rang, TB-43.profil, TB-46.id, TB-46.couleur, TB-46.favoris, TB-56.id, TB-56.duree_cycle_min, TB-56.temps_cycle_ms, TB-56.cycles_ecoules], flux: [DF-97, DF-99], visible_si: [], actif_si: [], etats: ["gris tant que le pseudo est vide ou que l'identifiant a moins de 3 caractères", "crée le profil, sa photo tirée au hasard (D-314), « Favoris » (D-161) et le minuteur à 2 min (D-114) ; ouvre P-03 (D-235)"], questions_ouvertes: []}
+  - {id: C-27-12, nom_accessible: "Photo et description : plus tard, depuis ton profil.", type: "texte", primitive: UI-17, feature: F-070, lit: [], ecrit: [], flux: [], visible_si: [], actif_si: [], etats: ["sous le bouton (D-063)"], questions_ouvertes: []}
