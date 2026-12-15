@@ -1,7 +1,7 @@
-<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Infrastructure", rev 1, exported 2026-12-15 -->
+<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Infrastructure", rev 5, exported 2026-12-15 -->
 # Infrastructure
 
-Étape 8 de la méthode, prompt 16, sa dernière partie. Ses choix sont dans D-373. Le jeu n'a pas de serveur (D-220) : rien n'est hébergé ni loué chez nous, et chaque téléphone fait tourner le jeu pour un seul joueur. Le prompt se réduit à ce que tient le téléphone : les deux applis (N-20, N-21), une par téléphone, et les deux stockages du graphe des flux (onglet « Tab 1 », section « Flux de données ») : la base du jeu (N-16) et le coffre (N-17). Les nombres viennent des six mesures de l'infrastructure de la page transverse (docs/cross-cutting.md, NFR-X-30 à NFR-X-35) ; les tests de ces NFR les prouvent avant la première version.
+Étape 8 de la méthode, prompt 16, sa dernière partie. Ses choix sont dans D-373. Le jeu n'a pas de serveur (D-220) : rien n'est hébergé ni loué chez nous, et chaque téléphone fait tourner le jeu pour un seul joueur. Le prompt se réduit à ce que tient le téléphone : les deux applis (N-20, N-21), une par téléphone, et les deux stockages du graphe des flux (onglet « Tab 1 », section « Flux de données ») : la base du jeu (N-16) et le coffre (N-17). Les nombres viennent des six mesures de l'infrastructure de la page transverse (docs/cross-cutting.md, NFR-X-30 à NFR-X-35) ; les tests de ces NFR les prouvent avant la première version. Les quatre exigences du modèle de menaces (NFR-X-53 à NFR-X-56) ne changent ni une taille ni un stockage : NFR-X-53 et NFR-X-55 règlent ce que contient la version publiée ; NFR-X-54 ferme ses fichiers aux autres applis, et la base comme le coffre restent dans l'espace privé de l'appli (région telephone-du-joueur) ; seule NFR-X-56 ajoute à la base du jeu (N-16) ce que fait « Effacer mes données ».
 
 ## Ce qui ne s'applique pas
 
@@ -17,7 +17,7 @@
 regions:
   - nom: telephone-du-joueur
     usage: principale        # la base et le coffre, dans l'espace privé de l'appli
-    raison: [NFR-X-35, NFR-X-30, D-220, D-359]
+    raison: [NFR-X-35, NFR-X-30, NFR-X-54, D-220, D-359]
   - nom: sauvegarde-du-telephone
     usage: secours           # iCloud ou Google, dans la région que choisit le compte du joueur ; la base seulement
     raison: [NFR-X-35, D-227, D-366]
@@ -45,7 +45,10 @@ dimensionnement:
     # Le temps compté du minuteur (E-14) n'est pas un geste : écrit toutes les 5 s, un plantage en perd 5 s au plus (D-359).
     # La copie hors du téléphone est la sauvegarde du téléphone (N-27, N-28), au moment qu'il choisit (D-227) ;
     # NFR-X-33 ne la compte pas dans son rpo. Elle garde la base sous 20 Mo (NFR-X-31, D-360).
-    raison: [NFR-X-33, NFR-X-34, NFR-X-31, D-227, D-359, D-360]
+    # « Effacer mes données » (F-063) vide la base en une seule transaction (en cas d'échec, rien n'est effacé : P-21.a),
+    # puis la récrit sans pages libres (VACUUM) et vide son journal (wal_checkpoint(TRUNCATE)) avant d'ouvrir P-27 ;
+    # interrompus, l'appli les refait à sa réouverture : rien de l'ancienne partie n'y reste lisible (NFR-X-56).
+    raison: [NFR-X-33, NFR-X-34, NFR-X-31, NFR-X-56, D-227, D-359, D-360]
   - noeud: N-17              # le coffre du téléphone
     primaires: 1
     replicas: 0
