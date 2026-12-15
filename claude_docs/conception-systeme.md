@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 716, exported 2026-12-15 -->
+<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 722, exported 2026-12-15 -->
 # Conception système – Fake scrolling
 
 Nov 24, 2026 · @Jp
@@ -1284,14 +1284,14 @@ tables:
     type: table
     stockage: N-16
     entite: E-08
-    raison: "Une notification de P-04 (SM-E-08), toujours d'un bot pour le joueur (D-221, D-271, D-273, D-293). L'ancienneté se calcule d'après cree_le. Effacée avec son post ou sa story (D-148), par le blocage de son auteur (F-078), et, pour une invitation, quand elle est acceptée ou refusée (F-028, F-034)."
+    raison: "Une notification de P-04 (SM-E-08), toujours d'un bot pour le joueur (D-221, D-271, D-273, D-293). L'ancienneté se calcule d'après cree_le. Effacée avec son post (D-148) ou le commentaire qu'elle cite, par le blocage de son auteur (F-078), et, pour une invitation, quand elle est acceptée ou refusée (F-028, F-034)."
     colonnes:
       - {nom: id, type: INTEGER, cle: primaire, reference: '', obligatoire: true}
       - {nom: type, type: "TEXT CHECK (type IN ('like', 'commentaire', 'invitation', 'invitation_acceptee', 'identification'))", cle: '', reference: '', obligatoire: true}
       - {nom: auteur, type: TEXT, cle: '', reference: '', obligatoire: true}
       - {nom: cree_le, type: INTEGER, cle: '', reference: '', obligatoire: true}
       - {nom: post_id, type: TEXT, cle: '', reference: TB-41.id, obligatoire: false}
-      - {nom: story_id, type: TEXT, cle: '', reference: TB-52.id, obligatoire: false}
+      - {nom: commentaire_id, type: TEXT, cle: '', reference: TB-44.id, raison: "Pour une notification « commentaire », le commentaire qu'elle cite sur P-04 (D-367)", obligatoire: false}
       - {nom: vue, type: "INTEGER CHECK (vue IN (0, 1))", cle: '', reference: '', obligatoire: true}
     index: [cree_le, auteur, vue]
 
@@ -1340,7 +1340,7 @@ tables:
     type: table
     stockage: N-16
     entite: E-12
-    raison: "Une story en cours (SM-E-12), du joueur ou d'un ami (F-051) ; le brouillon reste en mémoire (D-353). Calculées d'après publiee_le : l'ancienneté, et la « fin, 24 h après la publication (D-079) » ; elle est alors effacée avec ses images, sa liste « vue par » et ses notifications (D-148, D-234). Ses images sont les médias de TB-43 dont story_id est le sien."
+    raison: "Une story en cours (SM-E-12), du joueur ou d'un ami (F-051) ; le brouillon reste en mémoire (D-353). Calculées d'après publiee_le : l'ancienneté, et la « fin, 24 h après la publication (D-079) » ; elle est alors effacée avec ses images et sa liste « vue par » (D-234) ; aucune notification ne vise une story (FL-22). Ses images sont les médias de TB-43 dont story_id est le sien."
     colonnes:
       - {nom: id, type: TEXT, cle: primaire, reference: '', obligatoire: true}
       - {nom: auteur, type: TEXT, cle: '', reference: '', obligatoire: true}
@@ -1360,6 +1360,7 @@ tables:
     colonnes:
       - {nom: story_id, type: TEXT, cle: primaire, reference: TB-52.id, obligatoire: true}
       - {nom: compte, type: TEXT, cle: primaire, reference: '', obligatoire: true}
+      - {nom: vue_le, type: INTEGER, cle: '', reference: '', raison: "L'ordre de « Vue par » sur P-37, le dernier venu en haut (D-367)", obligatoire: true}
     index: [compte]
 
   - id: TB-54
@@ -1406,7 +1407,7 @@ tables:
     entite: E-17
     raison: "Les préférences d'interface, une seule ligne, remises au départ par F-063 (D-243, D-338). « téléphone, pas le compte (D-103) » : la table est sur le téléphone."
     colonnes:
-      - {nom: id, type: "INTEGER CHECK (id = 1)", cle: primaire, reference: '', obligatoire: true}
+      - {nom: id, type: "INTEGER CHECK (id = 1)", cle: primaire, reference: '', raison: "Une seule ligne, créée avec les valeurs de départ en même temps que la base du jeu ; P-23 et le fil lisent ses deux réglages (D-243, D-367)", obligatoire: true}
       - {nom: theme_icone, type: "TEXT CHECK (theme_icone IN ('noir', 'orange', 'rouge'))", cle: '', reference: '', obligatoire: true}
       - {nom: carrousels_pause, type: "INTEGER CHECK (carrousels_pause IN (0, 1))", cle: '', reference: '', obligatoire: true}
     index: []
@@ -1480,6 +1481,8 @@ tables:
 | TB-46.favoris | « Favoris », dont le nom est un texte de l'appli dans la langue du téléphone (D-161, D-233) |
 | TB-47.enregistre\_le | L'ordre des posts dans leur collection (F-085) |
 | TB-50.cree\_le | L'heure de « Nouvel ami » (D-263) |
+| TB-48.commentaire\_id | Le commentaire que cite une notification « commentaire » sur P-04 (D-367) |
+| TB-53.vue\_le | L'ordre de « Vue par » sur P-37, le dernier venu en haut (D-367) |
 | TB-55.jour | Le jour des tendances, pour les remplacer le lendemain (D-308, D-353) |
 
 ### États dans les tables
@@ -1496,7 +1499,7 @@ tables:
 | SM-E-19 | Essai, Essai fini, Débloqué : déduits de TB-59.debloque et de TB-59.temps\_gratuit\_ms (30 min = 1 800 000 ms) ; un paiement en attente reste au store (D-280) |
 | SM-E-20 | Prévu : une ligne de TB-58 ; joué ou annulé, elle est effacée |
 
-Réglé par ce modèle : les commentaires d'un post inventé (D-363) ; le champ « lien » de E-03, retiré, et le « lu / non lu » de E-10, gardé pour le joueur seulement (D-364). Aucune question n'est laissée ouverte.
+Les contrats de pages ont ajouté TB-48.commentaire\_id et TB-53.vue\_le, et retiré TB-48.story\_id (D-367). Réglé par ce modèle : les commentaires d'un post inventé (D-363) ; le champ « lien » de E-03, retiré, et le « lu / non lu » de E-10, gardé pour le joueur seulement (D-364). Aucune question n'est laissée ouverte.
 
 ## Flux de données
 
@@ -1684,3 +1687,29 @@ Un téléphone n'a qu'un joueur (D-227, D-230) et aucun compte en ligne (D-225) 
 | E-20 Geste attendu | Le téléphone, pour un bot (D-352) | Rien : le joueur ne le voit pas, et ses gestes l'annulent (D-352, D-355) |
 
 Le registre règle chaque cas : ce graphe ne laisse aucune question ouverte. Une incohérence trouvée en l'écrivant est ouverte à part : Q-16, la galerie de P-12 et la permission des photos (docs/questions.md).
+
+## Contrats de pages
+
+Étape 8, prompts 13 et 14 de la méthode ; leurs choix sont dans D-367. Les 35 contrats sont dans le dépôt, un fichier par page, de docs/pages/P-03.yaml à docs/pages/P-42.yaml : 409 composants, chacun avec sa feature, la primitive qui le dessine (UI-01 à UI-33), les colonnes qu'il lit ou écrit, les flux qui les portent et les conditions qui le montrent ou l'activent. Les IDs de composants retirés par D-220 ne sont pas repris.
+
+### Manques trouvés (prompt 13)
+
+Aucun MANQUANT ne reste : chaque manque trouvé en écrivant les contrats est réglé.
+
+| Page | Manque | Réglé par |
+| --- | --- | --- |
+| Toutes, sauf P-27 et P-36 | Aucune primitive ne dessinait le grisage (F-024) | UI-33 « filtre-gris », dans docs/design-system.yaml |
+| P-04 | Une notification « commentaire » ne disait pas quel commentaire elle cite | TB-48.commentaire\_id |
+| P-37 | « Vue par » met le dernier venu en haut, et TB-53 ne gardait aucun ordre | TB-53.vue\_le |
+
+### Contrôle des contrats (prompt 14)
+
+Les contrôles du registre sur les contrats passent (L10-01 à L10-13, B10-02, B10-03, BDS-02). Les écarts lus en plus sont de classe A et corrigés :
+
+| Écart | Correction |
+| --- | --- |
+| TB-48.story\_id : aucun écran ne la lit, et aucune notification ne vise une story (FL-22) | Colonne retirée |
+| TB-57.id : aucun écran ne la lit, et sa raison manquait | Sa raison dit à quoi elle sert |
+| Des composants lisent ou écrivent une entité que leur feature ne cite pas : F-009, F-016, F-018, F-026, F-031, F-038, F-062, F-075 | Le registre ajoute ces entités aux features, et ces features aux entités (D-367) |
+
+Q-16, la galerie de P-12 et la permission des photos, reste ouverte (docs/questions.md) : les contrats de P-12 et de P-38 la citent.

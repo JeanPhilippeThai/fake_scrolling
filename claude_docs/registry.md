@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1244, exported 2026-12-15 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1259, exported 2026-12-15 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -412,7 +412,7 @@ features:
         pages: [P-42]
         plateforme: mobile
         difference: 'Posts d''une collection, ouverts depuis P-40 : du dernier enregistré au premier, à partir de celui qu''on a touché ; les suivants chargés par lots, avec le chargement et l''erreur de posts suivants du fil (D-327)'
-    entites: [E-03]
+    entites: [E-03, E-01, E-07, E-09]
     operations: [lecture]
     etats_ui:
       - en cours de glisser
@@ -515,7 +515,7 @@ features:
         pages: [P-05]
         plateforme: mobile
         difference: 'Like d''un commentaire : petit cœur rouge et compteur sous le cœur'
-    entites: [E-06, E-03, E-05, E-08, E-20]
+    entites: [E-06, E-03, E-05, E-08, E-20, E-01, E-04]
     operations: [lecture, écriture, suppression]
     etats_ui:
       - vide
@@ -545,7 +545,7 @@ features:
     plateformes: [mobile]
     acces: [R-02]
     variantes: []
-    entites: [E-07, E-03]
+    entites: [E-07, E-03, E-04]
     operations: [lecture, écriture, suppression]
     etats_ui:
       - signet vide
@@ -664,7 +664,7 @@ features:
         pages: [P-08]
         plateforme: mobile
         difference: 'Depuis le + du rond « Ta story », ou depuis le rond entier quand le joueur n''a aucune story en cours : la création s''ouvre avec Story présélectionnée (D-282)'
-    entites: []
+    entites: [E-01, E-12]
     operations: [lecture]
     etats_ui: []
     questions_ouvertes: []
@@ -727,7 +727,7 @@ features:
     plateformes: [mobile]
     acces: [R-02]
     variantes: []
-    entites: [E-07, E-03]
+    entites: [E-07, E-03, E-04]
     operations: [lecture, écriture]
     etats_ui:
       - 'champ du nom ; le bouton pour créer reste gris tant que le nom est vide ou fait seulement d''espaces (D-320)'
@@ -823,7 +823,7 @@ features:
     plateformes: [mobile]
     acces: [R-02]
     variantes: []
-    entites: [E-11, E-10, E-01, E-04, E-03]
+    entites: [E-11, E-10, E-01, E-04, E-03, E-20]
     operations: [lecture, écriture]
     etats_ui:
       - bot en train d'écrire (D-222)
@@ -1197,7 +1197,7 @@ features:
     plateformes: [mobile]
     acces: [R-02]
     variantes: []
-    entites: [E-03, E-04]
+    entites: [E-03, E-04, E-01]
     operations: [lecture]
     etats_ui:
       - 'touché : ouvert en plein écran sur P-39, puis ses autres posts en glissant (D-316, D-318)'
@@ -1304,7 +1304,7 @@ features:
     plateformes: [mobile]
     acces: [R-02]
     variantes: []
-    entites: [E-11, E-03, E-04, E-01]
+    entites: [E-11, E-03, E-04, E-01, E-09]
     operations: [lecture]
     etats_ui:
       - 'post en plein écran, flèche « Retour à la conversation »'
@@ -1452,7 +1452,7 @@ entites:
       - nombre de posts, compté à partir de E-03 (D-159, D-353)
       - nombre d'amis, compté à partir de E-09 (D-159, D-353)
       - nombre de likes reçus, compté à partir de E-06 (D-159, D-353)
-    utilisee_par: [F-017, F-019, F-020, F-022, F-033, F-036, F-037, F-038, F-043, F-048, F-056, F-057, F-058, F-063, F-070, F-072, F-075, F-077, F-078, F-079]
+    utilisee_par: [F-009, F-016, F-017, F-019, F-020, F-022, F-026, F-033, F-036, F-037, F-038, F-043, F-048, F-056, F-057, F-058, F-062, F-063, F-070, F-072, F-075, F-077, F-078, F-079]
 
   - id: E-03
     nom: Post
@@ -1480,7 +1480,7 @@ entites:
       - durée de la vidéo
       - rang dans le carrousel
       - 'état : brouillon, en mémoire, ou rattaché à un post, une story, un message ou un profil ; une seule photo de profil par compte (SM-E-04, D-353)'
-    utilisee_par: [F-005, F-010, F-011, F-012, F-017, F-019, F-020, F-022, F-030, F-036, F-037, F-038, F-042, F-043, F-044, F-045, F-046, F-048, F-051, F-052, F-053, F-058, F-062, F-063, F-070, F-072, F-075, F-077, F-078, F-079, F-085]
+    utilisee_par: [F-005, F-010, F-011, F-012, F-016, F-017, F-018, F-019, F-020, F-022, F-030, F-031, F-036, F-037, F-038, F-042, F-043, F-044, F-045, F-046, F-048, F-051, F-052, F-053, F-058, F-062, F-063, F-070, F-072, F-075, F-077, F-078, F-079, F-085]
 
   - id: E-05
     nom: Commentaire
@@ -1505,7 +1505,7 @@ entites:
       - nom
       - couleur
       - posts enregistrés
-    utilisee_par: [F-018, F-031, F-063, F-070, F-085, F-086]
+    utilisee_par: [F-009, F-018, F-031, F-063, F-070, F-085, F-086]
 
   - id: E-08
     nom: Notification
@@ -1523,7 +1523,7 @@ entites:
       - compte (son @ ; pseudo et photo lus du compte, D-249, D-258, D-353)
       - statut (en attente, demandé, ami, bloqué par le joueur, D-190 ; SM-E-09 ; débloquer efface la relation, D-353)
       - ami proche (oui/non, D-060)
-    utilisee_par: [F-019, F-022, F-028, F-034, F-036, F-043, F-048, F-050, F-052, F-057, F-063, F-072, F-077, F-078, F-079, F-085]
+    utilisee_par: [F-009, F-019, F-022, F-028, F-034, F-036, F-043, F-048, F-050, F-052, F-057, F-063, F-072, F-075, F-077, F-078, F-079, F-085]
 
   - id: E-10
     nom: Conversation
@@ -1553,7 +1553,7 @@ entites:
       - audience (D-059)
       - personnes identifiées
       - lieu
-    utilisee_par: [F-036, F-044, F-046, F-047, F-048, F-049, F-050, F-051, F-063, F-068, F-077, F-078]
+    utilisee_par: [F-026, F-036, F-044, F-046, F-047, F-048, F-049, F-050, F-051, F-063, F-068, F-077, F-078]
 
   - id: E-13
     nom: Recherche
@@ -1600,7 +1600,7 @@ entites:
       - cible (la demande, le post, le commentaire, la story ou la conversation visés)
       - moment où il arrive, tiré au hasard (D-264, D-270, D-271, D-273)
       - 'état : prévu (SM-E-20, D-352)'
-    utilisee_par: [F-016, F-019, F-028, F-030, F-034, F-036, F-041, F-042, F-051, F-063, F-077, F-078]
+    utilisee_par: [F-016, F-019, F-028, F-030, F-034, F-036, F-038, F-041, F-042, F-051, F-063, F-077, F-078]
 
 ```
 
@@ -3787,6 +3787,12 @@ decisions:
       statut: a_revoir
       question: 'Un joueur qui n''a pas encore acheté le jeu change de téléphone. Les minutes gratuites qu''il a déjà jouées le suivent-elles ?'
       options: ['Non, sur iPhone comme sur Android : sur le nouveau téléphone, il a de nouveau 30 minutes gratuites ; un joueur qui a payé retrouve son achat', 'Oui, sur iPhone seulement : le temps déjà joué suit la sauvegarde iCloud ; sur Android, il ne peut pas suivre, et les 30 minutes reviennent']
+
+  - id: D-367
+    sujet: 'Étape 8 : les contrats de pages'
+    choix: 'Les contrats des 35 pages sont dans le dépôt, un fichier par page, docs/pages/P-NN.yaml (prompts 13 et 14) : 409 composants, chacun avec sa feature, la primitive qui le dessine, les colonnes qu''il lit ou écrit et les flux qui les portent. Leurs IDs reprennent après ceux que D-220 a retirés : C-03-31 pour P-03, C-36-01 pour P-36 à P-42, qui n''en avaient pas. Le grisage de toute l''interface (F-024) est un composant de chaque page du jeu, sauf P-27 et P-36 (D-052, D-259), dessiné par une nouvelle primitive, UI-33 « filtre-gris », qui prend TK-88 (docs/design-system.yaml). Ce qui ne vit qu''à l''écran (chargement, art pas encore prêt, texte tapé) est dans les états d''un composant, jamais dans ses conditions, qui ne testent qu''un rôle, un état d''un SM-E ou une colonne. Le modèle de données suit : TB-48 gagne commentaire_id, le commentaire que cite une notification « commentaire » sur P-04, et perd story_id, qu''aucune notification n''emploie (FL-22) ; TB-53 gagne vue_le, qui range « Vue par » sur P-37, le dernier venu en haut ; TB-57.id dit sa raison. Le registre suit : F-009 lit E-01, E-07 et E-09 (ses posts, ceux d''une collection, les comptes bloqués cachés, D-276) ; F-016, F-018 et F-031 écrivent E-04 (les médias d''un post inventé qui devient gardé, D-351) ; F-016, F-026 et F-062 lisent E-01 (l''@ du joueur) ; F-026 lit E-12 (« Ta story », D-282) ; F-038 lit E-20 (« en train d''écrire », D-270) ; F-075 lit E-09 (un post d''un compte bloqué n''est plus disponible, D-153, D-325). Le design ne change pas.'
+    raison: 'Choix technique, sans effet pour le joueur : chaque élément dessiné devient un composant avec ses données exactes, et les manques trouvés en écrivant les contrats sont réglés dans le modèle de données et le registre plutôt que laissés en MANQUANT.'
+    impacte: [D-220, D-364, D-365, E-01, E-04, E-07, E-09, E-12, E-20, F-009, F-016, F-018, F-024, F-026, F-031, F-038, F-062, F-075]
 ```
 
 ```yaml
