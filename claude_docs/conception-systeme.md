@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 765, exported 2026-12-15 -->
+<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 766, exported 2026-12-15 -->
 # Conception système – Fake scrolling
 
 Nov 24, 2026 · @Jp
@@ -1217,7 +1217,7 @@ tables:
     type: table
     stockage: N-16
     entite: E-04
-    raison: "Un média rattaché (SM-E-04) à un post, une story, un message ou au profil ; un média en brouillon reste en mémoire (D-353). La graine et l'algorithme suffisent à redessiner l'art, jamais gardé en image (D-224, D-232, D-359). Effacé avec ce qui le porte ; l'ancienne photo de profil l'est quand l'art de la nouvelle est prêt (D-315, D-353)."
+    raison: "Un média rattaché (SM-E-04) à un post, une story, un message ou au profil ; un média en brouillon reste en mémoire (D-353). La graine et l'algorithme suffisent à redessiner l'art, jamais gardé en image (D-224, D-232, D-359). Rien de la galerie du téléphone n'y est gardé, ni identifiant ni vignette de la photo choisie : seules sa graine et la durée d'une vidéo (D-368, D-370). Effacé avec ce qui le porte ; l'ancienne photo de profil l'est quand l'art de la nouvelle est prêt (D-315, D-353)."
     colonnes:
       - {nom: id, type: INTEGER, cle: primaire, reference: '', obligatoire: true}
       - {nom: graine, type: BLOB, cle: '', reference: '', obligatoire: true}
