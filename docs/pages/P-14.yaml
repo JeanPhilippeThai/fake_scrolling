@@ -1,0 +1,20 @@
+# Contrat de page (prompt 13, étape 8 ; D-367). Une ligne par composant : les règles détaillées iront dans la spec de la feature (étape 10).
+page: P-14
+nom: "Recherche — suggestions et tendances"
+acces: [R-02]
+entree:
+  parametres: []
+  conditions: ["un profil existe sur ce téléphone (R-02, TB-40)", "P-36 ne couvre pas l'appli (SM-E-19 n'est pas Essai fini)"]
+composants:
+  - {id: C-14-11, nom_accessible: "Rechercher", type: "champ", primitive: UI-05, feature: F-052, lit: [], ecrit: [], flux: [], visible_si: [], actif_si: [], etats: ["vide sur cet écran ; ouvre P-15 dès qu'on tape", "en mémoire seulement (D-087, D-309)"], questions_ouvertes: []}
+  - {id: C-14-12, nom_accessible: "Suggestions", type: "liste", primitive: UI-11, feature: F-053, lit: [TB-41.legende], ecrit: [], flux: [DF-98, DF-100], visible_si: [], actif_si: [], etats: ["8 lignes : loupe, recherche en charabia, flèche en diagonale", "tirées au hasard à chaque ouverture parmi les mots des posts du téléphone, en mémoire (D-089, D-158, D-309)", "remplit le champ et ouvre P-15"], questions_ouvertes: []}
+  - {id: C-14-13, nom_accessible: "Tendances", type: "liste", primitive: UI-11, feature: F-053.a, lit: [TB-55.rang, TB-55.mot, TB-55.jour], ecrit: [TB-55.rang, TB-55.mot, TB-55.jour], flux: [DF-97, DF-98, DF-99, DF-100], visible_si: [], actif_si: [], etats: ["6 lignes classées : rang, mot du jour, nombre de posts inventé (« <n> k posts »)", "remplacées au premier passage d'un autre jour (D-308, D-353)", "remplit le champ et ouvre P-15"], questions_ouvertes: []}
+  - {id: C-14-14, nom_accessible: "Couleurs de la tendance", type: "bandes", primitive: UI-31, feature: F-053.a, lit: [TB-55.mot], ecrit: [], flux: [DF-98, DF-100], visible_si: [], actif_si: [], etats: ["3 bandes : les couleurs des premiers résultats du mot (D-308)"], questions_ouvertes: []}
+  - {id: C-14-15, nom_accessible: "Chargement des suggestions", type: "indicateur", primitive: UI-18, feature: F-053, lit: [], ecrit: [], flux: [], visible_si: [], actif_si: [], etats: ["P-14.a : champ vide, à la place des suggestions"], questions_ouvertes: []}
+  - {id: C-14-16, nom_accessible: "Réessayer", type: "message d'erreur", primitive: UI-20, feature: F-053, lit: [], ecrit: [], flux: [], visible_si: [], actif_si: [], etats: ["P-14.b : « Les suggestions n’ont pas pu être chargées. » avec « Réessayer »"], questions_ouvertes: []}
+  - {id: C-14-17, nom_accessible: "Grisage de l'appli", type: "filtre", primitive: UI-33, feature: F-024, lit: [TB-56.duree_cycle_min, TB-56.temps_cycle_ms, TB-56.cycles_ecoules, TB-56.quitte_le], ecrit: [TB-56.temps_cycle_ms, TB-56.cycles_ecoules, TB-56.quitte_le], flux: [DF-97, DF-98, DF-99, DF-100], visible_si: [], actif_si: [], etats: ["10 % de gris de plus par cycle écoulé, sans message (SM-E-14 En marche)", "noir et blanc après 10 cycles (SM-E-14 Noir et blanc)", "le temps compté est écrit toutes les 5 s et au passage en arrière-plan (D-359)"], questions_ouvertes: []}
+  - {id: C-14-18, nom_accessible: "Accueil", type: "onglet", primitive: UI-01, feature: F-025, lit: [], ecrit: [], flux: [], visible_si: [], actif_si: [], etats: ["repos : inactif (gris), ouvre P-03"], questions_ouvertes: []}
+  - {id: C-14-19, nom_accessible: "Messages", type: "onglet", primitive: UI-01, feature: F-025, lit: [], ecrit: [], flux: [], visible_si: [], actif_si: [], etats: ["repos : inactif (gris), ouvre P-08"], questions_ouvertes: []}
+  - {id: C-14-20, nom_accessible: "Nouveau post", type: "bouton", primitive: UI-01, feature: F-026, lit: [], ecrit: [], flux: [], visible_si: [], actif_si: [], etats: ["bouton + noir au centre du menu du bas, ouvre P-12"], questions_ouvertes: []}
+  - {id: C-14-21, nom_accessible: "Recherche", type: "onglet", primitive: UI-01, feature: F-025, lit: [], ecrit: [], flux: [], visible_si: [], actif_si: [], etats: ["courant : actif (vert) sur cette page"], questions_ouvertes: []}
+  - {id: C-14-22, nom_accessible: "Profil", type: "onglet", primitive: UI-01, feature: F-025, lit: [], ecrit: [], flux: [], visible_si: [], actif_si: [], etats: ["repos : inactif (gris), ouvre P-17"], questions_ouvertes: []}

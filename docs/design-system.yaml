@@ -478,7 +478,6 @@ tokens:
     type: duree
     valeur: "1.2s ease"
     par_plateforme: {}
-    raison: "Le passage d'un niveau de gris au suivant sur toute l'interface (F-024)."
   - id: TK-89
     nom: duree-rotation
     type: duree
@@ -741,6 +740,12 @@ primitives:
     variantes: [standard]
     etats: [repos, "vide : la couleur seule et un signet blanc", "chargement : chaque tuile reste à la couleur de la collection (D-331)", "erreur : la tuile garde la couleur de la collection (D-331)", focus, "desactive : sans objet"]
     tokens: [TK-96, TK-97, TK-98, TK-99, TK-100, TK-101, TK-02, TK-01, TK-03, TK-22, TK-28, TK-26, TK-56, TK-40, TK-42, TK-06]
+    plateformes: [mobile]
+  - id: UI-33  # D-367 : le grisage de toute l'interface (F-024), posé sur chaque page du jeu sauf P-27 et P-36 ; il ne dessine rien d'autre
+    nom: filtre-gris
+    variantes: [standard]
+    etats: ["repos : de 0 à 100 % de gris, 10 % par cycle écoulé", "focus : sans objet", "desactive : sans objet", "chargement : sans objet", "erreur : sans objet"]
+    tokens: [TK-88]
     plateformes: [mobile]
 
 # Après le YAML (prompt 15) : écarts du design, éléments sans primitive, contrastes sous 4,5:1.
