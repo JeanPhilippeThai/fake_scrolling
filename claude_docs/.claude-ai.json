@@ -1,9 +1,11 @@
 {
  "format": 2,
- "synced": "2026-12-15T14:06:24+00:00",
+ "synced": "2026-12-15T15:21:00+00:00",
  "files": {
-  "conception-systeme.md": "24b5b458b76da8d4df082284d937840fc9995c85bb1560cd23931a2d24de84b9",
+  "conception-systeme/01-tab-1.md": "aafe032834f9b1c45b7a5c172d04456042f9074de750bdf0949ff8e19da981ee",
+  "conception-systeme/02-modele-de-menaces.md": "5af187f7801d17d9c9f8a61d4b9d05963cc00bc892b68a8f467abbf95d6f5162",
+  "conception-systeme/03-infrastructure.md": "a775c17280c4a371a6d795402bf8cc464afb5e0ecdcce8ba6f77ecf7a12ac2d9",
   "inventaire-des-ecrans.md": "10d63e48725595721b9e0dc9cc0b3b1bb648bb4ed2f647ca8799aa222d6b6966",
-  "registry.md": "b66687e9c2712bb58609fbbdabf5d9938b61b75b2929791ef4113f27f96fce1b"
+  "registry.md": "4963695f7916d7b3d177bcfe775464a0b423df9f99929669fd69e9bf899621df"
  }
 }
