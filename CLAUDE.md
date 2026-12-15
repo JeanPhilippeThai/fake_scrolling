@@ -15,15 +15,15 @@ Fake scrolling: an offline mobile game that looks like a social-feed app (D-220)
 
 ## Where things are
 
-- `claude_design/`: the official design. View it with the `preview-live-designs` skill. `fake-scrolling-app/.claude-ai.json` records what claude.ai held at the last import.
+- `claude_design/`: the official design. View it with the `tool-show-designs` skill. `fake-scrolling-app/.claude-ai.json` records what claude.ai held at the last import.
 - `claude_docs/`: the docs. Read `INDEX.md` first. Decisions (D-xxx), features (F-xxx) and retired IDs (`ids_retires`) live in `registry.md`, the import of the registry Claude Doc.
 - `docs/system-design/` (TLA+ models, a `.tla` and its `.cfg` each) and `docs/pages/` (page contracts, one `P-NN.yaml` per page, prompt 13): written in the repo, not in a Claude Doc, and listed in "Conception système". Both are empty since D-220: the system design starts over. Check a model locally with `java -cp tla2tools.jar tlc2.TLC -deadlock -config <Model>.cfg <Model>.tla`.
 - `docs/questions.md`: the open questions about the whole app (`Q-NN`); a question about one feature goes in its `questions_ouvertes`.
-- `docs/backlog.md`: the build tasks (`T-NNN`) that `tackle-next-build-task` takes in order. T-001 to T-005 describe the old online app and wait for the new system design.
-- `claude_skills_output/`: skill reports. `what_are_the_next_docs_prompts_output.md` says what to do next.
+- `docs/backlog.md`: the build tasks (`T-NNN`) that `4-build-next-task` takes in order. T-001 to T-005 describe the old online app and wait for the new system design.
+- `claude_skills_output/`: skill reports. `2a-list-next-docs-tasks.md` says what to do next.
 - `newest_claude_*/`: gitignored scratch imports from claude.ai.
 - `.claude/import-exclude.txt`: artifacts the import leaves out, such as the archived HTML registry page.
-- `.registry/registry.db`: the registry database, rebuilt by the `registry-db` skill, never committed.
+- `.registry/registry.db`: the registry database, rebuilt by the `tool-id-database` skill, never committed.
 
 ## CI
 
