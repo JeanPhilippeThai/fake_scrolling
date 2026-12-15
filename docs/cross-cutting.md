@@ -27,7 +27,7 @@ Le jeu n'a pas de serveur (D-220) : ces six mesures disent ce que tient le tél�
 ## Sécurité
 
 - NFR-X-40 : Les données du jeu restent dans l'espace privé de l'appli, que les autres applis ne lisent pas : l'appli n'écrit rien dans la galerie ni dans un dossier partagé du téléphone. Test : avant et après le parcours de bout en bout, la galerie et les dossiers partagés du téléphone sont comparés : rien n'a changé. Source : D-220, D-227.
-- NFR-X-41 : L'appli ne demande qu'une permission, l'appareil photo, la première fois que le joueur l'ouvre (F-046, D-296) ; la galerie passe par la fenêtre photo du téléphone, sans permission (D-210). Test : lint de la configuration des deux applis (Info.plist sur iOS, AndroidManifest sur Android) : aucune autre permission déclarée, sauf celles qu'impose l'achat par le store (F-083). Source : D-210, D-253, D-296.
+- NFR-X-41 : L'appli ne demande que deux permissions, chacune la première fois qu'elle sert : l'appareil photo (F-046, D-296) et les photos, pour la grille et les albums de P-12 et P-38 (F-044, F-045, D-368), où un accès limité suffit. La photo de profil et la photo d'une conversation passent par la fenêtre photo du téléphone, sans permission (D-210, D-369). Test : lint de la configuration des deux applis (Info.plist sur iOS, AndroidManifest sur Android) : aucune autre permission déclarée, sauf celles qu'impose l'achat par le store (F-083). Source : D-210, D-253, D-296, D-368, D-369.
 
 ## Rapidité
 

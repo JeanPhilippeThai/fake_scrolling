@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 722, exported 2026-12-15 -->
+<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Tab 1", rev 765, exported 2026-12-15 -->
 # Conception système – Fake scrolling
 
 Nov 24, 2026 · @Jp
@@ -7,7 +7,7 @@ Nov 24, 2026 · @Jp
 
 ## FL-18 Premier lancement
 
-Le Nouveau joueur (R-01) ouvre l'appli sans profil sur le téléphone, crée son profil sur P-27 (F-070) et arrive sur le fil (P-03) en Joueur (R-02). Tout se passe sur le téléphone, sans réseau (D-220, D-225). Mobile seulement. Décisions : D-063, D-075, D-114, D-135, D-145, D-161, D-200, D-221, D-223, D-224, D-225, D-226, D-227, D-230, D-233, D-235, D-236, D-239, D-243, D-248, D-249, D-250, D-251, D-252, D-253, D-259, D-261, D-269, D-351, D-353.
+Le Nouveau joueur (R-01) ouvre l'appli sans profil sur le téléphone, crée son profil sur P-27 (F-070) et arrive sur le fil (P-03) en Joueur (R-02). Tout se passe sur le téléphone, sans réseau (D-220, D-225). Mobile seulement. Décisions : D-063, D-075, D-114, D-135, D-145, D-161, D-200, D-221, D-223, D-224, D-225, D-226, D-227, D-230, D-233, D-235, D-236, D-239, D-243, D-248, D-249, D-250, D-251, D-252, D-253, D-259, D-261, D-269, D-276, D-351, D-353, D-367.
 
 ### Entrées
 
@@ -23,7 +23,7 @@ Le Nouveau joueur (R-01) ouvre l'appli sans profil sur le téléphone, crée son
 | 1. Ouverture : profil présent ? | — | F-083, pour E-19 | E-01, E-19 | E-19, s'il n'est pas sur le téléphone : Essai, aucun temps gratuit passé (première ouverture, ou réinstallation sur Android, D-253, SM-E-19) |
 | 2. Choix du pseudo et de l'identifiant | P-27 | F-070 | — | — |
 | 3. « Commencer » | P-27 | F-070 | — | E-01 (pseudo en charabia, D-249 ; identifiant, D-236 ; photo de profil en art généré, D-314 ; ses nombres de posts, d'amis et de likes ne sont pas gardés : ils se comptent, 0 au départ, D-353), E-04 (graine tirée au hasard et algorithme de cette photo, D-314 ; rattachée au profil, SM-E-04), E-14 (aucun cycle écoulé, D-114, D-243 ; à l'arrêt, un état de SM-E-14 et non un champ, D-353), E-07 (« Favoris », seule collection, D-161) |
-| 4. Arrivée sur le fil | P-03.a → P-03 | F-009, F-010, F-020 | E-03 (F-009) ; E-03 et E-04, l'image (F-010) ; E-03, le @ de l'auteur, puis E-01 et E-04, son pseudo et sa photo du moment (F-020, D-353) : ceux des comptes fictifs (D-248), dont les posts sont inventés et pas gardés (D-269, D-351, SM-E-03) | — |
+| 4. Arrivée sur le fil | P-03.a → P-03 | F-009, F-010, F-020 | E-03 et E-09, aucun compte encore bloqué (F-009, D-276, D-367) ; E-03 et E-04, l'image (F-010) ; E-03, le @ de l'auteur, puis E-01 et E-04, son pseudo et sa photo du moment (F-020, D-353) : ceux des comptes fictifs (D-248), dont les posts sont inventés et pas gardés (D-269, D-351, SM-E-03) | — |
 
 Suite simple : ouverture sans profil → P-27 → F-070 → P-03.a → P-03. Le joueur passe de R-01 à R-02 au toucher de « Commencer ». Il n'a aucun ami ; le fil montre déjà des posts de comptes fictifs (D-248). P-27 n'est pas grisée (elle n'est pas dans les pages de F-024). À partir de P-03, le grisage (F-024) s'applique, et le minuteur (E-14) compte le temps passé appli ouverte et au premier plan (D-075, D-230). Le temps gratuit (E-19) se compte de même à partir de P-03, jamais sur P-27, que P-36 ne couvre jamais (D-253, D-261). Les entités suivent les `operations` des features : F-070 et F-083 lisent et écrivent ; F-009, F-010 et F-020 lisent.
 
@@ -111,7 +111,7 @@ Fin du flow : le bot est l'ami du joueur (E-09 « ami ») : « Ami » sur P-11, 
 
 ## FL-20 La vie des bots
 
-Les comptes fictifs font vivre le réseau du Joueur (R-02) sans qu'il demande rien : le fil se remplit, les amis répondent, likent, commentent, invitent, écrivent et publient des posts et des stories. Tout se passe sur le téléphone, sans réseau (D-220), à l'heure réelle, même appli fermée (D-272). Mobile seulement. Décisions : D-061, D-071, D-073, D-078, D-079, D-080, D-085, D-088, D-106, D-146, D-186, D-190, D-221, D-222, D-223, D-224, D-226, D-234, D-238, D-247, D-248, D-253, D-255, D-258, D-265, D-269, D-270, D-271, D-272, D-273, D-274, D-275, D-276, D-277, D-291, D-292, D-293, D-316, D-321, D-325, D-328, D-329, D-330, D-337, D-340, D-346, D-352.
+Les comptes fictifs font vivre le réseau du Joueur (R-02) sans qu'il demande rien : le fil se remplit, les amis répondent, likent, commentent, invitent, écrivent et publient des posts et des stories. Tout se passe sur le téléphone, sans réseau (D-220), à l'heure réelle, même appli fermée (D-272). Mobile seulement. Décisions : D-061, D-071, D-073, D-078, D-079, D-080, D-085, D-088, D-106, D-146, D-186, D-190, D-221, D-222, D-223, D-224, D-226, D-234, D-238, D-247, D-248, D-253, D-255, D-258, D-265, D-269, D-270, D-271, D-272, D-273, D-274, D-275, D-276, D-277, D-291, D-292, D-293, D-316, D-321, D-325, D-328, D-329, D-330, D-337, D-340, D-346, D-352, D-367.
 
 ### Entrées
 
@@ -126,17 +126,17 @@ Chaque geste d'un bot passe par la feature du joueur qui fait le même geste, jo
 
 | Étape | Page | Feature | Entités lues | Entités écrites |
 | --- | --- | --- | --- | --- |
-| 1. Le fil se remplit | P-03, P-03.a | F-009 ; F-051 (au nom des comptes fictifs) | E-03 (F-009) | E-03, E-04 (F-051 : les 8 posts suivants, plus anciens, de comptes fictifs, D-269) |
+| 1. Le fil se remplit | P-03, P-03.a | F-009 ; F-051 (au nom des comptes fictifs) | E-03 et E-09, les comptes bloqués cachés (F-009, D-276, D-367) | E-03, E-04 (F-051 : les 8 posts suivants, plus anciens, de comptes fictifs, D-269) |
 | 1 bis. Le téléphone note les gestes à venir | Aucune : la page en cours, ou appli en arrière-plan ou fermée | F-041, F-042, F-019.a, F-030, F-051 (un geste du joueur qui appelle une réaction) ; F-028, F-034 (une nouvelle amitié) ; le temps (D-273) | E-03, E-12 (l'audience du post ou de la story, qui dit quels amis peuvent réagir, D-080, D-088 ; F-051) | E-20 : chaque geste attendu, avec sa cible et son moment tiré au hasard : réponse (D-270), réactions (D-271), premier message, invitation, post, story, identification (D-273) ; D-352 |
-| 2. Un ami répond | P-09, ou aucune | F-041 (le bot), F-038 | E-20 (la réponse prévue, F-041) ; E-11, E-10 (F-038) | E-11 (réponse en charabia, environ 3 fois sur 4, de 5 s à 2 min après, D-222, D-270) ; E-10 (dernier message, heure, non lu si P-09 n'est pas ouverte, D-085) ; E-20 (le geste joué, effacé, D-352) |
+| 2. Un ami répond | P-09, ou aucune | F-041 (le bot), F-038 | E-20 (la réponse prévue, F-041 ; « en train d'écrire » avant elle, F-038, D-270, D-367) ; E-11, E-10 (F-038) | E-11 (réponse en charabia, environ 3 fois sur 4, de 5 s à 2 min après, D-222, D-270) ; E-10 (dernier message, heure, non lu si P-09 n'est pas ouverte, D-085) ; E-20 (le geste joué, effacé, D-352) |
 | 3. Réactions à un post du joueur | Aucune ; P-03 (pastille), P-04 | F-016 et F-030 (les bots), F-022 | E-20 (les gestes venus, F-016, F-030) ; E-03 (son audience, D-088 ; F-016) | E-06, E-05, E-03 (compteurs), E-08 (« like », « commentaire », non vue) : de 5 à 20 likes et de 0 à 3 commentaires, surtout la première heure (D-271) ; E-20 (chaque geste joué, effacé, D-352) |
 | 4. Réactions à une story du joueur | Aucune ; P-08, P-09 | F-036, F-041 (le bot) | E-20 (les gestes venus, F-036, F-041) ; E-12, E-09 (F-036, D-080) | E-12 (« vue par ») ; E-11 et E-10 (un court message, environ 1 ami sur 5, D-271) ; E-20 (chaque geste joué, effacé, D-352) |
 | 5. Like d'un commentaire du joueur | P-05 | F-016 (le bot) | E-20 (le geste venu, F-016) ; E-05 (F-016) | E-06, E-05 (nombre de likes), environ 1 fois sur 3, sans notification (D-271) ; E-20 (le geste joué, effacé, D-352) |
 | 6. Invitation d'un compte fictif | P-03 (pastille), P-04 | F-034 (le bot), F-022 | E-20 (le geste « inviter » venu, F-034) ; E-09 (F-034 : au plus 3 en attente) | E-09 (« en attente »), E-08 (« invitation », non vue), une ou deux fois par jour (D-273) ; E-20 (le geste joué, effacé ; annulé si 3 invitations attendent déjà, D-352, ou si le compte n'est plus inconnu, D-355) |
-| 7. Un ami écrit le premier | P-08, P-09 | F-041 (le bot), F-037, F-038 | E-20 (le geste « écrire le premier » venu, F-041, F-019) ; E-10 (F-037) ; E-11 (F-038) | E-11, E-10 (non lu) : un nouvel ami 1 fois sur 2 dans les 10 min, puis un ami environ une fois par jour (D-273) ; environ 1 fois sur 4, un post au lieu d'un message (F-019.a, D-346) ; E-20 (le geste joué, effacé, D-352) |
-| 8. Un ami publie un post ou une story | P-03, P-08, P-09 | F-051 (le bot), F-009, F-036 | E-20 (le geste « publier » venu, F-051) ; E-03 (F-009) ; E-12, E-09 (F-036) | E-03, E-04, E-12 (F-051 : environ un post et une story par jour et par ami, D-273) ; E-20 (le geste joué, effacé, D-352) |
+| 7. Un ami écrit le premier | P-08, P-09 | F-041 (le bot), F-037, F-038 | E-20 (le geste « écrire le premier » venu, F-041, F-019 ; « en train d'écrire » avant lui si P-09 est ouverte, F-038, D-270, D-367) ; E-10 (F-037) ; E-11 (F-038) | E-11, E-10 (non lu) : un nouvel ami 1 fois sur 2 dans les 10 min, puis un ami environ une fois par jour (D-273) ; environ 1 fois sur 4, un post au lieu d'un message (F-019.a, D-346) ; E-20 (le geste joué, effacé, D-352) |
+| 8. Un ami publie un post ou une story | P-03, P-08, P-09 | F-051 (le bot), F-009, F-036 | E-20 (le geste « publier » venu, F-051) ; E-03 et E-09 (F-009, D-276) ; E-12, E-09 (F-036) | E-03, E-04, E-12 (F-051 : environ un post et une story par jour et par ami, D-273) ; E-20 (le geste joué, effacé, D-352) |
 | 9. Un ami identifie le joueur | P-03 (pastille), P-04 | F-048 et F-051 (le bot), F-022 | E-20 (le geste « publier » venu, F-051) ; E-09 (F-048) | E-03 (personnes identifiées, F-048) ; E-08 (« identification », F-051, D-061 : seulement quand un bot identifie le joueur, D-293) : environ une fois par semaine (D-273) ; E-20 (le geste joué, effacé, D-352) |
-| 10. Le joueur voit tout cela | P-03, P-04, P-05, P-07, P-08, P-09, P-10, P-39 | F-009, F-009.b, F-019.a, F-022, F-036, F-037, F-038 | E-03 (F-009 ; F-009.b : ses posts, avec les likes et les commentaires des bots, D-316) ; E-08 (F-022) ; E-12 (F-036) ; E-10 (F-037) ; E-11 (F-038) ; E-09 et E-10 (F-019.a : les amis rangés par derniers échanges, D-321) | E-08 (vues à l'ouverture de P-04, F-022, D-106) ; E-10 (lu à l'ouverture, F-037, D-085) ; E-12 (« vue par », F-036, D-078) |
+| 10. Le joueur voit tout cela | P-03, P-04, P-05, P-07, P-08, P-09, P-10, P-39 | F-009, F-009.b, F-019.a, F-022, F-036, F-037, F-038 | E-03 et E-09 (F-009, les comptes bloqués cachés, D-276) ; E-03 et E-01 (F-009.b : ses posts, ceux de son @, avec les likes et les commentaires des bots, D-316, D-367) ; E-08 (F-022) ; E-12 (F-036) ; E-10 (F-037) ; E-11 et E-20 (F-038 ; E-20 pour « en train d'écrire », D-270) ; E-09 et E-10 (F-019.a : les amis rangés par derniers échanges, D-321) | E-08 (vues à l'ouverture de P-04, F-022, D-106) ; E-10 (lu à l'ouverture, F-037, D-085) ; E-12 (« vue par », F-036, D-078) |
 
 Suite simple : « Commencer » (FL-18) → P-03 : F-009 montre des posts de comptes fictifs, et le téléphone invente les suivants (F-051) → P-11 : le joueur ajoute des amis (FL-19), ou accepte leurs invitations sur P-04 (F-028) → ses amis lui répondent (F-038), réagissent à ses posts et à ses stories (F-022), lui écrivent (F-037) et publient (F-009, F-036). Les entités suivent les `operations` des features : F-051, F-034, F-048 et F-036 lisent et écrivent ; F-016 lit, écrit et supprime ; F-030 et F-041 écrivent ; F-009 lit ; F-022, F-037 et F-038 lisent et écrivent.
 
@@ -358,7 +358,7 @@ Fin du flow : il ne finit pas, il tourne tant que le joueur joue. Un tour finit 
 
 ## FL-24 Publier un post
 
-Le Joueur (R-02) choisit des photos ou des vidéos sur P-12, ou en prend une, écrit sa légende et règle ses options sur P-13, puis publie dans le fil ou en story (F-051). Le post arrive aussitôt en haut de l'Accueil (P-03.d) et dans ses posts du Profil (F-062), ou la story dans Messages (P-08.b). Tout se passe sur le téléphone, sans réseau (D-220) ; la vraie photo et la vraie légende ne quittent jamais le brouillon (D-118, D-224). Mobile seulement. Décisions : D-031, D-034, D-035, D-043, D-045, D-059, D-060, D-062, D-067, D-068, D-075, D-079, D-080, D-081, D-088, D-090, D-118, D-120, D-135, D-146, D-157, D-165, D-167, D-169, D-197, D-199, D-200, D-224, D-232, D-239, D-253, D-254, D-269, D-271, D-282, D-287, D-288, D-291, D-292, D-293, D-294, D-295, D-296, D-300, D-341, D-344, D-345, D-348, D-349.
+Le Joueur (R-02) choisit des photos ou des vidéos sur P-12, ou en prend une, écrit sa légende et règle ses options sur P-13, puis publie dans le fil ou en story (F-051). Le post arrive aussitôt en haut de l'Accueil (P-03.d) et dans ses posts du Profil (F-062), ou la story dans Messages (P-08.b). Tout se passe sur le téléphone, sans réseau (D-220) ; la vraie photo et la vraie légende ne quittent jamais le brouillon (D-118, D-224). Mobile seulement. Décisions : D-031, D-034, D-035, D-043, D-045, D-059, D-060, D-062, D-067, D-068, D-075, D-079, D-080, D-081, D-088, D-090, D-118, D-120, D-135, D-146, D-157, D-165, D-167, D-169, D-197, D-199, D-200, D-224, D-232, D-239, D-253, D-254, D-269, D-271, D-282, D-287, D-288, D-291, D-292, D-293, D-294, D-295, D-296, D-300, D-341, D-344, D-345, D-348, D-349, D-367, D-368.
 
 ### Entrées
 
@@ -369,9 +369,9 @@ Le Joueur (R-02) choisit des photos ou des vidéos sur P-12, ou en prend une, é
 
 | Étape | Page | Feature | Entités lues | Entités écrites |
 | --- | --- | --- | --- | --- |
-| 1. Ouverture de la création | P-03, P-08, P-14 à P-17 → P-12 | F-026, F-026.a | — | — |
-| 2. Accès à la galerie | P-12 ; P-12.a, P-12.b ou P-12.c | F-044 | La galerie du téléphone (D-254) | — |
-| 3. Choix d'un album | P-12 → P-38 → P-12 | F-045 | La galerie du téléphone (D-295) | — |
+| 1. Ouverture de la création | P-03, P-08, P-14 à P-17 → P-12 | F-026, F-026.a | E-12 et E-01 (F-026.a : le joueur a-t-il une story en cours ? D-282, D-367) | — |
+| 2. Accès à la galerie | P-12 ; P-12.a, P-12.b ou P-12.c | F-044 | La galerie du téléphone, ou seulement les photos que le joueur partage avec l'appli si l'accès est limité (D-254, D-368) | — |
+| 3. Choix d'un album | P-12 → P-38 → P-12 | F-045 | Les albums du téléphone, ou seulement les photos que le joueur partage avec l'appli si l'accès est limité (D-295, D-368) | — |
 | 4. Choix des photos et des vidéos | P-12 | F-044 | — | E-04 (graine, algorithme, durée d'une vidéo, rang ; l'art se prépare en arrière-plan, D-224, D-232) ; une photo retirée de la sélection efface son média |
 | 4 bis. Prise d'une photo | P-12 ou P-12.a → appareil photo du téléphone → P-12 | F-046, F-046.a | — | E-04 (la photo prise, D-296) |
 | 5. « Suivant » | P-12 → P-13 | F-044 | — | — |
@@ -382,7 +382,7 @@ Le Joueur (R-02) choisit des photos ou des vidéos sur P-12, ou en prend une, é
 | 10. Audience | P-13 → P-26 → P-13 | F-050 | E-09 (y a-t-il un ami proche ? D-292) | Le brouillon (« Tout le monde » au départ, comme le dessine P-26) |
 | 10 bis. Liste d'amis proches | P-26 → P-28 → P-26 | F-072 | E-09, E-01, E-04 | E-09 (« ami proche », gardé dès la case cochée, D-060) |
 | 11. « Partager dans le fil » ou « Partager en story » | P-13 → P-13.c | F-051 | E-04 (l'art de chaque média) | E-03 (post : médias, légende en charabia, audience, personnes identifiées, lieu) ou E-12 (story : images, texte en charabia, audience, personnes identifiées, lieu, fin 24 h après, D-079) |
-| 12. Arrivée | P-03.d ou P-08.b | F-051, F-009, F-036 | E-03 (F-009) ; E-12 et E-09 (F-036) | — |
+| 12. Arrivée | P-03.d ou P-08.b | F-051, F-009, F-036 | E-03 et E-09 (F-009, D-276) ; E-12 et E-09 (F-036) | — |
 
 Suite simple : + (F-026) → P-12 → une photo (F-044) → « Suivant » → P-13 → légende (F-047) → « Partager dans le fil » (F-051) → P-13.c : la vraie photo et la vraie légende s'effacent en fondu pour l'art généré et le charabia → P-03.d : le post en haut du fil, avec « Post publié. » (D-031). Pour une story : « Ta story » (F-026.a) → … → « Partager en story » → P-08.b, « Story publiée. », et « Ta story » porte un cercle (D-282). Les entités suivent les `operations` des features : F-044 et F-049 lisent, écrivent et suppriment ; F-046, F-047 et F-068 écrivent ; F-045 lit ; F-048, F-050, F-051 et F-072 lisent et écrivent.
 
@@ -392,7 +392,7 @@ Le travail de fond de ce flow est la préparation de l'art. Dès qu'une photo ou
 
 | Où | Cas | Suite |
 | --- | --- | --- |
-| P-12 | Première ouverture | Le téléphone demande l'accès aux photos par sa propre fenêtre (D-197) ; accepté, la grille montre la galerie (D-254) |
+| P-12 | Première ouverture | Le téléphone demande l'accès aux photos par sa propre fenêtre (D-197) ; accepté, la grille montre la galerie ; accepté pour certaines photos seulement (l'accès limité de l'iPhone et d'Android 14 et plus), la grille et les albums ne montrent que celles-là, sans bandeau ni bouton de plus, et le joueur en change dans les réglages du téléphone (D-254, D-368) |
 | P-12.b, P-12.c | Accès aux photos refusé | Message avec un bouton qui ouvre les réglages du téléphone ; « paramètres » sur Android (D-034, D-199) |
 | P-12.a | Galerie vide | « Ouvrir l'appareil photo » (F-046.a) : seule une photo prise mène à P-13 |
 | P-12.d, P-12.e | Accès à l'appareil photo refusé | « Accès à l'appareil photo refusé » avec un bouton vers les réglages du téléphone, dans un bandeau entre les boutons et la grille ; « paramètres » sur Android ; les photos restent choisissables (D-296, D-298) |
@@ -430,11 +430,11 @@ Fin du flow : le post est en haut du fil (P-03.d) et dans ses posts du Profil (F
 - Réglé à l'étape 6 : le nombre de posts du profil (E-01) se compte à partir de E-03 (D-159, D-353) ; F-051 n'écrit pas E-01.
 - Réglé à l'étape 6 : E-03 garde le moment de sa publication (D-353).
 - Dessinés (D-298) : la liste des albums (P-38, D-295), l'accès à l'appareil photo refusé (P-12.d, P-12.e, D-296) et « Amis proches » grisé (P-26.a, D-292) ; F-045, F-046, F-050 et F-072 ne portent plus `design_a_mettre_a_jour`.
-- Réglé : les questions de F-045 (D-295), F-046 (D-296), F-047 (D-294), F-048 (D-293), F-072 (D-292), F-012 (D-348) et F-036 (D-349).
+- Réglé : les questions de F-045 (D-295), F-046 (D-296), F-047 (D-294), F-048 (D-293), F-072 (D-292), F-012 (D-348) et F-036 (D-349) ; Q-16, l'accès aux photos de la grille et des albums (D-368).
 
 ## FL-25 Rechercher des posts
 
-Le Joueur (R-02) ouvre la Recherche (P-14), tape un mot ou touche une suggestion ou une tendance, voit 18 posts sur P-15, puis les fait défiler en plein écran sur P-16, où il like, commente et enregistre comme dans le fil. Le mot devient une graine, un point sur une ligne : les 18 posts les plus proches de ce point sortent (D-307). Tout se passe sur le téléphone, sans réseau (D-220, D-224) ; le texte saisi ne quitte jamais le téléphone (D-087, D-243). Mobile seulement. Décisions : D-010, D-027, D-028, D-043, D-046, D-049, D-050, D-057, D-075, D-086, D-087, D-088, D-089, D-090, D-097, D-118, D-139, D-158, D-200, D-220, D-221, D-223, D-224, D-239, D-243, D-253, D-271, D-276, D-287, D-288, D-293, D-304, D-307, D-308, D-309, D-340.
+Le Joueur (R-02) ouvre la Recherche (P-14), tape un mot ou touche une suggestion ou une tendance, voit 18 posts sur P-15, puis les fait défiler en plein écran sur P-16, où il like, commente et enregistre comme dans le fil. Le mot devient une graine, un point sur une ligne : les 18 posts les plus proches de ce point sortent (D-307). Tout se passe sur le téléphone, sans réseau (D-220, D-224) ; le texte saisi ne quitte jamais le téléphone (D-087, D-243). Mobile seulement. Décisions : D-010, D-027, D-028, D-043, D-046, D-049, D-050, D-057, D-075, D-086, D-087, D-088, D-089, D-090, D-097, D-118, D-139, D-158, D-200, D-220, D-221, D-223, D-224, D-239, D-243, D-253, D-271, D-276, D-287, D-288, D-293, D-304, D-307, D-308, D-309, D-340, D-351, D-367.
 
 ### Entrées
 
@@ -453,7 +453,7 @@ Le Joueur (R-02) ouvre la Recherche (P-14), tape un mot ou touche une suggestion
 | 5. Le mot change | P-15 | F-052 | Comme l'étape 4 | E-13 ; les résultats suivent chaque frappe |
 | 6. Ouverture d'un résultat | P-15 → P-16 | F-054, F-010.a | E-03 | — |
 | 7. Défilement des 18 résultats | P-16 | F-009.a, F-010, F-020, F-021 | E-03, E-04, E-01 | — |
-| 8. Like | P-16 | F-016, F-016.a | E-06, E-03 | E-06 ; le compteur de E-03 |
+| 8. Like | P-16 | F-016, F-016.a | E-06, E-03, E-01 (l'@ du joueur, D-367) | E-06 ; le compteur de E-03 ; E-03 et E-04 : un post inventé liké est gardé, avec ses médias (D-351, D-367) |
 | 9. Commentaires | P-16 → P-05 → P-16 | F-017, F-030 | E-05, E-03, E-01, E-04 | E-05 (en charabia, D-118) |
 | 10. Enregistrement | P-16 → P-06 → P-16 | F-018 | E-07, E-03 | E-07 (D-057) ; le détail est dans FL-27 |
 | 11. Retour | P-16 → P-15 → P-14 | F-005, F-052 | — | — |
@@ -500,7 +500,7 @@ Fin du flow : le joueur quitte la Recherche par le menu du bas, et la prochaine 
 
 ## FL-26 Modifier son profil
 
-Le Joueur (R-02) ouvre son Profil (P-17), touche « Modifier » pour changer son pseudo et sa description sur P-19 (F-056), ou touche sa photo ronde pour en choisir une autre sur P-18 (F-058), puis revient sur P-17 (F-057, F-062). Le pseudo et la description deviennent du charabia, émojis gardés ; la photo devient de l'art généré (D-098, D-118, D-224). Tout se passe sur le téléphone, sans réseau (D-220) ; le vrai texte et la vraie photo ne sont gardés nulle part (D-098, D-232). Mobile seulement. Décisions : D-024, D-028, D-035, D-049, D-063, D-075, D-086, D-091, D-097, D-098, D-099, D-118, D-155, D-159, D-200, D-210, D-220, D-224, D-232, D-239, D-249, D-259, D-287, D-288, D-291, D-299, D-313, D-314, D-315, D-316, D-317, D-318, D-331, D-341, D-342, D-344, D-345.
+Le Joueur (R-02) ouvre son Profil (P-17), touche « Modifier » pour changer son pseudo et sa description sur P-19 (F-056), ou touche sa photo ronde pour en choisir une autre sur P-18 (F-058), puis revient sur P-17 (F-057, F-062). Le pseudo et la description deviennent du charabia, émojis gardés ; la photo devient de l'art généré (D-098, D-118, D-224). Tout se passe sur le téléphone, sans réseau (D-220) ; le vrai texte et la vraie photo ne sont gardés nulle part (D-098, D-232). Mobile seulement. Décisions : D-024, D-028, D-035, D-049, D-063, D-075, D-086, D-091, D-097, D-098, D-099, D-118, D-155, D-159, D-200, D-210, D-220, D-224, D-232, D-239, D-249, D-259, D-287, D-288, D-291, D-299, D-313, D-314, D-315, D-316, D-317, D-318, D-331, D-341, D-342, D-344, D-345, D-367.
 
 ### Entrées
 
@@ -521,9 +521,9 @@ Le Joueur (R-02) ouvre son Profil (P-17), touche « Modifier » pour changer son
 | 8. « Choisir dans ta galerie » | P-18 → fenêtre photo du téléphone → P-17 | F-058 | La photo choisie (D-210) | E-04 (graine et algorithme, D-224, D-232) ; E-01 (photo de profil) |
 | 8 bis. Croix ou fond assombri | P-18 → P-17 | F-027 | — | — |
 | 9. La vraie photo, puis son art | P-17 | F-058 | E-04 | — |
-| 10. Un de ses posts touché | P-17 → P-39, le post en plein écran (D-316, D-318) | F-062, F-010.b | E-03, E-04 | — |
+| 10. Un de ses posts touché | P-17 → P-39, le post en plein écran (D-316, D-318) | F-062, F-010.b | E-01 (son @, D-367) ; E-03, E-04 | — |
 | 11. Défilement de ses posts | P-39 ; les posts suivants comme dans le fil (D-317) | F-009.b, F-010, F-011, F-012, F-020, F-021 | E-03, E-04, E-01 | — |
-| 12. Like | P-39 | F-016, F-016.a | E-06, E-03 | E-06 ; le compteur de E-03 |
+| 12. Like | P-39 | F-016, F-016.a | E-06, E-03, E-01 (l'@ du joueur, D-367) | E-06 ; le compteur de E-03 |
 | 13. Commentaires | P-39 → P-05 → P-39 | F-017, F-030 | E-05, E-03, E-01, E-04 | E-05 (en charabia, D-118) |
 | 14. Enregistrement et partage | P-39 → P-06 ou P-07 → P-39 | F-018, F-019 | E-07, E-03 ; pour le partage, comme FL-27, étape 6 | E-07 (D-057) ; pour le partage, comme FL-27, étapes 7 et 8 ; le détail est dans FL-27 |
 | 15. Retour | P-39 → P-17, la grille telle quelle (D-316) | F-005 | — | — |
@@ -575,7 +575,7 @@ Fin du flow : P-17, avec le nouveau pseudo et la nouvelle description en charabi
 
 ## FL-27 Enregistrer et partager un post
 
-Le Joueur (R-02) touche le signet d'un post pour le ranger dans une collection sur P-06 (F-018, F-031), ou sa flèche pour l'envoyer à un ami ou à une autre appli sur P-07 (F-019), puis revient au post. Tout se passe sur le téléphone, sans réseau ni échec d'envoi (D-220, D-239) ; seule l'image envoyée par « Partager ailleurs » quitte le jeu, en art généré (D-224, D-242). Mobile seulement. Décisions : D-043, D-044, D-050, D-057, D-058, D-098, D-118, D-153, D-160, D-161, D-162, D-163, D-200, D-220, D-224, D-239, D-242, D-245, D-246, D-259, D-269, D-270, D-276, D-287, D-299, D-307, D-319, D-320, D-321, D-322, D-323, D-324, D-325, D-326, D-327, D-328, D-331, D-336, D-337, D-341, D-342, D-343, D-344, D-345, D-346, D-347.
+Le Joueur (R-02) touche le signet d'un post pour le ranger dans une collection sur P-06 (F-018, F-031), ou sa flèche pour l'envoyer à un ami ou à une autre appli sur P-07 (F-019), puis revient au post. Tout se passe sur le téléphone, sans réseau ni échec d'envoi (D-220, D-239) ; seule l'image envoyée par « Partager ailleurs » quitte le jeu, en art généré (D-224, D-242). Mobile seulement. Décisions : D-043, D-044, D-050, D-057, D-058, D-098, D-118, D-153, D-160, D-161, D-162, D-163, D-200, D-220, D-224, D-239, D-242, D-245, D-246, D-259, D-269, D-270, D-276, D-287, D-299, D-307, D-319, D-320, D-321, D-322, D-323, D-324, D-325, D-326, D-327, D-328, D-331, D-336, D-337, D-341, D-342, D-343, D-344, D-345, D-346, D-347, D-367.
 
 ### Entrées
 
@@ -586,10 +586,10 @@ Le Joueur (R-02) touche le signet d'un post pour le ranger dans une collection s
 | Étape | Page | Feature | Entités lues | Entités écrites |
 | --- | --- | --- | --- | --- |
 | 1. Signet touché | P-03, P-16, P-30, P-39, P-42 → P-06 | F-018 | E-07 (les collections, chacune avec sa pastille de couleur, D-160 ; celle du post encadrée « enregistré », D-057) ; E-03 | — |
-| 2. Une collection touchée | P-06 → la page du post | F-018 | E-07 | E-07 : le post y est rangé, une collection au plus (D-057) ; E-03 (nombre d'enregistrements) |
+| 2. Une collection touchée | P-06 → la page du post | F-018 | E-07 | E-07 : le post y est rangé, une collection au plus (D-057) ; E-03 (nombre d'enregistrements) ; E-03 et E-04 : un post inventé est gardé, avec ses médias (D-351, D-367) |
 | 2 bis. La collection déjà choisie touchée | P-06 → la page du post | F-018 | E-07 | E-07 : le post en est retiré ; E-03 (nombre d'enregistrements) |
 | 3. « Nouvelle collection » | P-06 | F-031 | — | La saisie du nom, en mémoire (D-320) |
-| 4. Le bouton pour créer | P-06 → la page du post | F-031, F-018 | E-07 | E-07 : la collection, nom en charabia (D-320), couleur choisie par l'appli (D-160), le post rangé ou déplacé (D-057) ; E-03 (nombre d'enregistrements) |
+| 4. Le bouton pour créer | P-06 → la page du post | F-031, F-018 | E-07 | E-07 : la collection, nom en charabia (D-320), couleur choisie par l'appli (D-160), le post rangé ou déplacé (D-057) ; E-03 (nombre d'enregistrements) ; E-03 et E-04 : un post inventé est gardé, avec ses médias (D-351, D-367) |
 | 5. Croix ou fond assombri | P-06 → la page du post | F-027 | — | — |
 | 6. Flèche touchée | P-03, P-16, P-30, P-39, P-42 → P-07 | F-019 | E-09 (les amis, D-246) ; E-10 (l'ordre des derniers échanges, D-321) ; E-01 et E-04 (pseudo et photo de chaque ami) | — |
 | 7. Un ami touché | P-07 → la page du post | F-019.a | E-03, E-10 | E-11 (un message avec le post partagé, D-044, D-162) ; E-10 (dernier message et heure) ; E-03 (nombre de partages, D-058) |
@@ -598,7 +598,7 @@ Le Joueur (R-02) touche le signet d'un post pour le ranger dans une collection s
 | 10. L'ami répond | P-09, ou aucune | F-041 (le bot) | E-11, E-10 | Comme FL-20, étape 2 (D-270) |
 | 11. Onglet « Enregistrés » | P-17 | F-085 | E-07 (les collections et leurs couleurs, D-160) ; E-03 et E-04 (les 4 derniers posts de chaque collection) ; E-09 (les comptes bloqués, D-325) | — |
 | 12. Une carte touchée | P-17 → P-40 | F-085 | E-07 ; E-03 et E-04, par lots (D-327) | — |
-| 13. Une tuile touchée | P-40 → P-42 | F-085, F-009.c, F-010.c | E-03, E-04 | Comme les étapes 1 à 9 depuis le post |
+| 13. Une tuile touchée | P-40 → P-42 | F-085, F-009.c, F-010.c | E-07 (les posts de la collection) ; E-09 (ceux d'un compte bloqué restent cachés, D-325, D-367) ; E-03, E-04 | Comme les étapes 1 à 9 depuis le post |
 | 14. « ⋯ » puis « Renommer » | P-40 → P-41 → P-40 | F-086 | E-07 | E-07 : le nom en charabia, émojis gardés, 24 caractères au plus (D-320, D-326) |
 | 15. « ⋯ » puis « Supprimer la collection » et « Supprimer » | P-40 → P-41 → P-17 | F-086 | E-07 | E-07 : la collection et l'enregistrement de ses posts ; E-03 (nombre d'enregistrements) |
 
@@ -794,7 +794,7 @@ Fin du flow : le post suivant, ou la page d'où le post s'est ouvert ; rien n'a 
 
 ## FL-30 Discuter dans une conversation
 
-Le Joueur (R-02) retrouve une discussion sur P-08 avec la loupe (F-033), l'ouvre sur P-09, cite un message en le glissant vers la droite (F-040) avant d'écrire (F-041, F-042), et ouvre en plein écran sur P-30 un post envoyé dans la conversation (F-075), puis revient à P-09. Seuls ses amis, des bots, ont une conversation avec lui (D-082, D-222). Tout se passe sur le téléphone, sans réseau ni échec d'envoi (D-220, D-239). Mobile seulement. Décisions : D-014, D-035, D-043, D-071, D-082, D-083, D-085, D-153, D-162, D-163, D-186, D-190, D-200, D-220, D-222, D-224, D-239, D-259, D-269, D-270, D-272, D-273, D-276, D-277, D-343, D-345, D-346, D-347, D-350.
+Le Joueur (R-02) retrouve une discussion sur P-08 avec la loupe (F-033), l'ouvre sur P-09, cite un message en le glissant vers la droite (F-040) avant d'écrire (F-041, F-042), et ouvre en plein écran sur P-30 un post envoyé dans la conversation (F-075), puis revient à P-09. Seuls ses amis, des bots, ont une conversation avec lui (D-082, D-222). Tout se passe sur le téléphone, sans réseau ni échec d'envoi (D-220, D-239). Mobile seulement. Décisions : D-014, D-035, D-043, D-071, D-082, D-083, D-085, D-153, D-162, D-163, D-186, D-190, D-200, D-220, D-222, D-224, D-239, D-259, D-269, D-270, D-272, D-273, D-276, D-277, D-325, D-343, D-345, D-346, D-347, D-350, D-367, D-369.
 
 ### Entrées
 
@@ -809,13 +809,13 @@ Le Joueur (R-02) retrouve une discussion sur P-08 avec la loupe (F-033), l'ouvre
 | 1. Ouverture de Messages | Une page avec le menu du bas → P-08 | F-025, F-037 | E-10 (dernier message, heure, lu / non lu) ; E-01 et E-04 (pseudo et photo de chaque ami) | — |
 | 2. Loupe touchée | P-08 | F-033 | — | — : le champ « Rechercher » s'ouvre sous le titre |
 | 3. Saisie | P-08 | F-033 | E-10 (le contact) ; E-01 (pseudo, @) | — : la liste filtrée, en mémoire ; rien n'est gardé de la saisie |
-| 4. Une discussion touchée | P-08 → P-09 | F-037, F-038 | E-10 ; E-11 (les messages en charabia, D-083) ; E-01 et E-04 (pseudo, photo, art des photos) ; E-03 et E-04 (les posts des cartes, D-162) | E-10 (lue, D-085) |
+| 4. Une discussion touchée | P-08 → P-09 | F-037, F-038 | E-10 ; E-11 (les messages en charabia, D-083) ; E-20 (« en train d'écrire » avant une réponse prévue, D-270, D-367) ; E-01 et E-04 (pseudo, photo, art des photos) ; E-03 et E-04 (les posts des cartes, D-162) | E-10 (lue, D-085) |
 | 5. Glisser un message vers la droite | P-09 | F-040 | E-11 (le message à citer) | — : le bandeau « Réponse à … », en mémoire |
 | 6. Croix du bandeau | P-09 | F-040 | — | — : la citation est annulée |
-| 7. « Envoyer », ou l'icône image | P-09 | F-041, F-042, F-040 | E-11 | E-11 (le message en charabia ou la photo en graine, avec le message cité s'il y en a un) ; E-10 (dernier message, heure, non lu chez l'ami, D-085) |
-| 8. L'ami répond, ou non | P-09 | F-041 (le bot), F-038 | E-11, E-10 | Comme FL-20, étape 2 (D-270, D-277) |
-| 9. La carte d'un post touchée | P-09 → P-30 | F-075 | E-11 (le post partagé) ; E-03 ; E-04 ; E-01 (l'auteur) | — |
-| 10. Cœur, ou deux taps | P-30 | F-016, F-016.a | E-06, E-03 | E-06 ; le nombre de likes de E-03 |
+| 7. « Envoyer », ou l'icône image puis une photo choisie dans la fenêtre photo du téléphone (D-369) | P-09 | F-041, F-042, F-040 | E-11 | E-11 (le message en charabia ou la photo en graine, avec le message cité s'il y en a un) ; E-10 (dernier message, heure, non lu chez l'ami, D-085) |
+| 8. L'ami répond, ou non | P-09 | F-041 (le bot), F-038 | E-20 (« en train d'écrire » avant la réponse prévue, D-270, D-367) ; E-11, E-10 | Comme FL-20, étape 2 (D-270, D-277) |
+| 9. La carte d'un post touchée | P-09 → P-30 | F-075 | E-11 (le post partagé) ; E-03 ; E-04 ; E-01 (l'auteur) ; E-09 (son auteur bloqué : la case grise, rien ne s'ouvre, D-153, D-325, D-367) | — |
+| 10. Cœur, ou deux taps | P-30 | F-016, F-016.a | E-06, E-03, E-01 (l'@ du joueur, D-367) | E-06 ; le nombre de likes de E-03 |
 | 11. Bulle, signet ou flèche | P-30 → P-05, P-06 ou P-07 → P-30 | F-017, F-030, F-018, F-031, F-019 | Comme FL-25, étape 9, et FL-27 | Comme FL-25, étape 9, et FL-27 (D-347) |
 | 12. Flèche « Retour à la conversation » | P-30 → P-09 | F-005 | — | — |
 | 13. Flèche retour | P-09 → P-08 | F-005 | — | — : une citation en cours est annulée |
@@ -840,7 +840,10 @@ Le travail de fond de ce flow est le dessin de l'art des photos, des cartes et d
 | P-09 | Glisser moins loin que le seuil, ou vers la gauche | La bulle revient à sa place ; rien n'est cité |
 | P-09 | Un autre message glissé, bandeau ouvert | Il remplace le premier dans le bandeau |
 | P-09 | Le message cité | En charabia, comme il s'affiche (D-083) ; un tap sur la petite bulle citée ne fait rien, comme dans la maquette |
-| P-09 | Une photo envoyée, bandeau ouvert | Elle porte la citation, comme un texte (F-042) ; le choix de la photo reste ouvert dans F-042 |
+| P-09 | Une photo envoyée, bandeau ouvert | Elle porte la citation, comme un texte (F-042) ; elle vient de la fenêtre photo du téléphone (D-369) |
+| Fenêtre photo du téléphone | Elle ne demande pas l'accès aux photos | Aucun refus possible ; P-09 n'a pas d'état « accès refusé » (D-369) |
+| Fenêtre photo du téléphone | Le joueur annule | Retour à P-09, rien n'est envoyé (D-369) |
+| Fenêtre photo du téléphone | Le minuteur de couleur et le temps gratuit | Ils comptent, comme sur les pages de l'appli (D-287) |
 | P-09 | Envoyer | Tout de suite, sans anneau ni échec (D-239) |
 | P-09 | Le bot répond à un message qui en cite un autre | Comme à tout message (D-270, D-277) ; le bot ne cite jamais, comme dans la maquette |
 | P-09 | Un ami écrit pendant que P-09 est ouverte | « En train d'écrire », puis sa bulle ; la conversation reste lue (D-085, FL-20) |
@@ -867,7 +870,7 @@ Fin du flow : P-08 ou P-09 ; les messages envoyés et la conversation lue sont g
 
 - Réglé à l'étape 6 : le message cité est un renvoi au message de la même conversation, et F-040 lit et écrit E-11 (D-353).
 - Réglé à l'étape 6 : un post envoyé dans une conversation est gardé dès l'envoi (D-351, SM-E-03).
-- Réglé : la question de F-075 (D-347) ; les posts qu'un ami envoie de lui-même (D-346) ; le like par deux taps sur P-30 (D-350).
+- Réglé : la question de F-075 (D-347) ; celle de F-042 sur le choix de la photo (D-369) ; les posts qu'un ami envoie de lui-même (D-346) ; le like par deux taps sur P-30 (D-350).
 
 ## Diagrammes d'états
 
@@ -936,10 +939,12 @@ Un post gardé le reste si le joueur retire son like ou son enregistrement (D-35
 | — | Brouillon | Choisie (F-044) ou prise (F-046, F-046.a) ; photo de profil choisie (F-058) | FL-24, FL-26 |
 | Brouillon | — | Retirée de la sélection (F-044) ; brouillon abandonné (F-005.a) ou appli fermée (D-135) ; art de la photo de profil raté, l'ancienne reste (D-315) | FL-24, FL-26 |
 | Brouillon | Rattaché | Publication (F-051, D-291) ; art de la nouvelle photo de profil prêt (F-058, D-315) | FL-24, FL-26 |
-| — | Rattaché | Photo envoyée dans une conversation (F-042) ; photo de profil de départ (F-070, D-314) ; médias d'un post ou d'une story d'un ami, ou d'un post inventé qui devient gardé (F-051, D-351) | FL-18, FL-20, FL-30 |
+| — | Rattaché | Photo choisie dans la fenêtre photo du téléphone et envoyée dans une conversation, sans brouillon ; la fenêtre annulée ne crée rien (F-042, D-369) ; photo de profil de départ (F-070, D-314) ; médias d'un post ou d'une story d'un ami, ou d'un post inventé qui devient gardé (F-051, D-351) | FL-18, FL-20, FL-30 |
 | Rattaché | — | Fin de sa story (F-036, D-234) ; story d'un ami retiré ou bloqué, photo d'un message effacé avec sa conversation (F-077, F-078) ; ancienne photo de profil, quand l'art de la nouvelle est prêt (D-353) ; « Effacer mes données » (F-063) | FL-22, FL-26, FL-28 |
 
 L'art (en préparation, prêt, raté) n'est pas un état du média : le téléphone le dessine à partir de la graine chaque fois qu'il le montre (D-224) ; ses attentes et ses échecs sont des états de pages (P-03.a, P-03.b, P-10.a, P-10.b…). Les médias d'un post inventé vivent et s'oublient avec lui.
+
+Le média ne lit la photo ou la vidéo du téléphone qu'une fois, quand elle est choisie ou prise : le téléphone en tire alors sa graine et, pour une vidéo, sa durée (D-224, D-232, D-362). La grille et les albums de P-12 demandent l'accès aux photos, et ne montrent que celles que le joueur partage avec l'appli si l'accès est limité (F-044, F-045, D-368) ; la fenêtre photo d'une conversation ou de la photo de profil ne le demande pas (D-210, D-369). Un accès changé ensuite dans les réglages du téléphone ne change l'état d'aucun média : le brouillon est là au retour, comme après tout passage en arrière-plan (D-135), et ne se perd que si le téléphone ferme l'appli.
 
 ### SM-E-08 Notification
 
@@ -1592,7 +1597,7 @@ noeuds:
     nom: "Google Play : l'achat par Google Play Billing (react-native-iap, D-361)"
   - id: N-24
     type: tiers
-    nom: "Galerie et appareil photo du téléphone, et la fenêtre photo du système (D-210, D-254, D-296)"
+    nom: "Galerie et appareil photo du téléphone, et la fenêtre photo du système (D-210, D-254, D-296, D-368, D-369)"
   - id: N-25
     type: tiers
     nom: "Feuille de partage du téléphone, puis l'appli que choisit le joueur (expo-sharing, F-019.c, D-242)"
@@ -1632,8 +1637,8 @@ flux:
   - {id: DF-107, de: N-21, vers: N-23, donnees: [E-19], features: [F-083, F-084], flows: [FL-21], protocole: "Google Play Billing par react-native-iap, le réseau du store (D-361)", sensible: true}
   - {id: DF-108, de: N-23, vers: N-21, donnees: [E-19], features: [F-083, F-084], flows: [FL-21], protocole: "Google Play Billing par react-native-iap (D-361)", sensible: true}
   # fenêtres du système
-  - {id: DF-109, de: N-24, vers: N-20, donnees: [E-04], features: [F-042, F-044, F-045, F-046, F-058], flows: [], protocole: "galerie et appareil photo du système, fenêtre photo (expo-image-picker) ; un fichier temporaire, effacé dès que la graine est tirée (NFR-X-39)", sensible: true}
-  - {id: DF-110, de: N-24, vers: N-21, donnees: [E-04], features: [F-042, F-044, F-045, F-046, F-058], flows: [], protocole: "galerie et appareil photo du système, fenêtre photo (expo-image-picker) ; un fichier temporaire, effacé dès que la graine est tirée (NFR-X-39)", sensible: true}
+  - {id: DF-109, de: N-24, vers: N-20, donnees: [E-04], features: [F-042, F-044, F-045, F-046, F-058], flows: [], protocole: "galerie et albums du téléphone (expo-media-library, D-368), appareil photo et fenêtre photo du système (expo-image-picker) ; un fichier temporaire, effacé dès que la graine est tirée (NFR-X-39)", sensible: true}
+  - {id: DF-110, de: N-24, vers: N-21, donnees: [E-04], features: [F-042, F-044, F-045, F-046, F-058], flows: [], protocole: "galerie et albums du téléphone (expo-media-library, D-368), appareil photo et fenêtre photo du système (expo-image-picker) ; un fichier temporaire, effacé dès que la graine est tirée (NFR-X-39)", sensible: true}
   - {id: DF-111, de: N-20, vers: N-25, donnees: [E-03, E-04], features: [F-019], flows: [], protocole: "expo-sharing ; une image fixe en art généré, dans un fichier temporaire effacé après le partage (D-323, NFR-X-37, NFR-X-39)", sensible: true}
   - {id: DF-112, de: N-21, vers: N-25, donnees: [E-03, E-04], features: [F-019], flows: [], protocole: "expo-sharing ; une image fixe en art généré, dans un fichier temporaire effacé après le partage (D-323, NFR-X-37, NFR-X-39)", sensible: true}
   - {id: DF-113, de: N-20, vers: N-26, donnees: [E-17], features: [F-063, F-066], flows: [], protocole: "expo-alternate-app-icons, appel local (D-338)", sensible: false}
@@ -1686,7 +1691,7 @@ Un téléphone n'a qu'un joueur (D-227, D-230) et aucun compte en ligne (D-225) 
 | E-19 Déblocage du jeu | Le téléphone, à part, d'après le store (D-253, D-280) ; l'achat est au compte du store | Acheter, restaurer (F-083, F-084) ; « Effacer mes données » n'y touche pas (D-253) |
 | E-20 Geste attendu | Le téléphone, pour un bot (D-352) | Rien : le joueur ne le voit pas, et ses gestes l'annulent (D-352, D-355) |
 
-Le registre règle chaque cas : ce graphe ne laisse aucune question ouverte. Une incohérence trouvée en l'écrivant est ouverte à part : Q-16, la galerie de P-12 et la permission des photos (docs/questions.md).
+Le registre règle chaque cas : ce graphe ne laisse aucune question ouverte. L'incohérence trouvée en l'écrivant, Q-16 (la galerie de P-12 et la permission des photos, docs/questions.md), est réglée par D-368.
 
 ## Contrats de pages
 
@@ -1712,4 +1717,4 @@ Les contrôles du registre sur les contrats passent (L10-01 à L10-13, B10-02, B
 | TB-57.id : aucun écran ne la lit, et sa raison manquait | Sa raison dit à quoi elle sert |
 | Des composants lisent ou écrivent une entité que leur feature ne cite pas : F-009, F-016, F-018, F-026, F-031, F-038, F-062, F-075 | Le registre ajoute ces entités aux features, et ces features aux entités (D-367) |
 
-Q-16, la galerie de P-12 et la permission des photos, reste ouverte (docs/questions.md) : les contrats de P-12 et de P-38 la citent.
+Q-16, la galerie de P-12 et la permission des photos, est réglée par D-368, que citent les contrats de P-12 et de P-38.

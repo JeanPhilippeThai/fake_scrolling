@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1259, exported 2026-12-15 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1267, exported 2026-12-15 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -865,7 +865,7 @@ features:
 
   - id: F-042
     nom: Envoyer une photo dans une conversation
-    description: Icône image à droite dans la bulle de saisie. La photo devient un art généré sur le téléphone (D-086, D-224) ; l'envoi met à jour la conversation (D-085).
+    description: 'Icône image à droite dans la bulle de saisie : elle ouvre la fenêtre photo du téléphone (D-369). La photo devient un art généré sur le téléphone (D-086, D-224) ; l''envoi met à jour la conversation (D-085).'
     pages: [P-09]
     plateformes: [mobile]
     acces: [R-02]
@@ -875,7 +875,6 @@ features:
     etats_ui:
       - visible quand le champ est vide
     questions_ouvertes:
-      - Choix de la photo (la maquette envoie une image de démo)
       - 'Art généré (D-086, D-119) : quelles briques au départ, et comment pour une vidéo ?'
 
   - id: F-043
@@ -915,6 +914,7 @@ features:
       - 'galerie vide : « Aucune photo » · « Ta galerie est vide. Prends une photo pour créer un post. » avec « Ouvrir l’appareil photo » (F-046.a, D-033, D-047)'
       - 'accès refusé : « Accès aux photos refusé » avec « Ouvrir les réglages » du téléphone (D-034)'
       - 'accès refusé sur Android (P-12.c) : « …dans les paramètres du téléphone. » avec « Ouvrir les paramètres » (D-199)'
+      - 'accès limité : la grille ne montre que les photos que le joueur partage avec l''appli (D-368)'
     questions_ouvertes: []
 
   - id: F-045
@@ -931,6 +931,7 @@ features:
       - nom de l'album choisi
       - 'liste des albums ouverte : panneau P-38 qui monte du bas, chaque album avec sa vignette, son nom et son nombre de photos et vidéos, l''album choisi coché en vert ; un tap le choisit et ferme le panneau (D-298)'
       - 'un album sans photo ni vidéo n''est pas dans la liste ; la liste s''affiche aussitôt, sans chargement ni erreur (D-300)'
+      - 'accès limité : seulement les albums et les photos que le joueur partage avec l''appli (D-368)'
     questions_ouvertes: []
 
   - id: F-046
@@ -3752,7 +3753,7 @@ decisions:
 
   - id: D-362
     sujet: 'Étape 8 : les briques de l''appli'
-    choix: 'Précise D-132 et D-143, que D-243 garde, pour le jeu hors ligne. L''appli est une seule appli Expo (React Native, TypeScript), lancée en version de développement et non dans Expo Go, parce que l''achat et l''icône demandent du code propre au téléphone. Elle n''a ni serveur ni paquet partagé avec un serveur (D-133 ne s''applique plus, D-220). Ses briques : Skia (react-native-skia) dessine l''art des photos et des vidéos et fait l''image fixe de « Partager ailleurs » (D-323) ; expo-sqlite et expo-secure-store gardent les données (D-359) ; react-native-iap parle au store (D-361) ; expo-image-picker ouvre la fenêtre photo (D-210) et l''appareil photo (D-296), et donne la durée d''une vidéo (D-169) ; expo-sharing ouvre la feuille de partage (F-019.c) ; expo-local-authentication demande le déverrouillage du téléphone (D-176) ; expo-localization donne la langue du téléphone (D-233) ; expo-alternate-app-icons change l''icône de l''écran d''accueil (D-338). Aucune bibliothèque réseau, de notifications ni de tâche de fond : rien ne tourne appli fermée (D-272). Les permissions que ces briques ajoutent d''elles-mêmes sont retirées de la configuration, sauf l''appareil photo (NFR-X-41). Maestro pilote l''appli sur un simulateur iPhone et un émulateur Android (D-143). Le design ne change pas.'
+    choix: 'Précise D-132 et D-143, que D-243 garde, pour le jeu hors ligne. L''appli est une seule appli Expo (React Native, TypeScript), lancée en version de développement et non dans Expo Go, parce que l''achat et l''icône demandent du code propre au téléphone. Elle n''a ni serveur ni paquet partagé avec un serveur (D-133 ne s''applique plus, D-220). Ses briques : Skia (react-native-skia) dessine l''art des photos et des vidéos et fait l''image fixe de « Partager ailleurs » (D-323) ; expo-sqlite et expo-secure-store gardent les données (D-359) ; react-native-iap parle au store (D-361) ; expo-image-picker ouvre la fenêtre photo (D-210, D-369) et l''appareil photo (D-296) ; expo-media-library montre dans l''appli la galerie et les albums du téléphone, et donne la durée d''une vidéo (D-169, D-254, D-295, D-368) ; expo-sharing ouvre la feuille de partage (F-019.c) ; expo-local-authentication demande le déverrouillage du téléphone (D-176) ; expo-localization donne la langue du téléphone (D-233) ; expo-alternate-app-icons change l''icône de l''écran d''accueil (D-338). Aucune bibliothèque réseau, de notifications ni de tâche de fond : rien ne tourne appli fermée (D-272). Les permissions que ces briques ajoutent d''elles-mêmes sont retirées de la configuration, sauf l''appareil photo et les photos (NFR-X-41, D-368). Maestro pilote l''appli sur un simulateur iPhone et un émulateur Android (D-143). Le design ne change pas.'
     raison: 'Choix technique, sans effet pour le joueur : chaque brique est celle qu''Expo propose, ou qui marche avec Expo, pour une fenêtre du système déjà décidée ; la liste sert de liste blanche au lint des dépendances de NFR-X-36.'
     impacte: [D-132, D-133, D-143, D-169, D-176, D-210, D-233, D-272, D-296, D-323, D-338]
 
@@ -3793,6 +3794,18 @@ decisions:
     choix: 'Les contrats des 35 pages sont dans le dépôt, un fichier par page, docs/pages/P-NN.yaml (prompts 13 et 14) : 409 composants, chacun avec sa feature, la primitive qui le dessine, les colonnes qu''il lit ou écrit et les flux qui les portent. Leurs IDs reprennent après ceux que D-220 a retirés : C-03-31 pour P-03, C-36-01 pour P-36 à P-42, qui n''en avaient pas. Le grisage de toute l''interface (F-024) est un composant de chaque page du jeu, sauf P-27 et P-36 (D-052, D-259), dessiné par une nouvelle primitive, UI-33 « filtre-gris », qui prend TK-88 (docs/design-system.yaml). Ce qui ne vit qu''à l''écran (chargement, art pas encore prêt, texte tapé) est dans les états d''un composant, jamais dans ses conditions, qui ne testent qu''un rôle, un état d''un SM-E ou une colonne. Le modèle de données suit : TB-48 gagne commentaire_id, le commentaire que cite une notification « commentaire » sur P-04, et perd story_id, qu''aucune notification n''emploie (FL-22) ; TB-53 gagne vue_le, qui range « Vue par » sur P-37, le dernier venu en haut ; TB-57.id dit sa raison. Le registre suit : F-009 lit E-01, E-07 et E-09 (ses posts, ceux d''une collection, les comptes bloqués cachés, D-276) ; F-016, F-018 et F-031 écrivent E-04 (les médias d''un post inventé qui devient gardé, D-351) ; F-016, F-026 et F-062 lisent E-01 (l''@ du joueur) ; F-026 lit E-12 (« Ta story », D-282) ; F-038 lit E-20 (« en train d''écrire », D-270) ; F-075 lit E-09 (un post d''un compte bloqué n''est plus disponible, D-153, D-325). Le design ne change pas.'
     raison: 'Choix technique, sans effet pour le joueur : chaque élément dessiné devient un composant avec ses données exactes, et les manques trouvés en écrivant les contrats sont réglés dans le modèle de données et le registre plutôt que laissés en MANQUANT.'
     impacte: [D-220, D-364, D-365, E-01, E-04, E-07, E-09, E-12, E-20, F-009, F-016, F-018, F-024, F-026, F-031, F-038, F-062, F-075]
+
+  - id: D-368
+    sujet: 'Choisir les photos d''un post : l''accès aux photos du téléphone'
+    choix: 'Règle Q-16 (docs/questions.md) ; précise D-254, D-295 et D-362. La grille de P-12 et la liste des albums de P-38 restent dans l''appli, comme elles sont dessinées (D-254, D-295) : l''appli lit la galerie et les albums du téléphone par expo-media-library, qui rejoint les briques de D-362. Le téléphone demande une fois l''accès aux photos, par sa propre fenêtre (D-197) : c''est la seconde permission de l''appli, avec l''appareil photo (NFR-X-41). Si le joueur ne partage que certaines photos (l''accès limité que proposent l''iPhone et Android 14 et plus), la grille et les albums ne montrent que celles-là, sans bandeau ni bouton de plus : il en change dans les réglages du téléphone. Un accès refusé montre P-12.b, ou P-12.c sur Android (D-199). Sur Google Play, la fiche du jeu déclare pourquoi il lit les photos : pour choisir celles d''un post. Le design ne change pas.'
+    raison: 'Choix du propriétaire, le 2026-12-15 : le joueur choisit ses photos et ses albums dans le jeu, comme dans les vrais réseaux, tel que c''est dessiné.'
+    impacte: [D-254, D-295, D-362, F-044, F-045, P-12, P-38]
+
+  - id: D-369
+    sujet: 'Envoyer une photo dans une conversation : la fenêtre photo du téléphone'
+    choix: 'Règle la question de F-042. L''icône image de P-09 ouvre la fenêtre photo du téléphone, comme pour la photo de profil (D-210) : une fenêtre du système non dessinée, qui ne demande pas l''accès aux photos, où le joueur choisit une photo. Annuler ramène à la conversation sans rien envoyer. La photo choisie devient un art généré sur le téléphone (D-086, D-224). Le design ne change pas.'
+    raison: 'Choix du propriétaire, le 2026-12-15 : pour une seule photo, la fenêtre du téléphone suffit, sans écran à dessiner.'
+    impacte: [D-210, F-042, P-09]
 ```
 
 ```yaml
