@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1270, exported 2026-12-15 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1271, exported 2026-12-15 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -3816,6 +3816,26 @@ decisions:
       statut: a_revoir
       question: 'Sur iPhone, beaucoup de photos ne sont gardées en entier que dans iCloud. Quand le joueur en choisit une pour un post, le jeu la télécharge-t-il ?'
       options: ['Jamais : le jeu prend ce que le téléphone garde de la photo ; tout marche pareil en mode avion, et une vidéo restée dans iCloud ne joue pas dans l''aperçu, son image reste fixe', 'Quand le téléphone est en ligne : l''aperçu est net et la vidéo joue, mais le choix attend le téléchargement, le jeu se sert du réseau, et en mode avion il fait comme dans le premier choix']
+
+  - id: D-371
+    sujet: 'Étape 8 : le jeu se fie au verrou du téléphone'
+    choix: 'Le modèle de menaces (Conception système, onglet « Modèle de menaces ») ne demande au jeu aucune protection à lui contre qui tient le téléphone. Le jeu n''a pas de verrou propre (ni code, ni Face ID, ni empreinte à l''ouverture), ne cache pas son contenu dans la liste des applis ouvertes et ne chiffre pas sa base lui-même : le verrou et le chiffrement du téléphone suffisent (D-359). Qui tient le téléphone déverrouillé ouvre le jeu comme le joueur ; seul « Effacer mes données » redemande le déverrouillage (D-176). Le design ne change pas.'
+    raison: 'Recommandé sur pilote automatique : ce que garde le jeu est déjà en charabia et en art généré (NFR-X-38, NFR-X-39), seuls le @ et les lieux restent lisibles ; un verrou de plus gênerait chaque ouverture d''un jeu qu''on ouvre souvent, pour protéger peu, et le chiffrement du téléphone protège déjà la base d''un téléphone volé et verrouillé.'
+    impacte: [D-176, D-359, F-063]
+    auto:
+      statut: a_revoir
+      question: 'Si quelqu''un d''autre prend le téléphone déverrouillé du joueur, le jeu doit-il se protéger lui-même ?'
+      options: ['Non, le verrou du téléphone suffit : qui a le téléphone ouvert peut ouvrir le jeu, comme le joueur ; ce qu''il y lit est déjà en charabia et en dessins', 'Oui, un verrou à l''ouverture du jeu : Face ID, empreinte ou code du téléphone à chaque ouverture, et le jeu caché dans la liste des applis ouvertes ; un écran de plus à dessiner, et un geste de plus à chaque ouverture']
+
+  - id: D-372
+    sujet: 'Étape 8 : le clavier du téléphone'
+    choix: 'Précise D-118. Le jeu laisse au joueur le clavier qu''il a choisi, avec sa correction automatique et ses suggestions, dans chaque champ où il tape (légende, commentaire, message, pseudo, description, recherche, lieu, identifiant). Ce que le clavier retient ou envoie dépend du clavier et de ses réglages, comme dans toute appli : « le vrai texte ne quitte jamais le téléphone » (D-118) et NFR-X-38 valent pour ce que l''appli garde ou envoie. Le design ne change pas.'
+    raison: 'Recommandé sur pilote automatique : couper la correction ou refuser les claviers d''autres entreprises gênerait chaque saisie, alors que le texte devient du charabia dès qu''il est validé (D-118) ; le jeu ne promet que ce qu''il fait lui-même.'
+    impacte: [D-118, D-249]
+    auto:
+      statut: a_revoir
+      question: 'Quand le joueur écrit dans le jeu, son clavier (avec sa correction automatique, ou un clavier comme Gboard ou SwiftKey) peut retenir ce qu''il tape. Le jeu doit-il l''en empêcher ?'
+      options: ['Non : le joueur garde son clavier, sa correction automatique et ses suggestions, comme dans toute appli', 'Couper la correction automatique et les suggestions dans les champs du jeu : le clavier retient moins, mais écrire est moins confortable', 'Sur iPhone, n''ouvrir que le clavier d''Apple dans le jeu : les claviers d''autres entreprises ne s''ouvrent pas']
 ```
 
 ```yaml
