@@ -1,7 +1,7 @@
-<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Infrastructure", rev 5, exported 2026-12-15 -->
+<!-- Source: https://claude.ai/artifact/V35ZLk13bPhs4byZvSoaXg, tab "Infrastructure", rev 7, exported 2026-12-16 -->
 # Infrastructure
 
-Étape 8 de la méthode, prompt 16, sa dernière partie. Ses choix sont dans D-373. Le jeu n'a pas de serveur (D-220) : rien n'est hébergé ni loué chez nous, et chaque téléphone fait tourner le jeu pour un seul joueur. Le prompt se réduit à ce que tient le téléphone : les deux applis (N-20, N-21), une par téléphone, et les deux stockages du graphe des flux (onglet « Tab 1 », section « Flux de données ») : la base du jeu (N-16) et le coffre (N-17). Les nombres viennent des six mesures de l'infrastructure de la page transverse (docs/cross-cutting.md, NFR-X-30 à NFR-X-35) ; les tests de ces NFR les prouvent avant la première version. Les quatre exigences du modèle de menaces (NFR-X-53 à NFR-X-56) ne changent ni une taille ni un stockage : NFR-X-53 et NFR-X-55 règlent ce que contient la version publiée ; NFR-X-54 ferme ses fichiers aux autres applis, et la base comme le coffre restent dans l'espace privé de l'appli (région telephone-du-joueur) ; seule NFR-X-56 ajoute à la base du jeu (N-16) ce que fait « Effacer mes données ».
+Étape 8 de la méthode, prompt 16, sa dernière partie. Ses choix sont dans D-373. Le jeu n'a pas de serveur (D-220) : rien n'est hébergé ni loué chez nous, et chaque téléphone fait tourner le jeu pour un seul joueur. Le prompt se réduit à ce que tient le téléphone : les deux applis (N-20, N-21), une par téléphone, et les stockages du graphe des flux (onglet « Tab 1 », section « Flux de données ») : la base du jeu (N-16), le coffre (N-17) et le cache des vidéos du catalogue (N-29). Les nombres viennent des six mesures de l'infrastructure de la page transverse (docs/cross-cutting.md, NFR-X-30 à NFR-X-35) ; les tests de ces NFR les prouvent avant la première version. Les quatre exigences du modèle de menaces (NFR-X-53 à NFR-X-56) ne changent ni une taille ni un stockage : NFR-X-53 et NFR-X-55 règlent ce que contient la version publiée ; NFR-X-54 ferme ses fichiers aux autres applis, et la base comme le coffre restent dans l'espace privé de l'appli (région telephone-du-joueur) ; seule NFR-X-56 ajoute à la base du jeu (N-16) ce que fait « Effacer mes données ».
 
 ## Ce qui ne s'applique pas
 
@@ -60,6 +60,16 @@ dimensionnement:
     # et au passage en arrière-plan, comme le minuteur (D-359). Hors de la sauvegarde du téléphone (D-366) :
     # sur un nouveau téléphone, le déblocage revient par le store (D-280).
     raison: [NFR-X-33, NFR-X-34, D-280, D-359, D-366]
+  - noeud: N-29              # le cache des vidéos du catalogue
+    primaires: 1
+    replicas: 0
+    bascule: aucune
+    bascule_en: 2 s          # sans cache, le fil montre l'art que dessine le téléphone (FL-31)
+    lecture_replica: []
+    sauvegarde: {frequence: continue, retention: "aucune copie : la liste et les vidéos se retéléchargent"}
+    # continue : un fichier n'entre dans le cache qu'entier (D-376). 100 Mo au plus (NFR-X-57), hors de la sauvegarde
+    # du téléphone, que le téléphone peut vider ; les vidéos vues sont dans la base du jeu (N-16, D-380).
+    raison: [NFR-X-57, NFR-X-34, D-374, D-375, D-376, D-380]
 
 ressources: []
 ```
