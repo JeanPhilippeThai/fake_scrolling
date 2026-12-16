@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1283, exported 2026-12-16 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1286, exported 2026-12-16 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -412,7 +412,7 @@ features:
         pages: [P-42]
         plateforme: mobile
         difference: 'Posts d''une collection, ouverts depuis P-40 : du dernier enregistré au premier, à partir de celui qu''on a touché ; les suivants chargés par lots, avec le chargement et l''erreur de posts suivants du fil (D-327)'
-    entites: [E-03, E-01, E-07, E-09]
+    entites: [E-03, E-01, E-07, E-09, E-04]
     operations: [lecture]
     etats_ui:
       - en cours de glisser
@@ -773,7 +773,7 @@ features:
 
   - id: F-036
     nom: Voir une story
-    description: Story plein écran, image par image, une barre de progression par image ; une photo dure 5 s, une vidéo sa propre durée, 1 min au plus, sans son. Celle d'un ami a 2 ou 3 images de 5 s ; celle du joueur passe toutes ses photos et vidéos, de 1 à 10, dans l'ordre du choix (D-349). Tap à droite ou à gauche, croix pour fermer. Les stories en cours d'un ami s'enchaînent, de la plus ancienne à la plus récente (D-081) ; seuls ses amis la voient (D-080). Le joueur revoit aussi les siennes, avec les amis qui les ont vues (D-282).
+    description: Story plein écran, image par image, une barre de progression par image ; une photo dure 5 s, une vidéo sa propre durée, 1 min au plus, sans son. Celle d'un ami a 2 ou 3 images, 5 s chacune pour une photo et sa propre durée pour une vidéo du catalogue (D-374, D-382) ; celle du joueur passe toutes ses photos et vidéos, de 1 à 10, dans l'ordre du choix (D-349). Tap à droite ou à gauche, croix pour fermer. Les stories en cours d'un ami s'enchaînent, de la plus ancienne à la plus récente (D-081) ; seuls ses amis la voient (D-080). Le joueur revoit aussi les siennes, avec les amis qui les ont vues (D-282).
     pages: [P-08, P-09, P-10, P-10.a, P-10.b, P-37]
     plateformes: [mobile]
     acces: [R-02]
@@ -1495,7 +1495,7 @@ entites:
       - durée de la vidéo
       - rang dans le carrousel
       - 'état : brouillon, en mémoire, ou rattaché à un post, une story, un message ou un profil ; une seule photo de profil par compte (SM-E-04, D-353)'
-    utilisee_par: [F-005, F-010, F-011, F-012, F-016, F-017, F-018, F-019, F-020, F-022, F-030, F-031, F-036, F-037, F-038, F-042, F-043, F-044, F-045, F-046, F-048, F-051, F-052, F-053, F-058, F-062, F-063, F-070, F-072, F-075, F-077, F-078, F-079, F-085]
+    utilisee_par: [F-005, F-009, F-010, F-011, F-012, F-016, F-017, F-018, F-019, F-020, F-022, F-030, F-031, F-036, F-037, F-038, F-042, F-043, F-044, F-045, F-046, F-048, F-051, F-052, F-053, F-058, F-062, F-063, F-070, F-072, F-075, F-077, F-078, F-079, F-085]
 
   - id: E-05
     nom: Commentaire
@@ -3925,6 +3925,36 @@ decisions:
     choix: 'Remplace D-365, dont il garde tous les nœuds et les flux, pour D-374 à D-380 ; c''est la section « Flux de données » de la Conception système (prompt 12). (1) 15 nœuds, N-16 à N-30, et 38 flux, DF-89 à DF-126 ; N-01 à N-15 et DF-01 à DF-88 restent retirés (D-220). (2) Une appli par téléphone (iOS, Android), même si leur code est commun (D-379), parce que chacune parle à son store et à sa sauvegarde ; les deux rôles ne parlent qu''à l''appli. (3) Sont des nœuds tiers les services hors de l''appli qui reçoivent ou donnent des données d''entité : l''App Store et Google Play (D-361) ; la galerie et l''appareil photo du téléphone ; la feuille de partage (F-019.c) ; l''écran d''accueil, pour l''icône (D-338) ; la sauvegarde iCloud et la sauvegarde Google, qui emportent la base du jeu (D-227), jamais le coffre (D-366) ni le cache des vidéos (D-380) ; et Cloudflare R2, l''hébergeur du catalogue (N-30, D-375). L''hébergeur est un tiers et non un serveur : il ne sert que des fichiers statiques, les mêmes pour tous, et ne reçoit rien du joueur (D-374, D-378). (4) Chaque appli lui demande la liste du catalogue et les vidéos (DF-123, DF-125), et il les lui rend (DF-124, DF-126), en HTTPS sur notre seul domaine (D-379) ; ces flux citent FL-31, le travail de fond, et F-052, la recherche qui attend ses vidéos (D-377). Le fil et les stories (F-009, F-011, F-012, F-036) ne lisent que le cache (DF-120, DF-122) : aucun n''attend un téléchargement (D-376). Les vidéos vues (TB-60) passent par les flux de la base du jeu, qui citent aussi FL-31, et la sauvegarde du téléphone les emporte avec elle (D-380). (5) Le déverrouillage du téléphone (D-176), la langue du téléphone (D-233), la réponse de la feuille de partage (D-322) et l''état du réseau que lit expo-network (D-379) ne portent aucune donnée d''entité : ni nœud ni flux. (6) Un flux est sensible dès qu''il porte une donnée du joueur (profil, posts, lieu, personnes identifiées, amis, messages, temps de jeu), une vraie photo, un achat, une copie qui quitte le téléphone, ou ce qui désigne le téléphone hors de lui : la demande à l''hébergeur l''est, car l''hébergeur y voit l''adresse IP du téléphone, l''heure et les vidéos demandées (D-374). Ne le sont pas les flux de l''icône (E-17), ceux du cache des vidéos (DF-119 à DF-122) et les réponses de l''hébergeur (DF-124, DF-126), qui ne portent que le catalogue, le même pour tous. 30 flux sur 38 sont sensibles. Le design ne change pas.'
     raison: 'Choix technique, sans effet pour le joueur : le graphe suit les trois stockages de D-380, les briques de D-379 et le modèle de données, et donne au modèle de menaces chaque chemin par lequel une donnée entre dans l''appli ou en sort, la demande à l''hébergeur comprise. La marquer sensible fait passer par le modèle de menaces l''adresse IP que voit l''hébergeur, même si aucune donnée du jeu ne la suit.'
     impacte: [D-220, D-227, D-361, D-365, D-366, D-374, D-375, D-376, D-377, D-378, D-379, D-380, F-052, FL-31, N-16, N-29, N-30]
+```
+
+```yaml
+  - id: D-382
+    sujet: 'Étape 8 : les contrats de pages avec le catalogue de vidéos'
+    choix: 'Précise D-367 pour D-374 à D-381 ; ce sont les contrats de docs/pages (prompts 13 et 14 refaits). (1) Les composants qui montrent la vidéo d''un post ou d''une story d''un compte fictif, ami compris, sur P-03, P-10, P-16, P-30 et P-42, lisent TB-43.video_catalogue et le fichier dans le cache (DF-120, DF-122), et notent la vidéo vue dans TB-60 (DF-97, DF-99) ; sans le fichier, l''art de la même graine (D-375, D-376). Le fil de P-03 prend ses vidéos dans la liste du catalogue (TB-61) et le cache, jamais dans un téléchargement ; les résultats de P-15 placent toute la liste et téléchargent ce qui manque pendant P-15.a, 3 s au plus (D-377, D-378). P-39 ne montre que les posts du joueur, dessinés par le téléphone : ses composants ne changent pas. (2) Chaque composant qui rend gardé un post inventé (like, commentaire, enregistrement, envoi, partage, D-351) écrit aussi TB-43.duree_video_ms et TB-43.video_catalogue (D-380) ; « Tout effacer » sur P-21 vide TB-60 et remet éteint l''interrupteur des données mobiles (TB-57.videos_donnees_mobiles), et les fichiers du cache restent (D-376) ; la barre de progression d''une story lit la durée d''une vidéo (F-036). (3) La story d''un ami peut avoir une vidéo du catalogue, qui dure sa propre durée (D-374) : la description de F-036 le dit. (4) « Partager ailleurs » (F-019.c) d''un post vidéo d''un compte fictif partage une image de sa vidéo du catalogue, prise par expo-video (D-379) si le fichier est dans le cache, sinon l''art de sa graine ; l''image reste sans métadonnée (NFR-X-53). (5) Les flux DF-120 et DF-122 citent aussi F-009, le fil qui lit la liste et le cache, et F-019, le partage qui lit une image de la vidéo. Les autres composants qui passent par DF-97 à DF-100, E-04 ou E-17 gardent leur sens : ces flux ne gagnent que F-087 et FL-31. Aucun MANQUANT. Le design ne change pas.'
+    raison: 'Recommandé sur pilote automatique : l''image partagée est celle que le joueur voit sur le post ; l''art de la graine ne sert que quand la vidéo n''est pas sur le téléphone, comme dans le fil (D-375 (6)). Le reste suit le modèle de données (D-380) et le graphe des flux (D-381), sans effet pour le joueur.'
+    impacte: [D-351, D-367, D-374, D-375, D-376, D-377, D-378, D-379, D-380, D-381, DF-120, DF-122, E-04, E-17, F-009, F-019, F-036, F-063, P-03, P-07, P-10, P-15, P-16, P-21, P-30, P-42, TB-43, TB-60, TB-61]
+    auto:
+      statut: a_revoir
+      question: 'Le joueur partage hors du jeu un post vidéo d''un compte inventé. Quelle image part ?'
+      options: ['Une image de la vidéo telle que le joueur la voit, quand elle est sur le téléphone ; sinon le dessin du téléphone pour le même post', 'Toujours le dessin du téléphone pour le même post : la même image avec ou sans réseau, mais pas celle que le joueur regardait']
+  - id: D-383
+    sujet: 'Étape 8 : le modèle de menaces avec l''hébergeur du catalogue'
+    choix: 'Précise D-371 et D-372 pour D-374 à D-382 ; c''est l''onglet « Modèle de menaces » de la Conception système. (1) L''hébergeur (N-30) voit l''adresse IP du téléphone, l''heure et les vidéos demandées (DF-123, DF-125) : accepté, car la demande ne porte que le nom du fichier (NFR-X-36), et nous n''activons ni journal des accès ni mesure d''audience sur le domaine ni sur le bucket (NFR-X-60, D-334). Ce que les fiches des stores en disent est la question Q-19. (2) Un catalogue truqué (notre compte chez l''hébergeur ou notre domaine pris, un fichier changé en route) pourrait montrer à tous les joueurs une vidéo qui n''est pas à nous, ou un fichier fait pour attaquer le lecteur vidéo du téléphone : HTTPS seul sur notre domaine, une liste et des fichiers vérifiés avant d''entrer dans le cache et lus par expo-video seule (NFR-X-59), et seule l''équipe écrit dans le catalogue, avec la double authentification (NFR-X-60). Le reste du risque est accepté : la liste n''est pas signée. (3) Un hébergeur en panne, lent ou injoignable ne bloque rien : la dernière liste sert, puis l''art que dessine le téléphone, sans erreur (FL-31, NFR-X-32, NFR-X-42, NFR-X-43). (4) Un téléchargement sur les données mobiles contre le choix du joueur : NFR-X-58. (5) Le cache des vidéos (N-29) est dans l''espace privé de l''appli (NFR-X-40) et ne porte que le catalogue, le même pour tous ; après « Effacer mes données », ses fichiers restent (D-376) : qu''une vidéo y soit encore dit au plus qu''elle a été téléchargée, au hasard ou pour un post gardé, et c''est accepté. (6) Les vidéos vues (TB-60) partent dans la sauvegarde du téléphone avec la base du jeu, comme le reste de la partie (D-380). (7) Ce que les vidéos demandées par une recherche disent du mot tapé : D-384. Le modèle de menaces ajoute NFR-X-59 et NFR-X-60 à la page transverse. Le design ne change pas.'
+    raison: 'Recommandé sur pilote automatique : vérifier ce qui arrive et protéger nos comptes coupe les attaques les plus probables sans brique de plus ; signer la liste demanderait une bibliothèque de signature et une clé gardée hors ligne, contre un risque, la prise de nos comptes, que la double authentification rend déjà faible.'
+    impacte: [D-334, D-371, D-372, D-374, D-375, D-376, D-379, D-380, D-381, N-29, N-30, NFR-X-32, NFR-X-36, NFR-X-40, NFR-X-58, NFR-X-59, NFR-X-60]
+    auto:
+      statut: a_revoir
+      question: 'Si quelqu''un volait nos comptes chez l''hébergeur des vidéos, il pourrait montrer ses propres vidéos à tous les joueurs. Faut-il une protection de plus ?'
+      options: ['Non : des comptes protégés par un second code et des fichiers vérifiés à l''arrivée suffisent ; le risque restant est accepté', 'Oui : le jeu vérifie une signature que seule l''équipe peut faire ; même avec nos comptes volés, aucune autre vidéo ne s''affiche, mais un peu plus de travail à la construction et une clé à garder en lieu sûr']
+  - id: D-384
+    sujet: 'Étape 8 : ce que les vidéos d''une recherche disent du mot tapé'
+    choix: 'Précise D-377 et D-383. Le même mot donne toujours les mêmes résultats (D-307), et les vidéos du catalogue sont placées sur la ligne par leur graine : les vidéos qu''une recherche télécharge (DF-123, DF-125) désignent donc l''endroit de la ligne où tombe le mot. Qui verrait ces demandes et connaîtrait le calcul du jeu, lisible dans l''appli, pourrait retrouver un mot courant en essayant un dictionnaire. Accepté : la demande ne porte ni le mot ni un identifiant du joueur (NFR-X-36), nous ne gardons aucun journal des accès (NFR-X-60), et seules les vidéos qui manquent au cache sont demandées, mêlées aux téléchargements de fond de FL-31. D-377 garde donc le téléchargement des résultats pendant l''anneau de P-15.a. Le design ne change pas.'
+    raison: 'Recommandé sur pilote automatique : le risque suppose que quelqu''un garde et analyse ces demandes, ce que NFR-X-60 exclut de notre côté ; ne montrer que le cache dans la recherche retirerait les vraies vidéos de la plupart des résultats.'
+    impacte: [D-087, D-307, D-377, D-383, F-052, FL-25, NFR-X-36, NFR-X-60]
+    auto:
+      statut: a_revoir
+      question: 'Quand le joueur cherche un mot, le jeu télécharge les vidéos des résultats qui lui manquent. L''hébergeur ne reçoit jamais le mot, mais quelqu''un qui analyserait ces téléchargements pourrait le deviner. Que fait-on ?'
+      options: ['On l''accepte : personne ne garde ces téléchargements chez nous, et la recherche montre les vraies vidéos', 'La recherche ne montre que les vidéos déjà sur le téléphone, les autres en dessin : rien à deviner, mais moins de vraies vidéos dans les résultats']
 ```
 
 ```yaml
