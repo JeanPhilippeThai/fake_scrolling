@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/JrVRgnJKXnwGC28FuPVUwz, tab "Tab 1", rev 291, exported 2026-12-14 -->
+<!-- Source: https://claude.ai/artifact/JrVRgnJKXnwGC28FuPVUwz, tab "Tab 1", rev 292, exported 2026-12-16 -->
 # Fake scrolling — inventaire des écrans
 
 Nov 15, 2026 · @Jp
@@ -455,7 +455,7 @@ La page ouvre la liste des comptes bloqués et permet d'effacer ses données de 
 
 ## P-23 Interface de l'appli
 
-Choix du thème de l'icône, puis un interrupteur pour le fil.
+Choix du thème de l'icône, puis deux interrupteurs : les carrousels de pause et les vidéos avec les données mobiles.
 
 | Élément | Description | Données | États visibles |
 | --- | --- | --- | --- |
@@ -463,6 +463,7 @@ Choix du thème de l'icône, puis un interrupteur pour le fil.
 | Voir la nouvelle icône | Grand carré arrondi avec un F blanc, « fake scrolling » dessous | Thème choisi | Noir ; dégradé orange ; rouge |
 | Choisir un thème | Trois cases Noir, Orange, Rouge avec mini-icône | Thème, gardé sur le téléphone (D-103) ; il change aussi l'icône de l'écran d'accueil du téléphone, et celle de P-36 (D-338, D-339) | Case choisie cerclée de noir |
 | Activer les carrousels de pause | Interrupteur « Carrousels de pause », « Toutes les 5 à 8 publications. » | Réglage oui/non, gardé sur le téléphone (D-103) | Vert = actif ; gris = inactif : les carrousels de pause disparaissent du fil |
+| Télécharger les vidéos avec les données mobiles | Interrupteur « Télécharger les vidéos avec les données mobiles », « Sinon, seulement en Wi-Fi. », sous les carrousels de pause (D-375, D-387) | Réglage oui/non, gardé sur le téléphone avec les préférences d’interface (E-17) | Gris = inactif, au départ : les vidéos du catalogue ne se téléchargent que sur Wi-Fi ; vert = actif : aussi avec les données mobiles |
 | Voir l'app se griser | Toute la page perd 10 % de couleur par cycle | Cycles écoulés | De couleur à noir et blanc |
 
 ## P-24 Nouveau post — panneau Identifier des personnes

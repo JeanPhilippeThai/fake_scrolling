@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1291, exported 2026-12-16 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1293, exported 2026-12-16 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -1449,7 +1449,6 @@ features:
     operations: [lecture, écriture]
     etats_ui: [vert actif, gris inactif]
     questions_ouvertes: []
-    design_a_mettre_a_jour: true
 
 ```
 
@@ -3969,6 +3968,15 @@ decisions:
     choix: 'Précise D-344 et D-382 pour D-375 et D-380 ; ce sont les contrats de docs/pages (prompt 13 refait sur les composants que D-382 n''avait pas repris, puis prompt 14). Là où un post gardé d''un compte fictif se montre en petite image fixe, et non en vidéo qui joue (la carte d''un post reçu dans une conversation sur P-09, F-075 ; les 4 tuiles floutées d''une collection sur P-17 et la grille d''une collection sur P-40, F-085), la première image immobile d''un post vidéo (D-344) est celle de sa vidéo du catalogue, prise par expo-video (D-379) dans le fichier du cache et gardée en mémoire seulement, comme pour « Partager ailleurs » (D-382 (4)) ; sans le fichier, celle de l''art de sa graine (D-375 (6)). Une petite image ne note pas la vidéo vue (TB-60). Ces composants lisent TB-43.video_catalogue et le cache (DF-120, DF-122), qui citent aussi F-075 et F-085. La miniature d''une notification sur P-04 et la grille de ses posts sur P-17 ne montrent que des posts du joueur, dessinés par le téléphone : elles ne changent pas. Les autres composants que touchent E-04, F-009, F-036, TB-43, DF-97 à DF-100, DF-111, DF-112, N-20 et N-21 depuis D-367 gardent leur sens. Aucun MANQUANT. Le design ne change pas.'
     raison: 'Suit D-344 (une tuile montre la première image de son post) et D-375 (6) (sans le fichier, l''art de la même graine) : depuis D-374, la vidéo d''un post de compte fictif est celle du catalogue. Le même post a ainsi la même image dans le fil, en petit et dans le partage (D-382 (4)), sans choix nouveau pour le joueur.'
     impacte: [D-344, D-375, D-379, D-380, D-382, DF-120, DF-122, F-075, F-085, P-09, P-17, P-40, TB-43]
+  - id: D-387
+    sujet: 'L''interrupteur des données mobiles dessiné sur P-23'
+    choix: 'Précise D-375 (2) pour F-087. Sur P-23 Interface de l''appli, l''interrupteur « Télécharger les vidéos avec les données mobiles » est dessiné sous « Carrousels de pause », gris au départ. Sous son nom, une ligne grise dit « Sinon, seulement en Wi-Fi. », comme « Toutes les 5 à 8 publications. » sous « Carrousels de pause » (F-067). Le prompt 9 constate que le design correspond : F-087 ne porte plus design_a_mettre_a_jour.'
+    raison: 'Recommandé sur pilote automatique : la ligne dit ce que fait l''interrupteur éteint, ce que son nom ne dit pas, en quatre mots.'
+    impacte: [D-375, F-067, F-087, P-23]
+    auto:
+      statut: a_revoir
+      question: 'Dans « Interface de l''appli », un nouvel interrupteur « Télécharger les vidéos avec les données mobiles » est éteint au départ. Que dit la petite ligne grise sous son nom ?'
+      options: ['« Sinon, seulement en Wi-Fi. » : le joueur comprend qu''éteint, les vidéos arrivent quand même, en Wi-Fi', 'Pas de ligne : la ligne est plus courte, mais le joueur doit deviner ce qui se passe quand c''est éteint', '« Environ 1 Mo par vidéo. » : le joueur voit ce que ça coûte en données, mais pas ce qui se passe quand c''est éteint']
 ```
 
 ```yaml
