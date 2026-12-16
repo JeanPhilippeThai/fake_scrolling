@@ -1,22 +1,25 @@
 # Design and docs: incoming vs current
 
-Compared on 2026-12-16. The catalogue host enters the data-flow graph: a new node N-30 (Cloudflare R2) and four flows DF-123 to DF-126, chosen in D-381, which replaces D-365. The design did not change.
+Compared on 2026-12-16. Only the docs changed: the last autopilot round on the catalogue videos (prompts 13 and 14 and the threat model again) came in, with D-382 to D-384, all three marked `a_revoir`, and the threat model's new rows for the catalogue host. The design is unchanged.
 
 ## Docs
 
-### Registre canonique – Fake scrolling (`registry.md`, rev 1282 -> 1283)
-- **D-381** added: "Étape 8 : le graphe des flux de données, avec l'hébergeur du catalogue". Replaces D-365 and keeps all its nodes and flows: 15 nodes (N-16 to N-30), 38 flows (DF-89 to DF-126). Cloudflare R2 is a third party, not a server: it serves only static files, the same for every player, and receives nothing from the player (D-374, D-378). The request to the host is sensitive because the host sees the phone's IP address, the time and the videos requested; its answers are not. 30 of 38 flows are sensitive. "Le design ne change pas."
+### Registre canonique – Fake scrolling (`registry.md`, rev 1283 -> 1286)
+- **D-382 added** (page contracts with the catalogue videos, autopilot, `a_revoir`): the components that show a fictional account's video on P-03, P-10, P-16, P-30 and P-42 read `TB-43.video_catalogue` and the cached file (DF-120, DF-122), note the video as seen in TB-60, and fall back to the art of the same seed. Keeping an invented post also writes `TB-43.duree_video_ms` and `TB-43.video_catalogue`. "Tout effacer" on P-21 empties TB-60 and turns the mobile-data switch off again, and the cache files stay. "Partager ailleurs" (F-019.c) on a fictional video post shares a frame of the catalogue video when it is cached, else the art of its seed, with no metadata (NFR-X-53). The question for the owner: which image goes out when a fictional video post is shared.
+- **D-383 added** (threat model with the catalogue host, autopilot, `a_revoir`): the host sees the IP, the time and the file asked for, which is accepted (NFR-X-36, no access logs: NFR-X-60, Q-19 open). A tampered catalogue is countered by HTTPS only, checks before files enter the cache, playback by expo-video alone (NFR-X-59), and team-only writes with 2FA (NFR-X-60). The list is not signed, which is accepted. A host outage blocks nothing (FL-31). The question for the owner: whether to add a signature on top.
+- **D-384 added** (what a search's video downloads reveal of the typed word, autopilot, `a_revoir`): accepted. Neither the word nor an ID is sent, nothing is logged, and only missing videos are fetched, mixed with FL-31's background downloads, so D-377 keeps downloading the results during P-15.a. The question for the owner: accept it, or show only cached videos in search.
+- **F-036** (story): a friend's story has 2 or 3 images, "5 s chacune pour une photo et sa propre durée pour une vidéo du catalogue (D-374, D-382)". Before, all of them lasted 5 s.
+- **F-009** (feed): `entites` gains E-04, and E-04's `utilisee_par` gains F-009.
 
-### Conception système – Fake scrolling, tab "Tab 1" (`conception-systeme/01-tab-1.md`, rev 853 -> 877)
-- **N-30** added: "Cloudflare R2 : l'hébergeur du catalogue de vidéos, des fichiers statiques derrière notre nom de domaine […] ; avant la bêta, un faux hébergeur sur l'ordinateur (D-374, D-375)".
-- **DF-123, DF-125** added (iOS / Android app -> N-30): HTTPS GET on our one domain, no cookie nor device-specific header; React Native fetch for the catalogue list, expo-file-system for each video named by its id; on Wi-Fi, or mobile data if F-087 allows (NFR-X-58), app open in the foreground (D-376). Sensitive. Feature F-052, flow FL-31.
-- **DF-124, DF-126** added (N-30 -> iOS / Android app): the catalogue list in JSON (per video: id, seed, duration, size, TB-61) and each video, about 1 MB, stored in the cache only when whole. Not sensitive.
-- **DF-97 to DF-100** (game database flows) and **DF-115 to DF-118** (phone backups) now also cite FL-31 (the videos seen, TB-60, D-380); the backup comment adds "ni le cache des vidéos (D-380)".
-- **N-20, N-21**: the app nodes now cite D-379 instead of D-362.
-- **FL-31**: its text now names the download as DF-123 to DF-126 between each app and the host (N-30, D-381), instead of pointing to D-365; its decision link moves from D-365 to D-381.
-- Section text: "ses choix sont dans D-381, qui remplace D-365. 15 nœuds (N-16 à N-30) et 38 flux (DF-89 à DF-126)"; the Mermaid graph draws N-30 and its four flows; "30 des 38 flux sont sensibles (D-381)".
-- Threat-model summary table: new row "L'adresse IP du téléphone, l'heure et le fichier demandé […] ; rien du joueur (D-374, NFR-X-36)" over DF-123, DF-125. E-04 Média's rights add: "Sa vidéo du catalogue est à nous, la même pour tous les joueurs : le téléphone n'en garde que l'id et, dans son cache, le fichier (D-374, D-380)".
+### Conception système – Fake scrolling, tab "Tab 1" (`conception-systeme/01-tab-1.md`, rev 877 -> 880)
+- **DF-120, DF-122** (video cache -> app): `features` gains F-009 (the feed reads the list and the cache) and F-019 (sharing reads a frame of the video), per D-382 (5).
+- **FL-31**: its note now says the download's threats are in the threat model (D-383, D-384), and the host and its domain are in the infrastructure tab.
+
+### Conception système – Fake scrolling, tab "Modèle de menaces" (`conception-systeme/02-modele-de-menaces.md`, rev 5 -> 13)
+- The scope now names the catalogue host as the game's only online part (N-30, D-374, D-375). The attackers now include the host and anyone who would take our domain or our account there. The tab counts 30 sensitive flows, up from 28.
+- Existing rows extended: the video cache (N-29, DF-119 to DF-122) stays in the app's private space and holds only the catalogue. The backup carries neither the video cache nor the vault, while seen videos (TB-60) go with the game. The app's only connections are the store and the catalogue domain (D-379).
+- Six new rows: the host tracking a player, a tampered catalogue, the host down, a download on mobile data without permission (NFR-X-58), search downloads hinting at the typed word (D-384), and cache files left after "Effacer mes données". The closing line adds NFR-X-59, NFR-X-60, D-383 and D-384, and keeps Q-17 and Q-19 open.
 
 ## Unchanged
 
-Design canvas `fake-scrolling-app` (56 files); `inventaire-des-ecrans.md` (rev 291); `conception-systeme/02-modele-de-menaces.md` (rev 5); `conception-systeme/03-infrastructure.md` (rev 7).
+Design canvas "Fake scrolling — app" (56 files); "Fake scrolling — inventaire des écrans" (rev 291); "Conception système", tab "Infrastructure" (rev 7).
