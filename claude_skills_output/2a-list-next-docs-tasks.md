@@ -1,29 +1,70 @@
 # Next docs prompts
 
-2026-12-10 · commit 96de50b · fingerprint f5aaad0f0475
-Changes read up to: commit 96de50b
+2026-12-16 · commit cdaf290
+Changes read up to: commit cdaf290
 
-Doc tests: all passed (0 blocking, 7 Major, 15 Minor). The docs are at step 1, Design: the « Enregistrés » tab of P-17 has no loading or error state (#80, class B, a question for the owner). Step 2 is not done either: prompt 15 was not run again after the last drawings (#81, #82). Steps 3 and 4 are done; step 5 is in progress (FL-18 to FL-27 written).
+The docs are not clean: fix them before running the next prompts. D-374 and D-375 (videos downloaded from our own static catalogue, 100 MB cache, mobile-data switch) were written after steps 5 to 8 were done, and the system design still describes a game without network.
 
 ## Doc tests
 | Doc test | Output | Result |
 | --- | --- | --- |
-| test-design-and-docs-conformity | `claude_skills_output/design_and_docs_check_output.md` | Passed: ready for the code check, 0 blocking, 7 Major (#51, waits for the new system design; #80 P-17's « Enregistrés » tab; #81, #82 the design system; #83, #84, #85 FL-26 and FL-27), 15 Minor. #76, #78, #79, #73, #16 fixed |
+| check-docs-match-design | `claude_skills_output/check-docs-match-design.md` | Failed: 1 blocking (#127; #128, #130, #131, #132 follow from it), 2 Major (#134 F-087 still to draw on P-23; #129, #133 follow from #127), 35 Minor |
 
-## Where the docs are
-| Step | Status | Evidence |
-| --- | --- | --- |
-| 1 Design | Not done | L1-02 has #80 (Major, class B): the « Enregistrés » tab of P-17 has no loading or error state; B1 passed |
-| 2 Raw extraction, design system | Not done | L2, B2, BDS passed; DS has #81 and #82 (Major, class A): prompt 15 not run again after #188, #190, #192 |
-| 3 Registry, 4 Check and arbitrate | Done | L3, B3 passed; L4, B4 not run, one platform |
-| 5 Flows | Not done | L5 has #83, #84 (Major, class A) and #85 (Major, class B); B5 passed for FL-25 to FL-27; 11 features and 2 pages still in no flow |
-| 6 Entities and states | Not done | L6, B6 not reached (D-220) |
-| 7 NFRs | Not done | L7, B7 not reached (D-220) |
-| 8 System design | Not done | L8 to L10, INF, B8 to B10, BINF not reached (D-220) |
+## Fix first
+1. **#127 L3-11, T-04** (D-374, D-375, D-357, D-358, D-362, D-365, D-373): the system design was not redone after D-374. D-373 says there is no host while D-375 picks Cloudflare R2. D-362 has no library to download, cache or play a catalogue video. D-365 has no host node. D-357 says « 0 req/s chez nous ». Class A: redo steps 5, 7 and 8 on D-374 and D-375 (tasks 1 to 7 below), each step superseding its old decision with a new one.
+2. **#128 L7** (NFR-X-30, NFR-X-31, NFR-X-32, NFR-X-35, NFR-X-36, NFR-X-37): the NFRs still forbid any network but the store's, count every cache in the 50 MB, and say no request reaches a server of ours. Nothing states the 100 MB cache, Wi-Fi-only downloads, or the feed that never errors offline. Class A: task 2.
+3. **#130 threat model** (DF of the catalogue download): the threat model says the app connects to nothing but the store; the download flow's threats are in no row. Class A: task 6.
+4. **#131 INF** (N-16 to N-28, D-373): the infrastructure tab says « Aucune région ni aucun hébergeur », `ressources: []`. Class A: task 7.
+5. **#132 L5** (FL-20, FL-29): no flow covers the catalogue download and its cache; FL-20 and FL-29 still say « sans réseau » and that the phone draws all the art. Class A: task 1.
 
 ## Changes to follow
+1. **Prompt 5 again: flows** (step 5). Changed since 3644692:
+   - E-04 gains « vidéo du catalogue » (D-374, D-375);
+   - E-17 gains « vidéos avec les données mobiles »;
+   - P-23 gains F-087;
+   - Q-07 is settled by D-374.
 
-## Next prompts
-1. **Prompt 8: #83, #84, #85** (step 5). Give it: `claude_skills_output/design_and_docs_check_output.md` #83 (FL-26 step 10 to split like FL-25's steps 6 to 10), #84 (F-086 reads E-07), #85 and its question for the owner (« Partager ailleurs » before the post's art is ready; recommended: the line greyed until the art is ready). It produces: the fixes in « Conception système » and the registry, and a decision for #85. Open questions: F-019: « Partager ailleurs » quand l'art du post n'est pas encore dessiné, ou que son dessin a échoué.
-2. **Prompt 5: flow FL-28 « Régler l'appli »** (step 5). Give it: P-17 → F-055 → P-20, then P-23 (F-002 the app's icon, F-066 its theme, F-067 the pause carrousels) and P-32 (F-079 unblock an account, P-32.a to P-32.c). It produces: the flow, its cases and the registry's gaps. Open questions: F-066: changement réel de l'icône du téléphone.
-3. **Prompt 5: flow FL-29 « Regarder un post en entier »** (step 5). Give it: P-03 (and P-16, P-39, P-42) → F-011 a video, F-012 a carrousel, F-014 an Inspire / Expire post. It produces: the flow, its cases and the registry's gaps. Open questions: F-011: pause et déplacement dans la vidéo non prévus.
+   Check and update FL-18 to FL-27, FL-29 and FL-30. Do these first:
+   - FL-20 and FL-29: the invented accounts' videos come from the catalogue and its cache, with phone-drawn art when the cache runs out, never an error;
+   - FL-25: search places a catalogue video by its seed (D-375 point 6);
+   - FL-18: the first opening, with no catalogue yet;
+   - FL-27: a kept post's video comes first in the cache;
+   - a new flow or background job for reading the catalogue list and filling the cache, on Wi-Fi or on mobile data when F-087 allows it.
+
+   If a media's catalogue video changes its states, update SM-E-04 by hand (step 6). Give it: D-374, D-375, `claude_docs/conception-systeme/01-tab-1.md`.
+2. **Step 7 by hand: NFRs** (#128). Changed since 3644692: D-374, D-375. Check and update in `docs/cross-cutting.md`:
+   - NFR-X-30: load at the host, our only online part;
+   - NFR-X-31: 50 MB for the game, plus the 100 MB video cache outside it and outside the backup;
+   - NFR-X-32: everything still works in airplane mode, with phone-drawn art;
+   - NFR-X-35, NFR-X-36 and NFR-X-37: the host's downloads are the only connection besides the store's, and send no player data.
+
+   Add NFRs for the Wi-Fi-only download and for the feed's speed when it waits on the cache (NFR-X-42, NFR-X-43). Supersede D-357 and D-358 with a decision.
+3. **Step 8: the app's building blocks** (D-362), by hand. Add the libraries that download and cache the catalogue's files and play its videos, and the connection to the host to the dependency whitelist of NFR-X-36. Supersede D-362 with a decision.
+4. **Prompt 11 again: data model** (step 8). Changed since 3644692: E-04 (« vidéo du catalogue »), E-17 (done: TB-57.videos_donnees_mobiles). Check and update TB-43 (#133: the catalogue video's id), and where the cache's index lives: in the base or beside the files, outside the backup (D-375, D-360).
+5. **Prompt 12 again: data-flow graph** (step 8). Changed since 3644692: E-04, E-17, FL-28, D-374.
+   - Add a node for the host (Cloudflare R2) and one for the video cache, plus the flows bringing the catalogue list and the videos (#129).
+   - Check and update DF-89 to DF-118, which carry E-04 or E-17.
+   - Supersede D-365.
+6. **Prompts 13 and 14 again: page contracts** (step 8). Changed since 3644692: DF-97 to DF-100 (carry F-087), E-04, E-17, TB-57, P-23. Check and update the components that show a video of an invented account, on P-03, P-10, P-16, P-39 and P-42, so they read the cache and the new flows. Then check the 1,096 components reached through DF-97 to DF-100, E-04 and E-17, which mostly keep their meaning. C-23-14 is done. Then step 8's threat model by hand (#130): the new flows from the host and its threats (a tampered catalogue, a host that is down, what the host sees).
+7. **Prompt 16 again: infrastructure** (step 8, last). Changed since 3644692: D-374, D-375, and the new NFRs of task 2 (`(new)` rows). Size the R2 bucket, our domain, the catalogue's size (1,000 to 2,000 loops of about 1 MB) and its upload, with a fake host for local work until the beta. Supersede D-373.
+
+## For the build
+- D-163 → T-003: task (docs/backlog.md)
+- D-163 → T-001: task (docs/backlog.md)
+- D-163 → T-002: task (docs/backlog.md)
+- D-352 → T-003: task (docs/backlog.md)
+- D-352 → T-001: task (docs/backlog.md)
+- D-352 → T-002: task (docs/backlog.md)
+- D-362 → T-001: task (docs/backlog.md)
+- D-362 → T-002: task (docs/backlog.md)
+- D-362 → T-004: task (docs/backlog.md)
+- D-362 → T-005: task (docs/backlog.md)
+- D-362 → T-003: task (docs/backlog.md)
+- D-287 → T-001: task (docs/backlog.md)
+- D-287 → T-002: task (docs/backlog.md)
+- D-287 → T-003: task (docs/backlog.md)
+- N-16 → N-16: sizing entry (added) (claude_docs/conception-systeme/03-infrastructure.md)
+- N-17 → N-17: sizing entry (added) (claude_docs/conception-systeme/03-infrastructure.md)
+- N-20 → N-20: sizing entry (added) (claude_docs/conception-systeme/03-infrastructure.md)
+- N-21 → N-21: sizing entry (added) (claude_docs/conception-systeme/03-infrastructure.md)
+- N-16 → N-16: sizing entry (raison) (claude_docs/conception-systeme/03-infrastructure.md)
