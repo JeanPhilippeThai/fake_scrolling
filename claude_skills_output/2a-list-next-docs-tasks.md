@@ -11,19 +11,18 @@ The docs are not clean: fix them before running the next prompts. D-374 and D-37
 | check-docs-match-design | `claude_skills_output/check-docs-match-design.md` | Failed: 1 blocking (#127; #128, #130, #131, #132 follow from it), 2 Major (#134 F-087 still to draw on P-23; #129, #133 follow from #127), 35 Minor |
 
 ## Fix first
-1. **#127 L3-11, T-04** (D-374, D-375, D-357, D-358, D-362, D-365, D-373): the system design was not redone after D-374. D-373 says there is no host while D-375 picks Cloudflare R2. D-362 has no library to download, cache or play a catalogue video. D-365 has no host node. D-357 says « 0 req/s chez nous ». Class A: redo steps 5, 7 and 8 on D-374 and D-375 (tasks 1 to 5 below), each step superseding its old decision with a new one.
-2. **#130 threat model** (DF of the catalogue download): the threat model says the app connects to nothing but the store; the download flow's threats are in no row. Class A: task 4.
-3. **#131 INF** (N-16 to N-28, D-373): the infrastructure tab says « Aucune région ni aucun hébergeur », `ressources: []`. Class A: task 5.
+1. **#127 L3-11, T-04** (D-374, D-375, D-357, D-358, D-362, D-365, D-373): the system design was not redone after D-374. D-373 says there is no host while D-375 picks Cloudflare R2. D-362 has no library to download, cache or play a catalogue video. D-365 has no host node. D-357 says « 0 req/s chez nous ». Class A: redo steps 5, 7 and 8 on D-374 and D-375 (tasks 1 to 4 below), each step superseding its old decision with a new one.
+2. **#130 threat model** (DF of the catalogue download): the threat model says the app connects to nothing but the store; the download flow's threats are in no row. Class A: task 3.
+3. **#131 INF** (N-16 to N-28, D-373): the infrastructure tab says « Aucune région ni aucun hébergeur », `ressources: []`. Class A: task 4.
 
 ## Changes to follow
-1. **Step 8: the app's building blocks** (D-362), by hand. Add the libraries that download and cache the catalogue's files and play its videos, and the connection to the host to the dependency whitelist of NFR-X-36. Supersede D-362 with a decision.
-2. **Prompt 11 again: data model** (step 8). Changed since 3644692: E-04 (« vidéo du catalogue »), E-17 (done: TB-57.videos_donnees_mobiles). Check and update TB-43 (#133: the catalogue video's id), and where the cache's index lives: in the base or beside the files, outside the backup (D-375, D-360).
-3. **Prompt 12 again: data-flow graph** (step 8). Changed since 3644692: E-04, E-17, FL-28, D-374.
+1. **Prompt 11 again: data model** (step 8). Changed since 3644692: E-04 (« vidéo du catalogue »), E-17 (done: TB-57.videos_donnees_mobiles). Check and update TB-43 (#133: the catalogue video's id), and where the cache's index lives: in the base or beside the files, outside the backup (D-375, D-360).
+2. **Prompt 12 again: data-flow graph** (step 8). Changed since 3644692: E-04, E-17, FL-28, D-374.
    - Add a node for the host (Cloudflare R2) and one for the video cache, plus the flows bringing the catalogue list and the videos (#129).
    - Check and update DF-89 to DF-118, which carry E-04 or E-17.
    - Supersede D-365.
-4. **Prompts 13 and 14 again: page contracts** (step 8). Changed since 3644692: DF-97 to DF-100 (carry F-087), E-04, E-17, TB-57, P-23. Check and update the components that show a video of an invented account, on P-03, P-10, P-16, P-39 and P-42, so they read the cache and the new flows. Then check the 1,096 components reached through DF-97 to DF-100, E-04 and E-17, which mostly keep their meaning. C-23-14 is done. Then step 8's threat model by hand (#130): the new flows from the host and its threats (a tampered catalogue, a host that is down, what the host sees).
-5. **Prompt 16 again: infrastructure** (step 8, last). Changed since 3644692: D-374, D-375, and the new NFRs of the step 7 rerun (NFR-X-57, NFR-X-58). Size the R2 bucket, our domain, the catalogue's size (1,000 to 2,000 loops of about 1 MB) and its upload, with a fake host for local work until the beta. Supersede D-373.
+3. **Prompts 13 and 14 again: page contracts** (step 8). Changed since 3644692: DF-97 to DF-100 (carry F-087), E-04, E-17, TB-57, P-23. Check and update the components that show a video of an invented account, on P-03, P-10, P-16, P-39 and P-42, so they read the cache and the new flows. Then check the 1,096 components reached through DF-97 to DF-100, E-04 and E-17, which mostly keep their meaning. C-23-14 is done. Then step 8's threat model by hand (#130): the new flows from the host and its threats (a tampered catalogue, a host that is down, what the host sees).
+4. **Prompt 16 again: infrastructure** (step 8, last). Changed since 3644692: D-374, D-375, and the new NFRs of the step 7 rerun (NFR-X-57, NFR-X-58). Size the R2 bucket, our domain, the catalogue's size (1,000 to 2,000 loops of about 1 MB) and its upload, with a fake host for local work until the beta. Supersede D-373.
 
 ## For the build
 - D-163 → T-003: task (docs/backlog.md)
