@@ -1,6 +1,6 @@
 # Designs — Fake scrolling
 
-Imported 2026-12-15 by the `1-get-latest-design-and-docs` skill.
+Imported 2026-12-16 by the `1-get-latest-design-and-docs` skill.
 
 | Canvas | Folder | Source |
 | --- | --- | --- |

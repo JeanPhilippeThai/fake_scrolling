@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1272, exported 2026-12-15 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1273, exported 2026-12-16 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -3846,6 +3846,12 @@ decisions:
       statut: a_revoir
       question: 'Le jeu n''a pas de serveur : tout se passe sur le téléphone du joueur. Faut-il quand même louer quelque chose en ligne, par exemple pour garder une copie de sa partie ?'
       options: ['Rien à louer : la partie reste sur le téléphone et dans sa sauvegarde iCloud ou Google ; sur un nouveau téléphone, le joueur la retrouve telle que la dernière sauvegarde du téléphone l''a gardée, souvent celle de la veille', 'Un service en ligne garde une copie de chaque partie : le joueur la retrouve à la minute près sur un nouveau téléphone, mais le jeu a besoin du réseau, ses données quittent le téléphone, et le service coûte chaque mois']
+
+  - id: D-374
+    sujet: 'Un fil continu de vidéos téléchargées'
+    choix: 'Remplace D-311 et précise D-220 et D-224. Les vidéos des posts et des stories des comptes fictifs, amis compris (D-221), viennent d''internet : un catalogue de vidéos d''art génératif que nous faisons nous-mêmes, rendues sur ordinateur, sans aucune vraie vidéo ni vidéo d''une autre source. Le catalogue est posé en fichiers statiques chez un hébergeur : ni serveur d''application, ni compte en ligne, ni donnée du joueur envoyée. Le téléphone ne fait que télécharger le catalogue et ses vidéos ; l''hébergeur ne voit que ces demandes et l''adresse IP du téléphone. Les posts, les stories et les messages du joueur restent l''art que le téléphone dessine à partir de leur graine (D-224), qui ne quitte jamais le téléphone. Le téléphone garde en cache quelques centaines de Mo de vidéos du catalogue, hors des 50 Mo de D-358 et hors de la sauvegarde du téléphone (D-227) ; le téléphone peut vider ce cache. Il télécharge à l''avance sur Wi-Fi seulement, sauf si le joueur permet les données mobiles dans un réglage. Sans réseau et le cache épuisé, le fil reprend l''art que le téléphone dessine : il ne s''arrête jamais et ne montre aucune erreur. C''est dans la première version. Ce qui reste à régler (taille du cache, place du réglage, hébergeur, catalogue, photos, recherche, posts gardés) est la question Q-18 (docs/questions.md). La conception système faite pour un jeu sans réseau est à revoir, notamment D-357, D-358, D-362, D-365, D-373 et le modèle de menaces. Le design ne change pas, sauf le réglage des données mobiles, à dessiner quand Q-18 aura fixé sa place.'
+    raison: 'Choix du propriétaire, le 2026-12-16 : un fil continu, plus riche que ce que le téléphone dessine seul, sans qu''aucune donnée du joueur ne quitte le téléphone ; des fichiers statiques faits par nous coûtent presque rien et ne demandent aucun droit sur des vidéos.'
+    impacte: [D-220, D-221, D-224, D-227, D-311, D-351, D-357, D-358, D-362, D-365, D-373, E-04, F-009, F-011, F-012, F-036]
 ```
 
 ```yaml
