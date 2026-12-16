@@ -19,8 +19,7 @@ Doc tests: all passed. The docs are at step 8, System design: steps 1 to 8 are d
 Doc test: `claude_skills_output/check-docs-match-design.md`, ready for the code check (0 blocking, 1 Major: #51 the backlog T-001 to T-005 still describe the old online app; 39 Minor).
 
 ## Changes to follow
-1. **Prompt 13 again: page contracts, then prompt 14** (step 8). Changed since 256a426: F-087 (flag cleared, the switch drawn on P-23, D-387). Check and update: C-23-07 to C-23-13. Give it: `docs/pages/P-23.yaml`, D-387, F-087.
-2. **Prompt 16 again: infrastructure** (step 8). Changed since 256a426: FL-31 (its introduction now says we keep nothing of what the host sees, NFR-X-60). Changed since 98c641f: FL-27, FL-28, FL-29 (prompt 5 redone: the catalogue video's frame and image, D-382 (4), D-386; P-23's two switches, D-387). Check and update: IR-01. Give it: the « Infrastructure » tab of « Conception système », D-385, NFR-X-60. Open questions: Q-19: what the store listings say of the catalogue host; Q-20: the catalogue's domain name and the Cloudflare account.
+1. **Prompt 16 again: infrastructure** (step 8). Changed since 256a426: FL-31 (its introduction now says we keep nothing of what the host sees, NFR-X-60). Changed since 98c641f: FL-27, FL-28, FL-29 (prompt 5 redone: the catalogue video's frame and image, D-382 (4), D-386; P-23's two switches, D-387). Check and update: IR-01. Give it: the « Infrastructure » tab of « Conception système », D-385, NFR-X-60. Open questions: Q-19: what the store listings say of the catalogue host; Q-20: the catalogue's domain name and the Cloudflare account.
 
 ## For the build
 - D-163 → T-003: task (docs/backlog.md)
