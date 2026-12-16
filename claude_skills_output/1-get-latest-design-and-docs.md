@@ -1,18 +1,14 @@
 # Design and docs: incoming vs current
 
-Compared on 2026-12-16. Only the "Conception système" doc changed: the catalogue host (N-30) and its flows DF-123 to DF-126 now say the videos are served through Cloudflare's cache and that no access log is kept (IR-01, D-385, NFR-X-60). The design did not change.
+Compared on 2026-12-16. Only "Conception système" changed: prompt 5 was redone on FL-27, FL-28 and FL-29 for F-087's mobile-data switch (D-387) and for the share image of a catalogue video (D-379, D-382 (4), D-386). The design is unchanged.
 
 ## Docs
 
-### Conception système – Fake scrolling, onglet « Tab 1 » (`conception-systeme/01-tab-1.md`, rev 894 -> 906)
-- **N-30** (hébergeur du catalogue): now "un bucket de fichiers statiques derrière notre nom de domaine, avec le cache de Cloudflare devant lui (IR-01)", and the pre-beta fake host is "sur l'ordinateur de l'équipe"; cites D-385.
-- **DF-123, DF-125** (appli → hébergeur): the GET goes "au centre de Cloudflare le plus proche du téléphone (IR-01, D-385)", and "nous n'en gardons rien, sans journal des accès (D-374, D-385, NFR-X-60)".
-- **DF-124, DF-126** (hébergeur → appli): add "servies par le cache de Cloudflare, qui garde une vidéo un an et la liste 5 minutes (IR-01, D-385)".
-- Intro paragraph of the data flows: the host is "derrière le cache de Cloudflare (D-375, IR-01, D-385)".
-- Coverage paragraph: the host answers "par le cache de Cloudflare"; F-009, F-011, F-012 and F-036 take cached videos "seulement pour les posts et les stories des comptes fictifs : celles du joueur restent l'art de leur graine (… D-374, D-376, FL-24)".
-- Data-exposure table: the IP/time/file row adds "et nous n'en gardons rien (D-374, D-385, NFR-X-36, NFR-X-60)".
-- E-04 Média row: the catalogue video is now said to be that "d'un post ou d'une story d'un compte fictif, jamais du joueur (FL-24)".
+### Conception système – Fake scrolling, onglet « Tab 1 » (`conception-systeme/01-tab-1.md`, rev 907 -> 924)
+- **FL-27 Enregistrer et partager un post**: the image sent by « Partager ailleurs » is, for a video post of an invented account, a frame of its catalogue video taken from the cache, else the art of its seed (D-379, D-382 (4)). Step 8 now reads E-04 « pour une vidéo du catalogue, son fichier dans le cache ». The background work adds the frame capture by expo-video. The share sheet row and the P-07 / P-07.b row (« Partager ailleurs » greyed) now speak of « l'image à l'écran » not being ready, its art or its catalogue-video frame. The P-17 / P-40 tile and the P-09 card show, for an invented account's video, the image of its catalogue video, else the art of its seed (D-386). Decisions list adds D-379, D-382, D-386.
+- **FL-28 Régler l'appli**: step 4 bis spells out the switch « Télécharger les vidéos avec les données mobiles », under « Carrousels de pause », grey at first, with « Sinon, seulement en Wi-Fi. » under its name (D-387). Step 2 reads E-17 « le thème et les deux interrupteurs ». F-087 now writes E-17 alongside F-066 and F-067. The end of the flow adds that the setting applies at once to catalogue downloads (FL-31). The switch of P-23 that hides pause carousels is now named « Carrousels de pause ». Decisions list adds D-387.
+- **FL-29 Regarder un post en entier**: the P-30 / P-42 row names the switch « Carrousels de pause » (wording only).
 
 ## Unchanged
 
-Design canvas "Fake scrolling — app" (56 files); Registre canonique (`registry.md`, rev 1291); inventaire des écrans (`inventaire-des-ecrans.md`, rev 291); Conception système tabs « Modèle de menaces » and « Infrastructure » (rev 13).
+Design canvas "Fake scrolling — app" (56 files); Registre canonique (rev 1293); inventaire des écrans (rev 292); Conception système tabs « Modèle de menaces » and « Infrastructure » (rev 13).
