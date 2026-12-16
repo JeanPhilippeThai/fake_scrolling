@@ -135,7 +135,7 @@ Ouverte le 2026-12-15, par le contrôle des docs après D-368 (`claude_skills_ou
 
 ## Q-18 : le fil de vidéos téléchargées, ce qui reste à régler
 
-Ouverte le 2026-12-16 par le propriétaire, qui veut un fil continu de vidéos téléchargées d'internet. Le principe est réglé par D-374 : un catalogue de vidéos d'art génératif fait par nous, en fichiers statiques, seulement pour les comptes fictifs ; un cache pour jouer hors ligne, rempli sur Wi-Fi ; l'art du téléphone quand le cache est épuisé ; dans la première version. À trancher par le propriétaire, avec la recommandation de Claude pour chaque point :
+Ouverte le 2026-12-16 par le propriétaire, qui veut un fil continu de vidéos téléchargées d'internet. Réglée le 2026-12-16 par D-375 : cache de 100 Mo, plutôt que les 300 Mo recommandés ; pour les six autres points, la recommandation ci-dessous est prise. Dessiner une photo simple prend quelques millisecondes au téléphone, dans le budget de D-356 : les photos restent dessinées par lui. Le principe est réglé par D-374 : un catalogue de vidéos d'art génératif fait par nous, en fichiers statiques, seulement pour les comptes fictifs ; un cache pour jouer hors ligne, rempli sur Wi-Fi ; l'art du téléphone quand le cache est épuisé ; dans la première version. À trancher par le propriétaire, avec la recommandation de Claude pour chaque point :
 
 1. Taille du cache. Recommandation : 300 Mo au plus ; quand il est plein, la vidéo vue il y a le plus longtemps part la première.
 2. Le réglage des données mobiles : où il est, et ce qu'il dit. Recommandation : un interrupteur « Télécharger les vidéos avec les données mobiles », éteint au départ, sur P-23 Interface de l'appli. Il est à dessiner.
