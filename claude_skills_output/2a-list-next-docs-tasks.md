@@ -11,7 +11,6 @@ The docs are not clean: fix them before running the next prompts. The rerun of s
 | check-docs-match-design | `claude_skills_output/check-docs-match-design.md` | Failed: 1 blocking (#127; #131 follows from it), 2 Major (#134 F-087 still to draw on P-23; #51 backlog T-001 to T-005), 37 Minor |
 
 ## Changes to follow
-1. **Prompt 13 again: page contracts, then prompt 14** (step 8). Changed since cd04dfb: E-04, F-009, F-036, DF-97 to DF-100 (re-listed), N-20 and N-21 (renamed), TB-43 (new column and index `video_catalogue`). Check and update: the components of `docs/pages/` that read or write E-04 or TB-43 and were not touched by the rerun (C-03-32 to C-03-60, C-04-09 to C-04-18, C-05-08 to C-05-17, C-06-07 to C-06-12, C-07-07, C-07-10, C-08-19 to C-08-37, C-09-18 to C-09-29, and the others `registry_db.py changes cd04dfb` lists for prompt 13). Give it: `docs/pages/`, D-382.
 
 ## For the build
 - D-163 → T-003: task (docs/backlog.md)
