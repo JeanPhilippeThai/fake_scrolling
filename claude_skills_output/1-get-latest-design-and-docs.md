@@ -1,22 +1,17 @@
 # Design and docs: incoming vs current
 
-Compared on 2026-12-16. The infrastructure now has something rented: the video catalogue, a Cloudflare R2 bucket behind our domain with Cloudflare's cache in front (new resource IR-01), chosen by the new decision D-385 on autopilot. The design does not change.
+Compared on 2026-12-16. Only "Conception système" changed: the flows FL-24 (publier un post) and FL-30 (discuter dans une conversation) now say where the catalogue videos come in (D-374, D-375, D-376, FL-31). The design and the other docs are unchanged.
 
 ## Docs
 
-### Registre canonique – Fake scrolling (`registry.md`, rev 1286 -> 1287)
-- **D-385 added** (« Étape 8 : l'infrastructure avec l'hébergeur du catalogue », `auto.statut: a_revoir`): it refines D-373 and D-375 (3). The game rents one thing only, the video catalogue: an R2 bucket (N-30) behind our domain, with Cloudflare's cache in front (IR-01). There is still no application server, database, queue or worker (D-378). The bucket is in Western Europe (R2 location hint WEUR), with no forced jurisdiction. The domain is bought from Cloudflare Registrar on the same account and renews itself (its name and the account are Q-20). The cache keeps a video for 1 year and the catalogue list for 5 minutes. Size: 1,000 to 2,000 videos of about 1 MB (5 MB at most), 1 to 2 GB in all, and a list under 1 MB. There is no backup or failover for the bucket: the team keeps the originals and the publishing tool restores everything. Only the team's publishing tool writes to the bucket, with a token limited to that bucket: new videos first, then the list; a removed video leaves the list first. Before the beta, a fake host on the team's computer serves the same files under the same rules, and the tests of NFR-X-30, NFR-X-57, NFR-X-58 and NFR-X-59 run against it. D-373 point (6) is replaced by D-385 point (6), and D-373 point (1) now covers only the game's data.
-
-### Conception système – Fake scrolling, onglet « Infrastructure » (`conception-systeme/03-infrastructure.md`, rev 7 -> 13)
-- The intro now says that one thing is rented, at the beta: the catalogue (IR-01). It now cites NFR-X-57 for the video cache and NFR-X-59 and NFR-X-60 for the online catalogue.
-- « Ce qui ne s'applique pas »: no region to choose *for the game's data*. The catalogue's reads go through Cloudflare's cache, with no failover and no backup (D-385). FL-31 joins the background jobs, which now cite D-376 and D-379 instead of D-362. The line « Aucun dossier infra/ » is gone: the `infra/` folder will describe IR-01, created at the beta.
-- New section « Le catalogue en ligne »: it repeats D-385 point by point (location, domain over HTTPS only with no HTTP fallback, cache durations, size, publishing order, no access logs or audience measurement, the fake host before the beta, `infra/`).
-- YAML: new region `r2-europe-de-l-ouest`. The sizing of N-20 and N-21 now cites D-379 instead of D-362. `ressources` goes from empty to **IR-01** (`type: cdn`, serves N-20 and N-21, flows FL-31 and FL-25, `cache: {videos: 365 jours, liste: 5 min}`, `sauvegarde: aucune`, `secours: aucun`, `journal_des_acces: aucun`).
-- New section « À prouver avant la première version »: nothing is missing from the file. Q-19 and Q-20 stay open. The figures to prove are recovery (NFR-X-33, NFR-X-34), volume (NFR-X-31; the cache under 100 MB after a simulated week, NFR-X-57) and the catalogue against the fake host (NFR-X-30, NFR-X-58, NFR-X-59), then against our domain at the beta.
-
-### Conception système – Fake scrolling, onglet « Tab 1 » (`conception-systeme/01-tab-1.md`, rev 880 -> 881)
-- FL-31: one line now sends the host, its domain and its cache to the infrastructure tab as « (IR-01, D-385) » instead of « (D-373, D-375) ». The links FL-31 → IR-01 and FL-31 → D-385 replace FL-31 → D-373.
+### Conception système – Fake scrolling, Tab 1 (`conception-systeme/01-tab-1.md`, rev 881 -> 888)
+- **FL-24 Publier un post**: adds that the player's own videos stay "l'art que le téléphone dessine à partir de leur graine, jamais une vidéo du catalogue, réservé aux comptes fictifs (D-374)"; D-374 joins the flow's decisions.
+- **FL-30 Discuter dans une conversation**, summary: adds "seule la vidéo d'un post de compte fictif, qu'un ami envoie et que P-30 montre, vient du catalogue, lue dans le cache (FL-31)"; D-374, D-375, D-376 join the flow's decisions.
+- **FL-30, step 9 (la carte d'un post touchée, P-09 → P-30)**: the data read now includes, for a video post of an invented account, the catalogue video read from the cache (D-375).
+- **FL-30, P-09 "Un ami envoie un post"**: the post is kept (D-351), and its catalogue video, if any, goes first in the cache (D-375, FL-31).
+- **FL-30, P-30 "Glisser vers le haut ou le bas"**: a catalogue video no longer in the cache is downloaded again when the post is opened if the network allows, otherwise the art drawn from its seed shows, with no error (D-375, D-376, FL-27).
+- Registry diff: no ID added or removed; FL-24 and FL-30 changed text; 5 links added (FL-24 → D-374; FL-30 → D-374, D-375, D-376, FL-31).
 
 ## Unchanged
 
-Design canvas `fake-scrolling-app` (56 files, byte-identical to claude.ai); `inventaire-des-ecrans.md` (rev 291); `conception-systeme/02-modele-de-menaces.md` (rev 13).
+Design canvas "Fake scrolling — app" (56 files); Registre canonique (rev 1287); inventaire des écrans (rev 291); Conception système tabs "Modèle de menaces" and "Infrastructure" (rev 13).
