@@ -1,16 +1,18 @@
 # Design and docs: incoming vs current
 
-Compared on 2026-12-16. The registry gains D-386 (a kept video post of an invented account, shown as a still thumbnail on P-09, P-17 and P-40, uses a frame of its catalogue video, else the art of its seed), and the data flows DF-120 and DF-122 now also cite F-075 and F-085. The design did not change.
+Compared on 2026-12-16. Only the "Conception système" doc changed: the catalogue host (N-30) and its flows DF-123 to DF-126 now say the videos are served through Cloudflare's cache and that no access log is kept (IR-01, D-385, NFR-X-60). The design did not change.
 
 ## Docs
 
-### Registre canonique – Fake scrolling (`registry.md`, rev 1287 -> 1291)
-- **D-386 added** ("Étape 8 : la petite image d'un post vidéo d'un compte fictif"): where a kept post of an invented account shows as a still thumbnail rather than a playing video (the card of a post received in a conversation on P-09, F-075; the 4 blurred tiles of a collection on P-17 and a collection's grid on P-40, F-085), the first still frame of a video post (D-344) is taken from its catalogue video by expo-video (D-379), from the cached file, kept in memory only, as for "Partager ailleurs" (D-382 (4)); without the file, the art of its seed (D-375 (6)). A thumbnail does not mark the video as seen (TB-60). These components read TB-43.video_catalogue and the cache (DF-120, DF-122). The notification thumbnail on P-04 and the player's own post grid on P-17 do not change. "Aucun MANQUANT. Le design ne change pas."
-
-### Conception système – Fake scrolling, tab "Tab 1" (`conception-systeme/01-tab-1.md`, rev 891 -> 894)
-- **DF-120 and DF-122** (cache of catalogue videos to each app): `features` gains F-075 and F-085.
-- The paragraph after the data flows adds: "F-019, F-075 et F-085 y prennent une image de la vidéo d'un post (D-382, D-386)."
+### Conception système – Fake scrolling, onglet « Tab 1 » (`conception-systeme/01-tab-1.md`, rev 894 -> 906)
+- **N-30** (hébergeur du catalogue): now "un bucket de fichiers statiques derrière notre nom de domaine, avec le cache de Cloudflare devant lui (IR-01)", and the pre-beta fake host is "sur l'ordinateur de l'équipe"; cites D-385.
+- **DF-123, DF-125** (appli → hébergeur): the GET goes "au centre de Cloudflare le plus proche du téléphone (IR-01, D-385)", and "nous n'en gardons rien, sans journal des accès (D-374, D-385, NFR-X-60)".
+- **DF-124, DF-126** (hébergeur → appli): add "servies par le cache de Cloudflare, qui garde une vidéo un an et la liste 5 minutes (IR-01, D-385)".
+- Intro paragraph of the data flows: the host is "derrière le cache de Cloudflare (D-375, IR-01, D-385)".
+- Coverage paragraph: the host answers "par le cache de Cloudflare"; F-009, F-011, F-012 and F-036 take cached videos "seulement pour les posts et les stories des comptes fictifs : celles du joueur restent l'art de leur graine (… D-374, D-376, FL-24)".
+- Data-exposure table: the IP/time/file row adds "et nous n'en gardons rien (D-374, D-385, NFR-X-36, NFR-X-60)".
+- E-04 Média row: the catalogue video is now said to be that "d'un post ou d'une story d'un compte fictif, jamais du joueur (FL-24)".
 
 ## Unchanged
 
-Design canvas "Fake scrolling — app" (56 files); Fake scrolling — inventaire des écrans (rev 291); Conception système tabs "Modèle de menaces" (rev 13) and "Infrastructure" (rev 13).
+Design canvas "Fake scrolling — app" (56 files); Registre canonique (`registry.md`, rev 1291); inventaire des écrans (`inventaire-des-ecrans.md`, rev 291); Conception système tabs « Modèle de menaces » and « Infrastructure » (rev 13).
