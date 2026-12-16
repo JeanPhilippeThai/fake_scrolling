@@ -1,13 +1,16 @@
 # Design and docs: incoming vs current
 
-Compared on 2026-12-16. Only the share-sheet data flows changed: DF-111 and DF-112 now say what image leaves the game for a video post of an invented account (D-382), and that it carries no metadata (NFR-X-53).
+Compared on 2026-12-16. The registry gains D-386 (a kept video post of an invented account, shown as a still thumbnail on P-09, P-17 and P-40, uses a frame of its catalogue video, else the art of its seed), and the data flows DF-120 and DF-122 now also cite F-075 and F-085. The design did not change.
 
 ## Docs
 
-### Conception système – Fake scrolling, onglet « Tab 1 » (`conception-systeme/01-tab-1.md`, rev 888 -> 891)
-- **DF-111, DF-112** (`protocole`): was "une image fixe en art généré, dans un fichier temporaire effacé après le partage (D-323, NFR-X-37, NFR-X-39)". Now: "une image fixe, l'art généré du post à l'écran (D-323) ou, pour un post vidéo d'un compte fictif, une image de sa vidéo du catalogue prise par expo-video si le fichier est dans le cache, sinon l'art de sa graine (D-382) ; sans métadonnée (NFR-X-53), dans un fichier temporaire effacé après le partage (NFR-X-37, NFR-X-39)".
-- **Data that leaves the game** (table row for DF-111, DF-112): "Une image en art généré d'un post" becomes "Une image d'un post, en art généré ou, pour un post vidéo d'un compte fictif, une image de sa vidéo du catalogue (D-382)", now citing NFR-X-53 as well as NFR-X-37.
+### Registre canonique – Fake scrolling (`registry.md`, rev 1287 -> 1291)
+- **D-386 added** ("Étape 8 : la petite image d'un post vidéo d'un compte fictif"): where a kept post of an invented account shows as a still thumbnail rather than a playing video (the card of a post received in a conversation on P-09, F-075; the 4 blurred tiles of a collection on P-17 and a collection's grid on P-40, F-085), the first still frame of a video post (D-344) is taken from its catalogue video by expo-video (D-379), from the cached file, kept in memory only, as for "Partager ailleurs" (D-382 (4)); without the file, the art of its seed (D-375 (6)). A thumbnail does not mark the video as seen (TB-60). These components read TB-43.video_catalogue and the cache (DF-120, DF-122). The notification thumbnail on P-04 and the player's own post grid on P-17 do not change. "Aucun MANQUANT. Le design ne change pas."
+
+### Conception système – Fake scrolling, tab "Tab 1" (`conception-systeme/01-tab-1.md`, rev 891 -> 894)
+- **DF-120 and DF-122** (cache of catalogue videos to each app): `features` gains F-075 and F-085.
+- The paragraph after the data flows adds: "F-019, F-075 et F-085 y prennent une image de la vidéo d'un post (D-382, D-386)."
 
 ## Unchanged
 
-Design canvas `fake-scrolling-app` (every file identical to claude.ai); `registry.md` (rev 1287); `inventaire-des-ecrans.md` (rev 291); `conception-systeme/02-modele-de-menaces.md` (rev 13); `conception-systeme/03-infrastructure.md` (rev 13).
+Design canvas "Fake scrolling — app" (56 files); Fake scrolling — inventaire des écrans (rev 291); Conception système tabs "Modèle de menaces" (rev 13) and "Infrastructure" (rev 13).

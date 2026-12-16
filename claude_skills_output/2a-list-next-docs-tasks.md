@@ -1,16 +1,29 @@
 # Next docs prompts
 
-2026-12-16 · commit 5c78085
-Changes read up to: commit 5c78085
+2026-12-16 · commit 35bd730
+Changes read up to: commit 35bd730
 
-The docs are not clean: fix them before running the next prompts. The rerun of steps 5, 7 and 8 for the catalogue videos (#233) revised every decision D-374 flagged except D-373: the infrastructure still describes a game with no host.
+Doc tests: all passed. The docs are at step 1, Design: F-087 (the mobile-data switch, D-375) is still to draw on P-23 (#134).
 
-## Doc tests
-| Doc test | Output | Result |
+## Where the docs are
+| Step | Status | Evidence |
 | --- | --- | --- |
-| check-docs-match-design | `claude_skills_output/check-docs-match-design.md` | Failed: 1 blocking (#127; #131 follows from it), 2 Major (#134 F-087 still to draw on P-23; #51 backlog T-001 to T-005), 37 Minor |
+| 1 Design | Not done | L1: #134 Major (L1-04, F-087 flagged `design_a_mettre_a_jour`); B1 passed |
+| 2 Raw extraction, design system | Done | L2, DS, B2, BDS passed |
+| 3 Registry, 4 Check and arbitrate | Done | L3, B3 passed; L4, B4 not run (one platform) |
+| 5 Flows | Done | L5: Minor only; B5 passed |
+| 6 Entities and states | Done | L6: Minor only; B6 passed |
+| 7 NFRs | Done | L7 passed; B7: Minor only |
+| 8 System design | Done | L8, L9, B8, B9, BINF passed; L10, B10, INF: Minor only |
+
+Doc test: `claude_skills_output/check-docs-match-design.md`, ready for the code check (0 blocking, 2 Major: #134, #51 the backlog T-001 to T-005 still describe the old online app; 38 Minor).
 
 ## Changes to follow
+1. **Prompt 12 again: data flows** (step 8). Changed since 5c78085: FL-24 (the player's own videos never come from the catalogue, D-374), FL-31 (its note now points to IR-01 and D-385). Check and update: DF-97 to DF-108, DF-115 to DF-119, DF-121, DF-123 to DF-126. Give it: `claude_docs/registry.md` (data_flows), D-381, D-385.
+2. **Prompt 13 again: page contracts, then prompt 14** (step 8). Changed since 5c78085: DF-111 and DF-112 (the shared image of a catalogue video is a frame of it, or the art of its seed, D-382 (4)), DF-120 and DF-122 (now also F-075 and F-085). Check and update: C-03-31, C-03-35, C-03-37, C-07-09, C-10-09, C-15-12, C-16-24, C-16-26, C-30-14, C-30-16, C-42-06, C-42-08. Give it: `docs/pages/`, D-382, D-386. Open questions: Q-21: the « Partager ailleurs » image of a catalogue video, the texts still to align.
+
+## Next prompts
+1. **Redraw F-087 on P-23, then prompt 9** (step 1, design cycle step 4). Draw in `claude_design/` the switch « Télécharger les vidéos avec les données mobiles » on P-23, off at first (D-375, F-087: states vert actif, gris inactif). Run prompt 9 (`workflow_docs/method/describe.md`) on what was drawn, which clears F-087's `design_a_mettre_a_jour`, then `tool-send-design-to-claude-ai`. Give it: P-23 in `claude_design/fake-scrolling-app/`, D-374, D-375, F-087, NFR-X-58.
 
 ## For the build
 - D-163 → T-003: task (docs/backlog.md)
@@ -33,3 +46,5 @@ The docs are not clean: fix them before running the next prompts. The rerun of s
 - N-21 → N-21: sizing entry (added) (claude_docs/conception-systeme/03-infrastructure.md)
 - N-16 → N-16: sizing entry (raison) (claude_docs/conception-systeme/03-infrastructure.md)
 - N-29 → N-29: sizing entry (added) (claude_docs/conception-systeme/03-infrastructure.md)
+- N-20 → N-20: sizing entry (raison) (claude_docs/conception-systeme/03-infrastructure.md)
+- N-21 → N-21: sizing entry (raison) (claude_docs/conception-systeme/03-infrastructure.md)
