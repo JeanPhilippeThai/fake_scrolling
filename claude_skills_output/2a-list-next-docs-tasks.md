@@ -1,21 +1,28 @@
 # Next docs prompts
 
-2026-12-16 · commit cd04dfb
-Changes read up to: commit cd04dfb
+2026-12-16 · commit 35bd730
+Changes read up to: commit 35bd730
 
-The docs are not clean: fix them before running the next prompts. D-374 and D-375 (videos downloaded from our own static catalogue, 100 MB cache, mobile-data switch) were written after steps 5 to 8 were done, and the system design still describes a game without network.
+Doc tests: all passed. The docs are at step 1, Design: F-087 (the mobile-data switch, D-375) is still to draw on P-23 (#134).
 
-## Doc tests
-| Doc test | Output | Result |
+## Where the docs are
+| Step | Status | Evidence |
 | --- | --- | --- |
-| check-docs-match-design | `claude_skills_output/check-docs-match-design.md` | Failed: 1 blocking (#127; #128, #130, #131, #132 follow from it), 2 Major (#134 F-087 still to draw on P-23; #129, #133 follow from #127), 35 Minor |
+| 1 Design | Not done | L1: #134 Major (L1-04, F-087 flagged `design_a_mettre_a_jour`); B1 passed |
+| 2 Raw extraction, design system | Done | L2, DS, B2, BDS passed |
+| 3 Registry, 4 Check and arbitrate | Done | L3, B3 passed; L4, B4 not run (one platform) |
+| 5 Flows | Done | L5: Minor only; B5 passed |
+| 6 Entities and states | Done | L6: Minor only; B6 passed |
+| 7 NFRs | Done | L7 passed; B7: Minor only |
+| 8 System design | Done | L8, L9, B8, B9, BINF passed; L10, B10, INF: Minor only |
 
-## Fix first
-1. **#127 L3-11, T-04** (D-374, D-375, D-357, D-358, D-362, D-365, D-373): the system design was not redone after D-374. D-373 says there is no host while D-375 picks Cloudflare R2. D-362 has no library to download, cache or play a catalogue video. D-365 has no host node. D-357 says « 0 req/s chez nous ». Class A: redo steps 5, 7 and 8 on D-374 and D-375 (task 1 below), each step superseding its old decision with a new one.
-2. **#131 INF** (N-16 to N-28, D-373): the infrastructure tab says « Aucune région ni aucun hébergeur », `ressources: []`. Class A: task 1.
+Doc test: `claude_skills_output/check-docs-match-design.md`, ready for the code check (0 blocking, 2 Major: #134, #51 the backlog T-001 to T-005 still describe the old online app; 38 Minor).
 
 ## Changes to follow
-1. **Prompt 16 again: infrastructure** (step 8, last). Changed since 3644692: D-374, D-375, and the new NFRs of the step 7 rerun (NFR-X-57, NFR-X-58). Size the R2 bucket, our domain, the catalogue's size (1,000 to 2,000 loops of about 1 MB) and its upload, with a fake host for local work until the beta. Supersede D-373.
+1. **Prompt 13 again: page contracts, then prompt 14** (step 8). Changed since 5c78085: DF-111 and DF-112 (the shared image of a catalogue video is a frame of it, or the art of its seed, D-382 (4)), DF-120 and DF-122 (now also F-075 and F-085). Check and update: C-03-31, C-03-35, C-03-37, C-07-09, C-10-09, C-15-12, C-16-24, C-16-26, C-30-14, C-30-16, C-42-06, C-42-08. Give it: `docs/pages/`, D-382, D-386. Open questions: Q-21: the « Partager ailleurs » image of a catalogue video, the texts still to align.
+
+## Next prompts
+1. **Redraw F-087 on P-23, then prompt 9** (step 1, design cycle step 4). Draw in `claude_design/` the switch « Télécharger les vidéos avec les données mobiles » on P-23, off at first (D-375, F-087: states vert actif, gris inactif). Run prompt 9 (`workflow_docs/method/describe.md`) on what was drawn, which clears F-087's `design_a_mettre_a_jour`, then `tool-send-design-to-claude-ai`. Give it: P-23 in `claude_design/fake-scrolling-app/`, D-374, D-375, F-087, NFR-X-58.
 
 ## For the build
 - D-163 → T-003: task (docs/backlog.md)
@@ -37,3 +44,6 @@ The docs are not clean: fix them before running the next prompts. D-374 and D-37
 - N-20 → N-20: sizing entry (added) (claude_docs/conception-systeme/03-infrastructure.md)
 - N-21 → N-21: sizing entry (added) (claude_docs/conception-systeme/03-infrastructure.md)
 - N-16 → N-16: sizing entry (raison) (claude_docs/conception-systeme/03-infrastructure.md)
+- N-29 → N-29: sizing entry (added) (claude_docs/conception-systeme/03-infrastructure.md)
+- N-20 → N-20: sizing entry (raison) (claude_docs/conception-systeme/03-infrastructure.md)
+- N-21 → N-21: sizing entry (raison) (claude_docs/conception-systeme/03-infrastructure.md)
