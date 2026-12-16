@@ -1,4 +1,4 @@
-<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1273, exported 2026-12-16 -->
+<!-- Source: https://claude.ai/artifact/A5qaJU9xAkPWfJ6JUNfWHV, tab "Tab 1", rev 1278, exported 2026-12-16 -->
 # Registre canonique – Fake scrolling
 
 Nov 19, 2026 · @Jp
@@ -244,7 +244,7 @@ pages:
   - id: P-23
     nom: Interface de l'appli
     plateforme: mobile
-    features: [F-002.b, F-005, F-024, F-066, F-067]
+    features: [F-002.b, F-005, F-024, F-066, F-067, F-087]
   - id: P-24
     nom: Nouveau post — panneau Identifier des personnes
     plateforme: mobile
@@ -1438,6 +1438,19 @@ features:
       - 'message « Collection renommée. » ou « Collection supprimée. » pendant 2 s'
     questions_ouvertes: []
 
+  - id: F-087
+    nom: Télécharger les vidéos avec les données mobiles
+    description: 'Interrupteur « Télécharger les vidéos avec les données mobiles », éteint au départ : allumé, le téléphone télécharge aussi sans Wi-Fi les vidéos du catalogue pour le fil (D-374) ; éteint, seulement sur Wi-Fi (D-375).'
+    pages: [P-23]
+    plateformes: [mobile]
+    acces: [R-02]
+    variantes: []
+    entites: [E-17]
+    operations: [lecture, écriture]
+    etats_ui: [vert actif, gris inactif]
+    questions_ouvertes: []
+    design_a_mettre_a_jour: true
+
 ```
 
 ```yaml
@@ -1478,6 +1491,7 @@ entites:
     champs:
       - graine (empreinte de la photo ou de la vidéo, qui ne quitte pas le téléphone, D-086, D-224)
       - algorithme qui dessine l'art généré, choisi par le téléphone (D-224)
+      - 'vidéo du catalogue, pour un compte fictif : son identifiant ; la graine est alors celle de la vidéo du catalogue (D-374, D-375)'
       - durée de la vidéo
       - rang dans le carrousel
       - 'état : brouillon, en mémoire, ou rattaché à un post, une story, un message ou un profil ; une seule photo de profil par compte (SM-E-04, D-353)'
@@ -1583,7 +1597,8 @@ entites:
       - téléphone, pas le compte (D-103)
       - thème d'icône (Noir, Orange, Rouge)
       - carrousels de pause (oui/non)
-    utilisee_par: [F-002, F-012, F-063, F-066, F-067]
+      - vidéos avec les données mobiles (oui/non, non au départ, D-375)
+    utilisee_par: [F-002, F-012, F-063, F-066, F-067, F-087]
 
   - id: E-19
     nom: Déblocage du jeu
@@ -3852,6 +3867,12 @@ decisions:
     choix: 'Remplace D-311 et précise D-220 et D-224. Les vidéos des posts et des stories des comptes fictifs, amis compris (D-221), viennent d''internet : un catalogue de vidéos d''art génératif que nous faisons nous-mêmes, rendues sur ordinateur, sans aucune vraie vidéo ni vidéo d''une autre source. Le catalogue est posé en fichiers statiques chez un hébergeur : ni serveur d''application, ni compte en ligne, ni donnée du joueur envoyée. Le téléphone ne fait que télécharger le catalogue et ses vidéos ; l''hébergeur ne voit que ces demandes et l''adresse IP du téléphone. Les posts, les stories et les messages du joueur restent l''art que le téléphone dessine à partir de leur graine (D-224), qui ne quitte jamais le téléphone. Le téléphone garde en cache quelques centaines de Mo de vidéos du catalogue, hors des 50 Mo de D-358 et hors de la sauvegarde du téléphone (D-227) ; le téléphone peut vider ce cache. Il télécharge à l''avance sur Wi-Fi seulement, sauf si le joueur permet les données mobiles dans un réglage. Sans réseau et le cache épuisé, le fil reprend l''art que le téléphone dessine : il ne s''arrête jamais et ne montre aucune erreur. C''est dans la première version. Ce qui reste à régler (taille du cache, place du réglage, hébergeur, catalogue, photos, recherche, posts gardés) est la question Q-18 (docs/questions.md). La conception système faite pour un jeu sans réseau est à revoir, notamment D-357, D-358, D-362, D-365, D-373 et le modèle de menaces. Le design ne change pas, sauf le réglage des données mobiles, à dessiner quand Q-18 aura fixé sa place.'
     raison: 'Choix du propriétaire, le 2026-12-16 : un fil continu, plus riche que ce que le téléphone dessine seul, sans qu''aucune donnée du joueur ne quitte le téléphone ; des fichiers statiques faits par nous coûtent presque rien et ne demandent aucun droit sur des vidéos.'
     impacte: [D-220, D-221, D-224, D-227, D-311, D-351, D-357, D-358, D-362, D-365, D-373, E-04, F-009, F-011, F-012, F-036]
+
+  - id: D-375
+    sujet: 'Le fil de vidéos téléchargées : cache, réglage, hébergeur, catalogue'
+    choix: 'Règle la question Q-18 (docs/questions.md) et précise D-374. (1) Le cache des vidéos du catalogue prend au plus 100 Mo ; plein, il efface d''abord la vidéo vue il y a le plus longtemps. (2) Un interrupteur « Télécharger les vidéos avec les données mobiles », éteint au départ, est sur P-23 Interface de l''appli (F-087), gardé avec les préférences d''interface (E-17). (3) L''hébergeur est Cloudflare R2, derrière un nom de domaine à nous, payé au plus tard à la bêta ; avant, un faux hébergeur sur l''ordinateur sert aux tests. (4) Le catalogue de lancement compte 1 000 à 2 000 boucles de 5 à 15 s, en 720 × 1280, d''environ 1 Mo chacune. Le téléphone relit la liste du catalogue à chaque ouverture : une vidéo ajoutée ne demande pas de mise à jour de l''appli. (5) Les photos des posts des comptes fictifs restent dessinées par le téléphone ; seules les vidéos viennent du catalogue. (6) Chaque vidéo du catalogue a sa graine, donc sa place sur la ligne de la recherche (D-307). Un post inventé qui a une vidéo du catalogue garde cette graine (E-04) ; sans le fichier, le téléphone dessine l''art de la même graine : le post reste le même, seule son image change. (7) Le cache garde en priorité les vidéos des posts gardés (D-351), dans ses 100 Mo ; une vidéo effacée est retéléchargée au besoin, et hors ligne le téléphone dessine l''art de sa graine. P-23 est à redessiner avec l''interrupteur : F-087 porte design_a_mettre_a_jour: true jusqu''à ce que le prompt 9 constate que le design correspond.'
+    raison: 'Choix du propriétaire, le 2026-12-16 : 100 Mo ménagent les petits téléphones ; le reste suit les recommandations de Q-18. Dessiner une photo simple prend quelques millisecondes au téléphone, dans le budget de D-356, sans données ni place.'
+    impacte: [D-307, D-351, D-356, D-374, E-04, E-17, F-052, F-087, P-23]
 ```
 
 ```yaml
