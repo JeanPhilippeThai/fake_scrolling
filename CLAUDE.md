@@ -4,7 +4,7 @@
 
 ## The app
 
-Fake scrolling: an offline mobile game that looks like a social-feed app (D-220): no server, the friends are bots, everything stays on the phone. Specified with the method in [workflow_docs/method.md](workflow_docs/method.md). No app code yet: the work is on the design and the docs. The docs and the design are in French; the app launches in French, English, German, Spanish and Simplified Chinese, following the phone's language (D-233).
+Fake scrolling: a mobile game that looks like a social-feed app (D-220): no app server and no account, the friends are bots, and the player's data stays on the phone. The only download is our own catalogue of generative-art videos for the invented accounts, served as static files, with a cache for offline play (D-374, D-375). Specified with the method in [workflow_docs/method.md](workflow_docs/method.md). No app code yet: the work is on the design and the docs. The docs and the design are in French; the app launches in French, English, German, Spanish and Simplified Chinese, following the phone's language (D-233).
 
 ## Links on claude.ai
 
