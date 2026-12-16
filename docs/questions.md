@@ -20,6 +20,8 @@ Ouverte le 2026-12-06. Revue le 2026-12-07 après le passage au jeu hors ligne (
 
 Mise à jour le 2026-12-07 : D-253 remplace D-229. L'appli se télécharge gratuitement, et le seul revenu est un achat unique à 2,99 € pour débloquer le jeu après 30 min de jeu gratuit. Les calculs ci-dessous à 2,99 € restent valables par achat ; la piste « téléchargement gratuit, puis un seul achat » est prise.
 
+Mise à jour le 2026-12-16 : D-374 ajoute un hébergeur de fichiers statiques pour le catalogue de vidéos du fil. Il n'y a toujours pas de serveur d'application, mais l'hébergement n'est plus à zéro. Ordres de grandeur, à vérifier : un catalogue de 2 000 vidéos d'environ 1 Mo pèse environ 2 Go ; chez un hébergeur qui ne fait pas payer les téléchargements (Cloudflare R2), il tient dans l'offre gratuite (10 Go stockés, 10 millions de lectures par mois), et 1 000 joueurs par jour qui voient chacun 100 vidéos font environ 3 millions de lectures et 3 To téléchargés par mois, sans frais. Chez un CDN qui fait payer les téléchargements, ces 3 To coûteraient environ 30 € par mois. Il faut en plus un nom de domaine à nous, environ 10 à 15 € par an. Le plus gros coût nouveau est le temps de faire l'outil qui rend les vidéos et de produire le catalogue, à compter en heures dans le plan d'affaires. Le total sans salaire ci-dessous ne change presque pas. Ce qui reste à régler est Q-18.
+
 Le soutien à 1,99 € a disparu (D-228). Le seul revenu est désormais l'achat de l'appli au téléchargement, une fois par personne (D-229), à un prix encore à fixer (Q-03). Sans serveur (D-220), il n'y a plus de coût d'hébergement : l'estimation d'avant (environ 130 € par mois pour Google Cloud) tombe, et celle des e-mails des codes et de Sentry aussi.
 
 Coûts restants estimés (ordres de grandeur, décembre 2026, à vérifier) :
@@ -68,6 +70,8 @@ Le jeu imite un réseau social (D-220). Apple refuse les applis qui copient une 
 ## Q-07 : brancher le jeu sur une réserve de vidéos en ligne
 
 Ouverte le 2026-12-10 par le propriétaire, en répondant sur la recherche (FL-25). Réglée le 2026-12-10 par D-311 : pas de vidéos en ligne dans la première version ; le jeu reste hors ligne, et la question pourra être revue après la sortie.
+
+Rouverte et réglée autrement le 2026-12-16 par D-374, qui remplace D-311 : le fil télécharge des vidéos d'art génératif faites par nous, en fichiers statiques, pour les comptes fictifs seulement. Ce qui reste à régler est Q-18.
 
 Le propriétaire envisage de relier le jeu à internet pour télécharger des vidéos, comme les reels de TikTok ou d'Instagram, depuis une réserve de vidéos. Chaque vidéo aurait sa place sur une ligne, pas encore choisie ; une recherche placerait un point sur cette ligne et montrerait les vidéos proches de ce point (D-307). Aujourd'hui le jeu n'utilise pas le réseau (D-220) et ne montre aucune vraie photo ni vidéo : tout est de l'art généré par le téléphone (D-086, D-224). Brancher le jeu sur une réserve en ligne changerait donc tout le jeu, pas seulement la recherche : réseau, service ou serveur de vidéos, droits sur les vidéos, données qui quittent le téléphone, hors-ligne. En attendant, la recherche suit D-307 sur les posts que le jeu dessine lui-même.
 
@@ -128,3 +132,17 @@ Pour un post, la grille de P-12 montre les photos et les vidéos de la galerie d
 ## Q-17 : Google Play et l'accès aux photos de D-368
 
 Ouverte le 2026-12-15, par le contrôle des docs après D-368 (`claude_skills_output/check-docs-match-design.md`, pistes). D-368 garde la grille de P-12 et les albums de P-38 dans l'appli, qui demande l'accès aux photos du téléphone (NFR-X-41). Sur Android, la règle de Google Play sur les permissions photos et vidéos ne garde l'accès large qu'aux applis dont l'usage principal en a besoin, et renvoie les autres vers la fenêtre photo du système. Le jeu le justifie-t-il, avec la grille et les albums dessinés ? À vérifier avant la fiche du store (étape 11). Si Google Play refuse, l'Android passe par la fenêtre photo du système pour un post aussi, comme l'autre voie de Q-16, et la grille, P-38 et P-12.c sont à revoir pour Android.
+
+## Q-18 : le fil de vidéos téléchargées, ce qui reste à régler
+
+Ouverte le 2026-12-16 par le propriétaire, qui veut un fil continu de vidéos téléchargées d'internet. Le principe est réglé par D-374 : un catalogue de vidéos d'art génératif fait par nous, en fichiers statiques, seulement pour les comptes fictifs ; un cache pour jouer hors ligne, rempli sur Wi-Fi ; l'art du téléphone quand le cache est épuisé ; dans la première version. À trancher par le propriétaire, avec la recommandation de Claude pour chaque point :
+
+1. Taille du cache. Recommandation : 300 Mo au plus ; quand il est plein, la vidéo vue il y a le plus longtemps part la première.
+2. Le réglage des données mobiles : où il est, et ce qu'il dit. Recommandation : un interrupteur « Télécharger les vidéos avec les données mobiles », éteint au départ, sur P-23 Interface de l'appli. Il est à dessiner.
+3. L'hébergeur. Recommandation : Cloudflare R2, qui ne fait pas payer les téléchargements (coûts dans Q-02), derrière un nom de domaine à nous. Payé au plus tard à la bêta ; avant, un faux hébergeur sur l'ordinateur suffit.
+4. Le catalogue au lancement : combien de vidéos, quelle durée, quel format, et comment en ajouter. Recommandation : 1 000 à 2 000 boucles de 5 à 15 s, en 720 × 1280, environ 1 Mo chacune ; le téléphone relit la liste du catalogue à chaque ouverture, si bien qu'une vidéo ajoutée ne demande pas de mise à jour de l'appli. L'outil qui rend les vidéos sur ordinateur est à faire.
+5. Les photos des comptes fictifs : téléchargées aussi, ou toujours dessinées par le téléphone ? Recommandation : dessinées par le téléphone dans la première version ; elles sont légères à dessiner, et seul le fil de vidéos demande un rendu plus riche.
+6. La recherche (D-307, D-310) : le même mot redonne les mêmes posts. Recommandation : chaque vidéo du catalogue a sa graine, donc sa place sur la ligne de la recherche ; un post inventé qui a une vidéo du catalogue garde cette graine. Sans le fichier, le téléphone dessine l'art de la même graine : le post reste le même, seule son image change.
+7. Un post inventé gardé (D-351) : son média est la vidéo du catalogue. Recommandation : le cache garde en priorité les vidéos des posts gardés, dans sa taille ; une vidéo effacée est retéléchargée au besoin, et hors ligne le téléphone dessine l'art de sa graine, comme au point 6.
+
+À revoir par la conception système, sans choix du propriétaire : les exigences, les briques de l'appli, le graphe des flux de données, l'infrastructure et le modèle de menaces faits pour un jeu sans réseau (D-357, D-358, D-362, D-365, D-373), et ce que les fiches des stores disent du réseau et des données.

@@ -1,4 +1,4 @@
-# Docs index — Fake scrolling (imported 2026-12-15)
+# Docs index — Fake scrolling (imported 2026-12-16)
 
 Read this index first, then open only the file you need. The docs are in French.
 
