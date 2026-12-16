@@ -19,7 +19,6 @@ Doc tests: all passed. The docs are at step 1, Design: F-087 (the mobile-data sw
 Doc test: `claude_skills_output/check-docs-match-design.md`, ready for the code check (0 blocking, 2 Major: #134, #51 the backlog T-001 to T-005 still describe the old online app; 38 Minor).
 
 ## Next prompts
-1. **Redraw F-087 on P-23, then prompt 9** (step 1, design cycle step 4). Draw in `claude_design/` the switch « Télécharger les vidéos avec les données mobiles » on P-23, off at first (D-375, F-087: states vert actif, gris inactif). Run prompt 9 (`workflow_docs/method/describe.md`) on what was drawn, which clears F-087's `design_a_mettre_a_jour`, then `tool-send-design-to-claude-ai`. Give it: P-23 in `claude_design/fake-scrolling-app/`, D-374, D-375, F-087, NFR-X-58.
 
 ## For the build
 - D-163 → T-003: task (docs/backlog.md)

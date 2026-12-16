@@ -628,7 +628,7 @@ input::placeholder{color:#5E5E5B;opacity:1}
 class Component extends DCLogic {
   constructor(...a) {
     super(...a);
-    this.state = { grey: 0, now: Date.now(), theme: this.loadTheme(), page: 'profile', drawerClosing: false, pseudo: { seed: 41, words: 2, emoji: '✨', original: '' }, bio: { seed: 977, words: 6, emoji: '🌿', original: '' }, draftPseudo: '', draftBio: '', fresh: false, confirmDelete: false, iface: { pauses: this.loadPauses() }, pauses: true, avatar: 3, avatarUrl: null, sharp: false, sheet: false, unblocked: {}, viewIdx: null, viewIds: [], viewFrom: 'posts', liked: {}, saved: { 'sv-0': 'fav', 'sv-1': 'fav', 'sv-2': 'fav', 'sv-3': 'fav', 'sv-4': 'fav' }, savedAt: { 'sv-0': 5, 'sv-1': 4, 'sv-2': 3, 'sv-3': 2, 'sv-4': 1 }, seq: 5, expanded: {}, burst: null, postSheet: null, toast: '', commentLikes: {}, myComments: {}, commentDraft: '', colls: [{ id: 'fav', name: 'Favoris', color: '#FFD166', fixed: true }], colorSeq: 1, naming: null, collDraft: '', tab: 'posts', collOpen: null, collMenu: false, renaming: false, renameDraft: '', collDelete: false };
+    this.state = { grey: 0, now: Date.now(), theme: this.loadTheme(), page: 'profile', drawerClosing: false, pseudo: { seed: 41, words: 2, emoji: '✨', original: '' }, bio: { seed: 977, words: 6, emoji: '🌿', original: '' }, draftPseudo: '', draftBio: '', fresh: false, confirmDelete: false, iface: { pauses: this.loadPauses(), mobileData: this.loadMobileData() }, pauses: true, avatar: 3, avatarUrl: null, sharp: false, sheet: false, unblocked: {}, viewIdx: null, viewIds: [], viewFrom: 'posts', liked: {}, saved: { 'sv-0': 'fav', 'sv-1': 'fav', 'sv-2': 'fav', 'sv-3': 'fav', 'sv-4': 'fav' }, savedAt: { 'sv-0': 5, 'sv-1': 4, 'sv-2': 3, 'sv-3': 2, 'sv-4': 1 }, seq: 5, expanded: {}, burst: null, postSheet: null, toast: '', commentLikes: {}, myComments: {}, commentDraft: '', colls: [{ id: 'fav', name: 'Favoris', color: '#FFD166', fixed: true }], colorSeq: 1, naming: null, collDraft: '', tab: 'posts', collOpen: null, collMenu: false, renaming: false, renameDraft: '', collDelete: false };
     this.timers = [];
     this.lastTap = {};
     this.total = 0;
@@ -726,6 +726,9 @@ class Component extends DCLogic {
   }
   loadPauses() {
     try { return localStorage.getItem('fs-pauses') !== '0'; } catch (e) { return true; }
+  }
+  loadMobileData() {
+    try { return localStorage.getItem('fs-mobile-data') === '1'; } catch (e) { return false; }
   }
   loadTheme() {
     try { var v = localStorage.getItem('fs-theme'); if (v === 'noir' || v === 'orange' || v === 'rouge') return v; } catch (e) {}
@@ -944,7 +947,8 @@ class Component extends DCLogic {
       { key: 'rouge', label: 'Rouge', bg: '#E11D2E' }
     ];
     var IFACE = [
-      { key: 'pauses', label: 'Carrousels de pause', hint: 'Toutes les 5 à 8 publications.' }
+      { key: 'pauses', label: 'Carrousels de pause', hint: 'Toutes les 5 à 8 publications.' },
+      { key: 'mobileData', label: 'Télécharger les vidéos avec les données mobiles', hint: 'Sinon, seulement en Wi-Fi.' }
     ];
     var RAIN = ['#EF476F','#FB5607','#FFBE0B','#FFD166','#9EE493','#06D6A0','#2EC4B6','#118AB2','#3A86FF','#8338EC'];
     var segments = RAIN.map((c, k) => ({ c: k <= done ? '#5E5E5B' : '#DEDEDA' }));
@@ -1211,7 +1215,7 @@ class Component extends DCLogic {
           id: 'iface-' + o.key, on: on,
           bg: on ? '#1F6B4A' : '#8A8A86',
           justify: on ? 'flex-end' : 'flex-start',
-          toggle: () => this.setState((st) => { var f = Object.assign({}, st.iface); f[o.key] = !f[o.key]; if (o.key === 'pauses') { try { localStorage.setItem('fs-pauses', f.pauses ? '1' : '0'); } catch (e) {} } return { iface: f }; })
+          toggle: () => this.setState((st) => { var f = Object.assign({}, st.iface); f[o.key] = !f[o.key]; try { if (o.key === 'pauses') localStorage.setItem('fs-pauses', f.pauses ? '1' : '0'); if (o.key === 'mobileData') localStorage.setItem('fs-mobile-data', f.mobileData ? '1' : '0'); } catch (e) {} return { iface: f }; })
         });
       }),
       avIsFile: !!s.avatarUrl,
