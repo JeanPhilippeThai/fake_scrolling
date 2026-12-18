@@ -13,8 +13,10 @@ the file, and the next command rebuilds it.
     registry_db.py schema            list the tables and views with their columns
     registry_db.py diff BASE HEAD    IDs and links added, removed or changed between two docs folders,
                                      then G-03: exits 1 when an ID is gone without being retired
-    registry_db.py changes REV       what changed in the docs since git revision REV, and the prompts to run again
+    registry_db.py changes REV       what changed in the docs since git revision REV, old and new values,
+                                     and the prompts to run again
     registry_db.py auto-decisions    the decisions chosen on autopilot that wait for review (--count: how many)
+    registry_db.py questions ID...   the open questions a task on these IDs can settle
 
 Every command except build and diff first rebuilds the database when a doc changed since it was built.
 Docs are read from docs/ and claude_docs/ at the repo root: *.yaml files, and the ```yaml blocks of
@@ -1624,6 +1626,56 @@ def sizing_contents(con):
     return out
 
 
+VALUE_WIDTH = 160
+
+
+def value_change(old, new):
+    """A field's change in a line: old → new, or for two lists the items one lost (−) and gained (+)."""
+    def show(v):
+        if v is None:
+            return "(none)"
+        s = v if isinstance(v, str) else json.dumps(v, ensure_ascii=False)
+        return s if len(s) <= VALUE_WIDTH else s[:VALUE_WIDTH - 1] + "…"
+    if isinstance(old, list) and isinstance(new, list):
+        key = lambda v: json.dumps(v, ensure_ascii=False, sort_keys=True)
+        o, n = {key(v) for v in old}, {key(v) for v in new}
+        parts = [f"− {show(v)}" for v in old if key(v) not in n] + [f"+ {show(v)}" for v in new if key(v) not in o]
+        return "; ".join(parts) or "the same items, in another order"
+    return f"{show(old)} → {show(new)}"
+
+
+def cmd_questions(args):
+    """The open questions a task on these IDs can settle: each ID's questions_ouvertes (its variants' too), the
+    register's questions that cite it, then the register's questions that cite no ID, for a reading."""
+    con = open_db(args)
+    wanted = sorted(set(args.ids), key=id_key)
+    def matches(id_):
+        return any(id_ == w or id_.startswith(w + ".") for w in wanted)
+    own = []
+    for id_, data in con.execute("SELECT id, data FROM defs WHERE scope = 'canonical' AND json_valid(data)"
+                                 " AND json_type(data, '$.questions_ouvertes') = 'array'"):
+        if matches(id_):
+            for q in json.loads(data)["questions_ouvertes"]:
+                own.append((id_, q.get("question", text(q)) if isinstance(q, dict) else text(q)))
+    cited, uncited = [], []
+    for nid, path, line, body in con.execute("SELECT id, path, line, text FROM notes WHERE kind = 'question'"):
+        targets = [t for (t,) in con.execute("SELECT target FROM refs WHERE scope = 'canonical' AND rel = 'note_cites'"
+                                             " AND source = ?", (nid,))]
+        one_line = " ".join((body or "").split())
+        one_line = one_line if len(one_line) <= 200 else one_line[:199] + "…"
+        entry = f"- `{nid}` ({path}:{line}): {one_line}"
+        if any(matches(t) for t in targets):
+            cited.append((id_key(nid), entry))
+        elif not targets:
+            uncited.append((id_key(nid), entry))
+    own.sort(key=lambda r: id_key(r[0]))
+    print(f"## Open questions of {', '.join(wanted)} ({len(own)})\n" + "".join(f"\n- `{i}`: {q}" for i, q in own) + "\n")
+    print(f"## Register questions that cite them ({len(cited)})\n" + "".join(f"\n{e}" for _, e in sorted(cited)) + "\n")
+    print(f"## Register questions that cite no ID ({len(uncited)})\n\nRead whether one is on the task's subject.\n"
+          + "".join(f"\n{e}" for _, e in sorted(uncited)) + "\n")
+    return 0
+
+
 def cmd_changes(args):
     """What changed in the docs since a git revision, and what each change reaches in the next layers: the
     prompts to run again, and the code to follow."""
@@ -1713,17 +1765,28 @@ def cmd_changes(args):
 
     def label(id_, d):
         return f"- `{id_}` ({d[id_][0]}): {d[id_][1] or ''}"
-    print(f"# Changes since {args.rev}\n\nThe docs at {args.rev} compared with the docs as they are now, committed or not.\n")
-    print(f"## Changed IDs ({len(changed)})\n" + "\n".join(f"- `{i}` ({after[i][0]}): {', '.join(changed[i])}"
-                                                      for i in sorted(changed, key=id_key)) + "\n")
+
+    def values(b, h, keys):
+        return "".join(f"\n  - {k}: {value_change(b.get(k), h.get(k))}" for k in keys)
+    print(f"# Changes since {args.rev}\n\nThe docs at {args.rev} compared with the docs as they are now, committed or not."
+          " Under each changed ID or sizing entry, each field's change: old → new, or the items a list lost (−) and"
+          " gained (+).\n")
+    print(f"## Changed IDs ({len(changed)})\n" + "\n".join(
+        f"- `{i}` ({after[i][0]}): {', '.join(changed[i])}" + values(before[i][2], after[i][2], changed[i])
+        for i in sorted(changed, key=id_key)) + "\n")
     if one_way_status == "not reached":
         print(f"## One-way changes no migration carries (0)\n\nNot checked: {one_way_reason}.\n")
     else:
         print(f"## One-way changes no migration carries ({len(one_way)})\n\nThe app is in production: each one needs"
               " a migration (prompt 17), and the docs stay as production runs until the step that lists it.\n")
         print(md_table([dict(r) for r in one_way], ["item", "change", "path"]) if one_way else "None.\n")
+    def sizing_values(n):
+        if n not in sizing_before or n not in sizing_after:
+            return ""
+        b, h = sizing_before[n][1], sizing_after[n][1]
+        return values(b, h, sorted(k for k in set(b) | set(h) if b.get(k) != h.get(k)))
     print(f"## Changed sizing entries ({len(sizing)})\n\nA sizing entry has no ID: it is named by its node.\n"
-          + "\n".join(f"- `{n}` (sizing entry): {sizing[n]}" for n in sorted(sizing, key=id_key)) + "\n")
+          + "\n".join(f"- `{n}` (sizing entry): {sizing[n]}" + sizing_values(n) for n in sorted(sizing, key=id_key)) + "\n")
     print(f"## Added IDs ({len(added)})\n" + "\n".join(label(i, after) for i in added) + "\n")
     print(f"## Removed IDs ({len(removed)})\n" + "\n".join(label(i, before) for i in removed) + "\n")
     print(f"## Prompts to run again ({len(reach)})\n\nEach row: a changed ID, and an item of a later layer it reaches"
@@ -1763,11 +1826,13 @@ def main():
     ch.add_argument("rev", help="git revision of the docs to compare with, e.g. the commit of the last docs list")
     a = sub.add_parser("auto-decisions")
     a.add_argument("--count", action="store_true", help="print only how many")
+    qs = sub.add_parser("questions")
+    qs.add_argument("ids", nargs="+", help="the IDs a task touches")
     args = ap.parse_args()
     args.root = (args.root or repo_root()).resolve()
     cmds = {"build": cmd_build, "check": cmd_check, "impact": cmd_impact, "where": cmd_where,
             "query": cmd_query, "schema": cmd_schema, "diff": cmd_diff, "changes": cmd_changes,
-            "auto-decisions": cmd_auto_decisions}
+            "auto-decisions": cmd_auto_decisions, "questions": cmd_questions}
     return cmds[args.cmd](args)
 
 
