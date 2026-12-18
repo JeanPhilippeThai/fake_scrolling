@@ -72,8 +72,8 @@ QUESTIONS
 ```
 ````
 
-`DONE`: two or three lines: what was done, the IDs changed and the path of each file changed in the repo, the open questions settled or left open, and the next task. If the list has no task left, say so. If the list says "The docs are clean", give that line. Last, the `Redraw needed:` line when step 4 calls for one.
+`DONE`: two or three lines: what was done, the IDs changed and the path of each file changed in the repo, the link of each Claude Doc or Design canvas you created on claude.ai, the open questions settled or left open, and the next task. If the list has no task left, say so. If the list says "The docs are clean", give that line. Last, the `Redraw needed:` line when step 4 calls for one.
 
 `OUTDATED`: one line: why the list is outdated.
 
-`BLOCKED`: what stops you and what only the owner can do about it.
+`BLOCKED`: what stops you and what only the owner can do about it, then the link of each Claude Doc or Design canvas you created on claude.ai.
