@@ -75,7 +75,10 @@ A helper commits nothing: you commit its work, so that the refresh finds `claude
 
 Only when the app's `CLAUDE.md` says its docs live in Claude Docs. A helper then writes them on claude.ai, while the next helper, the registry database and the doc tests read the repo's copy, `claude_docs/`: until it is imported, they would work from docs that miss the last task, and could give out its new IDs again. They need the copy on disk, not on `main`: each refresh only commits it on the run's branch, `tackle-docs-refresh`, and step 5 lands that branch once. When the refresh is called, [step 1](#1-check-the-list) and [the run's worktree](#a-worktree-for-the-run) say.
 
-Spawn one general-purpose subagent with this prompt, then wait for its reply. Add "List the artifacts." at its end at the start of the run, and when a `DONE` or `BLOCKED` reply since the last refresh names a Claude Doc or a canvas the helper created: otherwise the refresh reuses the artifacts the copy came from.
+Spawn one general-purpose subagent with this prompt, then wait for its reply. Add at its end:
+
+- "List the artifacts." at the start of the run, and when a `DONE` or `BLOCKED` reply since the last refresh names a Claude Doc or a canvas the helper created: otherwise the refresh reuses the artifacts the copy came from.
+- "Skip the design." when it does not list them and no `DONE` or `BLOCKED` reply since the last refresh names a file under `claude_design/` or a canvas: the repo's design is then what claude.ai holds, and the next run's first refresh brings in what the owner may have drawn meanwhile.
 
 > In `<the run's worktree>`, follow `.claude/skills/1-get-latest-design-and-docs/SKILL.md` exactly, in refresh mode, for the app `<the app's name, from its CLAUDE.md>`. If it promoted and `claude_docs/` or `claude_design/` changed, commit those two folders, and nothing else, on the branch `tackle-docs-refresh`, which that worktree has checked out: never switch branches. Push nothing: the manager lands the branch at the end of its run. Reply `PROMOTED`, or `STOPPED: <where it stopped and why, in a line for the owner>`.
 

@@ -40,7 +40,8 @@ An edit that keeps every link intact (an NFR tightened, a token's value, a colum
    - Prompt 13 is followed by prompt 14, in the same task.
    - A row whose `reaches` is `(new)` is a new app-wide requirement: prompt 16 checks whether the infrastructure must be sized for it.
    - A row with no prompt is step 6 or 7, written by hand: the task says what to update and where.
-   - Read the changed lines (`git diff <commit> -- docs claude_docs`) to say what changed in everyday words.
+   - Its "Changed IDs" section gives each field's old and new value: say from them what changed, in everyday words. Read the docs' diff (`git diff <commit> -- docs claude_docs`) only for a value it cuts short (`…`).
+   - Fill "Give it" as [6. List the next prompts](#6-list-the-next-prompts) says, reading only that prompt.
 4. Its "One-way changes no migration carries" table, once the app is in production: each row is a change to the docs that production cannot take in one deploy (a table or a column dropped, a store moved, re-engined or removed, a region changed). All its rows make one task, put first:
 
    `1. **Prompt 17: plan a migration** (Build the app, Migrations). One-way since <commit>: <each item: its change>. Put the official docs back to what production runs, then write the migration in docs/migrations/ with one backlog task per step.`
@@ -85,7 +86,7 @@ Up to 5 blocking findings, in the doc test's order. Copy nothing else. Leave out
 
 ## 5. Find the step
 
-Read `workflow_docs/method.md` and `workflow_docs/method/describe.md`. Map the layers of `claude_skills_output/check-docs-match-design.md` to steps:
+Read `workflow_docs/method.md`. Never read `workflow_docs/method/describe.md` whole: [6. List the next prompts](#6-list-the-next-prompts) says how to read only the prompts the list names. Map the layers of `claude_skills_output/check-docs-match-design.md` to steps:
 
 | Layers | Step |
 | --- | --- |
@@ -122,9 +123,10 @@ Up to 5 tasks, in method order: finish the current step, then go on into the nex
 - Open L1-04 findings (features flagged `design_a_mettre_a_jour`) and L3-14 findings (drawn in the design, missing from the registry) come first, as one task: redraw in `claude_design/` the flagged features that still differ from the design (step 4 of the design cycle), run prompt 9 on them and on the elements the L3-14 findings cite, then `tool-send-design-to-claude-ai` if anything was redrawn. Prompt 9 clears the flags. Name each feature and the decision that says what to redraw.
 - The other open Major findings in the current step's layers come next, as one prompt 8 task.
 - Point to the prompt in `describe.md`; never copy its text.
+- To choose and fill the prompts, read only the ones you list. `grep -n '^\*\*Prompt' workflow_docs/method/describe.md workflow_docs/method/build.md` lists every prompt with when to run it. Print one with `awk -v n=<number> 'index($0, "**Prompt " n ":") == 1 {p = 1; print; next} p && (/^\*\*Prompt [0-9]+:/ || /^## /) {exit} p' workflow_docs/method/describe.md` (`build.md` for prompts 7 and 17).
 - Fill its brackets from the docs. A value that depends on an earlier task's result says "from task <n>".
 - Steps 1, 6 and 7, and step 8's threat model, have no prompt: the task says what to write and where. The code (folders, lint rules) is step 9: never on this list.
-- Each task lists the open questions it can settle: the `questions_ouvertes` of the IDs it touches, and the questions in `docs/questions.md` on its subject, each as `<ID>: <the question, one line>`. A question the task cannot settle waits for its feature's turn in the feature loop. A task with none leaves out "Open questions".
+- Each task lists the open questions it can settle, each as `<ID>: <the question, one line>`: run `python3 .claude/skills/tool-id-database/registry_db.py questions <the IDs it touches>`, and keep its IDs' own questions, the register's questions that cite them, and those that cite no ID but are on its subject. Leave out a question that reads as settled. A question the task cannot settle waits for its feature's turn in the feature loop. A task with none leaves out "Open questions".
 
 ```markdown
 # Next docs prompts
