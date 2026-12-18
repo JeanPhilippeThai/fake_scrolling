@@ -18,7 +18,7 @@ The session that runs this skill is the **manager**, and never does a task itsel
 Run as `/2-do-next-docs-task autopilot`, the skill goes on without the owner: they review its choices afterwards in the review doc of `3-check-autopilot-choices`. Everything in this file holds, except:
 
 - The manager never asks the owner anything. In step 1 it keeps every `Blocked:` line, and it adds "Autopilot." at the end of each helper's prompt.
-- After making the run's worktree and before its step 1, the manager refreshes the repo's copy of the Claude Docs (step 3): the owner's edits and the last run's review may have changed them since. `STOPPED` ends the run there, and the next run stops there too until the owner settles it.
+- A `STOPPED` refresh at the start of the run stops the next runs there too, until the owner settles it.
 - A helper on autopilot never replies `QUESTIONS`: it settles each question itself, and marks each choice it made, as [On autopilot](helper.md#on-autopilot) says.
 - A helper that replies `QUESTIONS` anyway gets this answer from the manager: "Autopilot: take your recommended option for each question, and mark it."
 - Step 5 ends with one more line, the last of the run: `Tasks done: <n>`, the number of helpers that replied `DONE` in this run.
@@ -34,10 +34,13 @@ The run works in a worktree of its own, never in the checkout the session starte
 1. Its path is `<main checkout>/.claude/worktrees/tackle-docs-refresh`, the main checkout being the first path `git worktree list` prints, and its branch is `tackle-docs-refresh`.
 2. If that worktree exists, a run cut short left it: use it as it is. Otherwise `git fetch origin main`, then `git worktree add <path> tackle-docs-refresh` when the local branch exists (`git branch --list tackle-docs-refresh`), or `git worktree add <path> -b tackle-docs-refresh origin/main` when it does not. Worktree commands may need to run outside the sandbox.
 3. `cd` into it, and commit there what a run cut short left, as [Save the work on the branch](#save-the-work-on-the-branch) says.
+4. [Refresh the repo's copy of the Claude Docs](#refresh-the-repos-copy-of-the-claude-docs), listing the artifacts: since the last run, the owner may have edited them or made new ones, the review of `3-check-autopilot-choices` may have changed them, and the last run's last task is not in the copy yet.
 
 From then on, every command of the run, yours and each subagent's, runs in that worktree, which `<the run's worktree>` stands for in each prompt below. Step 5 lands its branch and removes it.
 
 ### 1. Check the list
+
+Before you rebuild the list or go to step 2, refresh the repo's copy of the Claude Docs if a helper replied `DONE` or `BLOCKED` since the last refresh: the next helper and the doc tests read the copy, which misses what that helper wrote on claude.ai. Never refresh otherwise: a run that stops after its last task leaves that task's import to the next run.
 
 - First time in this run, or the list has no task left: rebuild it. To rebuild, follow `.claude/skills/2a-list-next-docs-tasks/SKILL.md`, then read the new list. Rebuilding at the start of every run means a run never works from a list older than the docs.
 - It says "The docs are clean": go to step 5.
@@ -58,9 +61,9 @@ One helper at a time, never two.
 Each helper reply ends with one block (see [The helper's replies](helper.md#the-helpers-replies)). Pass what it says to the owner, and what the owner says to the helper, word for word: copy and paste, never translate, summarize, reword, reorder, add or drop anything. The helper already wrote its text for the owner.
 
 - `QUESTIONS`: write its text to the owner as it is, then call AskUserQuestion with its JSON as `questions`, as it is. Send the tool's result, as it came back, to the same helper with SendMessage (load SendMessage with ToolSearch if it is deferred), and wait for its next reply.
-- `DONE`: write its report to the owner as it is, [save the work on the branch](#save-the-work-on-the-branch), refresh the repo's copy of the Claude Docs (below), then go to step 4.
+- `DONE`: write its report to the owner as it is, [save the work on the branch](#save-the-work-on-the-branch), then go to step 4.
 - `OUTDATED`: rebuild the list as step 1 says, then go back to step 1. That helper does not count toward the 5.
-- `BLOCKED`: write its text to the owner as it is, then go back to step 1. That helper does not count toward the 5.
+- `BLOCKED`: write its text to the owner as it is, [save the work on the branch](#save-the-work-on-the-branch), then go back to step 1. That helper does not count toward the 5.
 
 If the owner asks to stop, send that to the helper as it is: it finishes with what is settled, records the rest as open, and replies `DONE`. Then go to step 5.
 
@@ -70,9 +73,11 @@ A helper commits nothing: you commit its work, so that the refresh finds `claude
 
 #### Refresh the repo's copy of the Claude Docs
 
-Only when the app's `CLAUDE.md` says its docs live in Claude Docs. A helper then writes them on claude.ai, while the next helper, the registry database and the doc tests read the repo's copy, `claude_docs/`: until it is imported, they would work from docs that miss the last task, and could give out its new IDs again. They need the copy on disk, not on `main`: each refresh only commits it on the run's branch, `tackle-docs-refresh`, and step 5 lands that branch once. Spawn one general-purpose subagent with this prompt, then wait for its reply:
+Only when the app's `CLAUDE.md` says its docs live in Claude Docs. A helper then writes them on claude.ai, while the next helper, the registry database and the doc tests read the repo's copy, `claude_docs/`: until it is imported, they would work from docs that miss the last task, and could give out its new IDs again. They need the copy on disk, not on `main`: each refresh only commits it on the run's branch, `tackle-docs-refresh`, and step 5 lands that branch once. When the refresh is called, [step 1](#1-check-the-list) and [the run's worktree](#a-worktree-for-the-run) say.
 
-> In `<the run's worktree>`, follow `.claude/skills/1-get-latest-design-and-docs/SKILL.md` exactly for the app `<the app's name, from its CLAUDE.md>`, asking nothing. If it promoted and `claude_docs/` or `claude_design/` changed, commit those two folders, and nothing else, on the branch `tackle-docs-refresh`, which that worktree has checked out: never switch branches. Push nothing: the manager lands the branch at the end of its run. Reply `PROMOTED`, or `STOPPED: <where it stopped and why, in a line for the owner>`.
+Spawn one general-purpose subagent with this prompt, then wait for its reply. Add "List the artifacts." at its end at the start of the run, and when a `DONE` or `BLOCKED` reply since the last refresh names a Claude Doc or a canvas the helper created: otherwise the refresh reuses the artifacts the copy came from.
+
+> In `<the run's worktree>`, follow `.claude/skills/1-get-latest-design-and-docs/SKILL.md` exactly, in refresh mode, for the app `<the app's name, from its CLAUDE.md>`. If it promoted and `claude_docs/` or `claude_design/` changed, commit those two folders, and nothing else, on the branch `tackle-docs-refresh`, which that worktree has checked out: never switch branches. Push nothing: the manager lands the branch at the end of its run. Reply `PROMOTED`, or `STOPPED: <where it stopped and why, in a line for the owner>`.
 
 - `PROMOTED`: go on.
 - `STOPPED`: write its line to the owner as it is, then go to step 5, and end with "Type `/1-get-latest-design-and-docs`, then `/2-do-next-docs-task`." The next tasks must not run on a stale copy.
@@ -80,12 +85,12 @@ Only when the app's `CLAUDE.md` says its docs live in Claude Docs. A helper then
 ### 4. Next task
 
 - The `DONE` report says "The docs are clean", or 5 helpers have replied `DONE` in this run: go to step 5.
-- The `DONE` report says `Redraw needed`: rebuild the list as step 1 says, so that the redraw comes first, then go back to step 1.
+- The `DONE` report says `Redraw needed`: rebuild the list as step 1 says, refreshing first, so that the redraw comes first, then go back to step 1.
 - Otherwise go back to step 1.
 
 ### 5. Stop
 
 1. [Save the work on the branch](#save-the-work-on-the-branch) once more: a task the owner stopped, a rebuilt list, a `Blocked:` line. If `tackle-docs-refresh` then holds commits that `main` lacks, land it from the run's worktree as the app's `CLAUDE.md` says to land a task, its commits as they are. Then, from the main checkout, remove the worktree, delete the branch and update `main`, as those rules say after merging.
-2. One line per task done in this run, and the questions left open. Then end with:
+2. One line per task done in this run, and the questions left open. If the docs live in Claude Docs and a helper replied `DONE` or `BLOCKED` since the last refresh, add: "The repo's copy of the Claude Docs misses the last task until the next import: the next run of this skill starts with one, or type `/1-get-latest-design-and-docs`." Then end with:
    - The list says "The docs are clean": give the owner that line as it is: steps 1 to 8 are done, and step 9, Walking skeleton, comes next. Then: "Type `/clear`, then `/4-build-next-task`."
    - Otherwise: "Type `/clear`, then `/2-do-next-docs-task`, for the next tasks."

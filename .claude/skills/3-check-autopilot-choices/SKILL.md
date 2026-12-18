@@ -40,7 +40,7 @@ It has one tab, which holds one section per decision still waiting, and nothing 
 Review: waiting
 ```
 
-Write each section as to a five-year-old who knows the app but not the docs. The decision's `auto.question` and `auto.options` are already in those words: start from them, and find what it touches with `registry_db.py where <ID>` (`impact <ID>` when it reaches far), reading only the lines they point to. Below the heading: no IDs, file or field names, code, quoted doc lines, prompt or check numbers, or method words.
+Write each section as to a five-year-old who knows the app but not the docs. The decision's `auto.question` and `auto.options` are already in those words: start from them, and find what it touches with `registry_db.py where <ID>` (`impact <ID>` when it reaches far), reading only the lines they point to. A decision the repo's copy lacks (the last task of a run of `2-do-next-docs-task` is imported only at the next run): take what it touches from its own text in the registry's Claude Doc. Below the heading: no IDs, file or field names, code, quoted doc lines, prompt or check numbers, or method words.
 
 A Review line is one of these. The words before the colon stay in English, whatever the doc's language, so that this skill can read them:
 
